@@ -1,0 +1,514 @@
+"use client";
+
+import { useState, useEffect, Suspense } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useUser } from "@clerk/nextjs";
+import {
+  Lock,
+  ShoppingBag,
+  ArrowLeft,
+  Check,
+  CreditCard,
+  Shield,
+  Zap,
+  Tag,
+  X,
+  Loader2,
+  AlertCircle,
+} from "lucide-react";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
+import { useCartStore } from "@/lib/store/cart-store";
+import { usePaddle } from "@/components/providers/paddle-provider";
+
+interface AppliedDiscount {
+  type: "percentage" | "fixed";
+  value: number;
+  amount: number;
+  code: string;
+}
+
+// Wrapper component to handle Suspense boundary for useSearchParams
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<CheckoutLoading />}>
+      <CheckoutContent />
+    </Suspense>
+  );
+}
+
+function CheckoutLoading() {
+  return (
+    <>
+      <Header />
+      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
+        <div className="max-w-lg mx-auto px-4 py-16 text-center">
+          <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
+          <p className="text-gray-600">Loading checkout...</p>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+function CheckoutContent() {
+  const searchParams = useSearchParams();
+  const { user } = useUser();
+  const { items, getTotal, getSavings } = useCartStore();
+  const { openCheckout } = usePaddle();
+  const total = getTotal();
+  const savings = getSavings();
+
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  // Discount code state
+  const [discountCode, setDiscountCode] = useState("");
+  const [appliedDiscount, setAppliedDiscount] =
+    useState<AppliedDiscount | null>(null);
+  const [discountLoading, setDiscountLoading] = useState(false);
+  const [discountError, setDiscountError] = useState("");
+
+  const subtotal = total + savings;
+  const discountAmount = appliedDiscount?.amount || 0;
+  const finalTotal = Math.max(0, total - discountAmount);
+
+  // Auto-apply discount from URL param
+  useEffect(() => {
+    const discountParam = searchParams.get("discount");
+    if (discountParam && !appliedDiscount && items.length > 0) {
+      setDiscountCode(discountParam);
+      validateAndApplyDiscount(discountParam);
+    }
+  }, [searchParams, items.length]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const validateAndApplyDiscount = async (code: string) => {
+    if (!code.trim()) return;
+
+    setDiscountLoading(true);
+    setDiscountError("");
+
+    try {
+      const res = await fetch("/api/discounts/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code,
+          subtotal: total,
+          cartItems: items.map((item) => ({
+            id: item.product.id,
+            price: item.product.price,
+            quantity: item.quantity,
+          })),
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!data.valid) {
+        setDiscountError(data.error || "Invalid discount code");
+        setAppliedDiscount(null);
+      } else {
+        setAppliedDiscount(data.discount);
+        setDiscountError("");
+      }
+    } catch {
+      setDiscountError("Failed to validate discount code");
+    } finally {
+      setDiscountLoading(false);
+    }
+  };
+
+  const applyDiscount = () => validateAndApplyDiscount(discountCode);
+
+  const removeDiscount = () => {
+    setAppliedDiscount(null);
+    setDiscountCode("");
+    setDiscountError("");
+  };
+
+  const handlePaddleCheckout = async () => {
+    if (items.length === 0) return;
+
+    setIsProcessing(true);
+
+    // Generate order ID: ZH-DDMMYYHHMM-UserNum (e.g., ZH-1812252357-1)
+    const now = new Date();
+    const dateStr = [
+      now.getDate().toString().padStart(2, "0"),
+      (now.getMonth() + 1).toString().padStart(2, "0"),
+      now.getFullYear().toString().slice(-2),
+      now.getHours().toString().padStart(2, "0"),
+      now.getMinutes().toString().padStart(2, "0"),
+    ].join("");
+    const userNum = user?.id
+      ? user.id.slice(-4)
+      : now.getMilliseconds().toString().padStart(4, "0");
+    const orderId = `ZH-${dateStr}-${userNum}`;
+
+    // Build Paddle checkout items from cart
+    const paddleItems = items.map((item) => ({
+      priceId: item.product.paddlePriceId,
+      quantity: item.quantity,
+    }));
+
+    // Prepare item data to pass to Paddle (will be used by webhook to create order)
+    const itemsData = items.map((item) => ({
+      id: item.product.id,
+      name: item.product.name,
+      price: item.product.price,
+      downloadUrl: item.product.downloadUrl || "",
+    }));
+
+    // Open Paddle checkout overlay
+    // Order will be created by Paddle webhook ONLY after successful payment
+    openCheckout({
+      items: paddleItems,
+      customer: user?.emailAddresses[0]?.emailAddress
+        ? { email: user.emailAddresses[0].emailAddress }
+        : undefined,
+      customData: {
+        clerk_id: user?.id || "",
+        order_id: orderId,
+        discount_code: appliedDiscount?.code || "",
+        discount_amount: discountAmount.toString(),
+        items: JSON.stringify(itemsData),
+      },
+      settings: {
+        displayMode: "overlay",
+        theme: "light",
+        successUrl: `${window.location.origin}/success?orderId=${orderId}`,
+      },
+    });
+
+    // Reset processing state after a delay (Paddle overlay takes over)
+    setTimeout(() => setIsProcessing(false), 2000);
+  };
+
+  if (items.length === 0) {
+    return (
+      <>
+        <Header />
+        <main className="pt-24 pb-20 min-h-screen bg-gray-50">
+          <div className="max-w-lg mx-auto px-4 py-16 text-center">
+            <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+            <h1 className="font-heading text-2xl font-bold text-gray-900 mb-2">
+              Your cart is empty
+            </h1>
+            <p className="text-gray-500 mb-8">
+              Add some products to your cart before checking out.
+            </p>
+            <Link href="/shop">
+              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                Browse Products
+              </Button>
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Header />
+      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Back Link */}
+          <Link
+            href="/cart"
+            className="inline-flex items-center text-gray-600 hover:text-[#CB0000] mb-8 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Cart
+          </Link>
+
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Order Summary */}
+            <div className="lg:order-last">
+              <div className="bg-white rounded-xl p-6 sticky top-28">
+                <h2 className="font-heading font-bold text-xl mb-6">
+                  Order Summary
+                </h2>
+
+                {/* Items */}
+                <div className="space-y-4 mb-6">
+                  {items.map((item) => (
+                    <div key={item.product.id} className="flex gap-4">
+                      <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center shrink-0">
+                        <ShoppingBag className="w-5 h-5 text-gray-400" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-medium text-sm text-gray-900 truncate">
+                          {item.product.name}
+                        </h4>
+                        <p className="text-xs text-gray-500">
+                          {item.product.formatLabel}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <span className="font-semibold">
+                          ${item.product.price}
+                        </span>
+                        {item.product.originalPrice && (
+                          <span className="block text-xs text-gray-400 line-through">
+                            ${item.product.originalPrice}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Discount Code Input */}
+                <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+                  <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                    <Tag className="w-4 h-4" />
+                    Discount Code
+                  </label>
+
+                  {appliedDiscount ? (
+                    <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-2">
+                        <Check className="w-4 h-4 text-green-600" />
+                        <span className="font-mono font-bold text-green-700">
+                          {appliedDiscount.code}
+                        </span>
+                        <span className="text-sm text-green-600">
+                          {appliedDiscount.type === "percentage"
+                            ? `(${appliedDiscount.value}% OFF)`
+                            : `($${appliedDiscount.value} OFF)`}
+                        </span>
+                      </div>
+                      <button
+                        onClick={removeDiscount}
+                        className="p-1 text-green-600 hover:text-red-500"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex gap-2">
+                      <Input
+                        type="text"
+                        value={discountCode}
+                        onChange={(e) =>
+                          setDiscountCode(e.target.value.toUpperCase())
+                        }
+                        placeholder="Enter code"
+                        className="uppercase bg-white"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            applyDiscount();
+                          }
+                        }}
+                      />
+                      <Button
+                        variant="outline"
+                        onClick={applyDiscount}
+                        disabled={discountLoading || !discountCode.trim()}
+                      >
+                        {discountLoading ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          "Apply"
+                        )}
+                      </Button>
+                    </div>
+                  )}
+
+                  {discountError && (
+                    <p className="text-sm text-red-500 mt-2 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" />
+                      {discountError}
+                    </p>
+                  )}
+                </div>
+
+                <Separator className="my-6" />
+
+                {/* Totals */}
+                <div className="space-y-3">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Subtotal</span>
+                    <span>${subtotal.toFixed(2)}</span>
+                  </div>
+                  {savings > 0 && (
+                    <div className="flex justify-between text-sm text-green-600">
+                      <span>Product Discount</span>
+                      <span>-${savings.toFixed(2)}</span>
+                    </div>
+                  )}
+                  {appliedDiscount && appliedDiscount.amount > 0 && (
+                    <div className="flex justify-between text-sm text-green-600">
+                      <span>Coupon ({appliedDiscount.code})</span>
+                      <span>-${appliedDiscount.amount.toFixed(2)}</span>
+                    </div>
+                  )}
+                  <Separator />
+                  <div className="flex justify-between">
+                    <span className="font-heading font-bold">Total</span>
+                    <span className="font-heading font-bold text-xl">
+                      ${finalTotal.toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Trust Badges */}
+                <div className="mt-6 flex items-center justify-center gap-6 py-3 border-t border-b">
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Shield className="w-4 h-4 text-green-600" />
+                    <span>Secure Payment</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Zap className="w-4 h-4 text-[#F5A623]" />
+                    <span>Instant Access</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Checkout Action */}
+            <div>
+              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-8">
+                Checkout
+              </h1>
+
+              <div className="bg-white rounded-xl p-6 space-y-6">
+                {/* Paddle Payment UI */}
+                <div className="text-center py-4">
+                  <CreditCard className="w-12 h-12 text-[#CB0000] mx-auto mb-4" />
+                  <h2 className="font-heading font-bold text-lg mb-2">
+                    Secure Payment with Paddle
+                  </h2>
+                  <p className="text-gray-600 text-sm mb-6">
+                    Click below to complete your purchase securely. You will be
+                    able to pay with credit card, PayPal, or other payment
+                    methods.
+                  </p>
+
+                  {/* User Info */}
+                  {user && (
+                    <div className="bg-gray-50 rounded-lg p-4 mb-6 text-left">
+                      <p className="text-sm text-gray-600 mb-1">Paying as:</p>
+                      <p className="font-medium">
+                        {user.emailAddresses[0]?.emailAddress}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Paddle Checkout Button */}
+                  <Button
+                    onClick={handlePaddleCheckout}
+                    disabled={isProcessing}
+                    className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold py-4 text-lg disabled:opacity-50 transition-all duration-300"
+                  >
+                    {isProcessing ? (
+                      <span className="flex items-center gap-2">
+                        <svg
+                          className="animate-spin h-5 w-5"
+                          viewBox="0 0 24 24"
+                        >
+                          <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                            fill="none"
+                          />
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                          />
+                        </svg>
+                        Opening checkout...
+                      </span>
+                    ) : (
+                      <span className="flex items-center justify-center gap-2">
+                        <Lock className="w-5 h-5" />
+                        Pay ${finalTotal.toFixed(2)} Now
+                      </span>
+                    )}
+                  </Button>
+                </div>
+
+                {/* What You Get */}
+                <div className="border-t pt-6">
+                  <h3 className="font-semibold text-sm mb-4">
+                    After purchase you will get:
+                  </h3>
+                  <div className="space-y-2">
+                    {[
+                      "Instant download access",
+                      "Lifetime updates",
+                      "Email receipt & confirmation",
+                      "Access from your account dashboard",
+                    ].map((item, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-2 text-sm text-gray-600"
+                      >
+                        <Check className="w-4 h-4 text-green-500" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Terms */}
+                <p className="text-center text-xs text-gray-500 pt-4 border-t">
+                  By completing this purchase, you agree to our{" "}
+                  <Link
+                    href="/legal/terms"
+                    className="text-[#CB0000] hover:underline"
+                  >
+                    Terms of Service
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/legal/refund-policy"
+                    className="text-[#CB0000] hover:underline"
+                  >
+                    Refund Policy
+                  </Link>
+                </p>
+              </div>
+
+              {/* Payment Methods */}
+              <div className="mt-6 text-center">
+                <p className="text-xs text-gray-500 mb-3">
+                  Accepted payment methods
+                </p>
+                <div className="flex justify-center gap-3">
+                  <div className="bg-white rounded px-3 py-1.5 text-xs font-bold text-blue-600 shadow-sm">
+                    VISA
+                  </div>
+                  <div className="bg-white rounded px-3 py-1.5 text-xs font-bold shadow-sm">
+                    <span className="text-red-500">●</span>
+                    <span className="text-yellow-500">●</span>
+                  </div>
+                  <div className="bg-white rounded px-3 py-1.5 text-xs font-bold text-blue-800 shadow-sm">
+                    PayPal
+                  </div>
+                  <div className="bg-white rounded px-3 py-1.5 text-xs font-bold text-gray-800 shadow-sm">
+                    Apple Pay
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

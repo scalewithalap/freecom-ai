@@ -1,0 +1,282 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  Menu,
+  X,
+  ShoppingCart,
+  User,
+  Download,
+  Settings,
+  LogOut,
+  Shield,
+} from "lucide-react";
+import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Badge } from "@/components/ui/badge";
+import { useCartStore } from "@/lib/store/cart-store";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+
+const navLinks = [
+  { name: "Products", href: "/shop" },
+  { name: "Bundles", href: "/bundles" },
+  { name: "Services", href: "/services" },
+  { name: "Blog", href: "/blog" },
+];
+
+// Admin email addresses - users with these emails see the Admin Panel link
+const ADMIN_EMAILS = ["scalewithalap@gmail.com"];
+
+function UserDropdown() {
+  const { user } = useUser();
+  const { signOut, openUserProfile } = useClerk();
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const isAdmin = user?.emailAddresses?.some((email) =>
+    ADMIN_EMAILS.includes(email.emailAddress)
+  );
+
+  const userName = user?.firstName
+    ? `${user.firstName} ${user.lastName || ""}`.trim()
+    : "User";
+  const userEmail = user?.emailAddresses?.[0]?.emailAddress || "";
+  const userAvatar = user?.imageUrl;
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleSignOut = () => {
+    setOpen(false);
+    signOut({ redirectUrl: "/" });
+  };
+
+  return (
+    <div className="relative" ref={dropdownRef}>
+      <button
+        onClick={() => setOpen(!open)}
+        className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-transparent hover:border-[#CB0000] transition-colors"
+      >
+        {userAvatar ? (
+          <Image
+            src={userAvatar}
+            alt={userName}
+            fill
+            className="object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-sm">
+            {userName.charAt(0).toUpperCase()}
+          </div>
+        )}
+      </button>
+
+      {open && (
+        <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
+          {/* User Info */}
+          <div className="px-4 py-3 border-b border-gray-100">
+            <p className="font-semibold text-[#070707] truncate">{userName}</p>
+            <p className="text-sm text-gray-500 truncate">{userEmail}</p>
+          </div>
+
+          {/* Menu Items */}
+          <div className="py-2">
+            <Link
+              href="/account"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-[#CB0000] transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              My Downloads
+            </Link>
+
+            <Link
+              href="#"
+              onClick={() => openUserProfile()}
+              className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-[#CB0000] transition-colors"
+            >
+              <Settings className="w-4 h-4" />
+              My Account
+            </Link>
+
+            {isAdmin && (
+              <Link
+                href="/admin"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 px-4 py-2.5 text-[#6900FF] hover:bg-purple-50 transition-colors"
+              >
+                <Shield className="w-4 h-4" />
+                Admin Panel
+              </Link>
+            )}
+          </div>
+
+          {/* Sign Out */}
+          <div className="border-t border-gray-100 pt-2">
+            <button
+              onClick={handleSignOut}
+              className="flex items-center gap-3 px-4 py-2.5 w-full text-left text-gray-700 hover:bg-red-50 hover:text-[#CB0000] transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+              Sign Out
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { getItemCount, openCart } = useCartStore();
+  const itemCount = getItemCount();
+
+  return (
+    <>
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl">
+        <nav className="bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-gray-100 px-4 sm:px-6 py-3">
+          <div className="flex items-center justify-between relative">
+            {/* Logo */}
+            <Link href="/" className="flex-shrink-0 z-10">
+              <span className="font-heading text-xl sm:text-2xl font-black">
+                <span className="text-[#CB0000]">ZERO</span>
+                <span className="text-[#070707]"> HEADACHE</span>
+              </span>
+            </Link>
+
+            {/* Desktop Navigation - Centered */}
+            <div className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+
+            {/* Right Side - Cart, Auth, CTA */}
+            <div className="flex items-center gap-3">
+              {/* Cart Button */}
+              <button
+                onClick={openCart}
+                className="relative p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                aria-label="Open cart"
+              >
+                <ShoppingCart className="w-5 h-5" />
+                {itemCount > 0 && (
+                  <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-[#CB0000] text-white text-xs border-0">
+                    {itemCount}
+                  </Badge>
+                )}
+              </button>
+
+              {/* Custom User Dropdown */}
+              <SignedIn>
+                <UserDropdown />
+              </SignedIn>
+
+              <SignedOut>
+                {/* Account/Login Link (Desktop) */}
+                <Link
+                  href="/login"
+                  className="hidden md:flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                >
+                  <User className="w-5 h-5" />
+                </Link>
+
+                {/* GET PREMIUM CTA (Desktop only) */}
+                <Link href="/bundles" className="hidden md:block">
+                  <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold rounded-full px-6 transition-colors duration-300">
+                    GET PREMIUM
+                  </Button>
+                </Link>
+              </SignedOut>
+
+              {/* Mobile Menu */}
+              <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                <SheetTrigger asChild className="md:hidden">
+                  <button
+                    className="p-2 text-[#1A1A1A]"
+                    aria-label="Toggle menu"
+                  >
+                    {mobileMenuOpen ? (
+                      <X className="w-6 h-6" />
+                    ) : (
+                      <Menu className="w-6 h-6" />
+                    )}
+                  </button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-80 p-6">
+                  <div className="flex flex-col gap-6 mt-8">
+                    {navLinks.map((link) => (
+                      <Link
+                        key={link.name}
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+
+                    <div className="border-t pt-6 mt-4 space-y-4">
+                      <SignedIn>
+                        <Link
+                          href="/account"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                        >
+                          My Account
+                        </Link>
+                      </SignedIn>
+
+                      <SignedOut>
+                        <Link
+                          href="/login"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                        >
+                          Sign In
+                        </Link>
+                      </SignedOut>
+
+                      <Link
+                        href="/bundles"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <Button className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold rounded-full transition-colors duration-300">
+                          GET PREMIUM
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      {/* Cart Drawer */}
+      <CartDrawer />
+    </>
+  );
+}

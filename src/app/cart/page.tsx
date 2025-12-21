@@ -1,0 +1,364 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ShoppingBag,
+  Trash2,
+  ArrowRight,
+  Shield,
+  Zap,
+  AlertCircle,
+  ArrowLeft,
+  Tag,
+  Loader2,
+  X,
+  Check,
+} from "lucide-react";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
+import { useCartStore } from "@/lib/store/cart-store";
+
+interface AppliedDiscount {
+  type: "percentage" | "fixed";
+  value: number;
+  amount: number;
+  code: string;
+}
+
+export default function CartPage() {
+  const { items, removeItem, getTotal, getSavings, clearCart } = useCartStore();
+  const total = getTotal();
+  const savings = getSavings();
+
+  // Discount code state
+  const [discountCode, setDiscountCode] = useState("");
+  const [appliedDiscount, setAppliedDiscount] =
+    useState<AppliedDiscount | null>(null);
+  const [discountLoading, setDiscountLoading] = useState(false);
+  const [discountError, setDiscountError] = useState("");
+
+  const subtotal = total + savings;
+  const discountAmount = appliedDiscount?.amount || 0;
+  const finalTotal = Math.max(0, total - discountAmount);
+
+  const applyDiscount = async () => {
+    if (!discountCode.trim()) return;
+
+    setDiscountLoading(true);
+    setDiscountError("");
+
+    try {
+      const res = await fetch("/api/discounts/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code: discountCode,
+          subtotal: total,
+          cartItems: items.map((item) => ({
+            id: item.product.id,
+            price: item.product.price,
+            quantity: item.quantity,
+          })),
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!data.valid) {
+        setDiscountError(data.error || "Invalid discount code");
+        setAppliedDiscount(null);
+      } else {
+        setAppliedDiscount(data.discount);
+        setDiscountError("");
+      }
+    } catch {
+      setDiscountError("Failed to validate discount code");
+    } finally {
+      setDiscountLoading(false);
+    }
+  };
+
+  const removeDiscount = () => {
+    setAppliedDiscount(null);
+    setDiscountCode("");
+    setDiscountError("");
+  };
+
+  return (
+    <>
+      <Header />
+      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Page Header */}
+          <div className="flex items-center justify-between mb-8">
+            <div>
+              <h1 className="font-heading text-3xl font-bold text-[#070707]">
+                Your Cart
+              </h1>
+              <p className="text-gray-600 mt-1">
+                {items.length} {items.length === 1 ? "item" : "items"}
+              </p>
+            </div>
+            {items.length > 0 && (
+              <Button
+                variant="ghost"
+                onClick={clearCart}
+                className="text-gray-500 hover:text-red-500"
+              >
+                Clear All
+              </Button>
+            )}
+          </div>
+
+          {items.length === 0 ? (
+            <div className="bg-white rounded-2xl p-12 text-center">
+              <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <h2 className="font-heading text-2xl font-bold text-gray-900 mb-2">
+                Your cart is empty
+              </h2>
+              <p className="text-gray-500 mb-8">
+                Browse our products and add something you love!
+              </p>
+              <Link href="/shop">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold px-8 py-3">
+                  Browse Products
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="grid lg:grid-cols-3 gap-8">
+              {/* Cart Items */}
+              <div className="lg:col-span-2 space-y-4">
+                {items.map((item) => (
+                  <div
+                    key={item.product.id}
+                    className="bg-white rounded-xl p-6 flex gap-6"
+                  >
+                    {/* Product Image */}
+                    <div className="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <div className="w-16 h-20 bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg shadow">
+                        <div className="p-2">
+                          <div className="h-1.5 bg-gray-400 rounded mb-1.5 w-3/4" />
+                          <div className="h-1.5 bg-gray-400 rounded mb-1.5" />
+                          <div className="h-1.5 bg-gray-400 rounded w-1/2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Product Info */}
+                    <div className="flex-1">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <Link
+                            href={`/product/${item.product.slug}`}
+                            className="font-heading font-bold text-lg text-[#070707] hover:text-[#CB0000] transition-colors"
+                          >
+                            {item.product.name}
+                          </Link>
+                          <p className="text-sm text-gray-500 mt-1">
+                            {item.product.categoryLabel} •{" "}
+                            {item.product.formatLabel}
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => removeItem(item.product.id)}
+                          className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                          aria-label="Remove item"
+                        >
+                          <Trash2 className="w-5 h-5" />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-3 mt-4">
+                        <span className="font-heading font-bold text-xl text-[#070707]">
+                          ${item.product.price}
+                        </span>
+                        {item.product.originalPrice && (
+                          <span className="text-gray-400 line-through">
+                            ${item.product.originalPrice}
+                          </span>
+                        )}
+                        {item.product.originalPrice && (
+                          <span className="text-sm text-green-600 font-medium">
+                            Save $
+                            {item.product.originalPrice - item.product.price}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                {/* Continue Shopping */}
+                <Link
+                  href="/shop"
+                  className="flex items-center text-gray-600 hover:text-[#CB0000] transition-colors mt-4"
+                >
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Continue Shopping
+                </Link>
+              </div>
+
+              {/* Order Summary */}
+              <div className="lg:col-span-1">
+                <div className="bg-white rounded-xl p-6 sticky top-28">
+                  <h2 className="font-heading font-bold text-xl mb-6">
+                    Order Summary
+                  </h2>
+
+                  {/* Discount Code Input */}
+                  <div className="mb-6">
+                    <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+                      <Tag className="w-4 h-4" />
+                      Discount Code
+                    </label>
+
+                    {appliedDiscount ? (
+                      <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="flex items-center gap-2">
+                          <Check className="w-4 h-4 text-green-600" />
+                          <span className="font-mono font-bold text-green-700">
+                            {appliedDiscount.code}
+                          </span>
+                          <span className="text-sm text-green-600">
+                            {appliedDiscount.type === "percentage"
+                              ? `(${appliedDiscount.value}% OFF)`
+                              : `($${appliedDiscount.value} OFF)`}
+                          </span>
+                        </div>
+                        <button
+                          onClick={removeDiscount}
+                          className="p-1 text-green-600 hover:text-red-500"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="flex gap-2">
+                        <Input
+                          type="text"
+                          value={discountCode}
+                          onChange={(e) =>
+                            setDiscountCode(e.target.value.toUpperCase())
+                          }
+                          placeholder="Enter code"
+                          className="uppercase"
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                              applyDiscount();
+                            }
+                          }}
+                        />
+                        <Button
+                          variant="outline"
+                          onClick={applyDiscount}
+                          disabled={discountLoading || !discountCode.trim()}
+                        >
+                          {discountLoading ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                          ) : (
+                            "Apply"
+                          )}
+                        </Button>
+                      </div>
+                    )}
+
+                    {discountError && (
+                      <p className="text-sm text-red-500 mt-2 flex items-center gap-1">
+                        <AlertCircle className="w-3 h-3" />
+                        {discountError}
+                      </p>
+                    )}
+                  </div>
+
+                  <Separator className="mb-4" />
+
+                  <div className="space-y-3 mb-6">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Subtotal</span>
+                      <span className="font-medium">
+                        ${subtotal.toFixed(2)}
+                      </span>
+                    </div>
+                    {savings > 0 && (
+                      <div className="flex justify-between text-green-600">
+                        <span>Product Discount</span>
+                        <span className="font-medium">
+                          -${savings.toFixed(2)}
+                        </span>
+                      </div>
+                    )}
+                    {appliedDiscount && appliedDiscount.amount > 0 && (
+                      <div className="flex justify-between text-green-600">
+                        <span>Coupon ({appliedDiscount.code})</span>
+                        <span className="font-medium">
+                          -${appliedDiscount.amount.toFixed(2)}
+                        </span>
+                      </div>
+                    )}
+                    <Separator />
+                    <div className="flex justify-between">
+                      <span className="font-heading font-bold">Total</span>
+                      <span className="font-heading font-bold text-xl">
+                        ${finalTotal.toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Savings Badge */}
+                  {(savings > 0 || discountAmount > 0) && (
+                    <div className="flex items-center gap-2 p-3 bg-green-50 rounded-lg mb-6">
+                      <Zap className="w-5 h-5 text-green-600" />
+                      <span className="text-sm font-medium text-green-800">
+                        You&apos;re saving $
+                        {(savings + discountAmount).toFixed(2)}!
+                      </span>
+                    </div>
+                  )}
+
+                  {/* All Sales Final Notice */}
+                  <div className="flex items-start gap-2 p-3 bg-amber-50 rounded-lg mb-6">
+                    <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-amber-800">
+                      <strong>All Sales Final</strong> - Digital products are
+                      non-refundable after purchase.
+                    </p>
+                  </div>
+
+                  {/* Checkout Button */}
+                  <Link
+                    href={`/checkout${appliedDiscount ? `?discount=${appliedDiscount.code}` : ""}`}
+                  >
+                    <Button className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold py-4 text-lg transition-all duration-300">
+                      Proceed to Checkout
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Button>
+                  </Link>
+
+                  {/* Trust Badges */}
+                  <div className="flex items-center justify-center gap-6 mt-6 pt-6 border-t">
+                    <div className="flex items-center gap-1.5 text-gray-500 text-xs">
+                      <Shield className="w-4 h-4" />
+                      <span>Secure</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-gray-500 text-xs">
+                      <Zap className="w-4 h-4" />
+                      <span>Instant Delivery</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

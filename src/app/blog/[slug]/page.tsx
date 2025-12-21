@@ -1,0 +1,250 @@
+"use client";
+
+import { useEffect, useState, use } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowLeft, Clock, User, Loader2, ArrowRight } from "lucide-react";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  content: string | null;
+  featured_image: string | null;
+  category: string | null;
+  author: string;
+  is_featured: boolean;
+  published_at: string;
+}
+
+// Calculate read time from content (approx 200 words per minute)
+function calculateReadTime(content: string | null): string {
+  if (!content) return "1 min read";
+  const text = content.replace(/<[^>]*>/g, ""); // Strip HTML
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+}
+
+export default function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = use(params);
+  const [post, setPost] = useState<BlogPost | null>(null);
+  const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+
+  useEffect(() => {
+    async function fetchPost() {
+      try {
+        const res = await fetch(`/api/blog/${slug}`);
+        if (res.ok) {
+          const data = await res.json();
+          setPost(data.post);
+
+          // Fetch related posts
+          const relatedRes = await fetch(`/api/blog?limit=3`);
+          if (relatedRes.ok) {
+            const relatedData = await relatedRes.json();
+            // Filter out current post
+            setRelatedPosts(
+              (relatedData.posts || [])
+                .filter((p: BlogPost) => p.slug !== slug)
+                .slice(0, 3)
+            );
+          }
+        } else {
+          setNotFound(true);
+        }
+      } catch (error) {
+        console.error("Error fetching post:", error);
+        setNotFound(true);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchPost();
+  }, [slug]);
+
+  if (loading) {
+    return (
+      <>
+        <Header />
+        <main className="pt-24 pb-20 min-h-screen flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (notFound || !post) {
+    return (
+      <>
+        <Header />
+        <main className="pt-24 pb-20 min-h-screen flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
+              Post Not Found
+            </h1>
+            <p className="text-gray-600 mb-6">
+              The blog post you&apos;re looking for doesn&apos;t exist or has
+              been removed.
+            </p>
+            <Link href="/blog">
+              <Button className="bg-[#CB0000] hover:bg-[#6900FF]">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Blog
+              </Button>
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  const readTime = calculateReadTime(post.content);
+
+  return (
+    <>
+      <Header />
+      <main className="pt-24 pb-20 overflow-x-hidden">
+        {/* Hero */}
+        <div className="bg-gradient-to-b from-gray-50 to-white py-12">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Link
+              href="/blog"
+              className="inline-flex items-center text-gray-500 hover:text-[#CB0000] mb-6 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Blog
+            </Link>
+
+            <div className="flex items-center gap-3 mb-4">
+              <Badge
+                variant="outline"
+                className="text-[#6900FF] border-[#6900FF]/30"
+              >
+                {post.category || "General"}
+              </Badge>
+              <span className="text-sm text-gray-500 flex items-center gap-1">
+                <Clock className="w-3 h-3" />
+                {readTime}
+              </span>
+            </div>
+
+            <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-[#070707] mb-6">
+              {post.title}
+            </h1>
+
+            <div className="flex items-center gap-4 text-gray-500">
+              <div className="flex items-center gap-2">
+                <User className="w-5 h-5" />
+                <span>{post.author}</span>
+              </div>
+              <span className="text-gray-300">•</span>
+              <span>
+                {new Date(post.published_at).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Featured Image */}
+        {post.featured_image && (
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-8">
+            <div className="relative w-full aspect-video rounded-2xl shadow-lg overflow-hidden">
+              <Image
+                src={post.featured_image}
+                alt={post.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Content - Now renders HTML from rich text editor */}
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-hidden">
+          <div
+            className="prose prose-lg max-w-none text-gray-700 leading-relaxed break-words
+              prose-headings:font-heading prose-headings:text-[#070707] prose-headings:break-words
+              prose-h1:text-3xl prose-h1:font-bold prose-h1:mt-10 prose-h1:mb-6
+              prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-4
+              prose-h3:text-xl prose-h3:font-bold prose-h3:mt-6 prose-h3:mb-3
+              prose-p:mb-4 prose-p:break-words
+              prose-a:text-[#CB0000] prose-a:no-underline hover:prose-a:underline prose-a:break-words
+              prose-strong:text-[#070707]
+              prose-ul:list-disc prose-ul:ml-6 prose-ul:my-4
+              prose-ol:list-decimal prose-ol:ml-6 prose-ol:my-4
+              prose-li:mb-2
+              prose-blockquote:border-l-4 prose-blockquote:border-[#CB0000] prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-gray-600
+              prose-code:bg-gray-100 prose-code:px-1 prose-code:rounded prose-code:font-mono prose-code:text-sm prose-code:break-all
+              prose-pre:bg-gray-100 prose-pre:rounded-lg prose-pre:p-4 prose-pre:overflow-x-auto
+              prose-img:max-w-full prose-img:h-auto prose-img:rounded-lg"
+            dangerouslySetInnerHTML={{
+              __html: post.content || "",
+            }}
+          />
+        </article>
+
+        {/* Related Posts */}
+        {relatedPosts.length > 0 && (
+          <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-gray-100">
+            <h2 className="font-heading font-bold text-2xl text-[#070707] mb-8">
+              More Articles
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {relatedPosts.map((relatedPost) => (
+                <Link
+                  key={relatedPost.slug}
+                  href={`/blog/${relatedPost.slug}`}
+                  className="group block bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-all duration-300"
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <Badge
+                      variant="outline"
+                      className="text-[#6900FF] border-[#6900FF]/30 text-xs"
+                    >
+                      {relatedPost.category || "General"}
+                    </Badge>
+                    <span className="text-xs text-gray-500 flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
+                      {calculateReadTime(relatedPost.content)}
+                    </span>
+                  </div>
+                  <h3 className="font-heading font-semibold text-lg text-[#070707] mb-2 group-hover:text-[#CB0000] transition-colors line-clamp-2">
+                    {relatedPost.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm line-clamp-2 mb-4">
+                    {relatedPost.excerpt}
+                  </p>
+                  <span className="text-[#CB0000] text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                    Read More
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+      <Footer />
+    </>
+  );
+}
