@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Toaster } from "sonner";
 import { PaddleProvider } from "@/components/providers/paddle-provider";
 import { NewsletterPopup } from "@/components/email/NewsletterPopup";
 import { SalesTickerWidget } from "@/components/layout/SalesTickerWidget";
@@ -65,6 +66,17 @@ export default function RootLayout({
           <PaddleProvider>{children}</PaddleProvider>
           <NewsletterPopup delay={10000} />
           <SalesTickerWidget />
+          <Toaster
+            position="bottom-right"
+            richColors
+            closeButton
+            toastOptions={{
+              duration: 4000,
+              style: {
+                fontFamily: "var(--font-manrope)",
+              },
+            }}
+          />
         </body>
       </html>
     </ClerkProvider>

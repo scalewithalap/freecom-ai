@@ -90,6 +90,7 @@ export async function POST(req: NextRequest) {
         download_url: body.download_url || null,
         featured: body.featured || false,
         bestseller: body.bestseller || false,
+        is_subscriber_exclusive: body.is_subscriber_exclusive || false,
         is_active: body.is_active !== false,
         specs: body.specs || [],
         features: body.features || [],

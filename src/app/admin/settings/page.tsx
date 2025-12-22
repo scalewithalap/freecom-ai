@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   MapPin,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -104,15 +105,16 @@ export default function AdminSettings() {
         const now = new Date().toLocaleString();
         setLastCacheCleared(now);
         localStorage.setItem("last_cache_cleared", now);
+        toast.success("Cache cleared successfully!");
 
         // Reset success message after 3 seconds
         setTimeout(() => setCacheCleared(false), 3000);
       } else {
-        alert("Failed to clear cache");
+        toast.error("Failed to clear cache");
       }
     } catch (error) {
       console.error("Error clearing cache:", error);
-      alert("Failed to clear cache");
+      toast.error("Failed to clear cache");
     } finally {
       setClearingCache(false);
     }

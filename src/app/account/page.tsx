@@ -10,15 +10,14 @@ import {
   User,
   CreditCard,
   LogOut,
-  Crown,
   Check,
-  ArrowRight,
   Loader2,
   Star,
   Heart,
   ShoppingBag,
   Calendar,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -28,6 +27,7 @@ import { ReviewForm } from "@/components/reviews/ReviewForm";
 import { ProductCard } from "@/components/products/ProductCard";
 import { useWishlistStore } from "@/lib/store/wishlist-store";
 import { Product } from "@/lib/data/products";
+import { SubscriptionTab } from "@/components/subscription/SubscriptionTab";
 
 interface Purchase {
   id: string;
@@ -277,7 +277,7 @@ export default function AccountPage() {
     if (downloadUrl) {
       window.open(downloadUrl, "_blank");
     } else {
-      alert("Download link not available. Please contact support.");
+      toast.error("Download link not available. Please contact support.");
     }
 
     setDownloadingId(null);
@@ -692,43 +692,7 @@ export default function AccountPage() {
 
             {/* Subscription Tab */}
             <TabsContent value="subscription">
-              <div className="bg-white rounded-xl p-6 border-gray-300 border">
-                <h2 className="font-heading font-bold text-xl mb-6">
-                  Premium Membership
-                </h2>
-
-                <div className="border-2 border-dashed border-gray-200 rounded-xl p-8 text-center">
-                  <Crown className="w-12 h-12 text-[#F5A623] mx-auto mb-4" />
-                  <h3 className="font-heading font-bold text-xl text-[#070707] mb-2">
-                    Unlock All Access
-                  </h3>
-                  <p className="text-gray-600 mb-6 max-w-md mx-auto">
-                    Get unlimited access to all products, including new
-                    releases, for just $19/month.
-                  </p>
-
-                  <ul className="flex flex-wrap justify-center gap-4 mb-6 text-sm text-gray-600">
-                    {[
-                      "All Products",
-                      "New Releases",
-                      "Priority Support",
-                      "Community",
-                    ].map((feature, i) => (
-                      <li key={i} className="flex items-center gap-1">
-                        <Check className="w-4 h-4 text-green-500" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link href="/bundles">
-                    <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white px-8">
-                      Get All Access - $19/mo
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </Link>
-                </div>
-              </div>
+              <SubscriptionTab />
             </TabsContent>
 
             {/* Profile Tab */}

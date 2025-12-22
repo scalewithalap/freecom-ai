@@ -14,6 +14,7 @@ import {
   Package,
   Check,
   Plus,
+  Crown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,6 +41,8 @@ interface BundleFormData {
   paddle_price_id: string;
   image_url: string;
   featured: boolean;
+  bestseller: boolean;
+  is_subscriber_exclusive: boolean;
   is_active: boolean;
   bonus_content: string;
   product_ids: string[];
@@ -55,6 +58,8 @@ const defaultFormData: BundleFormData = {
   paddle_price_id: "",
   image_url: "",
   featured: false,
+  bestseller: false,
+  is_subscriber_exclusive: false,
   is_active: true,
   bonus_content: "",
   product_ids: [],
@@ -91,6 +96,8 @@ export default function BundleEditor() {
           paddle_price_id: bundle.paddle_price_id || "",
           image_url: bundle.image_url || "",
           featured: bundle.featured || false,
+          bestseller: bundle.bestseller || false,
+          is_subscriber_exclusive: bundle.is_subscriber_exclusive || false,
           is_active: bundle.is_active !== false,
           bonus_content: bundle.bonus_content || "",
           product_ids: bundle.product_ids || [],
@@ -702,6 +709,41 @@ export default function BundleEditor() {
                       className="w-5 h-5 rounded border-gray-300 text-[#CB0000] focus:ring-[#CB0000]"
                     />
                     <span className="font-medium">Featured bundle</span>
+                  </label>
+
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={formData.bestseller}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          bestseller: e.target.checked,
+                        })
+                      }
+                      className="w-5 h-5 rounded border-gray-300 text-[#CB0000] focus:ring-[#CB0000]"
+                    />
+                    <span className="font-medium">Bestseller badge</span>
+                  </label>
+
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={formData.is_subscriber_exclusive}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          is_subscriber_exclusive: e.target.checked,
+                        })
+                      }
+                      className="w-5 h-5 rounded border-gray-300 text-[#CB0000] focus:ring-[#CB0000]"
+                    />
+                    <div className="flex items-center gap-1.5">
+                      <Crown className="w-4 h-4 text-purple-600" />
+                      <span className="font-medium text-purple-600">
+                        Premium Only (Subscribers)
+                      </span>
+                    </div>
                   </label>
                 </div>
               </div>

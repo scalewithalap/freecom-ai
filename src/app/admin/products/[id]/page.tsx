@@ -15,6 +15,7 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -40,6 +41,7 @@ interface ProductFormData {
   download_url: string;
   featured: boolean;
   bestseller: boolean;
+  is_subscriber_exclusive: boolean;
   is_active: boolean;
   specs: { label: string; value: string }[];
   features: string[];
@@ -65,6 +67,7 @@ const defaultFormData: ProductFormData = {
   download_url: "",
   featured: false,
   bestseller: false,
+  is_subscriber_exclusive: false,
   is_active: true,
   specs: [],
   features: [],
@@ -158,6 +161,7 @@ export default function EditProductPage({
             download_url: p.download_url || "",
             featured: p.featured || false,
             bestseller: p.bestseller || false,
+            is_subscriber_exclusive: p.is_subscriber_exclusive || false,
             is_active: p.is_active !== false,
             specs: p.specs || [],
             features: p.features || [],
@@ -165,7 +169,7 @@ export default function EditProductPage({
             faq: p.faq || [],
           });
         } else {
-          alert("Failed to load product");
+          toast.error("Failed to load product");
           router.push("/admin/products");
         }
       } catch (error) {
@@ -197,10 +201,10 @@ export default function EditProductPage({
         const data = await res.json();
         setFormData((prev) => ({ ...prev, image_url: data.publicUrl }));
       } else {
-        alert("Failed to upload image");
+        toast.error("Failed to upload image");
       }
     } catch {
-      alert("Upload failed");
+      toast.error("Upload failed");
     }
     setUploading(false);
   };
@@ -227,10 +231,10 @@ export default function EditProductPage({
         const data = await res.json();
         setFormData((prev) => ({ ...prev, download_url: data.path }));
       } else {
-        alert("Failed to upload file");
+        toast.error("Failed to upload file");
       }
     } catch {
-      alert("Upload failed");
+      toast.error("Upload failed");
     }
     setUploading(false);
   };
@@ -260,10 +264,10 @@ export default function EditProductPage({
           gallery_images: [...prev.gallery_images, data.publicUrl],
         }));
       } else {
-        alert("Failed to upload gallery image");
+        toast.error("Failed to upload gallery image");
       }
     } catch {
-      alert("Upload failed");
+      toast.error("Upload failed");
     }
     setUploading(false);
   };
@@ -369,13 +373,14 @@ export default function EditProductPage({
       });
 
       if (res.ok) {
+        toast.success("Product updated successfully!");
         router.push("/admin/products");
       } else {
         const data = await res.json();
-        alert(data.error || "Failed to save product");
+        toast.error(data.error || "Failed to save product");
       }
     } catch {
-      alert("Failed to save product");
+      toast.error("Failed to save product");
     }
     setSaving(false);
   };
@@ -776,6 +781,23 @@ export default function EditProductPage({
                       className="w-4 h-4 rounded border-gray-300"
                     />
                     <span>Bestseller badge</span>
+                  </label>
+
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={formData.is_subscriber_exclusive}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          is_subscriber_exclusive: e.target.checked,
+                        }))
+                      }
+                      className="w-4 h-4 rounded border-purple-500 accent-purple-600"
+                    />
+                    <span className="text-purple-700 font-medium">
+                      ⭐ Premium Only (Subscribers)
+                    </span>
                   </label>
                 </div>
 

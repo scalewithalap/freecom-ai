@@ -99,6 +99,8 @@ export async function POST(req: NextRequest) {
         image_url: body.image_url || null,
         paddle_price_id: body.paddle_price_id || null,
         featured: body.featured || false,
+        bestseller: body.bestseller || false,
+        is_subscriber_exclusive: body.is_subscriber_exclusive || false,
         is_active: body.is_active !== false,
         bonus_content: body.bonus_content || null,
         faq: body.faq || [],

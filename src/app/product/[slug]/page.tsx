@@ -16,6 +16,8 @@ import {
   Zap,
   Calendar,
   Heart,
+  Crown,
+  Lock,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -99,6 +101,7 @@ function dbProductToProduct(p: Record<string, unknown>): Product {
     videoUrl: p.video_url ? String(p.video_url) : undefined,
     createdAt: p.created_at ? String(p.created_at) : undefined,
     updatedAt: p.updated_at ? String(p.updated_at) : undefined,
+    isSubscriberExclusive: Boolean(p.is_subscriber_exclusive),
   };
 }
 
@@ -112,7 +115,6 @@ export default function ProductPage({
   const staticProduct = getProductBySlug(slug);
   const [product, setProduct] = useState<Product | null>(staticProduct || null);
   const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewStats, setReviewStats] = useState<{
@@ -126,6 +128,7 @@ export default function ProductPage({
       1: number;
     };
   } | null>(null);
+  const [isSubscriber, setIsSubscriber] = useState(false);
   const { addItem, setItems, isInCart } = useCartStore();
 
   // Always try to fetch from DB first, use static as fallback
@@ -136,6 +139,11 @@ export default function ProductPage({
         return res.json();
       })
       .then((data) => {
+        // Check if product is inactive - redirect to shop
+        if (data.product && data.product.is_active === false) {
+          router.replace("/shop");
+          return;
+        }
         // Use DB product (has latest image from admin)
         setProduct(dbProductToProduct(data.product));
         setLoading(false);
@@ -146,11 +154,21 @@ export default function ProductPage({
           setProduct(staticProduct);
           setLoading(false);
         } else {
-          setNotFound(true);
-          setLoading(false);
+          // Redirect to shop page for non-existent products
+          router.replace("/shop");
         }
       });
-  }, [slug, staticProduct]);
+
+    // Fetch subscription status
+    fetch("/api/subscription")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.isSubscriber) {
+          setIsSubscriber(true);
+        }
+      })
+      .catch(() => {});
+  }, [slug, staticProduct, router]);
 
   // Fetch featured/bestseller products from Supabase for "You Might Also Like"
   useEffect(() => {
@@ -232,7 +250,7 @@ export default function ProductPage({
     );
   }
 
-  if (notFound || !product) {
+  if (!product) {
     return (
       <>
         <Header />
@@ -258,6 +276,8 @@ export default function ProductPage({
   const discount = product.originalPrice
     ? Math.round((1 - product.price / product.originalPrice) * 100)
     : 0;
+  const isExclusive = product.isSubscriberExclusive === true;
+  const isLocked = isExclusive && !isSubscriber;
 
   return (
     <>
@@ -350,7 +370,7 @@ export default function ProductPage({
                 </div>
               )}
 
-              {/* Category & Format Pills - Clickable */}
+              {/* Category, Format & Status Badges */}
               <div className="flex flex-wrap gap-3 mb-5">
                 <Link
                   href={`/shop?category=${product.category}`}
@@ -370,6 +390,17 @@ export default function ProductPage({
                     {product.formatLabel}
                   </Badge>
                 </Link>
+                {product.featured && (
+                  <Badge className="px-4 py-2 bg-amber-100 text-amber-700 border-0 text-sm font-semibold">
+                    ⭐ Featured
+                  </Badge>
+                )}
+                {isExclusive && (
+                  <Badge className="px-4 py-2 bg-linear-to-r from-[#6900FF] to-[#9B4DFF] text-white border-0 text-sm font-semibold flex items-center gap-1">
+                    <Crown className="w-3.5 h-3.5" />
+                    Premium Only
+                  </Badge>
+                )}
               </div>
 
               {/* Price */}
@@ -393,32 +424,56 @@ export default function ProductPage({
               </div>
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-2 gap-4">
-                <Button
-                  onClick={() => addItem(product)}
-                  variant="outline"
-                  size="lg"
-                  className={`py-6 text-lg font-bold border-2 ${
-                    inCart
-                      ? "border-black text-black hover:bg-black hover:text-white"
-                      : "border-black hover:border-[#CB0000] hover:text-white hover:bg-[#CB0000]"
-                  }`}
-                >
-                  <ShoppingCart className="w-5 h-5" />
-                  {inCart ? "Already in Cart" : "Add to Cart"}
-                </Button>
-                <Button
-                  onClick={handlePurchaseNow}
-                  size="lg"
-                  className="py-6 text-lg font-bold bg-[#CB0000] border-2 border-[#CB0000] hover:border-black hover:text-white hover:bg-black"
-                >
-                  <CircleCheckBig className="w-5 h-5" />
-                  Purchase Now
-                </Button>
-              </div>
+              {isLocked ? (
+                <div className="space-y-4">
+                  <div className="bg-purple-50 border-2 border-purple-200 rounded-xl p-6 text-center">
+                    <Lock className="w-10 h-10 text-purple-500 mx-auto mb-3" />
+                    <h3 className="font-heading font-bold text-lg text-[#070707] mb-2">
+                      Premium Only Product
+                    </h3>
+                    <p className="text-gray-600 mb-4">
+                      This product is exclusive to Zero Headache Premium
+                      subscribers.
+                    </p>
+                    <Link href="/pricing">
+                      <Button className="w-full bg-[#6900FF] hover:bg-[#CB0000] text-white font-bold py-4 text-lg">
+                        <Crown className="w-5 h-5 mr-2" />
+                        Subscribe to Unlock
+                      </Button>
+                    </Link>
+                  </div>
+                  <SaveForLaterButton productId={product.id} />
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-4">
+                    <Button
+                      onClick={() => addItem(product)}
+                      variant="outline"
+                      size="lg"
+                      className={`py-6 text-lg font-bold border-2 ${
+                        inCart
+                          ? "border-black text-black hover:bg-black hover:text-white"
+                          : "border-black hover:border-[#CB0000] hover:text-white hover:bg-[#CB0000]"
+                      }`}
+                    >
+                      <ShoppingCart className="w-5 h-5" />
+                      {inCart ? "Already in Cart" : "Add to Cart"}
+                    </Button>
+                    <Button
+                      onClick={handlePurchaseNow}
+                      size="lg"
+                      className="py-6 text-lg font-bold bg-[#CB0000] border-2 border-[#CB0000] hover:border-black hover:text-white hover:bg-black"
+                    >
+                      <CircleCheckBig className="w-5 h-5" />
+                      Purchase Now
+                    </Button>
+                  </div>
 
-              {/* Save for Later Button */}
-              <SaveForLaterButton productId={product.id} />
+                  {/* Save for Later Button */}
+                  <SaveForLaterButton productId={product.id} />
+                </>
+              )}
 
               {/* Social Sharing */}
               <div className="pt-4">

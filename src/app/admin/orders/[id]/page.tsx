@@ -22,6 +22,7 @@ import {
   Copy,
   Tag,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
@@ -97,11 +98,11 @@ export default function OrderDetailPage() {
       if (data.success && data.downloadUrl) {
         window.open(data.downloadUrl, "_blank");
       } else {
-        alert(data.error || "Failed to get download URL");
+        toast.error(data.error || "Failed to get download URL");
       }
     } catch (error) {
       console.error("Download error:", error);
-      alert("Failed to download file");
+      toast.error("Failed to download file");
     } finally {
       setDownloadingId(null);
     }
@@ -602,12 +603,13 @@ export default function OrderDetailPage() {
                       const data = await response.json();
                       if (data.success) {
                         setConfirmationSent(true);
+                        toast.success("Confirmation email sent!");
                         setTimeout(() => setConfirmationSent(false), 3000);
                       } else {
-                        alert(data.error || "Failed to send email");
+                        toast.error(data.error || "Failed to send email");
                       }
                     } catch {
-                      alert("Failed to send confirmation email");
+                      toast.error("Failed to send confirmation email");
                     } finally {
                       setResendingConfirmation(false);
                     }

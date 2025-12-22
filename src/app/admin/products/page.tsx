@@ -14,7 +14,11 @@ import {
   EyeOff,
   AlertTriangle,
   Package,
+  Star,
+  Crown,
+  Sparkles,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -40,6 +44,7 @@ interface Product {
   image_url: string | null;
   featured: boolean;
   bestseller: boolean;
+  is_subscriber_exclusive: boolean;
   is_active: boolean;
   created_at: string;
 }
@@ -107,14 +112,15 @@ export default function AdminProducts() {
         setProducts(products.filter((p) => p.id !== productToDelete.id));
         setDeleteDialogOpen(false);
         setProductToDelete(null);
+        toast.success("Product deleted successfully!");
       } else {
         const data = await res.json().catch(() => ({}));
         console.error("Delete failed:", res.status, data);
-        alert(data.error || "Failed to delete product");
+        toast.error(data.error || "Failed to delete product");
       }
     } catch (error) {
       console.error("Delete error:", error);
-      alert("Failed to delete product");
+      toast.error("Failed to delete product");
     } finally {
       setIsDeleting(false);
     }
@@ -269,6 +275,26 @@ export default function AdminProducts() {
                             <p className="text-sm text-gray-500">
                               {product.format}
                             </p>
+                            <div className="flex items-center gap-1 mt-1">
+                              {product.featured && (
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-medium">
+                                  <Star className="w-3 h-3" />
+                                  Featured
+                                </span>
+                              )}
+                              {product.bestseller && (
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">
+                                  <Sparkles className="w-3 h-3" />
+                                  Bestseller
+                                </span>
+                              )}
+                              {product.is_subscriber_exclusive && (
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-medium">
+                                  <Crown className="w-3 h-3" />
+                                  Premium
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </td>

@@ -473,6 +473,371 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // ============================================
+    // SUBSCRIPTION WEBHOOK HANDLERS
+    // ============================================
+
+    // Handle subscription created
+    if (
+      payload.event_type === "subscription.created" ||
+      payload.event_type === "subscription.activated"
+    ) {
+      const data = payload.data as any;
+      const paddleSubscriptionId = data.id;
+      const paddleCustomerId = data.customer_id;
+      const status = data.status;
+      const customData = data.custom_data || {};
+      const clerkId = customData.clerk_id;
+
+      console.log("Processing subscription.created:", {
+        paddleSubscriptionId,
+        paddleCustomerId,
+        status,
+        clerkId,
+      });
+
+      if (!clerkId) {
+        console.warn("Missing clerk_id in subscription custom data");
+        return NextResponse.json({ received: true });
+      }
+
+      const supabase = createServerSupabaseClient();
+
+      // Get or create customer
+      const { data: customer } = await (supabase as any)
+        .from("customers")
+        .select("id, email")
+        .eq("clerk_id", clerkId)
+        .single();
+
+      if (!customer) {
+        console.warn("Customer not found for clerk_id:", clerkId);
+        return NextResponse.json({ received: true });
+      }
+
+      // Find the plan by paddle_price_id
+      const priceId = data.items?.[0]?.price?.id;
+      let planId = null;
+      if (priceId) {
+        const { data: plan } = await (supabase as any)
+          .from("subscription_plans")
+          .select("id")
+          .eq("paddle_price_id", priceId)
+          .single();
+        if (plan) planId = plan.id;
+      }
+
+      // Create subscription record
+      const { error: subError } = await (supabase as any)
+        .from("subscriptions")
+        .upsert(
+          {
+            customer_id: customer.id,
+            plan_id: planId,
+            paddle_subscription_id: paddleSubscriptionId,
+            paddle_customer_id: paddleCustomerId,
+            status: status === "active" ? "active" : "trialing",
+            current_period_start: data.current_billing_period?.starts_at,
+            current_period_end: data.current_billing_period?.ends_at,
+          },
+          {
+            onConflict: "customer_id",
+          }
+        );
+
+      if (subError) {
+        console.error("Error creating subscription:", subError);
+      } else {
+        console.log("Subscription created successfully");
+      }
+
+      // Log event
+      await (supabase as any).from("subscription_events").insert({
+        customer_id: customer.id,
+        event_type: payload.event_type,
+        paddle_event_id: data.id,
+        new_status: status,
+        metadata: { paddle_subscription_id: paddleSubscriptionId },
+      });
+
+      // Send welcome email
+      if (customer.email) {
+        try {
+          const { SubscriptionWelcomeEmail } =
+            await import("../../../../lib/email/templates/subscription-welcome");
+          await sendEmail({
+            to: customer.email,
+            subject: "Welcome to Zero Headache Premium! 🎉",
+            react: SubscriptionWelcomeEmail({
+              customerName: "Premium Member",
+            }),
+            emailType: "subscription_welcome" as any,
+            metadata: { subscriptionId: paddleSubscriptionId },
+          });
+          console.log("Subscription welcome email sent to:", customer.email);
+        } catch (emailError) {
+          console.error("Failed to send welcome email:", emailError);
+        }
+      }
+    }
+
+    // Handle subscription updated (status changes, plan changes)
+    if (payload.event_type === "subscription.updated") {
+      const data = payload.data as any;
+      const paddleSubscriptionId = data.id;
+      const newStatus = data.status;
+
+      console.log("Processing subscription.updated:", {
+        paddleSubscriptionId,
+        newStatus,
+      });
+
+      const supabase = createServerSupabaseClient();
+
+      // Find existing subscription
+      const { data: subscription } = await (supabase as any)
+        .from("subscriptions")
+        .select("*, customers(*)")
+        .eq("paddle_subscription_id", paddleSubscriptionId)
+        .single();
+
+      if (!subscription) {
+        console.warn("Subscription not found:", paddleSubscriptionId);
+        return NextResponse.json({ received: true });
+      }
+
+      const oldStatus = subscription.status;
+
+      // Update subscription
+      const updateData: any = {
+        status: newStatus,
+        current_period_start: data.current_billing_period?.starts_at,
+        current_period_end: data.current_billing_period?.ends_at,
+      };
+
+      // Handle scheduled cancellation
+      if (data.scheduled_change?.action === "cancel") {
+        updateData.cancel_at_period_end = true;
+      }
+
+      // Handle pause
+      if (newStatus === "paused") {
+        updateData.paused_at = data.paused_at || new Date().toISOString();
+      }
+
+      await (supabase as any)
+        .from("subscriptions")
+        .update(updateData)
+        .eq("id", subscription.id);
+
+      // Log event
+      await (supabase as any).from("subscription_events").insert({
+        subscription_id: subscription.id,
+        customer_id: subscription.customer_id,
+        event_type: "subscription.updated",
+        paddle_event_id: data.id,
+        old_status: oldStatus,
+        new_status: newStatus,
+      });
+
+      console.log("Subscription updated successfully");
+    }
+
+    // Handle subscription cancelled
+    if (payload.event_type === "subscription.canceled") {
+      const data = payload.data as any;
+      const paddleSubscriptionId = data.id;
+
+      console.log("Processing subscription.canceled:", paddleSubscriptionId);
+
+      const supabase = createServerSupabaseClient();
+
+      const { data: subscription } = await (supabase as any)
+        .from("subscriptions")
+        .select("*, customers(*)")
+        .eq("paddle_subscription_id", paddleSubscriptionId)
+        .single();
+
+      if (subscription) {
+        await (supabase as any)
+          .from("subscriptions")
+          .update({
+            status: "cancelled",
+            cancelled_at: new Date().toISOString(),
+          })
+          .eq("id", subscription.id);
+
+        // Log event
+        await (supabase as any).from("subscription_events").insert({
+          subscription_id: subscription.id,
+          customer_id: subscription.customer_id,
+          event_type: "subscription.canceled",
+          paddle_event_id: data.id,
+          old_status: subscription.status,
+          new_status: "cancelled",
+        });
+
+        // Send cancellation email
+        const customerEmail = subscription.customers?.email;
+        if (customerEmail) {
+          try {
+            const { SubscriptionCancelledEmail } =
+              await import("../../../../lib/email/templates/subscription-cancelled");
+            await sendEmail({
+              to: customerEmail,
+              subject:
+                "Your Zero Headache Premium subscription has been cancelled",
+              react: SubscriptionCancelledEmail({
+                customerName: "Member",
+              }),
+              emailType: "subscription_cancelled" as any,
+              metadata: { subscriptionId: paddleSubscriptionId },
+            });
+          } catch (emailError) {
+            console.error("Failed to send cancellation email:", emailError);
+          }
+        }
+
+        console.log("Subscription cancelled successfully");
+      }
+    }
+
+    // Handle subscription paused
+    if (payload.event_type === "subscription.paused") {
+      const data = payload.data as any;
+      const paddleSubscriptionId = data.id;
+
+      console.log("Processing subscription.paused:", paddleSubscriptionId);
+
+      const supabase = createServerSupabaseClient();
+
+      const { data: subscription } = await (supabase as any)
+        .from("subscriptions")
+        .select("*")
+        .eq("paddle_subscription_id", paddleSubscriptionId)
+        .single();
+
+      if (subscription) {
+        await (supabase as any)
+          .from("subscriptions")
+          .update({
+            status: "paused",
+            paused_at: new Date().toISOString(),
+          })
+          .eq("id", subscription.id);
+
+        await (supabase as any).from("subscription_events").insert({
+          subscription_id: subscription.id,
+          customer_id: subscription.customer_id,
+          event_type: "subscription.paused",
+          old_status: subscription.status,
+          new_status: "paused",
+        });
+
+        console.log("Subscription paused successfully");
+      }
+    }
+
+    // Handle subscription resumed
+    if (payload.event_type === "subscription.resumed") {
+      const data = payload.data as any;
+      const paddleSubscriptionId = data.id;
+
+      console.log("Processing subscription.resumed:", paddleSubscriptionId);
+
+      const supabase = createServerSupabaseClient();
+
+      const { data: subscription } = await (supabase as any)
+        .from("subscriptions")
+        .select("*")
+        .eq("paddle_subscription_id", paddleSubscriptionId)
+        .single();
+
+      if (subscription) {
+        await (supabase as any)
+          .from("subscriptions")
+          .update({
+            status: "active",
+            paused_at: null,
+            resumed_at: new Date().toISOString(),
+          })
+          .eq("id", subscription.id);
+
+        await (supabase as any).from("subscription_events").insert({
+          subscription_id: subscription.id,
+          customer_id: subscription.customer_id,
+          event_type: "subscription.resumed",
+          old_status: "paused",
+          new_status: "active",
+        });
+
+        console.log("Subscription resumed successfully");
+      }
+    }
+
+    // Handle subscription past_due (payment failed)
+    if (payload.event_type === "subscription.past_due") {
+      const data = payload.data as any;
+      const paddleSubscriptionId = data.id;
+
+      console.log("Processing subscription.past_due:", paddleSubscriptionId);
+
+      const supabase = createServerSupabaseClient();
+
+      const { data: subscription } = await (supabase as any)
+        .from("subscriptions")
+        .select("*, customers(*)")
+        .eq("paddle_subscription_id", paddleSubscriptionId)
+        .single();
+
+      if (subscription) {
+        // Set grace period (7 days)
+        const gracePeriodEnds = new Date();
+        gracePeriodEnds.setDate(gracePeriodEnds.getDate() + 7);
+
+        await (supabase as any)
+          .from("subscriptions")
+          .update({
+            status: "past_due",
+            failed_payment_count: (subscription.failed_payment_count || 0) + 1,
+            grace_period_ends_at: gracePeriodEnds.toISOString(),
+          })
+          .eq("id", subscription.id);
+
+        await (supabase as any).from("subscription_events").insert({
+          subscription_id: subscription.id,
+          customer_id: subscription.customer_id,
+          event_type: "subscription.past_due",
+          old_status: subscription.status,
+          new_status: "past_due",
+          metadata: { grace_period_ends_at: gracePeriodEnds.toISOString() },
+        });
+
+        // Send payment failed email
+        const customerEmail = subscription.customers?.email;
+        if (customerEmail) {
+          try {
+            const { SubscriptionPaymentFailedEmail } =
+              await import("../../../../lib/email/templates/subscription-payment-failed");
+            await sendEmail({
+              to: customerEmail,
+              subject: "Action Required: Your payment failed",
+              react: SubscriptionPaymentFailedEmail({
+                customerName: "Member",
+                gracePeriodEndsAt: gracePeriodEnds.toISOString(),
+              }),
+              emailType: "subscription_payment_failed" as any,
+              metadata: { subscriptionId: paddleSubscriptionId },
+            });
+          } catch (emailError) {
+            console.error("Failed to send payment failed email:", emailError);
+          }
+        }
+
+        console.log("Subscription marked as past_due");
+      }
+    }
+
     return NextResponse.json({ received: true });
   } catch (error) {
     console.error("Webhook error:", error);

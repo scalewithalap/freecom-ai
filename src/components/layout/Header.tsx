@@ -23,7 +23,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 const navLinks = [
   { name: "Products", href: "/shop" },
   { name: "Bundles", href: "/bundles" },
-  { name: "Services", href: "/services" },
+  { name: "Pricing", href: "/pricing" },
   { name: "Blog", href: "/blog" },
 ];
 
@@ -203,7 +203,7 @@ export function Header() {
                 </Link>
 
                 {/* GET PREMIUM CTA (Desktop only) */}
-                <Link href="/bundles" className="hidden md:block">
+                <Link href="/pricing" className="hidden md:block">
                   <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold rounded-full px-6 transition-colors duration-300">
                     GET PREMIUM
                   </Button>
@@ -259,7 +259,7 @@ export function Header() {
                       </SignedOut>
 
                       <Link
-                        href="/bundles"
+                        href="/pricing"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         <Button className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold rounded-full transition-colors duration-300">

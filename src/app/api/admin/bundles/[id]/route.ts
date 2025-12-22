@@ -97,6 +97,8 @@ export async function PUT(
         image_url: body.image_url,
         paddle_price_id: body.paddle_price_id,
         featured: body.featured,
+        bestseller: body.bestseller,
+        is_subscriber_exclusive: body.is_subscriber_exclusive,
         is_active: body.is_active,
         bonus_content: body.bonus_content,
         faq: body.faq || [],

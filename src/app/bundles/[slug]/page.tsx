@@ -205,7 +205,6 @@ export default function BundleDetailPage({
   const router = useRouter();
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewStats, setReviewStats] = useState<{
     averageRating: number;
@@ -275,21 +274,27 @@ export default function BundleDetailPage({
               }
             }
           } else {
-            setNotFound(true);
+            // Redirect to bundles page for inactive or non-existent bundles
+            router.replace("/bundles");
+            return;
           }
         } else {
-          setNotFound(true);
+          // Redirect to bundles page for inactive or non-existent bundles
+          router.replace("/bundles");
+          return;
         }
       } catch (error) {
         console.error("Error fetching bundle:", error);
-        setNotFound(true);
+        // Redirect to bundles page for errors
+        router.replace("/bundles");
+        return;
       } finally {
         setLoading(false);
       }
     }
 
     fetchBundle();
-  }, [slug, addRecentlyViewed]);
+  }, [slug, addRecentlyViewed, router]);
 
   const handleAddToCart = () => {
     if (!bundle) return;
@@ -334,7 +339,7 @@ export default function BundleDetailPage({
     );
   }
 
-  if (notFound || !bundle) {
+  if (!bundle) {
     return (
       <>
         <Header />

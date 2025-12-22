@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Heart } from "lucide-react";
+import { toast } from "sonner";
 import { useUser } from "@clerk/nextjs";
 import { useWishlistStore } from "@/lib/store/wishlist-store";
 import { cn } from "@/lib/utils";
@@ -42,8 +43,18 @@ export function SaveButton({
     e.preventDefault();
     e.stopPropagation();
 
+    const wasSaved = saved;
     setIsAnimating(true);
     toggleItem(productId);
+
+    // Show toast notification
+    if (wasSaved) {
+      toast.info("Removed from wishlist");
+    } else {
+      toast.success("Saved to wishlist!", {
+        description: "View your saved items in your account.",
+      });
+    }
 
     setTimeout(() => setIsAnimating(false), 300);
   };

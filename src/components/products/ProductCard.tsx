@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingCart, Star, TrendingUp } from "lucide-react";
+import { ShoppingCart, Star, TrendingUp, Lock, Crown } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Product } from "@/lib/data/products";
@@ -15,6 +16,7 @@ interface ProductCardProps {
   variant?: "default" | "featured";
   rating?: number;
   reviewCount?: number;
+  isSubscriber?: boolean; // Whether current user is a subscriber
 }
 
 export function ProductCard({
@@ -22,12 +24,17 @@ export function ProductCard({
   variant = "default",
   rating: initialRating,
   reviewCount: initialReviewCount,
+  isSubscriber = false,
 }: ProductCardProps) {
   const { addItem, isInCart } = useCartStore();
   const inCart = isInCart(product.id);
   const discount = product.originalPrice
     ? Math.round((1 - product.price / product.originalPrice) * 100)
     : 0;
+
+  // Check if product is exclusive and user is not a subscriber
+  const isExclusive = product.isSubscriberExclusive === true;
+  const isLocked = isExclusive && !isSubscriber;
 
   const [rating, setRating] = useState<number | null>(initialRating ?? null);
   const [reviewCount, setReviewCount] = useState<number | null>(
@@ -51,7 +58,11 @@ export function ProductCard({
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (isLocked) return; // Don't add to cart if locked
     addItem(product);
+    toast.success(`${product.name} added to cart!`, {
+      description: `$${product.price.toFixed(2)}`,
+    });
   };
 
   return (
@@ -67,7 +78,13 @@ export function ProductCard({
         <div className="relative aspect-[4/3] bg-gradient-to-br from-gray-100 to-gray-50 overflow-hidden">
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
-            {product.bestseller && (
+            {isExclusive && (
+              <Badge className="bg-gradient-to-r from-[#6900FF] to-[#9B4DFF] text-white border-0 flex items-center gap-1">
+                <Crown className="w-3 h-3 fill-current" />
+                Premium Only
+              </Badge>
+            )}
+            {product.bestseller && !isExclusive && (
               <Badge className="bg-[#F5A623] text-white border-0 flex items-center gap-1">
                 <Star className="w-3 h-3 fill-current" />
                 Bestseller
@@ -87,22 +104,36 @@ export function ProductCard({
 
           {/* Quick Add Button (appears on hover) */}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 flex items-center justify-center">
-            <Button
-              onClick={handleAddToCart}
-              className={`
-                opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0
-                transition-all duration-300 
-                ${
-                  inCart
-                    ? "bg-green-600 hover:bg-green-700"
-                    : "bg-[#CB0000] hover:bg-[#6900FF]"
-                } 
-                text-white font-semibold shadow-lg
-              `}
-            >
-              <ShoppingCart className="w-4 h-4 mr-2" />
-              {inCart ? "In Cart" : "Add to Cart"}
-            </Button>
+            {isLocked ? (
+              <Button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+                className="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0
+                  transition-all duration-300 bg-gray-500 hover:bg-gray-600 text-white font-semibold shadow-lg cursor-not-allowed"
+              >
+                <Lock className="w-4 h-4 mr-2" />
+                Subscribe to Unlock
+              </Button>
+            ) : (
+              <Button
+                onClick={handleAddToCart}
+                className={`
+                  opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0
+                  transition-all duration-300 
+                  ${
+                    inCart
+                      ? "bg-green-600 hover:bg-green-700"
+                      : "bg-[#CB0000] hover:bg-[#6900FF]"
+                  } 
+                  text-white font-semibold shadow-lg
+                `}
+              >
+                <ShoppingCart className="w-4 h-4 mr-2" />
+                {inCart ? "In Cart" : "Add to Cart"}
+              </Button>
+            )}
           </div>
 
           {/* Product Image */}

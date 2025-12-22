@@ -10,6 +10,7 @@ import {
   Package,
   Loader2,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -144,14 +145,14 @@ function SuccessContent() {
       if (downloadUrl) {
         window.open(downloadUrl, "_blank");
       } else {
-        alert("Download link not available. Please contact support.");
+        toast.error("Download link not available. Please contact support.");
       }
     } catch (error) {
       console.error("Download error:", error);
       if (downloadUrl) {
         window.open(downloadUrl, "_blank");
       } else {
-        alert("Unable to download. Please try again later.");
+        toast.error("Unable to download. Please try again later.");
       }
     }
   };

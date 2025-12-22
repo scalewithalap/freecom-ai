@@ -13,6 +13,9 @@ import {
   Eye,
   EyeOff,
   Package,
+  Star,
+  Sparkles,
+  Crown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,6 +38,8 @@ interface Bundle {
   price: number;
   image_url: string | null;
   featured: boolean;
+  bestseller: boolean;
+  is_subscriber_exclusive: boolean;
   is_active: boolean;
   product_count: number;
   total_value: number;
@@ -281,6 +286,26 @@ export default function AdminBundles() {
                             <p className="text-sm text-gray-500">
                               /{bundle.slug}
                             </p>
+                            <div className="flex items-center gap-1 mt-1">
+                              {bundle.featured && (
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-medium">
+                                  <Star className="w-3 h-3" />
+                                  Featured
+                                </span>
+                              )}
+                              {bundle.bestseller && (
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-green-100 text-green-700 rounded text-xs font-medium">
+                                  <Sparkles className="w-3 h-3" />
+                                  Bestseller
+                                </span>
+                              )}
+                              {bundle.is_subscriber_exclusive && (
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-medium">
+                                  <Crown className="w-3 h-3" />
+                                  Premium
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </td>

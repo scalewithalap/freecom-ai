@@ -18,6 +18,8 @@ import {
   Plus,
   TrendingUp,
   Eye,
+  Crown,
+  Lock,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -55,6 +57,7 @@ function dbProductToProduct(p: Record<string, unknown>): Product {
     image: String(p.image_url || "/products/default.png"),
     featured: Boolean(p.featured),
     bestseller: Boolean(p.bestseller),
+    isSubscriberExclusive: Boolean(p.is_subscriber_exclusive),
     specs: (Array.isArray(p.specs) ? p.specs : []).map(
       (s: Record<string, unknown>) => ({
         icon: String(s.icon || "FileText"),
@@ -97,6 +100,19 @@ export default function ShopPage() {
   const [productRatings, setProductRatings] = useState<
     Record<string, { rating: number; count: number }>
   >({});
+  const [isSubscriber, setIsSubscriber] = useState(false);
+
+  // Fetch subscription status
+  useEffect(() => {
+    fetch("/api/subscription")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.isSubscriber) {
+          setIsSubscriber(true);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Fetch products from database
   useEffect(() => {
@@ -554,11 +570,18 @@ export default function ShopPage() {
                             {/* Image Container */}
                             <div className="relative aspect-16/10 bg-linear-to-br from-gray-100 to-gray-50 overflow-hidden">
                               {/* Category Badge */}
-                              <div className="absolute top-4 left-4 z-10 gap-1.5 flex">
+                              <div className="absolute top-4 left-4 z-10 gap-1.5 flex flex-wrap">
                                 <Badge className="bg-white/90 text-sm backdrop-blur-sm text-[#070707] border-0 font-semibold shadow-sm px-2.5 py-0.5">
                                   {product.formatLabel}
                                 </Badge>
-                                {product.featured ? (
+                                {product.isSubscriberExclusive && (
+                                  <Badge className="bg-gradient-to-r from-[#6900FF] to-[#9B4DFF] text-white text-sm border-0 font-semibold shadow-sm px-2.5 py-0.5 flex items-center gap-1">
+                                    <Crown className="w-3 h-3" />
+                                    Premium
+                                  </Badge>
+                                )}
+                                {product.featured &&
+                                !product.isSubscriberExclusive ? (
                                   <Badge className="bg-[#6900FF] text-white text-sm border-0 font-semibold shadow-sm px-2.5 py-0.5">
                                     Featured
                                   </Badge>
@@ -607,26 +630,41 @@ export default function ShopPage() {
                               </button>
 
                               {/* Quick Add Button */}
-                              <Button
-                                onClick={(e) => handleAddToCart(e, product)}
-                                variant="default"
-                                className={`absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 ${
-                                  inCart
-                                    ? "text-white bg-[#6900FF] hover:text-white hover:bg-[#CB0000]"
-                                    : "text-white hover:text-white bg-[#CB0000] hover:bg-[#6900FF]"
-                                } backdrop-blur-lg font-bold text-[16px]`}
-                              >
-                                {inCart ? (
-                                  <span className="flex items-center gap-2">
-                                    <ShoppingCart className="w-6 h-6" /> Already
-                                    in Cart
-                                  </span>
-                                ) : (
-                                  <span className="flex items-center gap-1.5">
-                                    <Plus className="w-6 h-6" /> Add to Cart
-                                  </span>
-                                )}
-                              </Button>
+                              {product.isSubscriberExclusive &&
+                              !isSubscriber ? (
+                                <Button
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                  }}
+                                  variant="default"
+                                  className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 bg-gray-500 hover:bg-gray-600 text-white backdrop-blur-lg font-bold text-[16px] cursor-not-allowed"
+                                >
+                                  <Lock className="w-5 h-5 mr-2" />
+                                  Subscribe to Unlock
+                                </Button>
+                              ) : (
+                                <Button
+                                  onClick={(e) => handleAddToCart(e, product)}
+                                  variant="default"
+                                  className={`absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 ${
+                                    inCart
+                                      ? "text-white bg-[#6900FF] hover:text-white hover:bg-[#CB0000]"
+                                      : "text-white hover:text-white bg-[#CB0000] hover:bg-[#6900FF]"
+                                  } backdrop-blur-lg font-bold text-[16px]`}
+                                >
+                                  {inCart ? (
+                                    <span className="flex items-center gap-2">
+                                      <ShoppingCart className="w-6 h-6" />{" "}
+                                      Already in Cart
+                                    </span>
+                                  ) : (
+                                    <span className="flex items-center gap-1.5">
+                                      <Plus className="w-6 h-6" /> Add to Cart
+                                    </span>
+                                  )}
+                                </Button>
+                              )}
                             </div>
 
                             {/* Content */}

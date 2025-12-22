@@ -14,6 +14,7 @@ import {
   X,
   Gift,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
@@ -191,10 +192,11 @@ export default function AdminDiscountsPage() {
       });
 
       if (res.ok) {
+        toast.success("Discount deleted successfully!");
         fetchDiscounts();
       }
     } catch {
-      alert("Failed to delete discount");
+      toast.error("Failed to delete discount");
     }
   };
 
@@ -205,14 +207,18 @@ export default function AdminDiscountsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ is_active: !discount.is_active }),
       });
+      toast.success(
+        discount.is_active ? "Discount deactivated" : "Discount activated"
+      );
       fetchDiscounts();
     } catch {
-      alert("Failed to update discount");
+      toast.error("Failed to update discount");
     }
   };
 
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code);
+    toast.success(`Copied: ${code}`);
   };
 
   if (loading) {

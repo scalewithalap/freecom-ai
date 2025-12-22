@@ -81,6 +81,7 @@ export async function PUT(
         download_url: body.download_url,
         featured: body.featured,
         bestseller: body.bestseller,
+        is_subscriber_exclusive: body.is_subscriber_exclusive,
         is_active: body.is_active,
         specs: body.specs,
         features: body.features,

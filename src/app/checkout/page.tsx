@@ -32,6 +32,12 @@ interface AppliedDiscount {
   code: string;
 }
 
+interface SubscriberDiscount {
+  isSubscriber: boolean;
+  discountPercent: number;
+  amount: number;
+}
+
 // Wrapper component to handle Suspense boundary for useSearchParams
 export default function CheckoutPage() {
   return (
@@ -73,9 +79,42 @@ function CheckoutContent() {
   const [discountLoading, setDiscountLoading] = useState(false);
   const [discountError, setDiscountError] = useState("");
 
+  // Subscriber discount state
+  const [subscriberDiscount, setSubscriberDiscount] =
+    useState<SubscriberDiscount | null>(null);
+
+  // Fetch subscription status on mount
+  useEffect(() => {
+    const fetchSubscription = async () => {
+      try {
+        const res = await fetch("/api/subscription");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.isSubscriber && data.discountPercent > 0) {
+            setSubscriberDiscount({
+              isSubscriber: true,
+              discountPercent: data.discountPercent,
+              amount: 0, // Will be calculated based on total
+            });
+          }
+        }
+      } catch (error) {
+        console.error("Failed to fetch subscription:", error);
+      }
+    };
+    fetchSubscription();
+  }, []);
+
   const subtotal = total + savings;
-  const discountAmount = appliedDiscount?.amount || 0;
-  const finalTotal = Math.max(0, total - discountAmount);
+
+  // Calculate subscriber discount amount based on post-savings total
+  const subscriberDiscountAmount = subscriberDiscount?.isSubscriber
+    ? total * (subscriberDiscount.discountPercent / 100)
+    : 0;
+
+  const couponDiscountAmount = appliedDiscount?.amount || 0;
+  const totalDiscounts = subscriberDiscountAmount + couponDiscountAmount;
+  const finalTotal = Math.max(0, total - totalDiscounts);
 
   // Auto-apply discount from URL param
   useEffect(() => {
@@ -175,7 +214,8 @@ function CheckoutContent() {
         clerk_id: user?.id || "",
         order_id: orderId,
         discount_code: appliedDiscount?.code || "",
-        discount_amount: discountAmount.toString(),
+        discount_amount: couponDiscountAmount.toString(),
+        subscriber_discount: subscriberDiscountAmount.toString(),
         items: JSON.stringify(itemsData),
       },
       settings: {
@@ -345,10 +385,20 @@ function CheckoutContent() {
                       <span>-${savings.toFixed(2)}</span>
                     </div>
                   )}
+                  {subscriberDiscount?.isSubscriber &&
+                    subscriberDiscountAmount > 0 && (
+                      <div className="flex justify-between text-sm text-purple-600">
+                        <span className="flex items-center gap-1">
+                          ⭐ Subscriber Discount (
+                          {subscriberDiscount.discountPercent}%)
+                        </span>
+                        <span>-${subscriberDiscountAmount.toFixed(2)}</span>
+                      </div>
+                    )}
                   {appliedDiscount && appliedDiscount.amount > 0 && (
                     <div className="flex justify-between text-sm text-green-600">
                       <span>Coupon ({appliedDiscount.code})</span>
-                      <span>-${appliedDiscount.amount.toFixed(2)}</span>
+                      <span>-${couponDiscountAmount.toFixed(2)}</span>
                     </div>
                   )}
                   <Separator />

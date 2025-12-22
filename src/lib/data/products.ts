@@ -22,6 +22,7 @@ export interface Product {
   videoUrl?: string; // YouTube or Vimeo URL for product video
   featured: boolean;
   bestseller: boolean;
+  isSubscriberExclusive?: boolean; // If true, only subscribers can purchase
   specs: {
     label: string;
     value: string;

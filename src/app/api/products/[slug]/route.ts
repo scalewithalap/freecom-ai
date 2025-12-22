@@ -21,10 +21,7 @@ export async function GET(
     const isId = isUUID(slug);
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let query = (supabase as any)
-      .from("products")
-      .select("*")
-      .eq("is_active", true);
+    let query = (supabase as any).from("products").select("*");
 
     // Query by ID or slug
     if (isId) {
