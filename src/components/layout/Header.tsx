@@ -12,6 +12,7 @@ import {
   Settings,
   LogOut,
   Shield,
+  Search,
 } from "lucide-react";
 import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { useCartStore } from "@/lib/store/cart-store";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { SearchBar } from "@/components/search/SearchBar";
 
 const navLinks = [
   { name: "Products", href: "/shop" },
@@ -143,6 +145,7 @@ function UserDropdown() {
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { getItemCount, openCart } = useCartStore();
   const itemCount = getItemCount();
 
@@ -172,8 +175,24 @@ export function Header() {
               ))}
             </div>
 
-            {/* Right Side - Cart, Auth, CTA */}
-            <div className="flex items-center gap-3">
+            {/* Right Side - Search, Cart, Auth, CTA */}
+            <div className="flex items-center gap-2">
+              {/* Desktop Search */}
+              <div className="hidden md:block relative">
+                {searchOpen ? (
+                  <div className="w-[280px]">
+                    <SearchBar autoFocus onClose={() => setSearchOpen(false)} />
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setSearchOpen(true)}
+                    className="p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                    aria-label="Search"
+                  >
+                    <Search className="w-5 h-5" />
+                  </button>
+                )}
+              </div>
               {/* Cart Button */}
               <button
                 onClick={openCart}

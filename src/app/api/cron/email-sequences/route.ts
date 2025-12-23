@@ -18,13 +18,13 @@ const DEFAULT_RECOMMENDATIONS = [
     name: "The Productivity Stack",
     description: "Systems and templates for 10x productivity",
     price: 29,
-    url: "https://zeroheadache.com/shop",
+    url: "https://zeroheadache.co/shop",
   },
   {
     name: "AI Business Blueprint",
     description: "Leverage AI to automate your business",
     price: 49,
-    url: "https://zeroheadache.com/shop",
+    url: "https://zeroheadache.co/shop",
   },
 ];
 

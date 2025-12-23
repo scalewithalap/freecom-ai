@@ -34,7 +34,7 @@ export function AbandonedCartEmail({
   firstName,
   items,
   total,
-  cartUrl = "https://zeroheadache.com/cart",
+  cartUrl = "https://zeroheadache.co/cart",
 }: AbandonedCartEmailProps) {
   const name = firstName || "there";
 
@@ -100,11 +100,11 @@ export function AbandonedCartEmail({
           </Text>
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.com" style={link}>
+            <Link href="https://zeroheadache.co" style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.com/shop" style={link}>
+            <Link href="https://zeroheadache.co/shop" style={link}>
               Shop
             </Link>
             {" | "}

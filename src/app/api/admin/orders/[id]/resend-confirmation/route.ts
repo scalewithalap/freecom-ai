@@ -66,7 +66,7 @@ export async function POST(
       (item: { product_name: string; price: string }) => ({
         name: item.product_name,
         price: parseFloat(item.price),
-        downloadUrl: "https://zeroheadache.com/account",
+        downloadUrl: "https://zeroheadache.co/account",
       })
     );
 

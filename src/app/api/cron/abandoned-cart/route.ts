@@ -14,9 +14,9 @@ const supabase = createClient(
 
 // Time intervals for abandoned cart emails (in milliseconds)
 const EMAIL_INTERVALS = [
-  { hours: 1, emailNumber: 1 },   // 1 hour after abandonment
-  { hours: 24, emailNumber: 2 },  // 24 hours after abandonment
-  { hours: 72, emailNumber: 3 },  // 72 hours after abandonment
+  { hours: 1, emailNumber: 1 }, // 1 hour after abandonment
+  { hours: 24, emailNumber: 2 }, // 24 hours after abandonment
+  { hours: 72, emailNumber: 3 }, // 72 hours after abandonment
 ];
 
 interface CartItem {
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
           react: AbandonedCartEmail({
             items: cart.cart_items,
             total: cart.total,
-            cartUrl: `https://zeroheadache.com/cart?recover=${cart.id}`,
+            cartUrl: `https://zeroheadache.co/cart?recover=${cart.id}`,
           }),
           emailType: "abandoned_cart",
           metadata: {

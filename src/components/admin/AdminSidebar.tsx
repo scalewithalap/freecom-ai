@@ -17,6 +17,7 @@ import {
   MessageSquare,
   BarChart3,
   Megaphone,
+  Users2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -29,6 +30,7 @@ const adminNavItems = [
   { name: "Discounts", href: "/admin/discounts", icon: Ticket },
   { name: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { name: "Customers", href: "/admin/customers", icon: Users },
+  { name: "Affiliates", href: "/admin/affiliates", icon: Users2 },
   { name: "Reviews", href: "/admin/reviews", icon: Star },
   { name: "Testimonials", href: "/admin/testimonials", icon: MessageSquare },
   { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },

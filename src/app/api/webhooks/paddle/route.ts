@@ -40,6 +40,8 @@ interface PaddleWebhookPayload {
       items?: string;
       discount_code?: string;
       discount_amount?: string;
+      subscriber_discount?: string;
+      affiliate_code?: string;
     };
   };
 }
@@ -347,6 +349,121 @@ export async function POST(request: NextRequest) {
             console.warn("Discount code not found in database:", discountCode);
           }
         }
+
+        // ============================================
+        // AFFILIATE COMMISSION TRACKING
+        // ============================================
+        const affiliateCode = customData.affiliate_code;
+        let affiliateId: string | null = null;
+        let attributionSource: "referral_link" | "coupon_code" =
+          "referral_link";
+
+        // Check for affiliate attribution via referral link code
+        if (affiliateCode && affiliateCode.trim() !== "") {
+          console.log("Checking affiliate referral code:", affiliateCode);
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const { data: affiliate } = await (supabase as any)
+            .from("affiliates")
+            .select("id, commission_rate, status")
+            .eq("referral_code", affiliateCode.toUpperCase())
+            .single();
+
+          if (affiliate && affiliate.status === "approved") {
+            affiliateId = affiliate.id;
+            attributionSource = "referral_link";
+          }
+        }
+
+        // If no referral link, check if discount code is linked to an affiliate
+        if (!affiliateId && discountCode) {
+          console.log("Checking affiliate coupon attribution:", discountCode);
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const { data: affiliateCoupon } = await (supabase as any)
+            .from("affiliate_coupons")
+            .select(
+              "affiliate_id, custom_commission_rate, affiliates!inner(id, commission_rate, status)"
+            )
+            .eq("discount_codes.code", discountCode.toUpperCase())
+            .single();
+
+          if (
+            affiliateCoupon &&
+            affiliateCoupon.affiliates?.status === "approved"
+          ) {
+            affiliateId = affiliateCoupon.affiliate_id;
+            attributionSource = "coupon_code";
+          }
+        }
+
+        // Create commission if affiliate found
+        if (affiliateId) {
+          console.log("Creating affiliate commission for:", affiliateId);
+
+          // Get affiliate's commission rate
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const { data: affiliate } = await (supabase as any)
+            .from("affiliates")
+            .select("commission_rate, total_earnings, total_conversions")
+            .eq("id", affiliateId)
+            .single();
+
+          if (affiliate) {
+            const commissionRate = parseFloat(affiliate.commission_rate || 10);
+            const commissionAmount = total * (commissionRate / 100);
+
+            // Create commission record
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const { error: commissionError } = await (supabase as any)
+              .from("affiliate_commissions")
+              .insert({
+                affiliate_id: affiliateId,
+                order_id: createdOrder.id,
+                order_total: total,
+                commission_rate: commissionRate,
+                commission_amount: commissionAmount,
+                attribution_source: attributionSource,
+                coupon_code: discountCode || null,
+                status: "pending",
+              });
+
+            if (commissionError) {
+              console.error("Error creating commission:", commissionError);
+            } else {
+              console.log("Commission created:", {
+                affiliateId,
+                amount: commissionAmount,
+              });
+
+              // Update affiliate stats
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              await (supabase as any)
+                .from("affiliates")
+                .update({
+                  total_earnings:
+                    parseFloat(affiliate.total_earnings || 0) +
+                    commissionAmount,
+                  total_conversions: (affiliate.total_conversions || 0) + 1,
+                })
+                .eq("id", affiliateId);
+
+              // Mark referral as converted if from referral link
+              if (attributionSource === "referral_link" && affiliateCode) {
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                await (supabase as any)
+                  .from("affiliate_referrals")
+                  .update({
+                    converted: true,
+                    order_id: createdOrder.id,
+                    conversion_value: total,
+                  })
+                  .eq("referral_code", affiliateCode.toUpperCase())
+                  .eq("converted", false)
+                  .order("created_at", { ascending: false })
+                  .limit(1);
+              }
+            }
+          }
+        }
       }
 
       // Send order confirmation email
@@ -361,7 +478,7 @@ export async function POST(request: NextRequest) {
               items: orderItems.map((item) => ({
                 name: item.name,
                 price: item.price,
-                downloadUrl: `https://zeroheadache.com/account`,
+                downloadUrl: `https://zeroheadache.co/account`,
               })),
               total,
             }),
@@ -467,6 +584,64 @@ export async function POST(request: NextRequest) {
               console.log("Refund notification email sent to:", customerEmail);
             } catch (emailError) {
               console.error("Failed to send refund email:", emailError);
+            }
+          }
+
+          // Reverse any affiliate commissions for this order
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const { data: commission } = await (supabase as any)
+            .from("affiliate_commissions")
+            .select("id, affiliate_id, commission_amount, status")
+            .eq("order_id", order.id)
+            .single();
+
+          if (commission && commission.status !== "reversed") {
+            console.log("Reversing affiliate commission:", commission.id);
+
+            // Update commission status
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            await (supabase as any)
+              .from("affiliate_commissions")
+              .update({
+                status: "reversed",
+                reversed_at: new Date().toISOString(),
+                reversal_reason: "Order refunded",
+              })
+              .eq("id", commission.id);
+
+            // Update affiliate balances
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const { data: affiliate } = await (supabase as any)
+              .from("affiliates")
+              .select("total_earnings, pending_balance, total_conversions")
+              .eq("id", commission.affiliate_id)
+              .single();
+
+            if (affiliate) {
+              const amount = parseFloat(commission.commission_amount || 0);
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              await (supabase as any)
+                .from("affiliates")
+                .update({
+                  total_earnings: Math.max(
+                    0,
+                    parseFloat(affiliate.total_earnings || 0) - amount
+                  ),
+                  pending_balance:
+                    commission.status === "approved"
+                      ? Math.max(
+                          0,
+                          parseFloat(affiliate.pending_balance || 0) - amount
+                        )
+                      : affiliate.pending_balance,
+                  total_conversions: Math.max(
+                    0,
+                    (affiliate.total_conversions || 0) - 1
+                  ),
+                })
+                .eq("id", commission.affiliate_id);
+
+              console.log("Affiliate commission reversed and balances updated");
             }
           }
         }

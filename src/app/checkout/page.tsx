@@ -203,6 +203,18 @@ function CheckoutContent() {
       downloadUrl: item.product.downloadUrl || "",
     }));
 
+    // Get affiliate referral code from cookie (check via API since httpOnly)
+    let affiliateCode = "";
+    try {
+      const refRes = await fetch("/api/affiliate/track");
+      if (refRes.ok) {
+        const refData = await refRes.json();
+        affiliateCode = refData.referralCode || "";
+      }
+    } catch {
+      // Ignore errors
+    }
+
     // Open Paddle checkout overlay
     // Order will be created by Paddle webhook ONLY after successful payment
     openCheckout({
@@ -216,6 +228,7 @@ function CheckoutContent() {
         discount_code: appliedDiscount?.code || "",
         discount_amount: couponDiscountAmount.toString(),
         subscriber_discount: subscriberDiscountAmount.toString(),
+        affiliate_code: affiliateCode,
         items: JSON.stringify(itemsData),
       },
       settings: {

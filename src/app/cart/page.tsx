@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/lib/store/cart-store";
+import { CrossSellWidget } from "@/components/recommendations/CrossSellWidget";
 
 interface AppliedDiscount {
   type: "percentage" | "fixed";
@@ -353,6 +354,12 @@ export default function CartPage() {
                     </div>
                   </div>
                 </div>
+
+                {/* Cross-Sell Recommendations */}
+                <CrossSellWidget
+                  cartIds={items.map((item) => item.product.id)}
+                  title="Complete Your Order"
+                />
               </div>
             </div>
           )}

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -120,6 +121,12 @@ export async function GET(request: Request) {
       completedOrders
     );
 
+    // Calculate subscriber metrics
+    const subscriberMetrics = await calculateSubscriberMetrics(
+      supabase,
+      completedOrders
+    );
+
     // Calculate summary stats
     const totalRevenue = completedOrders.reduce(
       (sum, order) => sum + (order.total || 0),
@@ -140,6 +147,7 @@ export async function GET(request: Request) {
       funnelData,
       customerMetrics,
       underperformingProducts,
+      subscriberMetrics,
       period,
     });
   } catch (error) {
@@ -456,5 +464,104 @@ async function calculateUnderperformingProducts(
   } catch (error) {
     console.error("Error calculating underperforming products:", error);
     return [];
+  }
+}
+
+interface SubscriberMetrics {
+  totalSubscribers: number;
+  activeSubscribers: number;
+  churnedSubscribers: number;
+  churnRate: number;
+  subscriberRevenue: number;
+  nonSubscriberRevenue: number;
+  subscriberRevenuePercent: number;
+  mrr: number; // Monthly recurring revenue
+}
+
+async function calculateSubscriberMetrics(
+  supabase: any,
+  orders: OrderWithItems[]
+): Promise<SubscriberMetrics> {
+  try {
+    // Get subscription data
+    const { data: subscriptions } = await supabase
+      .from("subscriptions")
+      .select("user_id, status, price, cancelled_at, created_at");
+
+    if (!subscriptions || subscriptions.length === 0) {
+      return {
+        totalSubscribers: 0,
+        activeSubscribers: 0,
+        churnedSubscribers: 0,
+        churnRate: 0,
+        subscriberRevenue: 0,
+        nonSubscriberRevenue: orders.reduce(
+          (sum, o) => sum + (o.total || 0),
+          0
+        ),
+        subscriberRevenuePercent: 0,
+        mrr: 0,
+      };
+    }
+
+    const totalSubscribers = subscriptions.length;
+    const activeSubscribers = subscriptions.filter(
+      (s: { status: string }) => s.status === "active"
+    ).length;
+    const churnedSubscribers = subscriptions.filter(
+      (s: { status: string; cancelled_at: string | null }) =>
+        s.status === "cancelled" || s.cancelled_at
+    ).length;
+    const churnRate =
+      totalSubscribers > 0 ? (churnedSubscribers / totalSubscribers) * 100 : 0;
+
+    // Calculate MRR from active subscriptions
+    const mrr = subscriptions
+      .filter((s: { status: string }) => s.status === "active")
+      .reduce((sum: number, s: { price?: number }) => sum + (s.price || 0), 0);
+
+    // Get subscriber user IDs
+    const subscriberUserIds = new Set(
+      subscriptions.map((s: { user_id: string }) => s.user_id)
+    );
+
+    // Calculate revenue split
+    let subscriberRevenue = 0;
+    let nonSubscriberRevenue = 0;
+
+    for (const order of orders) {
+      if (order.customer_id && subscriberUserIds.has(order.customer_id)) {
+        subscriberRevenue += order.total || 0;
+      } else {
+        nonSubscriberRevenue += order.total || 0;
+      }
+    }
+
+    const totalRevenue = subscriberRevenue + nonSubscriberRevenue;
+    const subscriberRevenuePercent =
+      totalRevenue > 0 ? (subscriberRevenue / totalRevenue) * 100 : 0;
+
+    return {
+      totalSubscribers,
+      activeSubscribers,
+      churnedSubscribers,
+      churnRate: Math.round(churnRate * 10) / 10,
+      subscriberRevenue: Math.round(subscriberRevenue * 100) / 100,
+      nonSubscriberRevenue: Math.round(nonSubscriberRevenue * 100) / 100,
+      subscriberRevenuePercent: Math.round(subscriberRevenuePercent * 10) / 10,
+      mrr: Math.round(mrr * 100) / 100,
+    };
+  } catch (error) {
+    console.error("Error calculating subscriber metrics:", error);
+    return {
+      totalSubscribers: 0,
+      activeSubscribers: 0,
+      churnedSubscribers: 0,
+      churnRate: 0,
+      subscriberRevenue: 0,
+      nonSubscriberRevenue: 0,
+      subscriberRevenuePercent: 0,
+      mrr: 0,
+    };
   }
 }

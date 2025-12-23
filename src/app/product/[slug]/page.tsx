@@ -39,6 +39,7 @@ import { Review } from "@/components/reviews/ReviewCard";
 import { ShareButtons } from "@/components/products/ShareButtons";
 import { ImageGallery } from "@/components/products/ImageGallery";
 import { StickyAddToCart } from "@/components/products/StickyAddToCart";
+import { RelatedProducts } from "@/components/recommendations/RelatedProducts";
 
 // Save for Later button component
 function SaveForLaterButton({ productId }: { productId: string }) {
@@ -722,19 +723,12 @@ export default function ProductPage({
             </div>
           )}
 
-          {/* Related Products - Featured from Supabase */}
-          {featuredProducts.length > 0 && (
-            <section className="mt-16">
-              <h2 className="font-heading text-2xl font-bold text-[#070707] mb-8">
-                You Might Also Like
-              </h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {featuredProducts.map((p: Product) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
-              </div>
-            </section>
-          )}
+          {/* Related Products */}
+          <RelatedProducts
+            productId={product.id}
+            title="You Might Also Like"
+            type="related"
+          />
         </div>
       </main>
 

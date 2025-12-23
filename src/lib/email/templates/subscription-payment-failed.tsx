@@ -71,7 +71,7 @@ export function SubscriptionPaymentFailedEmail({
           </Text>
 
           <Section style={buttonContainer}>
-            <Button style={button} href="https://zeroheadache.com/account">
+            <Button style={button} href="https://zeroheadache.co/account">
               Update Payment Method
             </Button>
           </Section>
@@ -102,11 +102,11 @@ export function SubscriptionPaymentFailedEmail({
           <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.com" style={link}>
+            <Link href="https://zeroheadache.co" style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.com/account" style={link}>
+            <Link href="https://zeroheadache.co/account" style={link}>
               Manage Subscription
             </Link>
           </Text>

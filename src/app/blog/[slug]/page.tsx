@@ -8,6 +8,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { TableOfContents } from "@/components/blog/TableOfContents";
+import { BlogShareButtons } from "@/components/blog/BlogShareButtons";
 
 interface BlogPost {
   id: string;
@@ -17,9 +19,11 @@ interface BlogPost {
   content: string | null;
   featured_image: string | null;
   category: string | null;
+  tags: string[] | null;
   author: string;
   is_featured: boolean;
   published_at: string;
+  reading_time?: number;
 }
 
 // Calculate read time from content (approx 200 words per minute)
@@ -160,6 +164,25 @@ export default function BlogPostPage({
                 })}
               </span>
             </div>
+
+            {/* Tags */}
+            {post.tags && post.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-4">
+                {post.tags.map((tag) => (
+                  <Badge key={tag} variant="secondary" className="text-xs">
+                    #{tag}
+                  </Badge>
+                ))}
+              </div>
+            )}
+
+            {/* Share Buttons */}
+            <div className="mt-6">
+              <BlogShareButtons
+                title={post.title}
+                description={post.excerpt || ""}
+              />
+            </div>
           </div>
         </div>
 
@@ -179,29 +202,41 @@ export default function BlogPostPage({
           </div>
         )}
 
-        {/* Content - Now renders HTML from rich text editor */}
-        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-hidden">
-          <div
-            className="prose prose-lg max-w-none text-gray-700 leading-relaxed break-words
-              prose-headings:font-heading prose-headings:text-[#070707] prose-headings:break-words
-              prose-h1:text-3xl prose-h1:font-bold prose-h1:mt-10 prose-h1:mb-6
-              prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-4
-              prose-h3:text-xl prose-h3:font-bold prose-h3:mt-6 prose-h3:mb-3
-              prose-p:mb-4 prose-p:break-words
-              prose-a:text-[#CB0000] prose-a:no-underline hover:prose-a:underline prose-a:break-words
-              prose-strong:text-[#070707]
-              prose-ul:list-disc prose-ul:ml-6 prose-ul:my-4
-              prose-ol:list-decimal prose-ol:ml-6 prose-ol:my-4
-              prose-li:mb-2
-              prose-blockquote:border-l-4 prose-blockquote:border-[#CB0000] prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-gray-600
-              prose-code:bg-gray-100 prose-code:px-1 prose-code:rounded prose-code:font-mono prose-code:text-sm prose-code:break-all
-              prose-pre:bg-gray-100 prose-pre:rounded-lg prose-pre:p-4 prose-pre:overflow-x-auto
-              prose-img:max-w-full prose-img:h-auto prose-img:rounded-lg"
-            dangerouslySetInnerHTML={{
-              __html: post.content || "",
-            }}
-          />
-        </article>
+        {/* Content with Table of Contents sidebar */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="grid lg:grid-cols-[1fr_250px] gap-8">
+            {/* Main Article */}
+            <article className="overflow-hidden">
+              <div
+                className="prose prose-lg max-w-none text-gray-700 leading-relaxed wrap-break-word
+                  prose-headings:font-heading prose-headings:text-[#070707] prose-headings:wrap-break-word
+                  prose-h1:text-3xl prose-h1:font-bold prose-h1:mt-10 prose-h1:mb-6
+                  prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-4
+                  prose-h3:text-xl prose-h3:font-bold prose-h3:mt-6 prose-h3:mb-3
+                  prose-p:mb-4 prose-p:wrap-break-word
+                  prose-a:text-[#CB0000] prose-a:no-underline hover:prose-a:underline prose-a:wrap-break-word
+                  prose-strong:text-[#070707]
+                  prose-ul:list-disc prose-ul:ml-6 prose-ul:my-4
+                  prose-ol:list-decimal prose-ol:ml-6 prose-ol:my-4
+                  prose-li:mb-2
+                  prose-blockquote:border-l-4 prose-blockquote:border-[#CB0000] prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-gray-600
+                  prose-code:bg-gray-100 prose-code:px-1 prose-code:rounded prose-code:font-mono prose-code:text-sm prose-code:break-all
+                  prose-pre:bg-gray-100 prose-pre:rounded-lg prose-pre:p-4 prose-pre:overflow-x-auto
+                  prose-img:max-w-full prose-img:h-auto prose-img:rounded-lg"
+                dangerouslySetInnerHTML={{
+                  __html: post.content || "",
+                }}
+              />
+            </article>
+
+            {/* Sidebar with Table of Contents */}
+            <aside className="hidden lg:block">
+              <div className="sticky top-28">
+                <TableOfContents content={post.content || ""} />
+              </div>
+            </aside>
+          </div>
+        </div>
 
         {/* Related Posts */}
         {relatedPosts.length > 0 && (

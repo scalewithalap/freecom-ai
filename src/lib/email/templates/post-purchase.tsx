@@ -86,7 +86,7 @@ export function PostPurchaseEmail({
                 <span style={discountCodeStyle}>{discountCode}</span> at
                 checkout for {discountPercent}% off your next order!
               </Text>
-              <Button style={button} href="https://zeroheadache.com/shop">
+              <Button style={button} href="https://zeroheadache.co/shop">
                 Shop Now
               </Button>
             </Section>
@@ -100,11 +100,11 @@ export function PostPurchaseEmail({
           </Text>
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.com" style={link}>
+            <Link href="https://zeroheadache.co" style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.com/account" style={link}>
+            <Link href="https://zeroheadache.co/account" style={link}>
               My Account
             </Link>
             {" | "}

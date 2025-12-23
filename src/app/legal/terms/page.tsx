@@ -89,10 +89,10 @@ export default function TermsPage() {
             <p>
               For questions about these Terms of Service, contact us at{" "}
               <a
-                href="mailto:support@zeroheadache.com"
+                href="mailto:support@zeroheadache.co"
                 className="text-[#CB0000]"
               >
-                support@zeroheadache.com
+                support@zeroheadache.co
               </a>
             </p>
           </div>

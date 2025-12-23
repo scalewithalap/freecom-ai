@@ -54,7 +54,7 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
           </Text>
 
           <Section style={buttonContainer}>
-            <Button style={button} href="https://zeroheadache.com/shop">
+            <Button style={button} href="https://zeroheadache.co/shop">
               Browse Our Products
             </Button>
           </Section>
@@ -75,11 +75,11 @@ export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
           <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.com" style={link}>
+            <Link href="https://zeroheadache.co" style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.com/shop" style={link}>
+            <Link href="https://zeroheadache.co/shop" style={link}>
               Shop
             </Link>
             {" | "}

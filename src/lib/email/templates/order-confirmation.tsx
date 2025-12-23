@@ -86,7 +86,7 @@ export function OrderConfirmationEmail({
               <Text style={downloadName}>{item.name}</Text>
               <Button
                 style={button}
-                href={item.downloadUrl || "https://zeroheadache.com/account"}
+                href={item.downloadUrl || "https://zeroheadache.co/account"}
               >
                 Download Now
               </Button>
@@ -108,15 +108,15 @@ export function OrderConfirmationEmail({
           </Text>
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.com" style={link}>
+            <Link href="https://zeroheadache.co" style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.com/account" style={link}>
+            <Link href="https://zeroheadache.co/account" style={link}>
               My Account
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.com/contact" style={link}>
+            <Link href="https://zeroheadache.co/contact" style={link}>
               Support
             </Link>
           </Text>
