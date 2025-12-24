@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Find affiliate by referral code
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: affiliate } = await (supabase as any)
       .from("affiliates")
       .select("id, status")
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
     const userAgent = request.headers.get("user-agent") || "";
 
     // Record referral click
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error: referralError } = await (supabase as any)
       .from("affiliate_referrals")
       .insert({
@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Increment affiliate click count
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: currentAffiliate } = await (supabase as any)
       .from("affiliates")
       .select("total_clicks")
@@ -71,7 +71,6 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (currentAffiliate) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       await (supabase as any)
         .from("affiliates")
         .update({

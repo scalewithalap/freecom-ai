@@ -1,8 +1,17 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
+import { useUser } from "@clerk/nextjs";
 import { StarRating } from "./StarRating";
-import { Check, Award, Package } from "lucide-react";
+import {
+  Check,
+  Award,
+  Package,
+  ThumbsUp,
+  ThumbsDown,
+  MessageSquare,
+} from "lucide-react";
 
 export interface Review {
   id: string;
@@ -17,19 +26,35 @@ export interface Review {
   is_verified_purchase: boolean;
   is_featured: boolean;
   created_at: string;
+  helpful_count?: number;
+  not_helpful_count?: number;
+  admin_response?: string | null;
+  admin_response_date?: string | null;
 }
 
 interface ReviewCardProps {
   review: Review;
   variant?: "default" | "featured";
   showProductName?: boolean;
+  showVoting?: boolean;
 }
 
 export function ReviewCard({
   review,
   variant = "default",
   showProductName = false,
+  showVoting = true,
 }: ReviewCardProps) {
+  const { user } = useUser();
+  const [userVote, setUserVote] = useState<"helpful" | "not_helpful" | null>(
+    null
+  );
+  const [helpfulCount, setHelpfulCount] = useState(review.helpful_count || 0);
+  const [notHelpfulCount, setNotHelpfulCount] = useState(
+    review.not_helpful_count || 0
+  );
+  const [voting, setVoting] = useState(false);
+
   const date = new Date(review.created_at).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -42,6 +67,111 @@ export function ReviewCard({
     .join("")
     .toUpperCase()
     .slice(0, 2);
+
+  // Fetch user's existing vote
+  useEffect(() => {
+    if (user && showVoting) {
+      fetch(`/api/reviews/${review.id}/vote`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.voteType) setUserVote(data.voteType);
+        })
+        .catch(console.error);
+    }
+  }, [user, review.id, showVoting]);
+
+  const handleVote = async (voteType: "helpful" | "not_helpful") => {
+    if (!user || voting) return;
+
+    setVoting(true);
+    try {
+      const res = await fetch(`/api/reviews/${review.id}/vote`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ voteType }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+
+        if (data.action === "added") {
+          setUserVote(voteType);
+          if (voteType === "helpful") setHelpfulCount((c) => c + 1);
+          else setNotHelpfulCount((c) => c + 1);
+        } else if (data.action === "removed") {
+          if (userVote === "helpful")
+            setHelpfulCount((c) => Math.max(0, c - 1));
+          else setNotHelpfulCount((c) => Math.max(0, c - 1));
+          setUserVote(null);
+        } else if (data.action === "changed") {
+          if (voteType === "helpful") {
+            setHelpfulCount((c) => c + 1);
+            setNotHelpfulCount((c) => Math.max(0, c - 1));
+          } else {
+            setNotHelpfulCount((c) => c + 1);
+            setHelpfulCount((c) => Math.max(0, c - 1));
+          }
+          setUserVote(voteType);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to vote:", error);
+    } finally {
+      setVoting(false);
+    }
+  };
+
+  // Voting UI component
+  const VotingSection = () => (
+    <div className="flex items-center gap-4 mt-4 pt-4 border-t border-gray-100">
+      <span className="text-xs text-gray-500">Was this helpful?</span>
+      <div className="flex items-center gap-3">
+        <button
+          onClick={() => handleVote("helpful")}
+          disabled={voting || !user}
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs transition-colors ${
+            userVote === "helpful"
+              ? "bg-green-100 text-green-700"
+              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+          } ${!user ? "opacity-50 cursor-not-allowed" : ""}`}
+        >
+          <ThumbsUp className="w-3.5 h-3.5" />
+          <span>Yes{helpfulCount > 0 ? ` (${helpfulCount})` : ""}</span>
+        </button>
+        <button
+          onClick={() => handleVote("not_helpful")}
+          disabled={voting || !user}
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs transition-colors ${
+            userVote === "not_helpful"
+              ? "bg-red-100 text-red-700"
+              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+          } ${!user ? "opacity-50 cursor-not-allowed" : ""}`}
+        >
+          <ThumbsDown className="w-3.5 h-3.5" />
+          <span>No{notHelpfulCount > 0 ? ` (${notHelpfulCount})` : ""}</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  // Admin response component
+  const AdminResponse = () =>
+    review.admin_response ? (
+      <div className="mt-4 ml-8 p-4 bg-gray-50 rounded-lg border-l-4 border-[#CB0000]">
+        <div className="flex items-center gap-2 mb-2">
+          <MessageSquare className="w-4 h-4 text-[#CB0000]" />
+          <span className="font-semibold text-sm text-[#070707]">
+            Response from Zero Headache
+          </span>
+          {review.admin_response_date && (
+            <span className="text-xs text-gray-400">
+              {new Date(review.admin_response_date).toLocaleDateString()}
+            </span>
+          )}
+        </div>
+        <p className="text-sm text-gray-600">{review.admin_response}</p>
+      </div>
+    ) : null;
 
   if (variant === "featured") {
     return (
@@ -98,6 +228,8 @@ export function ReviewCard({
           {review.content}
         </p>
         <p className="text-xs text-gray-400 mt-4">{date}</p>
+        <AdminResponse />
+        {showVoting && <VotingSection />}
       </div>
     );
   }
@@ -156,6 +288,8 @@ export function ReviewCard({
           <p className="text-gray-600 text-sm leading-relaxed">
             {review.content}
           </p>
+          <AdminResponse />
+          {showVoting && <VotingSection />}
         </div>
       </div>
     </div>

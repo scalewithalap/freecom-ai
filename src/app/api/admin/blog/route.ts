@@ -1,41 +1,44 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { verifyAdmin } from '@/lib/admin/auth';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { NextRequest, NextResponse } from "next/server";
+import { verifyAdmin } from "@/lib/admin/auth";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 // GET /api/admin/blog - List all blog posts (admin view)
 export async function GET(req: NextRequest) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   try {
     const supabase = createServerSupabaseClient();
     const { searchParams } = new URL(req.url);
-    const status = searchParams.get('status'); // 'published', 'draft', or null for all
+    const status = searchParams.get("status"); // 'published', 'draft', or null for all
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let query = (supabase as any)
-      .from('blog_posts')
-      .select('*')
-      .order('created_at', { ascending: false });
+      .from("blog_posts")
+      .select("*")
+      .order("created_at", { ascending: false });
 
-    if (status === 'published') {
-      query = query.eq('is_published', true);
-    } else if (status === 'draft') {
-      query = query.eq('is_published', false);
+    if (status === "published") {
+      query = query.eq("is_published", true);
+    } else if (status === "draft") {
+      query = query.eq("is_published", false);
     }
 
     const { data: posts, error } = await query;
 
     if (error) {
-      console.error('Error fetching blog posts:', error);
+      console.error("Error fetching blog posts:", error);
       return NextResponse.json({ posts: [] });
     }
 
     return NextResponse.json({ posts: posts || [] });
   } catch (error) {
-    console.error('Error fetching blog posts:', error);
+    console.error("Error fetching blog posts:", error);
     return NextResponse.json({ posts: [] });
   }
 }
@@ -44,7 +47,10 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   try {
@@ -58,46 +64,75 @@ export async function POST(req: NextRequest) {
       content,
       featured_image,
       category,
+      categories,
+      tags,
       author,
+      author_id,
       is_published,
       is_featured,
+      meta_title,
+      meta_description,
+      og_image,
     } = body;
 
     if (!title || !slug) {
       return NextResponse.json(
-        { error: 'Missing required fields: title, slug' },
+        { error: "Missing required fields: title, slug" },
         { status: 400 }
       );
     }
 
+    // Calculate reading time (approx 200 words per minute)
+    const wordCount = content
+      ? content
+          .replace(/<[^>]*>/g, "")
+          .split(/\s+/)
+          .filter(Boolean).length
+      : 0;
+    const reading_time = Math.max(1, Math.ceil(wordCount / 200));
+
     const postData = {
       slug,
       title,
-      excerpt: excerpt || '',
-      content: content || '',
+      excerpt: excerpt || "",
+      content: content || "",
       featured_image: featured_image || null,
-      category: category || 'General',
-      author: author || 'Zero Headache',
+      category:
+        category ||
+        (categories && categories.length > 0 ? categories[0] : "General"),
+      categories: categories || [],
+      tags: tags || [],
+      author: author || "Zero Headache",
+      author_id: author_id || null,
       is_published: is_published || false,
       is_featured: is_featured || false,
+      meta_title: meta_title || null,
+      meta_description: meta_description || null,
+      og_image: og_image || null,
+      reading_time,
       published_at: is_published ? new Date().toISOString() : null,
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: post, error } = await (supabase as any)
-      .from('blog_posts')
+      .from("blog_posts")
       .insert(postData)
       .select()
       .single();
 
     if (error) {
-      console.error('Error creating blog post:', error);
-      return NextResponse.json({ error: 'Failed to create blog post' }, { status: 500 });
+      console.error("Error creating blog post:", error);
+      return NextResponse.json(
+        { error: "Failed to create blog post" },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ post }, { status: 201 });
   } catch (error) {
-    console.error('Error creating blog post:', error);
-    return NextResponse.json({ error: 'Failed to create blog post' }, { status: 500 });
+    console.error("Error creating blog post:", error);
+    return NextResponse.json(
+      { error: "Failed to create blog post" },
+      { status: 500 }
+    );
   }
 }

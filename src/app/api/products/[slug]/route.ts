@@ -20,7 +20,6 @@ export async function GET(
     // Check if the slug is actually a UUID (product ID)
     const isId = isUUID(slug);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let query = (supabase as any).from("products").select("*");
 
     // Query by ID or slug

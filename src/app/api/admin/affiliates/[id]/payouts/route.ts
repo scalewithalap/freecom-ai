@@ -77,7 +77,7 @@ export async function POST(
     const supabase = createServerSupabaseClient();
 
     // Get affiliate to verify and check balance
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: affiliate, error: affiliateError } = await (supabase as any)
       .from("affiliates")
       .select("*")
@@ -104,7 +104,7 @@ export async function POST(
     }
 
     // Create payout record
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: payout, error: payoutError } = await (supabase as any)
       .from("affiliate_payouts")
       .insert({
@@ -132,7 +132,7 @@ export async function POST(
     // If payout is completed, update affiliate balances and commission statuses
     if (status === "completed" || !status) {
       // Update affiliate balances
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       await (supabase as any)
         .from("affiliates")
         .update({
@@ -142,7 +142,7 @@ export async function POST(
         .eq("id", id);
 
       // Mark approved commissions as paid (up to payout amount)
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       const { data: approvedCommissions } = await (supabase as any)
         .from("affiliate_commissions")
         .select("id, commission_amount")
@@ -164,7 +164,6 @@ export async function POST(
         }
 
         if (commissionIdsToMark.length > 0) {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           await (supabase as any)
             .from("affiliate_commissions")
             .update({
@@ -208,7 +207,6 @@ export async function PATCH(
 
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const updateData: any = {
       status,
     };
@@ -221,7 +219,6 @@ export async function PATCH(
       updateData.processed_by = adminContext.userId;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: payout, error } = await (supabase as any)
       .from("affiliate_payouts")
       .update(updateData)

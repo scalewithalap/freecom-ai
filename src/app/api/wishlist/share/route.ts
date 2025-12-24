@@ -29,7 +29,6 @@ export async function POST(req: NextRequest) {
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + 30);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data, error } = await (supabase as any)
       .from("shareable_wishlists")
       .insert({
@@ -83,7 +82,7 @@ export async function GET(req: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Get the shareable wishlist
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: wishlist, error: wishlistError } = await (supabase as any)
       .from("shareable_wishlists")
       .select("*")
@@ -106,14 +105,14 @@ export async function GET(req: NextRequest) {
     }
 
     // Increment view count
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     await (supabase as any)
       .from("shareable_wishlists")
       .update({ views: (wishlist.views || 0) + 1 })
       .eq("id", wishlist.id);
 
     // Fetch product details
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: products, error: productsError } = await (supabase as any)
       .from("products")
       .select(

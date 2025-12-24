@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
@@ -15,7 +16,6 @@ export async function GET(
   const { id } = await params;
   const supabase = createServerSupabaseClient();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: affiliate, error } = await (supabase as any)
     .from("affiliates")
     .select(
@@ -36,7 +36,7 @@ export async function GET(
   }
 
   // Get recent commissions
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: recentCommissions } = await (supabase as any)
     .from("affiliate_commissions")
     .select("*")
@@ -45,7 +45,7 @@ export async function GET(
     .limit(10);
 
   // Get recent referrals
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: recentReferrals } = await (supabase as any)
     .from("affiliate_referrals")
     .select("*")
@@ -85,7 +85,7 @@ export async function PATCH(
     const supabase = createServerSupabaseClient();
 
     // Build update object with only provided fields
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const updateData: any = {};
 
     if (status !== undefined) {
@@ -102,7 +102,6 @@ export async function PATCH(
     if (min_payout_threshold !== undefined)
       updateData.min_payout_threshold = min_payout_threshold;
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: affiliate, error } = await (supabase as any)
       .from("affiliates")
       .update(updateData)
@@ -138,7 +137,6 @@ export async function DELETE(
   const { id } = await params;
   const supabase = createServerSupabaseClient();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { error } = await (supabase as any)
     .from("affiliates")
     .delete()

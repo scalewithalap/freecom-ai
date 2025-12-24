@@ -6,7 +6,6 @@ export async function GET() {
   try {
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: bundles, error } = await (supabase as any)
       .from("bundles")
       .select(
@@ -26,7 +25,7 @@ export async function GET() {
     if (error) throw error;
 
     // Transform to include products array and calculated values
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const transformedBundles = bundles?.map((bundle: any) => {
       const products =
         bundle.bundle_products

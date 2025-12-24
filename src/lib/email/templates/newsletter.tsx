@@ -12,6 +12,7 @@ import {
   Img,
   Preview,
 } from "@react-email/components";
+import { sanitizeEmailContent } from "@/lib/sanitize";
 
 interface NewsletterEmailProps {
   title: string;
@@ -57,7 +58,9 @@ export function NewsletterEmail({
 
             <div
               style={contentStyle}
-              dangerouslySetInnerHTML={{ __html: content }}
+              dangerouslySetInnerHTML={{
+                __html: sanitizeEmailContent(content),
+              }}
             />
 
             {ctaText && ctaUrl && (

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -16,7 +17,7 @@ export async function GET() {
     const supabase = createServerSupabaseClient();
 
     // Get bundles with product counts
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: bundles, error } = await (supabase as any)
       .from("bundles")
       .select(
@@ -34,7 +35,7 @@ export async function GET() {
     if (error) throw error;
 
     // Transform to include product count and total value
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const transformedBundles = bundles?.map((bundle: any) => {
       const products =
         bundle.bundle_products?.map(
@@ -87,7 +88,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Create bundle
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: bundle, error: bundleError } = await (supabase as any)
       .from("bundles")
       .insert({
@@ -120,7 +121,6 @@ export async function POST(req: NextRequest) {
         })
       );
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { error: productsError } = await (supabase as any)
         .from("bundle_products")
         .insert(bundleProducts);

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { auth, currentUser } from "@clerk/nextjs/server";
+import { validateLimit } from "@/lib/validation";
 
 interface ReviewBody {
   productId: string;
@@ -17,15 +18,42 @@ export async function GET(req: NextRequest) {
     const productIds = url.searchParams.get("productIds"); // Comma-separated list for bundles
     const userId = url.searchParams.get("userId");
     const featured = url.searchParams.get("featured") === "true";
-    const limit = parseInt(url.searchParams.get("limit") || "10");
+    const limit = validateLimit(url.searchParams.get("limit"), 50, 100);
+
+    // New filter/sort params
+    const sortBy = url.searchParams.get("sortBy") || "recent"; // recent, helpful, highest, lowest
+    const rawRating = parseInt(url.searchParams.get("filterRating") || "0");
+    const filterRating = rawRating >= 1 && rawRating <= 5 ? rawRating : 0;
+    const verifiedOnly = url.searchParams.get("verifiedOnly") === "true";
 
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // Determine sort order
+    let orderColumn = "created_at";
+    let orderAscending = false;
+
+    switch (sortBy) {
+      case "helpful":
+        orderColumn = "helpful_count";
+        orderAscending = false;
+        break;
+      case "highest":
+        orderColumn = "rating";
+        orderAscending = false;
+        break;
+      case "lowest":
+        orderColumn = "rating";
+        orderAscending = true;
+        break;
+      default:
+        orderColumn = "created_at";
+        orderAscending = false;
+    }
+
     let query = (supabase as any)
       .from("product_reviews")
       .select("*, products:product_id(name)")
-      .order("created_at", { ascending: false });
+      .order(orderColumn, { ascending: orderAscending });
 
     // If fetching by userId, get all reviews by that user (including unapproved)
     if (userId) {
@@ -49,6 +77,16 @@ export async function GET(req: NextRequest) {
       query = query.eq("is_featured", true);
     }
 
+    // Filter by rating
+    if (filterRating >= 1 && filterRating <= 5) {
+      query = query.eq("rating", filterRating);
+    }
+
+    // Filter by verified purchase
+    if (verifiedOnly) {
+      query = query.eq("is_verified_purchase", true);
+    }
+
     query = query.limit(limit);
 
     const { data: rawReviews, error } = await query;
@@ -65,13 +103,28 @@ export async function GET(req: NextRequest) {
         })
       ) || [];
 
-    // Calculate aggregated stats if productId provided
+    // Calculate aggregated stats - need to fetch all reviews for accurate stats
     let stats = null;
-    if ((productId || productIds) && reviews) {
-      const total = reviews.length;
+    if (productId || productIds) {
+      // Fetch all reviews for stats (without filters)
+      let statsQuery = (supabase as any)
+        .from("product_reviews")
+        .select("rating, is_verified_purchase")
+        .eq("is_approved", true);
+
+      if (productId) {
+        statsQuery = statsQuery.eq("product_id", productId);
+      }
+      if (productIds) {
+        const ids = productIds.split(",").map((id) => id.trim());
+        statsQuery = statsQuery.in("product_id", ids);
+      }
+
+      const { data: allReviews } = await statsQuery;
+      const total = allReviews?.length || 0;
       const avgRating =
         total > 0
-          ? reviews.reduce(
+          ? allReviews.reduce(
               (sum: number, r: { rating: number }) => sum + r.rating,
               0
             ) / total
@@ -81,12 +134,26 @@ export async function GET(req: NextRequest) {
         averageRating: Math.round(avgRating * 10) / 10,
         totalReviews: total,
         ratingDistribution: {
-          5: reviews.filter((r: { rating: number }) => r.rating === 5).length,
-          4: reviews.filter((r: { rating: number }) => r.rating === 4).length,
-          3: reviews.filter((r: { rating: number }) => r.rating === 3).length,
-          2: reviews.filter((r: { rating: number }) => r.rating === 2).length,
-          1: reviews.filter((r: { rating: number }) => r.rating === 1).length,
+          5:
+            allReviews?.filter((r: { rating: number }) => r.rating === 5)
+              .length || 0,
+          4:
+            allReviews?.filter((r: { rating: number }) => r.rating === 4)
+              .length || 0,
+          3:
+            allReviews?.filter((r: { rating: number }) => r.rating === 3)
+              .length || 0,
+          2:
+            allReviews?.filter((r: { rating: number }) => r.rating === 2)
+              .length || 0,
+          1:
+            allReviews?.filter((r: { rating: number }) => r.rating === 1)
+              .length || 0,
         },
+        verifiedCount:
+          allReviews?.filter(
+            (r: { is_verified_purchase: boolean }) => r.is_verified_purchase
+          ).length || 0,
       };
     }
 
@@ -141,20 +208,14 @@ export async function POST(req: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // First, get the customer ID for this user
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: customer, error: customerError } = await (supabase as any)
       .from("customers")
       .select("id")
       .eq("clerk_id", userId)
       .single();
 
-    console.log("Review debug - userId:", userId);
-    console.log("Review debug - productId:", productId);
-    console.log("Review debug - customer:", customer);
-    console.log("Review debug - customerError:", customerError);
-
-    if (!customer) {
-      console.log("Review debug - No customer found for userId:", userId);
+    if (!customer || customerError) {
       return NextResponse.json(
         { error: "You must purchase this product before reviewing" },
         { status: 403 }
@@ -162,16 +223,13 @@ export async function POST(req: NextRequest) {
     }
 
     // Verify the user has purchased this product
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: purchase, error: purchaseError } = await (supabase as any)
       .from("purchases")
       .select("id")
       .eq("customer_id", customer.id)
       .eq("product_id", productId)
       .single();
-
-    console.log("Review debug - purchase:", purchase);
-    console.log("Review debug - purchaseError:", purchaseError);
 
     if (purchaseError || !purchase) {
       return NextResponse.json(
@@ -181,7 +239,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Check if user already reviewed this product
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: existingReview } = await (supabase as any)
       .from("product_reviews")
       .select("id")
@@ -201,7 +259,6 @@ export async function POST(req: NextRequest) {
       ? `${user.firstName} ${user.lastName || ""}`.trim()
       : user.emailAddresses[0]?.emailAddress?.split("@")[0] || "Anonymous";
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: review, error: insertError } = await (supabase as any)
       .from("product_reviews")
       .insert({

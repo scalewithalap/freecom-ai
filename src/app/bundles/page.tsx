@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -35,6 +36,7 @@ import {
 import { useCartStore } from "@/lib/store/cart-store";
 import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
 import { BundleQuickViewModal } from "@/components/products/BundleQuickViewModal";
+import { Pagination, PageSizeSelector } from "@/components/ui/pagination";
 
 interface BundleProduct {
   id: string;
@@ -82,6 +84,8 @@ export default function BundlesPage() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [quickViewBundle, setQuickViewBundle] = useState<Bundle | null>(null);
   const { addItem, isInCart } = useCartStore();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(9);
 
   useEffect(() => {
     async function fetchBundles() {
@@ -158,6 +162,18 @@ export default function BundlesPage() {
 
   const hasActiveFilters =
     priceRange[0] > 0 || priceRange[1] < maxPrice || sortBy !== "default";
+
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredBundles.length / pageSize);
+  const paginatedBundles = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return filteredBundles.slice(start, start + pageSize);
+  }, [filteredBundles, currentPage, pageSize]);
+
+  // Reset page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeTab, priceRange, sortBy]);
 
   const clearFilters = () => {
     setPriceRange([0, maxPrice]);
@@ -494,13 +510,28 @@ export default function BundlesPage() {
             <div className="flex-1">
               {/* Results Info */}
               <div className="flex items-center justify-between mb-6">
-                <p className="text-sm text-gray-600">
-                  Showing{" "}
-                  <span className="font-semibold text-[#070707]">
-                    {filteredBundles.length}
-                  </span>{" "}
-                  {filteredBundles.length === 1 ? "bundle" : "bundles"}
-                </p>
+                <div className="flex items-center gap-4">
+                  <p className="text-sm text-gray-600">
+                    Showing{" "}
+                    <span className="font-semibold text-[#070707]">
+                      {paginatedBundles.length}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-semibold text-[#070707]">
+                      {filteredBundles.length}
+                    </span>{" "}
+                    {filteredBundles.length === 1 ? "bundle" : "bundles"}
+                  </p>
+                  <PageSizeSelector
+                    pageSize={pageSize}
+                    options={[9, 18, 36]}
+                    onPageSizeChange={(size) => {
+                      setPageSize(size);
+                      setCurrentPage(1);
+                    }}
+                    className="hidden sm:flex"
+                  />
+                </div>
 
                 {hasActiveFilters && (
                   <button
@@ -517,7 +548,7 @@ export default function BundlesPage() {
                 viewMode === "grid" ? (
                   /* Grid View */
                   <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                    {filteredBundles.map((bundle) => {
+                    {paginatedBundles.map((bundle) => {
                       const inCart = isInCart(bundle.id);
 
                       return (
@@ -673,7 +704,7 @@ export default function BundlesPage() {
                 ) : (
                   /* List View */
                   <div className="space-y-4">
-                    {filteredBundles.map((bundle) => {
+                    {paginatedBundles.map((bundle) => {
                       const inCart = isInCart(bundle.id);
 
                       return (
@@ -799,6 +830,20 @@ export default function BundlesPage() {
                   >
                     Clear Filters
                   </Button>
+                </div>
+              )}
+
+              {/* Pagination Controls */}
+              {totalPages > 1 && (
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <p className="text-sm text-gray-500">
+                    Page {currentPage} of {totalPages}
+                  </p>
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={setCurrentPage}
+                  />
                 </div>
               )}
             </div>

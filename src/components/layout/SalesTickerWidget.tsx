@@ -147,8 +147,20 @@ export function SalesTickerWidget() {
     };
   }, [data, isDismissed, showNext, notificationCount]);
 
-  // Check if should hide
+  // Check if should hide based on route or settings
   const isProductPage = pathname?.startsWith("/product/");
+  const isAdminPage = pathname?.startsWith("/admin");
+  const isCheckoutPage = pathname?.startsWith("/checkout");
+  const isAuthPage =
+    pathname?.startsWith("/sign-in") ||
+    pathname?.startsWith("/sign-up") ||
+    pathname?.startsWith("/login");
+
+  // Always hide on admin, checkout, and auth pages
+  if (isAdminPage || isCheckoutPage || isAuthPage) {
+    return null;
+  }
+
   const shouldHide =
     !data.enabled ||
     !data.notifications?.length ||
@@ -207,7 +219,7 @@ export function SalesTickerWidget() {
     >
       <div className="bg-white rounded-xl shadow-2xl border border-gray-100 p-4 max-w-sm relative overflow-hidden group">
         {/* Animated gradient border */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#CB0000] via-[#6900FF] to-[#CB0000] opacity-10 rounded-xl" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#CB0000] via-[#6900FF] to-[#CB0000] opacity-10 rounded-xl" />
 
         {/* Close button */}
         <button
@@ -220,7 +232,7 @@ export function SalesTickerWidget() {
 
         <div className="flex items-start gap-3 relative">
           {/* Icon */}
-          <div className="w-10 h-10 bg-gradient-to-br from-[#CB0000] to-[#6900FF] rounded-lg flex items-center justify-center shrink-0 animate-pulse">
+          <div className="w-10 h-10 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-lg flex items-center justify-center shrink-0 animate-pulse">
             <ShoppingBag className="w-5 h-5 text-white" />
           </div>
 
@@ -245,7 +257,7 @@ export function SalesTickerWidget() {
         {/* Progress bar */}
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-100">
           <div
-            className="h-full bg-gradient-to-r from-[#CB0000] to-[#6900FF] transition-all ease-linear"
+            className="h-full bg-linear-to-r from-[#CB0000] to-[#6900FF] transition-all ease-linear"
             style={{
               width: isAnimating ? "0%" : "100%",
               transitionDuration: isAnimating ? `${displayDuration}ms` : "0ms",

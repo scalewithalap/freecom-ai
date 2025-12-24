@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
 
     if (userId) {
       const supabase = createServerSupabaseClient();
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       const { data: customer } = await (supabase as any)
         .from("customers")
         .select("id")

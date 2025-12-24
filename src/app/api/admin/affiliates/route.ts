@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
@@ -17,7 +18,6 @@ export async function GET(request: NextRequest) {
 
   const supabase = createServerSupabaseClient();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let query = (supabase as any)
     .from("affiliates")
     .select("*", { count: "exact" })
@@ -81,7 +81,6 @@ export async function POST(request: NextRequest) {
         () => chars[Math.floor(Math.random() * chars.length)]
       ).join("");
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data: existing } = await (supabase as any)
         .from("affiliates")
         .select("id")
@@ -93,7 +92,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: affiliate, error } = await (supabase as any)
       .from("affiliates")
       .insert({

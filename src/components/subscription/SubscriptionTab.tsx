@@ -229,7 +229,7 @@ export function SubscriptionTab() {
         )}
 
         {/* Plan Details */}
-        <div className="bg-gradient-to-br from-[#CB0000]/5 to-[#6900FF]/5 rounded-xl p-6">
+        <div className="bg-linear-to-br from-[#CB0000]/5 to-[#6900FF]/5 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
             <Crown className="w-8 h-8 text-[#F5A623]" />
             <div>
@@ -378,7 +378,7 @@ export function SubscriptionTab() {
             key={plan.id}
             className={`relative rounded-xl border-2 p-6 ${
               plan.isPopular
-                ? "border-[#CB0000] bg-gradient-to-br from-[#CB0000]/5 to-[#6900FF]/5"
+                ? "border-[#CB0000] bg-linear-to-br from-[#CB0000]/5 to-[#6900FF]/5"
                 : "border-gray-200"
             }`}
           >

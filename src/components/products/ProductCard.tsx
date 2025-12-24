@@ -75,7 +75,7 @@ export function ProductCard({
       `}
       >
         {/* Image Area */}
-        <div className="relative aspect-[4/3] bg-gradient-to-br from-gray-100 to-gray-50 overflow-hidden">
+        <div className="relative aspect-[4/3] bg-linear-to-br from-gray-100 to-gray-50 overflow-hidden">
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             {isExclusive && (
@@ -147,7 +147,7 @@ export function ProductCard({
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
             ) : (
-              <div className="w-24 h-32 bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg shadow-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300">
+              <div className="w-24 h-32 bg-linear-to-br from-gray-200 to-gray-300 rounded-lg shadow-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300">
                 <div className="p-3">
                   <div className="h-2 bg-gray-400 rounded mb-2 w-3/4" />
                   <div className="h-2 bg-gray-400 rounded mb-2" />

@@ -10,7 +10,10 @@ interface PageParams {
 export async function GET(req: Request, { params }: PageParams) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
@@ -18,7 +21,6 @@ export async function GET(req: Request, { params }: PageParams) {
   try {
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: discount, error } = await (supabase as any)
       .from("discount_codes")
       .select("*")
@@ -26,27 +28,33 @@ export async function GET(req: Request, { params }: PageParams) {
       .single();
 
     if (error || !discount) {
-      return NextResponse.json({ error: "Discount code not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Discount code not found" },
+        { status: 404 }
+      );
     }
 
     // Get usage history
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: usageHistory } = await (supabase as any)
       .from("discount_code_usage")
-      .select(`
+      .select(
+        `
         id,
         discount_amount,
         used_at,
         customer_id,
         order_id
-      `)
+      `
+      )
       .eq("discount_code_id", id)
       .order("used_at", { ascending: false })
       .limit(50);
 
     // Calculate stats
     const totalSavings = (usageHistory || []).reduce(
-      (sum: number, u: { discount_amount: number }) => sum + (parseFloat(String(u.discount_amount)) || 0),
+      (sum: number, u: { discount_amount: number }) =>
+        sum + (parseFloat(String(u.discount_amount)) || 0),
       0
     );
 
@@ -71,7 +79,10 @@ export async function GET(req: Request, { params }: PageParams) {
 export async function PUT(req: Request, { params }: PageParams) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
@@ -103,17 +114,24 @@ export async function PUT(req: Request, { params }: PageParams) {
       if (body[field] !== undefined) {
         if (field === "code") {
           updateData[field] = body[field].toUpperCase();
-        } else if (["discount_value", "min_order_amount", "max_discount_amount"].includes(field)) {
-          updateData[field] = body[field] !== null ? parseFloat(body[field]) : null;
+        } else if (
+          [
+            "discount_value",
+            "min_order_amount",
+            "max_discount_amount",
+          ].includes(field)
+        ) {
+          updateData[field] =
+            body[field] !== null ? parseFloat(body[field]) : null;
         } else if (["usage_limit", "usage_per_customer"].includes(field)) {
-          updateData[field] = body[field] !== null ? parseInt(body[field]) : null;
+          updateData[field] =
+            body[field] !== null ? parseInt(body[field]) : null;
         } else {
           updateData[field] = body[field];
         }
       }
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: discount, error } = await (supabase as any)
       .from("discount_codes")
       .update(updateData)
@@ -137,7 +155,10 @@ export async function PUT(req: Request, { params }: PageParams) {
 export async function DELETE(req: Request, { params }: PageParams) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
@@ -145,7 +166,6 @@ export async function DELETE(req: Request, { params }: PageParams) {
   try {
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase as any)
       .from("discount_codes")
       .delete()

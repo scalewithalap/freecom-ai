@@ -31,7 +31,12 @@ export type EmailType =
   | "post_purchase"
   | "winback"
   | "newsletter"
-  | "order_status";
+  | "order_status"
+  | "campaign"
+  | "drip"
+  | "segmented_newsletter"
+  | "reengagement"
+  | "win_back";
 
 // Event types
 export type EmailEventType =
@@ -102,7 +107,6 @@ export async function trackEmailEvent(
   metadata: Record<string, unknown> = {}
 ): Promise<void> {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     await (supabase as any).from("email_events").insert({
       email,
       event_type: eventType,
@@ -132,7 +136,7 @@ export async function addSubscriber({
 }): Promise<{ success: boolean; isNew: boolean; error?: string }> {
   try {
     // Check if subscriber exists
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: existing } = await (supabase as any)
       .from("email_subscribers")
       .select("id, status")
@@ -142,7 +146,6 @@ export async function addSubscriber({
     if (existing) {
       // Reactivate if previously unsubscribed
       if (existing.status === "unsubscribed") {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         await (supabase as any)
           .from("email_subscribers")
           .update({ status: "active", unsubscribed_at: null })
@@ -153,7 +156,7 @@ export async function addSubscriber({
     }
 
     // Add new subscriber
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error } = await (supabase as any).from("email_subscribers").insert({
       email: email.toLowerCase(),
       first_name: firstName,
@@ -182,7 +185,6 @@ export async function unsubscribeEmail(
   reason?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase as any)
       .from("email_subscribers")
       .update({
@@ -210,7 +212,6 @@ export async function unsubscribeEmail(
  */
 export async function getSubscriber(email: string) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data, error } = await (supabase as any)
       .from("email_subscribers")
       .select("*")
@@ -229,12 +230,10 @@ export async function getSubscriber(email: string) {
  */
 export async function getEmailStats() {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: subscribers } = await (supabase as any)
       .from("email_subscribers")
       .select("status", { count: "exact" });
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: events } = await (supabase as any)
       .from("email_events")
       .select("event_type", { count: "exact" });

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
@@ -21,7 +22,6 @@ export async function GET(
 
   const supabase = createServerSupabaseClient();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let query = (supabase as any)
     .from("affiliate_commissions")
     .select("*, orders(order_id, total, status, created_at)", {
@@ -83,7 +83,7 @@ export async function PATCH(
 
     if (action === "approve") {
       // Approve pending commissions
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       const { error } = await (supabase as any)
         .from("affiliate_commissions")
         .update({
@@ -103,7 +103,7 @@ export async function PATCH(
       }
 
       // Update affiliate pending_balance
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       const { data: approvedCommissions } = await (supabase as any)
         .from("affiliate_commissions")
         .select("commission_amount")
@@ -117,7 +117,6 @@ export async function PATCH(
           0
         );
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { data: affiliate } = await (supabase as any)
           .from("affiliates")
           .select("pending_balance")
@@ -125,7 +124,6 @@ export async function PATCH(
           .single();
 
         if (affiliate) {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           await (supabase as any)
             .from("affiliates")
             .update({
@@ -143,7 +141,7 @@ export async function PATCH(
       const { reason } = body;
 
       // Reverse commissions
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       const { data: commissionsToReverse } = await (supabase as any)
         .from("affiliate_commissions")
         .select("commission_amount, status")
@@ -151,7 +149,6 @@ export async function PATCH(
         .in("id", commission_ids)
         .in("status", ["pending", "approved"]);
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { error } = await (supabase as any)
         .from("affiliate_commissions")
         .update({
@@ -181,7 +178,6 @@ export async function PATCH(
           );
 
         if (approvedAmount > 0) {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const { data: affiliate } = await (supabase as any)
             .from("affiliates")
             .select("pending_balance")
@@ -189,7 +185,6 @@ export async function PATCH(
             .single();
 
           if (affiliate) {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             await (supabase as any)
               .from("affiliates")
               .update({

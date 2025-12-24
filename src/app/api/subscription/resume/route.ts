@@ -24,7 +24,7 @@ export async function POST() {
     const supabase = createServerSupabaseClient();
 
     // Get customer and subscription
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: customer } = await (supabase as any)
       .from("customers")
       .select("id")
@@ -38,7 +38,6 @@ export async function POST() {
       );
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: subscription } = await (supabase as any)
       .from("subscriptions")
       .select("*")
@@ -91,7 +90,7 @@ export async function POST() {
     }
 
     // Update local record
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     await (supabase as any)
       .from("subscriptions")
       .update({
@@ -102,7 +101,7 @@ export async function POST() {
       .eq("id", subscription.id);
 
     // Log event
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     await (supabase as any).from("subscription_events").insert({
       subscription_id: subscription.id,
       customer_id: customer.id,

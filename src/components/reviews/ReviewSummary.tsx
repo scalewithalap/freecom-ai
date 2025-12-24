@@ -1,0 +1,165 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Sparkles, ThumbsUp, ThumbsDown, Loader2 } from "lucide-react";
+
+interface ReviewSummaryProps {
+  productId: string;
+  className?: string;
+}
+
+interface SummaryData {
+  summary: string;
+  highlights: string[];
+  pros: string[];
+  cons: string[];
+  reviewCount: number;
+}
+
+export function ReviewSummary({
+  productId,
+  className = "",
+}: ReviewSummaryProps) {
+  const [data, setData] = useState<SummaryData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchSummary = async () => {
+      try {
+        const res = await fetch(`/api/reviews/summary?productId=${productId}`);
+        const json = await res.json();
+
+        if (json.error) {
+          if (json.reviewCount !== undefined && json.reviewCount < 3) {
+            setError("Not enough reviews for AI summary");
+          } else {
+            setError(json.error);
+          }
+          return;
+        }
+
+        setData(json);
+      } catch (err) {
+        console.error("Failed to load summary:", err);
+        setError("Failed to load summary");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSummary();
+  }, [productId]);
+
+  if (loading) {
+    return (
+      <div
+        className={`bg-linear-to-r from-purple-50 to-indigo-50 rounded-xl p-6 ${className}`}
+      >
+        <div className="flex items-center gap-3">
+          <Loader2 className="w-5 h-5 animate-spin text-[#6900FF]" />
+          <span className="text-gray-600">Generating AI summary...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !data) {
+    return null; // Silently fail - don't show error to users
+  }
+
+  return (
+    <div
+      className={`bg-linear-to-r from-purple-50 via-indigo-50 to-purple-50 rounded-xl p-6 border border-purple-100 ${className}`}
+    >
+      {/* Header */}
+      <div className="flex items-center gap-2 mb-4">
+        <div className="w-8 h-8 rounded-lg bg-linear-to-br from-[#6900FF] to-[#9B4DFF] flex items-center justify-center">
+          <Sparkles className="w-4 h-4 text-white" />
+        </div>
+        <div>
+          <h3 className="font-semibold text-[#070707]">AI Review Summary</h3>
+          <p className="text-xs text-gray-500">
+            Based on {data.reviewCount} customer reviews
+          </p>
+        </div>
+      </div>
+
+      {/* Summary */}
+      <p className="text-gray-700 leading-relaxed mb-6">{data.summary}</p>
+
+      {/* Highlights */}
+      {data.highlights.length > 0 && (
+        <div className="mb-4">
+          <h4 className="text-sm font-semibold text-[#070707] mb-2">
+            Key Highlights
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {data.highlights.map((highlight, i) => (
+              <span
+                key={i}
+                className="px-3 py-1.5 bg-white rounded-full text-sm text-gray-700 border border-purple-100"
+              >
+                ✨ {highlight}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Pros & Cons */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Pros */}
+        {data.pros.length > 0 && (
+          <div className="bg-green-50/50 rounded-lg p-4">
+            <div className="flex items-center gap-2 mb-2">
+              <ThumbsUp className="w-4 h-4 text-green-600" />
+              <h4 className="text-sm font-semibold text-green-700">
+                What Customers Love
+              </h4>
+            </div>
+            <ul className="space-y-1">
+              {data.pros.map((pro, i) => (
+                <li
+                  key={i}
+                  className="text-sm text-gray-600 flex items-start gap-2"
+                >
+                  <span className="text-green-500 mt-0.5">+</span>
+                  {pro}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Cons */}
+        {data.cons.length > 0 && (
+          <div className="bg-amber-50/50 rounded-lg p-4">
+            <div className="flex items-center gap-2 mb-2">
+              <ThumbsDown className="w-4 h-4 text-amber-600" />
+              <h4 className="text-sm font-semibold text-amber-700">
+                Areas for Improvement
+              </h4>
+            </div>
+            <ul className="space-y-1">
+              {data.cons.map((con, i) => (
+                <li
+                  key={i}
+                  className="text-sm text-gray-600 flex items-start gap-2"
+                >
+                  <span className="text-amber-500 mt-0.5">-</span>
+                  {con}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* Footer */}
+      <p className="text-xs text-gray-400 mt-4 text-center">
+        Generated by AI based on verified customer reviews
+      </p>
+    </div>
+  );
+}

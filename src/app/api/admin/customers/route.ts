@@ -19,14 +19,17 @@ interface CustomerWithClerk {
 export async function GET() {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   try {
     const supabase = createServerSupabaseClient();
 
     // Get all customers
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: customers, error } = await (supabase as any)
       .from("customers")
       .select("*")
@@ -35,17 +38,23 @@ export async function GET() {
     if (error) throw error;
 
     // Get order stats for each customer
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: orders } = await (supabase as any)
       .from("orders")
       .select("customer_id, total, status");
 
     // Calculate stats per customer
-    const customerStats = new Map<string, { order_count: number; total_spent: number }>();
-    
+    const customerStats = new Map<
+      string,
+      { order_count: number; total_spent: number }
+    >();
+
     for (const order of orders || []) {
       if (order.status === "completed") {
-        const stats = customerStats.get(order.customer_id) || { order_count: 0, total_spent: 0 };
+        const stats = customerStats.get(order.customer_id) || {
+          order_count: 0,
+          total_spent: 0,
+        };
         stats.order_count += 1;
         stats.total_spent += parseFloat(order.total) || 0;
         customerStats.set(order.customer_id, stats);
@@ -58,15 +67,18 @@ export async function GET() {
       .map((c: { clerk_id: string }) => c.clerk_id)
       .filter(Boolean);
 
-    const clerkUsers: Map<string, { firstName: string | null; lastName: string | null; imageUrl: string }> = new Map();
-    
+    const clerkUsers: Map<
+      string,
+      { firstName: string | null; lastName: string | null; imageUrl: string }
+    > = new Map();
+
     if (clerkUserIds.length > 0) {
       try {
         const usersResponse = await clerk.users.getUserList({
           userId: clerkUserIds,
           limit: 100,
         });
-        
+
         for (const user of usersResponse.data) {
           clerkUsers.set(user.id, {
             firstName: user.firstName,
@@ -82,7 +94,14 @@ export async function GET() {
 
     // Merge stats and Clerk data with customers
     const customersWithStats: CustomerWithClerk[] = (customers || []).map(
-      (customer: { id: string; clerk_id: string; email: string; first_name: string | null; last_name: string | null; created_at: string }) => {
+      (customer: {
+        id: string;
+        clerk_id: string;
+        email: string;
+        first_name: string | null;
+        last_name: string | null;
+        created_at: string;
+      }) => {
         const clerkUser = clerkUsers.get(customer.clerk_id);
         return {
           ...customer,

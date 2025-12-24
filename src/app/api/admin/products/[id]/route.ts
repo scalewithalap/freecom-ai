@@ -20,7 +20,6 @@ export async function GET(
     const { id } = await params;
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: product, error } = await (supabase as any)
       .from("products")
       .select("*")
@@ -60,7 +59,6 @@ export async function PUT(
     const supabase = createServerSupabaseClient();
     const body = await req.json();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: product, error } = await (supabase as any)
       .from("products")
       .update({
@@ -124,7 +122,6 @@ export async function DELETE(
     const { id } = await params;
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase as any)
       .from("products")
       .delete()

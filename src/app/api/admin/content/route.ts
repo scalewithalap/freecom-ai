@@ -15,7 +15,7 @@ export async function GET() {
 
   try {
     const supabase = createServerSupabaseClient();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: content, error } = await (supabase as any)
       .from("cms_content")
       .select("*")
@@ -25,13 +25,20 @@ export async function GET() {
 
     // Convert to key-value object for easier access
     const contentMap: Record<string, unknown> = {};
-    content?.forEach((item: { key: string; id: string; content_type: string; value: unknown }) => {
-      contentMap[item.key] = {
-        id: item.id,
-        type: item.content_type,
-        value: item.value,
-      };
-    });
+    content?.forEach(
+      (item: {
+        key: string;
+        id: string;
+        content_type: string;
+        value: unknown;
+      }) => {
+        contentMap[item.key] = {
+          id: item.id,
+          type: item.content_type,
+          value: item.value,
+        };
+      }
+    );
 
     return NextResponse.json({ content: contentMap, items: content });
   } catch (error) {
@@ -66,7 +73,7 @@ export async function PUT(req: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Upsert content (insert or update)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data, error } = await (supabase as any)
       .from("cms_content")
       .upsert(
@@ -109,14 +116,11 @@ export async function POST(req: NextRequest) {
     const { key, value, content_type } = await req.json();
 
     if (!key) {
-      return NextResponse.json(
-        { error: "Key is required" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Key is required" }, { status: 400 });
     }
 
     const supabase = createServerSupabaseClient();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data, error } = await (supabase as any)
       .from("cms_content")
       .insert({

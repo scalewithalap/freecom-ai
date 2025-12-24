@@ -12,7 +12,6 @@ export async function GET() {
 
   const supabase = createServerSupabaseClient();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: affiliate, error } = await (supabase as any)
     .from("affiliates")
     .select(
@@ -68,7 +67,7 @@ export async function POST(request: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Check if user already has an affiliate account
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: existing } = await (supabase as any)
       .from("affiliates")
       .select("id, status")
@@ -96,7 +95,6 @@ export async function POST(request: NextRequest) {
         () => chars[Math.floor(Math.random() * chars.length)]
       ).join("");
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data: existingCode } = await (supabase as any)
         .from("affiliates")
         .select("id")
@@ -109,7 +107,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create affiliate application
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: affiliate, error } = await (supabase as any)
       .from("affiliates")
       .insert({
@@ -163,14 +161,13 @@ export async function PATCH(request: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Build update object
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const updateData: any = {};
     if (payout_email !== undefined) updateData.payout_email = payout_email;
     if (payout_method !== undefined) updateData.payout_method = payout_method;
     if (website_url !== undefined) updateData.website_url = website_url;
     if (social_links !== undefined) updateData.social_links = social_links;
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: affiliate, error } = await (supabase as any)
       .from("affiliates")
       .update(updateData)

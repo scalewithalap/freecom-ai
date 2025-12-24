@@ -6,6 +6,10 @@ import { Toaster } from "sonner";
 import { PaddleProvider } from "@/components/providers/paddle-provider";
 import { NewsletterPopup } from "@/components/email/NewsletterPopup";
 import { SalesTickerWidget } from "@/components/layout/SalesTickerWidget";
+import { MobileNav } from "@/components/layout/MobileNav";
+import { CookieConsent } from "@/components/CookieConsent";
+import { LoadingBarWrapper } from "@/components/ui/LoadingBarWrapper";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -36,6 +40,7 @@ export const metadata: Metadata = {
     "AI tools",
   ],
   authors: [{ name: "Zero Headache" }],
+  manifest: "/manifest.json",
   openGraph: {
     title: "Zero Headache - Worry Less. Execute Smarter. Grow Faster.",
     description:
@@ -56,16 +61,29 @@ export default function RootLayout({
         className={`${manrope.variable} ${spaceGrotesk.variable}`}
       >
         <head>
+          {/* PWA Meta Tags */}
+          <meta name="theme-color" content="#CB0000" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta
+            name="apple-mobile-web-app-status-bar-style"
+            content="default"
+          />
+          <meta name="apple-mobile-web-app-title" content="Zero Headache" />
+          <link rel="apple-touch-icon" href="/icon-192x192.png" />
           {/* Paddle.js for payment processing */}
           <Script
             src="https://cdn.paddle.com/paddle/v2/paddle.js"
             strategy="beforeInteractive"
           />
         </head>
-        <body className="antialiased min-h-screen">
+        <body className="antialiased min-h-screen pb-16 md:pb-0">
+          <LoadingBarWrapper />
           <PaddleProvider>{children}</PaddleProvider>
+          <MobileNav />
           <NewsletterPopup delay={10000} />
           <SalesTickerWidget />
+          <ChatWidget />
+          <CookieConsent />
           <Toaster
             position="bottom-right"
             richColors

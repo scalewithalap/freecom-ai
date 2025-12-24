@@ -13,7 +13,7 @@ export async function GET() {
     const supabase = createServerSupabaseClient();
 
     // Get all reviews (including unapproved)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: reviews, error } = await (supabase as any)
       .from("product_reviews")
       .select("*")
@@ -24,7 +24,6 @@ export async function GET() {
     // Get product names for each review
     const reviewsWithProducts = await Promise.all(
       (reviews || []).map(async (review: Record<string, unknown>) => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { data: product } = await (supabase as any)
           .from("products")
           .select("name")

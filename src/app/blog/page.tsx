@@ -106,7 +106,7 @@ export default function BlogPage() {
                         className="group block bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300"
                       >
                         {/* Image */}
-                        <div className="aspect-[16/9] bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
+                        <div className="aspect-[16/9] bg-linear-to-br from-gray-100 to-gray-200 relative overflow-hidden">
                           {post.featured_image ? (
                             <Image
                               src={post.featured_image}

@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Get abandoned carts that haven't been recovered
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: carts, error } = await (supabase as any)
       .from("abandoned_carts")
       .select("*")
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
 
         if (result.success) {
           // Update cart with emails sent count
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           await (supabase as any)
             .from("abandoned_carts")
             .update({ recovery_emails_sent: emailToSend.emailNumber })

@@ -11,6 +11,9 @@ import {
   Save,
   Eye,
   Upload,
+  X,
+  Plus,
+  Search,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +22,12 @@ import { Label } from "@/components/ui/label";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
 
+interface Author {
+  id: string;
+  slug: string;
+  name: string;
+}
+
 interface BlogFormData {
   title: string;
   slug: string;
@@ -26,9 +35,15 @@ interface BlogFormData {
   content: string;
   featured_image: string;
   category: string;
+  categories: string[];
+  tags: string[];
   author: string;
+  author_id: string;
   is_published: boolean;
   is_featured: boolean;
+  meta_title: string;
+  meta_description: string;
+  og_image: string;
 }
 
 const defaultFormData: BlogFormData = {
@@ -38,9 +53,15 @@ const defaultFormData: BlogFormData = {
   content: "",
   featured_image: "",
   category: "",
+  categories: [],
+  tags: [],
   author: "Zero Headache",
+  author_id: "",
   is_published: false,
   is_featured: false,
+  meta_title: "",
+  meta_description: "",
+  og_image: "",
 };
 
 export default function NewBlogPost() {
@@ -53,6 +74,9 @@ export default function NewBlogPost() {
   const [categories, setCategories] = useState<
     { value: string; label: string }[]
   >([]);
+  const [authors, setAuthors] = useState<Author[]>([]);
+  const [tagInput, setTagInput] = useState("");
+  const [showSeoFields, setShowSeoFields] = useState(false);
 
   useEffect(() => {
     async function checkAdminAndFetch() {
@@ -62,20 +86,37 @@ export default function NewBlogPost() {
         setIsAdmin(authData.isAdmin);
 
         if (authData.isAdmin) {
-          // Fetch categories from product categories
-          const catRes = await fetch("/api/admin/categories");
+          // Fetch blog categories
+          const catRes = await fetch("/api/admin/blog/categories");
           if (catRes.ok) {
             const catData = await catRes.json();
-            const cats = (catData.categories || [])
-              .filter((c: { is_active: boolean }) => c.is_active)
-              .map((c: { slug: string; name: string }) => ({
+            const cats = (catData.categories || []).map(
+              (c: { slug: string; name: string }) => ({
                 value: c.slug,
                 label: c.name,
-              }));
+              })
+            );
             setCategories(cats);
-            if (cats.length > 0) {
-              setFormData((prev) => ({ ...prev, category: cats[0].value }));
+          } else {
+            // Fallback to product categories
+            const prodCatRes = await fetch("/api/admin/categories");
+            if (prodCatRes.ok) {
+              const catData = await prodCatRes.json();
+              const cats = (catData.categories || [])
+                .filter((c: { is_active: boolean }) => c.is_active)
+                .map((c: { slug: string; name: string }) => ({
+                  value: c.slug,
+                  label: c.name,
+                }));
+              setCategories(cats);
             }
+          }
+
+          // Fetch authors
+          const authorRes = await fetch("/api/blog/authors");
+          if (authorRes.ok) {
+            const authorData = await authorRes.json();
+            setAuthors(authorData.authors || []);
           }
         }
       } catch {
@@ -98,6 +139,39 @@ export default function NewBlogPost() {
       ...prev,
       title,
       slug: prev.slug || generateSlug(title),
+    }));
+  };
+
+  const handleAddTag = () => {
+    const tag = tagInput.trim().toLowerCase();
+    if (tag && !formData.tags.includes(tag)) {
+      setFormData((prev) => ({ ...prev, tags: [...prev.tags, tag] }));
+    }
+    setTagInput("");
+  };
+
+  const handleRemoveTag = (tagToRemove: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      tags: prev.tags.filter((t) => t !== tagToRemove),
+    }));
+  };
+
+  const handleTagKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      handleAddTag();
+    }
+  };
+
+  const toggleCategory = (cat: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      categories: prev.categories.includes(cat)
+        ? prev.categories.filter((c) => c !== cat)
+        : [...prev.categories, cat],
+      // Also set primary category if none selected
+      category: prev.categories.length === 0 ? cat : prev.category,
     }));
   };
 
@@ -276,6 +350,137 @@ export default function NewBlogPost() {
                 </div>
               </div>
             </div>
+
+            {/* Tags */}
+            <div className="bg-white rounded-xl p-6 shadow-sm">
+              <h2 className="font-heading font-bold text-lg mb-4">Tags</h2>
+              <div className="space-y-3">
+                <div className="flex gap-2">
+                  <Input
+                    value={tagInput}
+                    onChange={(e) => setTagInput(e.target.value)}
+                    onKeyDown={handleTagKeyDown}
+                    placeholder="Add a tag and press Enter..."
+                    className="flex-1"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleAddTag}
+                    disabled={!tagInput.trim()}
+                  >
+                    <Plus className="w-4 h-4" />
+                  </Button>
+                </div>
+                {formData.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {formData.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center gap-1 px-3 py-1 bg-gray-100 rounded-full text-sm"
+                      >
+                        #{tag}
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveTag(tag)}
+                          className="text-gray-400 hover:text-red-500"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* SEO Fields */}
+            <div className="bg-white rounded-xl p-6 shadow-sm">
+              <button
+                type="button"
+                onClick={() => setShowSeoFields(!showSeoFields)}
+                className="flex items-center gap-2 font-heading font-bold text-lg w-full text-left"
+              >
+                <Search className="w-5 h-5" />
+                SEO Settings
+                <span className="text-sm font-normal text-gray-500 ml-auto">
+                  {showSeoFields ? "Hide" : "Show"}
+                </span>
+              </button>
+
+              {showSeoFields && (
+                <div className="space-y-4 mt-4">
+                  <div>
+                    <Label htmlFor="meta_title">
+                      Meta Title{" "}
+                      <span className="text-gray-400 font-normal">
+                        (defaults to post title)
+                      </span>
+                    </Label>
+                    <Input
+                      id="meta_title"
+                      value={formData.meta_title}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          meta_title: e.target.value,
+                        }))
+                      }
+                      placeholder="Custom SEO title..."
+                      maxLength={60}
+                    />
+                    <p className="text-xs text-gray-400 mt-1">
+                      {formData.meta_title.length}/60 characters
+                    </p>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="meta_description">
+                      Meta Description{" "}
+                      <span className="text-gray-400 font-normal">
+                        (defaults to excerpt)
+                      </span>
+                    </Label>
+                    <Textarea
+                      id="meta_description"
+                      value={formData.meta_description}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          meta_description: e.target.value,
+                        }))
+                      }
+                      placeholder="Custom SEO description..."
+                      rows={2}
+                      maxLength={160}
+                    />
+                    <p className="text-xs text-gray-400 mt-1">
+                      {formData.meta_description.length}/160 characters
+                    </p>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="og_image">
+                      Open Graph Image URL{" "}
+                      <span className="text-gray-400 font-normal">
+                        (defaults to featured image)
+                      </span>
+                    </Label>
+                    <Input
+                      id="og_image"
+                      value={formData.og_image}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          og_image: e.target.value,
+                        }))
+                      }
+                      placeholder="https://..."
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Sidebar */}
@@ -349,49 +554,78 @@ export default function NewBlogPost() {
               </div>
             </div>
 
-            {/* Meta */}
+            {/* Categories */}
             <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h2 className="font-heading font-bold text-lg mb-4">Meta</h2>
+              <h2 className="font-heading font-bold text-lg mb-4">
+                Categories
+              </h2>
+              <div className="space-y-2">
+                {categories.length === 0 ? (
+                  <p className="text-gray-500 text-sm">No categories found</p>
+                ) : (
+                  categories.map((cat) => (
+                    <label
+                      key={cat.value}
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={formData.categories.includes(cat.value)}
+                        onChange={() => toggleCategory(cat.value)}
+                        className="w-4 h-4 rounded border-gray-300"
+                      />
+                      <span>{cat.label}</span>
+                    </label>
+                  ))
+                )}
+              </div>
+            </div>
 
+            {/* Author */}
+            <div className="bg-white rounded-xl p-6 shadow-sm">
+              <h2 className="font-heading font-bold text-lg mb-4">Author</h2>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="category">Category</Label>
+                  <Label htmlFor="author_id">Select Author</Label>
                   <select
-                    id="category"
-                    value={formData.category}
-                    onChange={(e) =>
+                    id="author_id"
+                    value={formData.author_id}
+                    onChange={(e) => {
+                      const selectedAuthor = authors.find(
+                        (a) => a.id === e.target.value
+                      );
                       setFormData((prev) => ({
                         ...prev,
-                        category: e.target.value,
-                      }))
-                    }
+                        author_id: e.target.value,
+                        author: selectedAuthor?.name || prev.author,
+                      }));
+                    }}
                     className="w-full px-3 py-2 border rounded-lg"
                   >
-                    {categories.length === 0 ? (
-                      <option value="">No categories available</option>
-                    ) : (
-                      categories.map((cat) => (
-                        <option key={cat.value} value={cat.value}>
-                          {cat.label}
-                        </option>
-                      ))
-                    )}
+                    <option value="">Use custom author name</option>
+                    {authors.map((author) => (
+                      <option key={author.id} value={author.id}>
+                        {author.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
-                <div>
-                  <Label htmlFor="author">Author</Label>
-                  <Input
-                    id="author"
-                    value={formData.author}
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        author: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
+                {!formData.author_id && (
+                  <div>
+                    <Label htmlFor="author">Author Name</Label>
+                    <Input
+                      id="author"
+                      value={formData.author}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          author: e.target.value,
+                        }))
+                      }
+                    />
+                  </div>
+                )}
               </div>
             </div>
 

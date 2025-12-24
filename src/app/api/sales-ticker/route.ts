@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
+// Force dynamic rendering to prevent caching
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 interface TickerNotification {
   id: string;
   location: string;
@@ -15,12 +19,13 @@ export async function GET() {
     const supabase = createServerSupabaseClient();
     const notifications: TickerNotification[] = [];
 
-    // Fetch settings first
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: settings } = await (supabase as any)
+    // Fetch settings first - use limit(1) to avoid single() errors on empty table
+    const { data: settingsRows } = await (supabase as any)
       .from("sales_ticker_settings")
       .select("*")
-      .single();
+      .limit(1);
+
+    const settings = settingsRows?.[0] || null;
 
     // Default response for disabled or missing settings
     const defaultResponse = {
@@ -61,7 +66,6 @@ export async function GET() {
 
     // Fetch fake entries if enabled
     if (!settings || settings.show_fake_orders) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data: fakeEntries } = await (supabase as any)
         .from("sales_ticker")
         .select("*")
@@ -89,7 +93,6 @@ export async function GET() {
         Date.now() - 24 * 60 * 60 * 1000
       ).toISOString();
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data: recentOrders } = await (supabase as any)
         .from("orders")
         .select(
@@ -128,9 +131,39 @@ export async function GET() {
     // Shuffle notifications for variety
     const shuffled = notifications.sort(() => Math.random() - 0.5);
 
+    // If no notifications, provide demo fallback data
+    let finalNotifications = shuffled.slice(0, 15);
+    if (finalNotifications.length === 0 && settings?.enabled !== false) {
+      // Demo notifications when database is empty
+      const demoProducts = [
+        "AI Profit Mastery",
+        "The MVP Playbook",
+        "Notion Startup Templates",
+        "Revenue Systems",
+        "Prompt Engineering Pro",
+        "Growth Hacker's Toolkit",
+      ];
+      const demoLocations = [
+        "London",
+        "New York",
+        "Sydney",
+        "Toronto",
+        "Berlin",
+        "Tokyo",
+      ];
+
+      finalNotifications = demoProducts.slice(0, 4).map((name, i) => ({
+        id: `demo-${i}`,
+        location: demoLocations[i % demoLocations.length],
+        product_name: name,
+        is_real: false,
+        timestamp: new Date(Date.now() - (i * 5 + 1) * 60 * 1000).toISOString(),
+      }));
+    }
+
     return NextResponse.json({
       enabled: true,
-      notifications: shuffled.slice(0, 15),
+      notifications: finalNotifications,
       intervalSeconds: settings?.interval_seconds || 6,
       displayDurationSeconds: settings?.display_duration_seconds || 4,
       position: settings?.position || "bottom-left",

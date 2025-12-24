@@ -2,29 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-interface SalesTickerEntry {
-  id: string;
-  location: string;
-  product_name: string;
-  is_fake: boolean;
-  is_active: boolean;
-  created_at: string;
-}
-
-interface SalesTickerSettings {
-  enabled: boolean;
-  show_real_orders: boolean;
-  show_fake_orders: boolean;
-  interval_seconds: number;
-  display_duration_seconds: number;
-  position: string;
-  animation_style: string;
-  max_notifications_per_session: number;
-  hide_on_mobile: boolean;
-  hide_on_product_page: boolean;
-  custom_message_template: string | null;
-}
-
 // GET /api/admin/sales-ticker - Get all ticker entries and settings
 export async function GET() {
   const adminContext = await verifyAdmin();
@@ -39,7 +16,7 @@ export async function GET() {
     const supabase = createServerSupabaseClient();
 
     // Fetch all ticker entries
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: entries, error: entriesError } = await (supabase as any)
       .from("sales_ticker")
       .select("*")
@@ -50,7 +27,7 @@ export async function GET() {
     }
 
     // Fetch settings
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: settings, error: settingsError } = await (supabase as any)
       .from("sales_ticker_settings")
       .select("*")
@@ -108,7 +85,6 @@ export async function POST(request: NextRequest) {
 
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: entry, error } = await (supabase as any)
       .from("sales_ticker")
       .insert({
@@ -164,15 +140,17 @@ export async function PUT(request: NextRequest) {
         custom_message_template,
       } = body.settings;
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const { data: existingSettings } = await (supabase as any)
+      // First, try to get existing settings ID
+      const { data: existingRows } = await (supabase as any)
         .from("sales_ticker_settings")
         .select("id")
-        .single();
+        .limit(1);
 
-      if (existingSettings) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const { error } = await (supabase as any)
+      const existingId = existingRows?.[0]?.id;
+
+      if (existingId) {
+        // Update existing row
+        const { error: updateError } = await (supabase as any)
           .from("sales_ticker_settings")
           .update({
             enabled,
@@ -188,12 +166,15 @@ export async function PUT(request: NextRequest) {
             custom_message_template,
             updated_at: new Date().toISOString(),
           })
-          .eq("id", existingSettings.id);
+          .eq("id", existingId);
 
-        if (error) throw error;
+        if (updateError) {
+          console.error("[AdminSalesTicker] Update error:", updateError);
+          throw updateError;
+        }
       } else {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const { error } = await (supabase as any)
+        // Insert new row
+        const { error: insertError } = await (supabase as any)
           .from("sales_ticker_settings")
           .insert({
             enabled,
@@ -209,7 +190,9 @@ export async function PUT(request: NextRequest) {
             custom_message_template,
           });
 
-        if (error) throw error;
+        if (insertError) {
+          throw insertError;
+        }
       }
 
       return NextResponse.json({ success: true });
@@ -217,7 +200,6 @@ export async function PUT(request: NextRequest) {
 
     // Toggle entry active status
     if (body.entryId && typeof body.is_active === "boolean") {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { error } = await (supabase as any)
         .from("sales_ticker")
         .update({ is_active: body.is_active })
@@ -257,7 +239,6 @@ export async function DELETE(request: NextRequest) {
 
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase as any)
       .from("sales_ticker")
       .delete()

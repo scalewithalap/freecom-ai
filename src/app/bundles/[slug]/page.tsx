@@ -39,6 +39,7 @@ import { TestimonialsSection } from "@/components/reviews/TestimonialsSection";
 import { Review } from "@/components/reviews/ReviewCard";
 import { ShareButtons } from "@/components/products/ShareButtons";
 import { ImageGallery } from "@/components/products/ImageGallery";
+import { sanitizeRichContent } from "@/lib/sanitize";
 
 // Bundle type
 interface BundleProduct {
@@ -724,7 +725,9 @@ export default function BundleDetailPage({
                     [&_li]:mb-2
                     [&_a]:text-[#6900FF] [&_a]:underline [&_a]:hover:text-[#CB0000] [&_a]:break-all
                     [&_strong]:font-bold [&_strong]:text-[#070707]"
-                  dangerouslySetInnerHTML={{ __html: bundle.description }}
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeRichContent(bundle.description),
+                  }}
                 />
               </div>
             </div>

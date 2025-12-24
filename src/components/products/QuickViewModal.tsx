@@ -70,7 +70,7 @@ export function QuickViewModal({
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0">
         <div className="grid md:grid-cols-2 gap-0">
           {/* Image Section */}
-          <div className="relative aspect-square bg-gradient-to-br from-gray-100 to-gray-50">
+          <div className="relative aspect-square bg-linear-to-br from-gray-100 to-gray-50">
             {/* Badges */}
             <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
               {product.featured && (

@@ -141,8 +141,8 @@ export default function CartPage() {
                     className="bg-white rounded-xl p-6 flex gap-6"
                   >
                     {/* Product Image */}
-                    <div className="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <div className="w-16 h-20 bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg shadow">
+                    <div className="w-24 h-24 bg-linear-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                      <div className="w-16 h-20 bg-linear-to-br from-gray-200 to-gray-300 rounded-lg shadow">
                         <div className="p-2">
                           <div className="h-1.5 bg-gray-400 rounded mb-1.5 w-3/4" />
                           <div className="h-1.5 bg-gray-400 rounded mb-1.5" />

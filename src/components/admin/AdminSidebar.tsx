@@ -15,9 +15,15 @@ import {
   PenSquare,
   Star,
   MessageSquare,
+  MessageCircle,
   BarChart3,
   Megaphone,
   Users2,
+  Zap,
+  Layers,
+  Send,
+  UserCog,
+  Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -30,12 +36,22 @@ const adminNavItems = [
   { name: "Discounts", href: "/admin/discounts", icon: Ticket },
   { name: "Orders", href: "/admin/orders", icon: ShoppingCart },
   { name: "Customers", href: "/admin/customers", icon: Users },
+  { name: "Segments", href: "/admin/segments", icon: UserCog },
   { name: "Affiliates", href: "/admin/affiliates", icon: Users2 },
   { name: "Reviews", href: "/admin/reviews", icon: Star },
   { name: "Testimonials", href: "/admin/testimonials", icon: MessageSquare },
+  { name: "Support Chat", href: "/admin/chat", icon: MessageCircle },
   { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
   { name: "Email Marketing", href: "/admin/email", icon: Mail },
+  { name: "Campaigns", href: "/admin/campaigns", icon: Send },
+  { name: "Workflows", href: "/admin/workflows", icon: Zap },
+  { name: "Drip Campaigns", href: "/admin/drip-campaigns", icon: Layers },
   { name: "Blogs", href: "/admin/blog", icon: PenSquare },
+  {
+    name: "Business Settings",
+    href: "/admin/business-settings",
+    icon: Briefcase,
+  },
   { name: "Settings", href: "/admin/settings", icon: Settings },
 ];
 

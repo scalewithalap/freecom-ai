@@ -2,12 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-// List of admin emails (can also be fetched from database)
-const ADMIN_EMAILS = [
-  "alap@zeroheadache.co",
-  "scalewithalap@gmail.com",
-  // Add more admin emails here
-];
+// Admin emails from environment variable (use ADMIN_EMAILS in .env.local)
+// Format: comma-separated list, e.g., "admin1@example.com,admin2@example.com"
+const ADMIN_EMAILS =
+  process.env.ADMIN_EMAILS?.split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean) || [];
+
+// Export for use in other files that need admin verification
+export { ADMIN_EMAILS };
 
 export interface AdminContext {
   userId: string;
@@ -37,7 +40,7 @@ export async function verifyAdmin(): Promise<AdminContext | null> {
 
     // Check database admin_emails table
     const supabase = createServerSupabaseClient();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: adminEmail } = await (supabase as any)
       .from("admin_emails")
       .select("email")
@@ -88,7 +91,7 @@ export function withAdminAuth(
 export async function addAdminEmail(email: string): Promise<boolean> {
   try {
     const supabase = createServerSupabaseClient();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error } = await (supabase as any)
       .from("admin_emails")
       .insert({ email: email.toLowerCase() });
@@ -105,7 +108,7 @@ export async function addAdminEmail(email: string): Promise<boolean> {
 export async function removeAdminEmail(email: string): Promise<boolean> {
   try {
     const supabase = createServerSupabaseClient();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error } = await (supabase as any)
       .from("admin_emails")
       .delete()

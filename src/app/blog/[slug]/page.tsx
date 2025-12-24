@@ -3,13 +3,27 @@
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Clock, User, Loader2, ArrowRight } from "lucide-react";
+import { ArrowLeft, Clock, Loader2, ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { BlogShareButtons } from "@/components/blog/BlogShareButtons";
+import { AuthorCard } from "@/components/blog/AuthorCard";
+import { NewsletterSignupInline } from "@/components/blog/NewsletterSignupInline";
+import { sanitizeRichContent } from "@/lib/sanitize";
+
+interface Author {
+  id: string;
+  slug: string;
+  name: string;
+  bio: string | null;
+  avatar_url: string | null;
+  website: string | null;
+  twitter: string | null;
+  linkedin: string | null;
+}
 
 interface BlogPost {
   id: string;
@@ -19,9 +33,24 @@ interface BlogPost {
   content: string | null;
   featured_image: string | null;
   category: string | null;
+  categories: string[] | null;
   tags: string[] | null;
   author: string;
+  author_id: string | null;
   is_featured: boolean;
+  published_at: string;
+  reading_time?: number;
+  meta_title: string | null;
+  meta_description: string | null;
+}
+
+interface RelatedPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  featured_image: string | null;
+  category: string | null;
   published_at: string;
   reading_time?: number;
 }
@@ -42,7 +71,8 @@ export default function BlogPostPage({
 }) {
   const { slug } = use(params);
   const [post, setPost] = useState<BlogPost | null>(null);
-  const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([]);
+  const [author, setAuthor] = useState<Author | null>(null);
+  const [relatedPosts, setRelatedPosts] = useState<RelatedPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
@@ -53,18 +83,8 @@ export default function BlogPostPage({
         if (res.ok) {
           const data = await res.json();
           setPost(data.post);
-
-          // Fetch related posts
-          const relatedRes = await fetch(`/api/blog?limit=3`);
-          if (relatedRes.ok) {
-            const relatedData = await relatedRes.json();
-            // Filter out current post
-            setRelatedPosts(
-              (relatedData.posts || [])
-                .filter((p: BlogPost) => p.slug !== slug)
-                .slice(0, 3)
-            );
-          }
+          setAuthor(data.author || null);
+          setRelatedPosts(data.relatedPosts || []);
         } else {
           setNotFound(true);
         }
@@ -116,14 +136,16 @@ export default function BlogPostPage({
     );
   }
 
-  const readTime = calculateReadTime(post.content);
+  const readTime = post.reading_time
+    ? `${post.reading_time} min read`
+    : calculateReadTime(post.content);
 
   return (
     <>
       <Header />
       <main className="pt-24 pb-20 overflow-x-hidden">
         {/* Hero */}
-        <div className="bg-gradient-to-b from-gray-50 to-white py-12">
+        <div className="bg-linear-to-b from-gray-50 to-white py-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
               href="/blog"
@@ -133,13 +155,26 @@ export default function BlogPostPage({
               Back to Blog
             </Link>
 
-            <div className="flex items-center gap-3 mb-4">
-              <Badge
-                variant="outline"
-                className="text-[#6900FF] border-[#6900FF]/30"
-              >
-                {post.category || "General"}
-              </Badge>
+            <div className="flex items-center gap-3 mb-4 flex-wrap">
+              {/* Categories */}
+              {post.categories && post.categories.length > 0 ? (
+                post.categories.map((cat) => (
+                  <Badge
+                    key={cat}
+                    variant="outline"
+                    className="text-[#6900FF] border-[#6900FF]/30"
+                  >
+                    {cat}
+                  </Badge>
+                ))
+              ) : (
+                <Badge
+                  variant="outline"
+                  className="text-[#6900FF] border-[#6900FF]/30"
+                >
+                  {post.category || "General"}
+                </Badge>
+              )}
               <span className="text-sm text-gray-500 flex items-center gap-1">
                 <Clock className="w-3 h-3" />
                 {readTime}
@@ -150,12 +185,16 @@ export default function BlogPostPage({
               {post.title}
             </h1>
 
-            <div className="flex items-center gap-4 text-gray-500">
-              <div className="flex items-center gap-2">
-                <User className="w-5 h-5" />
-                <span>{post.author}</span>
-              </div>
-              <span className="text-gray-300">•</span>
+            {/* Author and Date */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-gray-500">
+              {author ? (
+                <AuthorCard author={author} variant="compact" />
+              ) : (
+                <span className="font-medium text-[#070707]">
+                  {post.author}
+                </span>
+              )}
+              <span className="text-gray-300 hidden sm:block">•</span>
               <span>
                 {new Date(post.published_at).toLocaleDateString("en-US", {
                   month: "long",
@@ -169,9 +208,14 @@ export default function BlogPostPage({
             {post.tags && post.tags.length > 0 && (
               <div className="flex flex-wrap gap-2 mt-4">
                 {post.tags.map((tag) => (
-                  <Badge key={tag} variant="secondary" className="text-xs">
-                    #{tag}
-                  </Badge>
+                  <Link key={tag} href={`/blog/tag/${encodeURIComponent(tag)}`}>
+                    <Badge
+                      variant="secondary"
+                      className="text-xs hover:bg-gray-200 cursor-pointer"
+                    >
+                      #{tag}
+                    </Badge>
+                  </Link>
                 ))}
               </div>
             )}
@@ -224,9 +268,26 @@ export default function BlogPostPage({
                   prose-pre:bg-gray-100 prose-pre:rounded-lg prose-pre:p-4 prose-pre:overflow-x-auto
                   prose-img:max-w-full prose-img:h-auto prose-img:rounded-lg"
                 dangerouslySetInnerHTML={{
-                  __html: post.content || "",
+                  __html: sanitizeRichContent(post.content || ""),
                 }}
               />
+
+              {/* Newsletter Signup */}
+              <NewsletterSignupInline
+                postId={post.id}
+                source="blog_post"
+                className="mt-12"
+              />
+
+              {/* Author Card (Full) */}
+              {author && (
+                <div className="mt-12 pt-8 border-t border-gray-200">
+                  <h3 className="font-heading font-bold text-lg text-[#070707] mb-4">
+                    About the Author
+                  </h3>
+                  <AuthorCard author={author} variant="full" />
+                </div>
+              )}
             </article>
 
             {/* Sidebar with Table of Contents */}
@@ -242,7 +303,7 @@ export default function BlogPostPage({
         {relatedPosts.length > 0 && (
           <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-gray-100">
             <h2 className="font-heading font-bold text-2xl text-[#070707] mb-8">
-              More Articles
+              Related Articles
             </h2>
             <div className="grid md:grid-cols-3 gap-6">
               {relatedPosts.map((relatedPost) => (
@@ -260,7 +321,7 @@ export default function BlogPostPage({
                     </Badge>
                     <span className="text-xs text-gray-500 flex items-center gap-1">
                       <Clock className="w-3 h-3" />
-                      {calculateReadTime(relatedPost.content)}
+                      {relatedPost.reading_time || 3} min read
                     </span>
                   </div>
                   <h3 className="font-heading font-semibold text-lg text-[#070707] mb-2 group-hover:text-[#CB0000] transition-colors line-clamp-2">

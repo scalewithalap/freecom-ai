@@ -20,7 +20,8 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { useCartStore } from "@/lib/store/cart-store";
 import { CartDrawer } from "@/components/cart/CartDrawer";
-import { SearchBar } from "@/components/search/SearchBar";
+import { SearchDrawer } from "@/components/search/SearchDrawer";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 
 const navLinks = [
   { name: "Products", href: "/shop" },
@@ -30,7 +31,9 @@ const navLinks = [
 ];
 
 // Admin email addresses - users with these emails see the Admin Panel link
-const ADMIN_EMAILS = ["scalewithalap@gmail.com"];
+const ADMIN_EMAILS = process.env.NEXT_PUBLIC_ADMIN_EMAILS?.split(",").map(
+  (email) => email.trim().toLowerCase()
+);
 
 function UserDropdown() {
   const { user } = useUser();
@@ -39,7 +42,7 @@ function UserDropdown() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isAdmin = user?.emailAddresses?.some((email) =>
-    ADMIN_EMAILS.includes(email.emailAddress)
+    ADMIN_EMAILS?.includes(email.emailAddress.toLowerCase())
   );
 
   const userName = user?.firstName
@@ -81,7 +84,7 @@ function UserDropdown() {
             className="object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-sm">
+          <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-sm">
             {userName.charAt(0).toUpperCase()}
           </div>
         )}
@@ -155,7 +158,7 @@ export function Header() {
         <nav className="bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-gray-100 px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between relative">
             {/* Logo */}
-            <Link href="/" className="flex-shrink-0 z-10">
+            <Link href="/" className="shrink-0 z-10">
               <span className="font-heading text-xl sm:text-2xl font-black">
                 <span className="text-[#CB0000]">ZERO</span>
                 <span className="text-[#070707]"> HEADACHE</span>
@@ -178,21 +181,13 @@ export function Header() {
             {/* Right Side - Search, Cart, Auth, CTA */}
             <div className="flex items-center gap-2">
               {/* Desktop Search */}
-              <div className="hidden md:block relative">
-                {searchOpen ? (
-                  <div className="w-[280px]">
-                    <SearchBar autoFocus onClose={() => setSearchOpen(false)} />
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => setSearchOpen(true)}
-                    className="p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                    aria-label="Search"
-                  >
-                    <Search className="w-5 h-5" />
-                  </button>
-                )}
-              </div>
+              <button
+                onClick={() => setSearchOpen(true)}
+                className="hidden md:flex p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                aria-label="Search"
+              >
+                <Search className="w-5 h-5" />
+              </button>
               {/* Cart Button */}
               <button
                 onClick={openCart}
@@ -209,6 +204,7 @@ export function Header() {
 
               {/* Custom User Dropdown */}
               <SignedIn>
+                <NotificationBell />
                 <UserDropdown />
               </SignedIn>
 
@@ -296,6 +292,9 @@ export function Header() {
 
       {/* Cart Drawer */}
       <CartDrawer />
+
+      {/* Search Drawer */}
+      <SearchDrawer isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

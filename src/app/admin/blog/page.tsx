@@ -264,7 +264,7 @@ export default function AdminBlog() {
                   <tr key={post.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-[#CB0000]/10 to-[#6900FF]/10 rounded-lg flex items-center justify-center">
+                        <div className="w-10 h-10 bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 rounded-lg flex items-center justify-center">
                           <PenSquare className="w-5 h-5 text-[#CB0000]" />
                         </div>
                         <div>

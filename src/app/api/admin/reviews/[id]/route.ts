@@ -20,7 +20,7 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
     const supabase = createServerSupabaseClient();
 
     // Update the review
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: review, error } = await (supabase as any)
       .from("product_reviews")
       .update(body)
@@ -53,7 +53,7 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
     const supabase = createServerSupabaseClient();
 
     // Delete the review
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error } = await (supabase as any)
       .from("product_reviews")
       .delete()

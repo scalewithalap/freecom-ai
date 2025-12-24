@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -19,7 +20,6 @@ export async function GET(
     const { id } = await params;
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: bundle, error } = await (supabase as any)
       .from("bundles")
       .select(
@@ -85,7 +85,7 @@ export async function PUT(
     const body = await req.json();
 
     // Update bundle
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: bundle, error: bundleError } = await (supabase as any)
       .from("bundles")
       .update({
@@ -112,7 +112,7 @@ export async function PUT(
     // Update products if provided
     if (body.product_ids !== undefined) {
       // Remove existing products
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       await (supabase as any)
         .from("bundle_products")
         .delete()
@@ -128,7 +128,6 @@ export async function PUT(
           })
         );
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { error: productsError } = await (supabase as any)
           .from("bundle_products")
           .insert(bundleProducts);
@@ -165,7 +164,7 @@ export async function DELETE(
     const supabase = createServerSupabaseClient();
 
     // Delete bundle (cascade will remove bundle_products)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error } = await (supabase as any)
       .from("bundles")
       .delete()

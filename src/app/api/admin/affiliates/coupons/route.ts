@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
@@ -11,7 +12,6 @@ export async function GET() {
 
   const supabase = createServerSupabaseClient();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: affiliateCoupons, error } = await (supabase as any)
     .from("affiliate_coupons")
     .select(
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Check if discount code is already linked
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: existing } = await (supabase as any)
       .from("affiliate_coupons")
       .select("id")
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create link
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: affiliateCoupon, error } = await (supabase as any)
       .from("affiliate_coupons")
       .insert({
@@ -123,7 +123,6 @@ export async function DELETE(request: NextRequest) {
 
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let query = (supabase as any).from("affiliate_coupons").delete();
 
     if (id) {

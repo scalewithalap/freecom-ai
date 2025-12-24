@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import {
-  cachedFetch,
-  CacheStrategies,
-  CacheKeys,
-} from "@/lib/cache";
+import { cachedFetch, CacheStrategies, CacheKeys } from "@/lib/cache";
+import { validateLimit } from "@/lib/validation";
 
 // Create a client for public reads
 const supabase = createClient(
@@ -28,7 +25,6 @@ interface DBProduct {
 
 // Fetch products from database
 async function fetchProductsFromDB(): Promise<DBProduct[]> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: products, error } = await (supabase as any)
     .from("products")
     .select("*")
@@ -44,7 +40,6 @@ async function fetchProductsFromDB(): Promise<DBProduct[]> {
 
 // Fetch featured/bestseller products from database
 async function fetchFeaturedProductsFromDB(): Promise<DBProduct[]> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: products, error } = await (supabase as any)
     .from("products")
     .select("*")
@@ -63,15 +58,15 @@ async function fetchFeaturedProductsFromDB(): Promise<DBProduct[]> {
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const featured = searchParams.get('featured') === 'true';
-    const limit = parseInt(searchParams.get('limit') || '0', 10);
+    const featured = searchParams.get("featured") === "true";
+    const limit = validateLimit(searchParams.get("limit"), 0, 100);
 
     let products: DBProduct[];
-    
+
     if (featured) {
       // Fetch featured/bestseller products
       products = await cachedFetch(
-        'products:featured',
+        "products:featured",
         fetchFeaturedProductsFromDB,
         CacheStrategies.PRODUCTS
       );
@@ -98,4 +93,3 @@ export async function GET(req: NextRequest) {
     );
   }
 }
-

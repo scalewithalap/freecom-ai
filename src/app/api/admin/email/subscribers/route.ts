@@ -7,14 +7,17 @@ import { getEmailStats } from "@/lib/email";
 export async function GET() {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   try {
     const supabase = createServerSupabaseClient();
 
     // Get subscribers with pagination
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: subscribers, error } = await (supabase as any)
       .from("email_subscribers")
       .select("*")

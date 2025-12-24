@@ -10,10 +10,20 @@ import {
   ChevronLeft,
   ChevronRight,
   ShoppingCart,
+  CheckSquare,
+  Square,
+  MinusSquare,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Order {
   id: string;
@@ -44,6 +54,10 @@ export default function AdminOrders() {
   const [statusFilter, setStatusFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+
+  // Bulk selection state
+  const [selectedOrders, setSelectedOrders] = useState<Set<string>>(new Set());
+  const [bulkUpdating, setBulkUpdating] = useState(false);
 
   const fetchOrders = async (page: number, status?: string) => {
     try {
@@ -95,6 +109,60 @@ export default function AdminOrders() {
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
     fetchOrders(page, statusFilter);
+    setSelectedOrders(new Set()); // Clear selection on page change
+  };
+
+  // Toggle order selection
+  const toggleOrderSelection = (orderId: string) => {
+    const newSelection = new Set(selectedOrders);
+    if (newSelection.has(orderId)) {
+      newSelection.delete(orderId);
+    } else {
+      newSelection.add(orderId);
+    }
+    setSelectedOrders(newSelection);
+  };
+
+  // Toggle all orders on current page
+  const toggleAllOrders = () => {
+    if (selectedOrders.size === filteredOrders.length) {
+      setSelectedOrders(new Set());
+    } else {
+      setSelectedOrders(new Set(filteredOrders.map((o) => o.id)));
+    }
+  };
+
+  // Bulk update order status
+  const handleBulkStatusUpdate = async (newStatus: string) => {
+    if (selectedOrders.size === 0) return;
+
+    setBulkUpdating(true);
+    try {
+      const res = await fetch("/api/admin/orders/bulk", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderIds: Array.from(selectedOrders),
+          status: newStatus,
+        }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        toast.success(`Updated ${data.count} orders to ${newStatus}`);
+        // Refresh orders list
+        await fetchOrders(currentPage, statusFilter);
+        setSelectedOrders(new Set());
+      } else {
+        const data = await res.json();
+        toast.error(data.error || "Failed to update orders");
+      }
+    } catch (error) {
+      console.error("Bulk update error:", error);
+      toast.error("Failed to update orders");
+    } finally {
+      setBulkUpdating(false);
+    }
   };
 
   if (loading) {
@@ -171,6 +239,57 @@ export default function AdminOrders() {
 
         {/* Orders Table */}
         <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+          {/* Bulk Actions Bar */}
+          {selectedOrders.size > 0 && (
+            <div className="bg-blue-50 px-6 py-3 flex items-center justify-between border-b">
+              <p className="text-sm font-medium text-blue-700">
+                {selectedOrders.size} order{selectedOrders.size > 1 ? "s" : ""}{" "}
+                selected
+              </p>
+              <div className="flex items-center gap-2">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={bulkUpdating}
+                      className="flex items-center gap-2"
+                    >
+                      {bulkUpdating ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : null}
+                      Change Status
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem
+                      onClick={() => handleBulkStatusUpdate("pending")}
+                    >
+                      Mark as Pending
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => handleBulkStatusUpdate("completed")}
+                    >
+                      Mark as Completed
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => handleBulkStatusUpdate("refunded")}
+                    >
+                      Mark as Refunded
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setSelectedOrders(new Set())}
+                >
+                  Clear Selection
+                </Button>
+              </div>
+            </div>
+          )}
+
           {filteredOrders.length === 0 ? (
             <div className="p-12 text-center">
               <ShoppingCart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
@@ -187,6 +306,20 @@ export default function AdminOrders() {
                 <table className="w-full">
                   <thead className="bg-gray-50 border-b">
                     <tr className="text-left text-gray-500 text-sm">
+                      <th className="px-6 py-4 font-medium">
+                        <button
+                          onClick={toggleAllOrders}
+                          className="text-gray-400 hover:text-gray-600"
+                        >
+                          {selectedOrders.size === 0 ? (
+                            <Square className="w-5 h-5" />
+                          ) : selectedOrders.size === filteredOrders.length ? (
+                            <CheckSquare className="w-5 h-5 text-[#CB0000]" />
+                          ) : (
+                            <MinusSquare className="w-5 h-5 text-[#CB0000]" />
+                          )}
+                        </button>
+                      </th>
                       <th className="px-6 py-4 font-medium">Order ID</th>
                       <th className="px-6 py-4 font-medium">Items</th>
                       <th className="px-6 py-4 font-medium">Total</th>
@@ -197,7 +330,24 @@ export default function AdminOrders() {
                   </thead>
                   <tbody>
                     {filteredOrders.map((order) => (
-                      <tr key={order.id} className="border-b hover:bg-gray-50">
+                      <tr
+                        key={order.id}
+                        className={`border-b hover:bg-gray-50 ${
+                          selectedOrders.has(order.id) ? "bg-blue-50/50" : ""
+                        }`}
+                      >
+                        <td className="px-6 py-4">
+                          <button
+                            onClick={() => toggleOrderSelection(order.id)}
+                            className="text-gray-400 hover:text-gray-600"
+                          >
+                            {selectedOrders.has(order.id) ? (
+                              <CheckSquare className="w-5 h-5 text-[#CB0000]" />
+                            ) : (
+                              <Square className="w-5 h-5" />
+                            )}
+                          </button>
+                        </td>
                         <td className="px-6 py-4">
                           <p className="font-medium">{order.order_id}</p>
                           {order.paddle_transaction_id && (

@@ -394,7 +394,6 @@ interface UnderperformingProduct {
   price: number;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function calculateUnderperformingProducts(
   supabase: any,
   orders: OrderWithItems[]

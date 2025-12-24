@@ -109,6 +109,10 @@ export async function POST(request: NextRequest) {
           { status: 401 }
         );
       }
+    } else if (process.env.NODE_ENV !== "production") {
+      console.warn(
+        "⚠️ Webhook signature verification is disabled in development mode"
+      );
     }
 
     const payload: PaddleWebhookPayload = JSON.parse(rawBody);
@@ -144,7 +148,6 @@ export async function POST(request: NextRequest) {
 
       // Only look up customer if we have a valid (non-empty) clerk_id
       if (clerkId && clerkId.trim() !== "") {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { data: customer, error: customerError } = await (supabase as any)
           .from("customers")
           .select("*")
@@ -180,8 +183,51 @@ export async function POST(request: NextRequest) {
             console.error("Failed to create customer:", insertError?.message);
           }
         }
+      } else if (customerEmail) {
+        // Guest checkout - create or find customer by email
+        console.log(
+          "Guest checkout, looking up customer by email:",
+          customerEmail
+        );
+
+        // First try to find existing customer by email
+        const { data: existingCustomer } = await (supabase as any)
+          .from("customers")
+          .select("id")
+          .eq("email", customerEmail)
+          .single();
+
+        if (existingCustomer) {
+          customerId = existingCustomer.id;
+          console.log("Found existing customer by email:", customerId);
+        } else {
+          // Create guest customer with prefixed clerk_id for later account linking
+          const guestClerkId = `guest_${customerEmail.replace(/[^a-zA-Z0-9]/g, "_")}_${Date.now()}`;
+          const { data: newCustomer, error: insertError } = await (
+            supabase as any
+          )
+            .from("customers")
+            .insert({
+              clerk_id: guestClerkId,
+              email: customerEmail,
+            })
+            .select()
+            .single();
+
+          if (newCustomer) {
+            customerId = newCustomer.id;
+            console.log("Created guest customer:", customerId);
+          } else {
+            console.error(
+              "Failed to create guest customer:",
+              insertError?.message
+            );
+          }
+        }
       } else {
-        console.log("No valid clerk_id, proceeding as guest checkout");
+        console.log(
+          "No clerk_id and no email, proceeding without customer record"
+        );
       }
 
       // Parse items from custom_data or from Paddle data
@@ -226,7 +272,6 @@ export async function POST(request: NextRequest) {
         itemsCount: orderItems.length,
       });
 
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data: createdOrder, error: orderError } = await (supabase as any)
         .from("orders")
         .insert({
@@ -264,7 +309,6 @@ export async function POST(request: NextRequest) {
           download_url: item.downloadUrl || null,
         }));
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { error: itemsError } = await (supabase as any)
           .from("order_items")
           .insert(orderItemsToInsert);
@@ -283,7 +327,6 @@ export async function POST(request: NextRequest) {
             order_id: createdOrder.id,
           }));
 
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const { error: purchasesError } = await (supabase as any)
             .from("purchases")
             .insert(purchasesToInsert);
@@ -308,7 +351,7 @@ export async function POST(request: NextRequest) {
           });
 
           // Find the discount code by code
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           const { data: discountCodeData } = await (supabase as any)
             .from("discount_codes")
             .select("id, times_used")
@@ -317,7 +360,7 @@ export async function POST(request: NextRequest) {
 
           if (discountCodeData) {
             // Record usage in discount_code_usage table
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
             const { error: usageError } = await (supabase as any)
               .from("discount_code_usage")
               .insert({
@@ -334,7 +377,7 @@ export async function POST(request: NextRequest) {
             }
 
             // Also increment times_used in discount_codes table
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
             const { error: updateError } = await (supabase as any)
               .from("discount_codes")
               .update({ times_used: (discountCodeData.times_used || 0) + 1 })
@@ -361,7 +404,7 @@ export async function POST(request: NextRequest) {
         // Check for affiliate attribution via referral link code
         if (affiliateCode && affiliateCode.trim() !== "") {
           console.log("Checking affiliate referral code:", affiliateCode);
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           const { data: affiliate } = await (supabase as any)
             .from("affiliates")
             .select("id, commission_rate, status")
@@ -377,21 +420,31 @@ export async function POST(request: NextRequest) {
         // If no referral link, check if discount code is linked to an affiliate
         if (!affiliateId && discountCode) {
           console.log("Checking affiliate coupon attribution:", discountCode);
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const { data: affiliateCoupon } = await (supabase as any)
-            .from("affiliate_coupons")
-            .select(
-              "affiliate_id, custom_commission_rate, affiliates!inner(id, commission_rate, status)"
-            )
-            .eq("discount_codes.code", discountCode.toUpperCase())
+
+          // First, get the discount code ID from discount_codes table
+          const { data: discountCodeRecord } = await (supabase as any)
+            .from("discount_codes")
+            .select("id")
+            .eq("code", discountCode.toUpperCase())
             .single();
 
-          if (
-            affiliateCoupon &&
-            affiliateCoupon.affiliates?.status === "approved"
-          ) {
-            affiliateId = affiliateCoupon.affiliate_id;
-            attributionSource = "coupon_code";
+          if (discountCodeRecord) {
+            // Now find if this discount code is linked to an affiliate
+            const { data: affiliateCoupon } = await (supabase as any)
+              .from("affiliate_coupons")
+              .select(
+                "affiliate_id, custom_commission_rate, affiliates!inner(id, commission_rate, status)"
+              )
+              .eq("discount_code_id", discountCodeRecord.id)
+              .single();
+
+            if (
+              affiliateCoupon &&
+              affiliateCoupon.affiliates?.status === "approved"
+            ) {
+              affiliateId = affiliateCoupon.affiliate_id;
+              attributionSource = "coupon_code";
+            }
           }
         }
 
@@ -400,7 +453,7 @@ export async function POST(request: NextRequest) {
           console.log("Creating affiliate commission for:", affiliateId);
 
           // Get affiliate's commission rate
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           const { data: affiliate } = await (supabase as any)
             .from("affiliates")
             .select("commission_rate, total_earnings, total_conversions")
@@ -412,7 +465,7 @@ export async function POST(request: NextRequest) {
             const commissionAmount = total * (commissionRate / 100);
 
             // Create commission record
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
             const { error: commissionError } = await (supabase as any)
               .from("affiliate_commissions")
               .insert({
@@ -435,7 +488,7 @@ export async function POST(request: NextRequest) {
               });
 
               // Update affiliate stats
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
               await (supabase as any)
                 .from("affiliates")
                 .update({
@@ -448,7 +501,6 @@ export async function POST(request: NextRequest) {
 
               // Mark referral as converted if from referral link
               if (attributionSource === "referral_link" && affiliateCode) {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 await (supabase as any)
                   .from("affiliate_referrals")
                   .update({
@@ -492,7 +544,6 @@ export async function POST(request: NextRequest) {
 
         // Create post-purchase email sequence
         try {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           await (supabase as any).from("email_sequences").insert({
             email: customerEmail,
             sequence_name: "post_purchase",
@@ -508,7 +559,6 @@ export async function POST(request: NextRequest) {
 
         // Mark any abandoned cart as recovered
         try {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           await (supabase as any)
             .from("abandoned_carts")
             .update({ recovered: true })
@@ -531,7 +581,7 @@ export async function POST(request: NextRequest) {
         const supabase = createServerSupabaseClient();
 
         // Fetch the order first to get details for email
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         const { data: order } = await (supabase as any)
           .from("orders")
           .select(
@@ -543,7 +593,6 @@ export async function POST(request: NextRequest) {
           .eq("paddle_transaction_id", transactionId)
           .single();
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { error: updateError } = await (supabase as any)
           .from("orders")
           .update({ status: "refunded" })
@@ -588,7 +637,7 @@ export async function POST(request: NextRequest) {
           }
 
           // Reverse any affiliate commissions for this order
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           const { data: commission } = await (supabase as any)
             .from("affiliate_commissions")
             .select("id, affiliate_id, commission_amount, status")
@@ -599,7 +648,7 @@ export async function POST(request: NextRequest) {
             console.log("Reversing affiliate commission:", commission.id);
 
             // Update commission status
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
             await (supabase as any)
               .from("affiliate_commissions")
               .update({
@@ -610,7 +659,7 @@ export async function POST(request: NextRequest) {
               .eq("id", commission.id);
 
             // Update affiliate balances
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
             const { data: affiliate } = await (supabase as any)
               .from("affiliates")
               .select("total_earnings, pending_balance, total_conversions")
@@ -619,7 +668,7 @@ export async function POST(request: NextRequest) {
 
             if (affiliate) {
               const amount = parseFloat(commission.commission_amount || 0);
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
               await (supabase as any)
                 .from("affiliates")
                 .update({

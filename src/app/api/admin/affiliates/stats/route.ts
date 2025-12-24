@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
@@ -12,7 +13,7 @@ export async function GET() {
   const supabase = createServerSupabaseClient();
 
   // Get affiliate counts by status
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: affiliates } = await (supabase as any)
     .from("affiliates")
     .select(
@@ -48,7 +49,6 @@ export async function GET() {
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: recentCommissions } = await (supabase as any)
     .from("affiliate_commissions")
     .select("commission_amount, status, created_at")
@@ -67,7 +67,7 @@ export async function GET() {
   }
 
   // Get top affiliates
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: topAffiliates } = await (supabase as any)
     .from("affiliates")
     .select("id, name, email, referral_code, total_earnings, total_conversions")

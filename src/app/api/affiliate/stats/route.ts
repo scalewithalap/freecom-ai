@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
   const supabase = createServerSupabaseClient();
 
   // Get affiliate
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: affiliate, error } = await (supabase as any)
     .from("affiliates")
     .select("*")
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
   startDate.setDate(startDate.getDate() - periodDays);
 
   // Get clicks in period
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: referrals, count: clicksInPeriod } = await (supabase as any)
     .from("affiliate_referrals")
     .select("*", { count: "exact" })
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
     referrals?.filter((r: { converted: boolean }) => r.converted).length || 0;
 
   // Get commissions in period
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: commissions } = await (supabase as any)
     .from("affiliate_commissions")
     .select("*")
@@ -108,7 +108,7 @@ export async function GET(request: NextRequest) {
   }
 
   // Get recent commissions
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: recentCommissions } = await (supabase as any)
     .from("affiliate_commissions")
     .select("*, orders(order_id, total)")

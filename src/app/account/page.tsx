@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
-
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -15,7 +16,7 @@ import {
   Star,
   Heart,
   ShoppingBag,
-  Calendar,
+  Settings,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Header } from "@/components/layout/Header";
@@ -28,6 +29,8 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { useWishlistStore } from "@/lib/store/wishlist-store";
 import { Product } from "@/lib/data/products";
 import { SubscriptionTab } from "@/components/subscription/SubscriptionTab";
+import { OrdersTab } from "@/components/account/OrdersTab";
+import { SettingsTab } from "@/components/account/SettingsTab";
 
 interface Purchase {
   id: string;
@@ -113,13 +116,15 @@ function SavedItemsTab() {
   const { savedItems, syncWithServer } = useWishlistStore();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasSynced, setHasSynced] = useState(false);
   const { isSignedIn } = useUser();
 
   useEffect(() => {
-    if (isSignedIn) {
+    if (isSignedIn && !hasSynced) {
       syncWithServer();
+      setHasSynced(true);
     }
-  }, [isSignedIn, syncWithServer]);
+  }, [isSignedIn, syncWithServer, hasSynced]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -365,6 +370,13 @@ export default function AccountPage() {
                 <User className="w-4 h-4 mr-1" />
                 Profile
               </TabsTrigger>
+              <TabsTrigger
+                value="settings"
+                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3"
+              >
+                <Settings className="w-4 h-4 mr-1" />
+                Settings
+              </TabsTrigger>
             </TabsList>
 
             {/* Downloads Tab */}
@@ -458,7 +470,7 @@ export default function AccountPage() {
                           >
                             <div className="flex items-center gap-4 flex-1 min-w-0">
                               {/* Product Image */}
-                              <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-gradient-to-br from-[#CB0000]/10 to-[#6900FF]/10 shrink-0">
+                              <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 shrink-0">
                                 {purchase.productImage ? (
                                   <Image
                                     src={purchase.productImage}
@@ -545,144 +557,12 @@ export default function AccountPage() {
 
             {/* Orders Tab */}
             <TabsContent value="orders">
-              <div className="bg-white rounded-xl p-6 border-gray-300 border">
-                <div className="flex items-center justify-between mb-6">
-                  <h2 className="font-heading font-bold text-xl">
-                    Order History
-                  </h2>
-                  {purchases.length > 0 && (
-                    <Badge className="bg-blue-100 text-blue-700 border-0 font-semibold px-3 py-1">
-                      {/* Group by orderId to count unique orders */}
-                      {new Set(purchases.map((p) => p.orderId)).size} order
-                      {new Set(purchases.map((p) => p.orderId)).size !== 1
-                        ? "s"
-                        : ""}
-                    </Badge>
-                  )}
-                </div>
-
-                {purchasesLoading ? (
-                  <div className="flex flex-col items-center justify-center py-12">
-                    <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mb-4" />
-                    <p className="text-gray-500">Loading orders...</p>
-                  </div>
-                ) : purchases.length === 0 ? (
-                  <div className="text-center py-12">
-                    <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                    <h3 className="font-heading font-bold text-xl text-gray-900 mb-2">
-                      No Orders Yet
-                    </h3>
-                    <p className="text-gray-500 mb-6">
-                      Your order history will appear here after your first
-                      purchase.
-                    </p>
-                    <Link href="/shop">
-                      <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
-                        Start Shopping
-                      </Button>
-                    </Link>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {/* Group purchases by orderId */}
-                    {Object.entries(
-                      purchases.reduce(
-                        (acc, purchase) => {
-                          const orderId = purchase.orderId || "unknown";
-                          if (!acc[orderId]) {
-                            acc[orderId] = [];
-                          }
-                          acc[orderId].push(purchase);
-                          return acc;
-                        },
-                        {} as Record<string, typeof purchases>
-                      )
-                    ).map(([orderId, orderItems]) => (
-                      <div
-                        key={orderId}
-                        className="border border-gray-200 rounded-xl overflow-hidden"
-                      >
-                        {/* Order Header */}
-                        <div className="bg-gray-50 px-5 py-4 flex items-center justify-between">
-                          <div className="flex items-center gap-4">
-                            <div>
-                              <p className="font-semibold text-[#070707]">
-                                Order #{orderId}
-                              </p>
-                              <p className="text-sm text-gray-500 flex items-center gap-1">
-                                <Calendar className="w-3 h-3" />
-                                {new Date(
-                                  orderItems[0].purchasedAt
-                                ).toLocaleDateString("en-US", {
-                                  month: "short",
-                                  day: "numeric",
-                                  year: "numeric",
-                                })}
-                              </p>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <Badge className="bg-green-100 text-green-700 border-0 font-semibold">
-                              Completed
-                            </Badge>
-                            <p className="text-sm font-semibold text-[#070707] mt-1">
-                              $
-                              {orderItems
-                                .reduce(
-                                  (sum, item) => sum + (item.price || 0),
-                                  0
-                                )
-                                .toFixed(2)}
-                            </p>
-                          </div>
-                        </div>
-                        {/* Order Items */}
-                        <div className="divide-y divide-gray-100">
-                          {orderItems.map((item, idx) => (
-                            <div
-                              key={idx}
-                              className="px-5 py-3 flex items-center justify-between"
-                            >
-                              <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                                  <Package className="w-5 h-5 text-gray-400" />
-                                </div>
-                                <div>
-                                  <p className="font-medium text-[#070707]">
-                                    {item.productName}
-                                  </p>
-                                  <p className="text-sm text-gray-500">
-                                    {item.productDescription}
-                                  </p>
-                                </div>
-                              </div>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() =>
-                                  handleDownload(
-                                    item.productId,
-                                    item.downloadUrl,
-                                    item.productName
-                                  )
-                                }
-                                disabled={downloadingId === item.productId}
-                                className="text-[#CB0000] hover:text-[#6900FF] hover:bg-transparent"
-                              >
-                                {downloadingId === item.productId ? (
-                                  <Loader2 className="w-4 h-4 animate-spin" />
-                                ) : (
-                                  <Download className="w-4 h-4" />
-                                )}
-                              </Button>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <OrdersTab
+                purchases={purchases}
+                purchasesLoading={purchasesLoading}
+                onDownload={handleDownload}
+                downloadingId={downloadingId}
+              />
             </TabsContent>
 
             {/* Saved Items Tab */}
@@ -704,7 +584,7 @@ export default function AccountPage() {
 
                 <div className="space-y-6">
                   <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
-                    <div className="relative w-16 h-16 bg-gradient-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="relative w-16 h-16 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center overflow-hidden shrink-0">
                       {user?.imageUrl ? (
                         <Image
                           src={user.imageUrl}
@@ -772,6 +652,11 @@ export default function AccountPage() {
                   </div>
                 </div>
               </div>
+            </TabsContent>
+
+            {/* Settings Tab */}
+            <TabsContent value="settings">
+              <SettingsTab />
             </TabsContent>
           </Tabs>
         </div>

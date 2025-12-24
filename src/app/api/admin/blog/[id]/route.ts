@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { verifyAdmin } from '@/lib/admin/auth';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { NextRequest, NextResponse } from "next/server";
+import { verifyAdmin } from "@/lib/admin/auth";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 // GET /api/admin/blog/[id] - Get single blog post
 export async function GET(
@@ -9,29 +10,37 @@ export async function GET(
 ) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
 
   try {
     const supabase = createServerSupabaseClient();
-    
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: post, error } = await (supabase as any)
-      .from('blog_posts')
-      .select('*')
-      .eq('id', id)
+      .from("blog_posts")
+      .select("*")
+      .eq("id", id)
       .single();
 
     if (error || !post) {
-      return NextResponse.json({ error: 'Blog post not found' }, { status: 404 });
+      return NextResponse.json(
+        { error: "Blog post not found" },
+        { status: 404 }
+      );
     }
 
     return NextResponse.json({ post });
   } catch (error) {
-    console.error('Error fetching blog post:', error);
-    return NextResponse.json({ error: 'Failed to fetch blog post' }, { status: 500 });
+    console.error("Error fetching blog post:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch blog post" },
+      { status: 500 }
+    );
   }
 }
 
@@ -42,7 +51,10 @@ export async function PUT(
 ) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
@@ -52,11 +64,11 @@ export async function PUT(
     const body = await req.json();
 
     // Get current post to check publish state change
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: currentPost } = await (supabase as any)
-      .from('blog_posts')
-      .select('is_published')
-      .eq('id', id)
+      .from("blog_posts")
+      .select("is_published")
+      .eq("id", id)
       .single();
 
     const updates: Record<string, unknown> = {};
@@ -64,34 +76,45 @@ export async function PUT(
     if (body.title !== undefined) updates.title = body.title;
     if (body.excerpt !== undefined) updates.excerpt = body.excerpt;
     if (body.content !== undefined) updates.content = body.content;
-    if (body.featured_image !== undefined) updates.featured_image = body.featured_image;
+    if (body.featured_image !== undefined)
+      updates.featured_image = body.featured_image;
     if (body.category !== undefined) updates.category = body.category;
     if (body.author !== undefined) updates.author = body.author;
-    if (body.is_published !== undefined) updates.is_published = body.is_published;
+    if (body.is_published !== undefined)
+      updates.is_published = body.is_published;
     if (body.is_featured !== undefined) updates.is_featured = body.is_featured;
 
     // If publishing for the first time, set published_at
-    if (body.is_published === true && currentPost && !currentPost.is_published) {
+    if (
+      body.is_published === true &&
+      currentPost &&
+      !currentPost.is_published
+    ) {
       updates.published_at = new Date().toISOString();
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: post, error } = await (supabase as any)
-      .from('blog_posts')
+      .from("blog_posts")
       .update(updates)
-      .eq('id', id)
+      .eq("id", id)
       .select()
       .single();
 
     if (error) {
-      console.error('Error updating blog post:', error);
-      return NextResponse.json({ error: 'Failed to update blog post' }, { status: 500 });
+      console.error("Error updating blog post:", error);
+      return NextResponse.json(
+        { error: "Failed to update blog post" },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ post });
   } catch (error) {
-    console.error('Error updating blog post:', error);
-    return NextResponse.json({ error: 'Failed to update blog post' }, { status: 500 });
+    console.error("Error updating blog post:", error);
+    return NextResponse.json(
+      { error: "Failed to update blog post" },
+      { status: 500 }
+    );
   }
 }
 
@@ -102,28 +125,36 @@ export async function DELETE(
 ) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
 
   try {
     const supabase = createServerSupabaseClient();
-    
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error } = await (supabase as any)
-      .from('blog_posts')
+      .from("blog_posts")
       .delete()
-      .eq('id', id);
+      .eq("id", id);
 
     if (error) {
-      console.error('Error deleting blog post:', error);
-      return NextResponse.json({ error: 'Failed to delete blog post' }, { status: 500 });
+      console.error("Error deleting blog post:", error);
+      return NextResponse.json(
+        { error: "Failed to delete blog post" },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting blog post:', error);
-    return NextResponse.json({ error: 'Failed to delete blog post' }, { status: 500 });
+    console.error("Error deleting blog post:", error);
+    return NextResponse.json(
+      { error: "Failed to delete blog post" },
+      { status: 500 }
+    );
   }
 }

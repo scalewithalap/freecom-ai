@@ -17,6 +17,9 @@ import {
   Star,
   Crown,
   Sparkles,
+  Download,
+  Upload,
+  FileSpreadsheet,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -62,6 +65,10 @@ export default function AdminProducts() {
     name: string;
   } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  // Import/Export state
+  const [isExporting, setIsExporting] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
 
   useEffect(() => {
     async function checkAdminAndFetch() {
@@ -146,6 +153,70 @@ export default function AdminProducts() {
     }
   };
 
+  // Export products as CSV
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      const res = await fetch("/api/admin/products/export");
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `products-export-${new Date().toISOString().split("T")[0]}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+        toast.success("Products exported successfully!");
+      } else {
+        toast.error("Failed to export products");
+      }
+    } catch (error) {
+      console.error("Export error:", error);
+      toast.error("Failed to export products");
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  // Import products from CSV
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsImporting(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/admin/products/import", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        toast.success(`Imported ${data.count} products successfully!`);
+        // Refresh products list
+        const productsRes = await fetch("/api/admin/products");
+        if (productsRes.ok) {
+          const productsData = await productsRes.json();
+          setProducts(productsData.products || []);
+        }
+      } else {
+        toast.error(data.error || "Failed to import products");
+      }
+    } catch (error) {
+      console.error("Import error:", error);
+      toast.error("Failed to import products");
+    } finally {
+      setIsImporting(false);
+      // Reset file input
+      e.target.value = "";
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
@@ -192,12 +263,55 @@ export default function AdminProducts() {
             </h1>
             <p className="text-gray-600">Manage your product catalog</p>
           </div>
-          <Link href="/admin/products/new">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
-              <Plus className="w-4 h-4 mr-2" />
-              Add Product
+          <div className="flex items-center gap-3">
+            {/* Export */}
+            <Button
+              variant="outline"
+              onClick={handleExport}
+              disabled={isExporting || products.length === 0}
+              className="flex items-center gap-2"
+            >
+              {isExporting ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Download className="w-4 h-4" />
+              )}
+              Export CSV
             </Button>
-          </Link>
+
+            {/* Import */}
+            <label>
+              <input
+                type="file"
+                accept=".csv"
+                onChange={handleImport}
+                className="hidden"
+                disabled={isImporting}
+              />
+              <Button
+                variant="outline"
+                disabled={isImporting}
+                className="flex items-center gap-2 cursor-pointer"
+                asChild
+              >
+                <span>
+                  {isImporting ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Upload className="w-4 h-4" />
+                  )}
+                  Import CSV
+                </span>
+              </Button>
+            </label>
+
+            <Link href="/admin/products/new">
+              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                <Plus className="w-4 h-4 mr-2" />
+                Add Product
+              </Button>
+            </Link>
+          </div>
         </div>
 
         {/* Search */}

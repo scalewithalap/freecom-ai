@@ -15,7 +15,6 @@ export async function GET() {
   try {
     const supabase = createServerSupabaseClient();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: discounts, error } = await (supabase as any)
       .from("discount_codes")
       .select("*")
@@ -28,7 +27,7 @@ export async function GET() {
       (discounts || []).map(
         async (discount: { id: string; code: string; times_used: number }) => {
           // Query discount_code_usage table for actual usage data
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           const { data: usageData } = await (supabase as any)
             .from("discount_code_usage")
             .select("discount_amount")
@@ -103,7 +102,7 @@ export async function POST(req: Request) {
     const supabase = createServerSupabaseClient();
 
     // Check if code already exists
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: existing } = await (supabase as any)
       .from("discount_codes")
       .select("id")
@@ -118,7 +117,7 @@ export async function POST(req: Request) {
     }
 
     // Insert new discount code
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: discount, error } = await (supabase as any)
       .from("discount_codes")
       .insert({

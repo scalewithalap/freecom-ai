@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { verifyAdmin } from '@/lib/admin/auth';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { NextRequest, NextResponse } from "next/server";
+import { verifyAdmin } from "@/lib/admin/auth";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 // GET /api/admin/formats/[id] - Get single format
 export async function GET(
@@ -9,29 +9,34 @@ export async function GET(
 ) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
 
   try {
     const supabase = createServerSupabaseClient();
-    
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: format, error } = await (supabase as any)
-      .from('product_formats')
-      .select('*')
-      .eq('id', id)
+      .from("product_formats")
+      .select("*")
+      .eq("id", id)
       .single();
 
     if (error || !format) {
-      return NextResponse.json({ error: 'Format not found' }, { status: 404 });
+      return NextResponse.json({ error: "Format not found" }, { status: 404 });
     }
 
     return NextResponse.json({ format });
   } catch (error) {
-    console.error('Error fetching format:', error);
-    return NextResponse.json({ error: 'Failed to fetch format' }, { status: 500 });
+    console.error("Error fetching format:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch format" },
+      { status: 500 }
+    );
   }
 }
 
@@ -42,7 +47,10 @@ export async function PUT(
 ) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
@@ -57,23 +65,28 @@ export async function PUT(
     if (body.description !== undefined) updates.description = body.description;
     if (body.is_active !== undefined) updates.is_active = body.is_active;
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: format, error } = await (supabase as any)
-      .from('product_formats')
+      .from("product_formats")
       .update(updates)
-      .eq('id', id)
+      .eq("id", id)
       .select()
       .single();
 
     if (error) {
-      console.error('Error updating format:', error);
-      return NextResponse.json({ error: 'Failed to update format' }, { status: 500 });
+      console.error("Error updating format:", error);
+      return NextResponse.json(
+        { error: "Failed to update format" },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ format });
   } catch (error) {
-    console.error('Error updating format:', error);
-    return NextResponse.json({ error: 'Failed to update format' }, { status: 500 });
+    console.error("Error updating format:", error);
+    return NextResponse.json(
+      { error: "Failed to update format" },
+      { status: 500 }
+    );
   }
 }
 
@@ -84,28 +97,36 @@ export async function DELETE(
 ) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
 
   try {
     const supabase = createServerSupabaseClient();
-    
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error } = await (supabase as any)
-      .from('product_formats')
+      .from("product_formats")
       .delete()
-      .eq('id', id);
+      .eq("id", id);
 
     if (error) {
-      console.error('Error deleting format:', error);
-      return NextResponse.json({ error: 'Failed to delete format' }, { status: 500 });
+      console.error("Error deleting format:", error);
+      return NextResponse.json(
+        { error: "Failed to delete format" },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting format:', error);
-    return NextResponse.json({ error: 'Failed to delete format' }, { status: 500 });
+    console.error("Error deleting format:", error);
+    return NextResponse.json(
+      { error: "Failed to delete format" },
+      { status: 500 }
+    );
   }
 }

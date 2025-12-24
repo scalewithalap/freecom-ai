@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Create the testimonial as a review
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: review, error } = await (supabase as any)
       .from("product_reviews")
       .insert({

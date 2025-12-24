@@ -17,7 +17,7 @@ export async function POST(
     const supabase = createServerSupabaseClient();
 
     // First, get the product ID from the slug (slug could be the ID or the actual slug)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     let productId = slug;
 
     // Check if slug is a UUID format, otherwise look up by slug
@@ -25,7 +25,7 @@ export async function POST(
       /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     if (!uuidRegex.test(slug)) {
       // Look up product by slug to get ID
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       const { data: product } = await (supabase as any)
         .from("products")
         .select("id")
@@ -41,7 +41,6 @@ export async function POST(
     // to avoid counting refreshes
     const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { data: existingView } = await (supabase as any)
       .from("product_views")
       .select("id")
@@ -56,7 +55,7 @@ export async function POST(
     }
 
     // Record the view
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { error } = await (supabase as any).from("product_views").insert({
       product_id: productId,
       session_id: sessionId,

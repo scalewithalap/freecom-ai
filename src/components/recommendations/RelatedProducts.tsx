@@ -66,9 +66,9 @@ export function RelatedProducts({
       price: product.price,
       originalPrice: product.original_price,
       paddlePriceId: "",
-      category: "",
+      category: "business",
       categoryLabel: product.category_label || "",
-      format: "",
+      format: "ebook",
       formatLabel: product.format_label || "",
       image: product.image_url || "",
       featured: product.featured || false,
@@ -133,7 +133,7 @@ export function RelatedProducts({
           return (
             <div
               key={product.id}
-              className="flex-shrink-0 w-[260px] bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-lg transition-all snap-start"
+              className="shrink-0 w-[260px] bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-lg transition-all snap-start"
             >
               <Link href={`/product/${product.slug}`}>
                 <div className="relative aspect-4/3 bg-gray-100">

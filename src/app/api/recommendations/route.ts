@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
         }
 
         // First get the product's category
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         const { data: product } = await (supabase as any)
           .from("products")
           .select("category")
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
         }
 
         // Get other products in same category
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         const { data: related } = await (supabase as any)
           .from("products")
           .select(
@@ -58,7 +58,6 @@ export async function GET(req: NextRequest) {
           return NextResponse.json({ bundles: [] });
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { data: bundles } = await (supabase as any)
           .from("bundles")
           .select(
@@ -81,7 +80,7 @@ export async function GET(req: NextRequest) {
         }
 
         // Get the current product's category
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         const { data: product } = await (supabase as any)
           .from("products")
           .select("category")
@@ -89,7 +88,7 @@ export async function GET(req: NextRequest) {
           .single();
 
         // Get products from different categories (complementary items)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         const { data: complementary } = await (supabase as any)
           .from("products")
           .select(
@@ -112,7 +111,7 @@ export async function GET(req: NextRequest) {
         }
 
         // Get categories of items in cart
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         const { data: cartProducts } = await (supabase as any)
           .from("products")
           .select("category")
@@ -125,7 +124,7 @@ export async function GET(req: NextRequest) {
         ];
 
         // Get products from different categories that are popular
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         const { data: crossSell } = await (supabase as any)
           .from("products")
           .select(
@@ -147,7 +146,6 @@ export async function GET(req: NextRequest) {
           return NextResponse.json({ products: [] });
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const { data: recent } = await (supabase as any)
           .from("products")
           .select(
@@ -162,7 +160,7 @@ export async function GET(req: NextRequest) {
 
       case "popular": {
         // Get popular/featured products
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
         const { data: popular } = await (supabase as any)
           .from("products")
           .select(

@@ -478,7 +478,7 @@ export default function OrderDetailPage() {
                         className="w-12 h-12 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="w-12 h-12 bg-gradient-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center">
                         <span className="text-white font-bold text-lg">
                           {(
                             order.customer.first_name?.[0] ||
@@ -524,7 +524,7 @@ export default function OrderDetailPage() {
               ) : order.buyer_email ? (
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-gradient-to-br from-gray-400 to-gray-600 rounded-full flex items-center justify-center">
+                    <div className="w-12 h-12 bg-linear-to-br from-gray-400 to-gray-600 rounded-full flex items-center justify-center">
                       <span className="text-white font-bold text-lg">
                         {order.buyer_email[0].toUpperCase()}
                       </span>

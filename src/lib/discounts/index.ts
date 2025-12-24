@@ -21,6 +21,25 @@ export interface DiscountCode {
   updated_at: string;
 }
 
+export interface SegmentDiscount {
+  id: string;
+  segment_tier: string | null;
+  segment_definition_id: string | null;
+  name: string;
+  description: string | null;
+  discount_type: "percentage" | "fixed";
+  discount_value: number;
+  min_order_amount: number;
+  max_discount_amount: number | null;
+  max_uses_per_customer: number | null;
+  starts_at: string;
+  expires_at: string | null;
+  is_active: boolean;
+  auto_apply: boolean;
+  stackable: boolean;
+  times_used: number;
+}
+
 export interface DiscountValidationResult {
   valid: boolean;
   error?: string;
@@ -29,7 +48,14 @@ export interface DiscountValidationResult {
     value: number;
     amount: number;
     code: string;
+    isSegmentDiscount?: boolean;
   };
+  segmentDiscount?: {
+    type: "percentage" | "fixed";
+    value: number;
+    amount: number;
+    name: string;
+  } | null;
 }
 
 interface CartItem {
@@ -51,7 +77,7 @@ export async function validateDiscountCode(
   const upperCode = code.toUpperCase().trim();
 
   // Fetch discount code
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: discountCode, error } = await (supabase as any)
     .from("discount_codes")
     .select("*")
@@ -96,7 +122,6 @@ export async function validateDiscountCode(
   if (customerId) {
     // Check usage per customer
     if (dc.usage_per_customer) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { count } = await (supabase as any)
         .from("discount_code_usage")
         .select("*", { count: "exact", head: true })
@@ -113,7 +138,6 @@ export async function validateDiscountCode(
 
     // Check first purchase only
     if (dc.first_purchase_only) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { count } = await (supabase as any)
         .from("orders")
         .select("*", { count: "exact", head: true })
@@ -181,7 +205,7 @@ export async function recordDiscountUsage(
   const supabase = createServerSupabaseClient();
 
   // Insert usage record
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   await (supabase as any).from("discount_code_usage").insert({
     discount_code_id: discountCodeId,
     customer_id: customerId,
@@ -190,7 +214,7 @@ export async function recordDiscountUsage(
   });
 
   // Increment times_used counter
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   await (supabase as any).rpc("increment_discount_usage", {
     code_id: discountCodeId,
   });
@@ -202,7 +226,6 @@ export async function recordDiscountUsage(
 export async function getDiscountCodeStats(discountCodeId: string) {
   const supabase = createServerSupabaseClient();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, error } = await (supabase as any)
     .from("discount_code_usage")
     .select("discount_amount")
@@ -221,4 +244,134 @@ export async function getDiscountCodeStats(discountCodeId: string) {
     totalUsage: data.length,
     totalSavings,
   };
+}
+
+/**
+ * Get segment-based discount for a customer
+ * Returns the best applicable auto-apply discount based on customer segment
+ */
+export async function getSegmentDiscountForCustomer(
+  customerId: string,
+  subtotal: number
+): Promise<{
+  discount: SegmentDiscount | null;
+  amount: number;
+}> {
+  const supabase = createServerSupabaseClient();
+
+  // Get customer's segment tier
+
+  const { data: segment } = await (supabase as any)
+    .from("customer_segments")
+    .select("segment_tier, tags")
+    .eq("user_id", customerId)
+    .single();
+
+  if (!segment || !segment.segment_tier) {
+    return { discount: null, amount: 0 };
+  }
+
+  const now = new Date();
+
+  // Get active segment discounts for this tier
+
+  const { data: discounts } = await (supabase as any)
+    .from("segment_discounts")
+    .select("*")
+    .eq("segment_tier", segment.segment_tier)
+    .eq("is_active", true)
+    .eq("auto_apply", true)
+    .lte("starts_at", now.toISOString())
+    .or(`expires_at.is.null,expires_at.gte.${now.toISOString()}`);
+
+  if (!discounts || discounts.length === 0) {
+    return { discount: null, amount: 0 };
+  }
+
+  // Find the best applicable discount
+  let bestDiscount: SegmentDiscount | null = null;
+  let bestAmount = 0;
+
+  for (const discount of discounts as SegmentDiscount[]) {
+    // Check minimum order amount
+    if (subtotal < discount.min_order_amount) {
+      continue;
+    }
+
+    // Check usage limit per customer
+    if (discount.max_uses_per_customer !== null) {
+      const { count } = await (supabase as any)
+        .from("segment_discount_usage")
+        .select("*", { count: "exact", head: true })
+        .eq("segment_discount_id", discount.id)
+        .eq("customer_id", customerId);
+
+      if (count !== null && count >= discount.max_uses_per_customer) {
+        continue;
+      }
+    }
+
+    // Calculate discount amount
+    let amount = 0;
+    if (discount.discount_type === "percentage") {
+      amount = (subtotal * discount.discount_value) / 100;
+      if (
+        discount.max_discount_amount &&
+        amount > discount.max_discount_amount
+      ) {
+        amount = discount.max_discount_amount;
+      }
+    } else {
+      amount = Math.min(discount.discount_value, subtotal);
+    }
+
+    // Keep the best discount
+    if (amount > bestAmount) {
+      bestAmount = amount;
+      bestDiscount = discount;
+    }
+  }
+
+  return { discount: bestDiscount, amount: bestAmount };
+}
+
+/**
+ * Record segment discount usage
+ */
+export async function recordSegmentDiscountUsage(
+  segmentDiscountId: string,
+  customerId: string,
+  orderId: string,
+  discountAmount: number
+): Promise<void> {
+  const supabase = createServerSupabaseClient();
+
+  // Insert usage record
+
+  await (supabase as any).from("segment_discount_usage").insert({
+    segment_discount_id: segmentDiscountId,
+    customer_id: customerId,
+    order_id: orderId,
+    discount_amount: discountAmount,
+  });
+
+  // Get current values and increment
+
+  const { data: existingDiscount } = await (supabase as any)
+    .from("segment_discounts")
+    .select("times_used, total_discount_given")
+    .eq("id", segmentDiscountId)
+    .single();
+
+  if (existingDiscount) {
+    await (supabase as any)
+      .from("segment_discounts")
+      .update({
+        times_used: (existingDiscount.times_used || 0) + 1,
+        total_discount_given:
+          (parseFloat(existingDiscount.total_discount_given) || 0) +
+          discountAmount,
+      })
+      .eq("id", segmentDiscountId);
+  }
 }

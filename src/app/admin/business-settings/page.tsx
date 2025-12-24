@@ -1,0 +1,494 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  Loader2,
+  AlertCircle,
+  Save,
+  DollarSign,
+  Clock,
+  Wallet,
+  CreditCard,
+  Check,
+} from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { AdminSidebar } from "@/components/admin/AdminSidebar";
+
+interface SubscriptionPlan {
+  id: string;
+  name: string;
+  slug: string;
+  price: number;
+  billing_interval: string;
+  paddle_price_id: string | null;
+  discount_percent: number;
+  is_active: boolean;
+  is_popular: boolean;
+}
+
+interface AffiliateSettings {
+  commission_rate: number;
+  cookie_duration_days: number;
+  min_payout_threshold: number;
+}
+
+export default function AdminBusinessSettings() {
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [savingPlans, setSavingPlans] = useState<Record<string, boolean>>({});
+
+  // Affiliate settings
+  const [affiliateSettings, setAffiliateSettings] = useState<AffiliateSettings>(
+    {
+      commission_rate: 10,
+      cookie_duration_days: 30,
+      min_payout_threshold: 50,
+    }
+  );
+
+  // Subscription plans
+  const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
+  const [planEdits, setPlanEdits] = useState<
+    Record<string, Partial<SubscriptionPlan>>
+  >({});
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const authRes = await fetch("/api/admin/auth");
+        const authData = await authRes.json();
+
+        if (!authData.isAdmin) {
+          setIsAdmin(false);
+          setLoading(false);
+          return;
+        }
+
+        setIsAdmin(true);
+
+        // Load affiliate settings
+        const settingsRes = await fetch("/api/admin/site-settings");
+        if (settingsRes.ok) {
+          const data = await settingsRes.json();
+          setAffiliateSettings(data.affiliate);
+        }
+
+        // Load subscription plans
+        const plansRes = await fetch("/api/admin/subscription-plans");
+        if (plansRes.ok) {
+          const data = await plansRes.json();
+          setPlans(data.plans || []);
+        }
+      } catch (error) {
+        console.error("Error loading data:", error);
+      }
+
+      setLoading(false);
+    }
+
+    loadData();
+  }, []);
+
+  const handleSaveAffiliateSettings = async () => {
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/site-settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          settings: {
+            affiliate_commission_rate: affiliateSettings.commission_rate,
+            affiliate_cookie_duration_days:
+              affiliateSettings.cookie_duration_days,
+            affiliate_min_payout_threshold:
+              affiliateSettings.min_payout_threshold,
+          },
+        }),
+      });
+
+      if (res.ok) {
+        toast.success("Affiliate settings saved!");
+      } else {
+        toast.error("Failed to save settings");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error("Failed to save settings");
+    }
+    setSaving(false);
+  };
+
+  const handleSavePlan = async (plan: SubscriptionPlan) => {
+    const edits = planEdits[plan.id];
+    if (!edits || Object.keys(edits).length === 0) return;
+
+    setSavingPlans((prev) => ({ ...prev, [plan.id]: true }));
+    try {
+      const res = await fetch("/api/admin/subscription-plans", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: plan.id, ...edits }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        setPlans((prev) => prev.map((p) => (p.id === plan.id ? data.plan : p)));
+        setPlanEdits((prev) => {
+          const next = { ...prev };
+          delete next[plan.id];
+          return next;
+        });
+        toast.success(`${plan.name} updated!`);
+      } else {
+        toast.error("Failed to update plan");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error("Failed to update plan");
+    }
+    setSavingPlans((prev) => ({ ...prev, [plan.id]: false }));
+  };
+
+  const updatePlanEdit = (planId: string, field: string, value: unknown) => {
+    setPlanEdits((prev) => ({
+      ...prev,
+      [planId]: { ...(prev[planId] || {}), [field]: value },
+    }));
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-lg">
+          <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
+          <h1 className="font-heading text-2xl font-bold mb-2">
+            Access Denied
+          </h1>
+          <Link href="/">
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Return to Homepage
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <AdminSidebar />
+
+      <main className="ml-64 p-8">
+        <div className="mb-8">
+          <h1 className="font-heading text-3xl font-bold text-[#070707]">
+            Business Settings
+          </h1>
+          <p className="text-gray-600">
+            Configure affiliate program and subscription settings
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          {/* Affiliate Program Settings */}
+          <div className="bg-white rounded-xl p-6 shadow-sm">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-linear-to-br from-green-500/10 to-emerald-500/10 rounded-lg flex items-center justify-center">
+                <DollarSign className="w-5 h-5 text-green-600" />
+              </div>
+              <div>
+                <h2 className="font-heading font-bold text-xl">
+                  Affiliate Program
+                </h2>
+                <p className="text-gray-500 text-sm">
+                  Configure commission rates and payout settings
+                </p>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {/* Commission Rate */}
+              <div className="p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center gap-2 mb-3">
+                  <DollarSign className="w-4 h-4 text-green-600" />
+                  <Label className="font-medium">Commission Rate (%)</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="number"
+                    value={affiliateSettings.commission_rate}
+                    onChange={(e) =>
+                      setAffiliateSettings((prev) => ({
+                        ...prev,
+                        commission_rate: parseFloat(e.target.value) || 0,
+                      }))
+                    }
+                    min={0}
+                    max={100}
+                    step={0.5}
+                    className="w-24"
+                  />
+                  <span className="text-gray-500">%</span>
+                </div>
+                <p className="text-xs text-gray-400 mt-2">
+                  Percentage affiliates earn per sale
+                </p>
+              </div>
+
+              {/* Cookie Duration */}
+              <div className="p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center gap-2 mb-3">
+                  <Clock className="w-4 h-4 text-blue-600" />
+                  <Label className="font-medium">Cookie Duration (Days)</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="number"
+                    value={affiliateSettings.cookie_duration_days}
+                    onChange={(e) =>
+                      setAffiliateSettings((prev) => ({
+                        ...prev,
+                        cookie_duration_days: parseInt(e.target.value) || 0,
+                      }))
+                    }
+                    min={1}
+                    max={365}
+                    className="w-24"
+                  />
+                  <span className="text-gray-500">days</span>
+                </div>
+                <p className="text-xs text-gray-400 mt-2">
+                  How long referral tracking lasts
+                </p>
+              </div>
+
+              {/* Min Payout */}
+              <div className="p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center gap-2 mb-3">
+                  <Wallet className="w-4 h-4 text-purple-600" />
+                  <Label className="font-medium">Min Payout ($)</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-gray-500">$</span>
+                  <Input
+                    type="number"
+                    value={affiliateSettings.min_payout_threshold}
+                    onChange={(e) =>
+                      setAffiliateSettings((prev) => ({
+                        ...prev,
+                        min_payout_threshold: parseFloat(e.target.value) || 0,
+                      }))
+                    }
+                    min={0}
+                    step={5}
+                    className="w-24"
+                  />
+                </div>
+                <p className="text-xs text-gray-400 mt-2">
+                  Minimum balance required to request payout
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <Button
+                onClick={handleSaveAffiliateSettings}
+                disabled={saving}
+                className="bg-[#CB0000] hover:bg-[#6900FF]"
+              >
+                {saving ? (
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                ) : (
+                  <Save className="w-4 h-4 mr-2" />
+                )}
+                Save Affiliate Settings
+              </Button>
+            </div>
+          </div>
+
+          {/* Subscription Plans */}
+          <div className="bg-white rounded-xl p-6 shadow-sm">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-linear-to-br from-purple-500/10 to-pink-500/10 rounded-lg flex items-center justify-center">
+                <CreditCard className="w-5 h-5 text-purple-600" />
+              </div>
+              <div>
+                <h2 className="font-heading font-bold text-xl">
+                  Subscription Plans
+                </h2>
+                <p className="text-gray-500 text-sm">
+                  Configure Paddle price IDs and plan settings
+                </p>
+              </div>
+            </div>
+
+            {plans.length === 0 ? (
+              <div className="text-center py-8 text-gray-500">
+                <p>No subscription plans found.</p>
+                <p className="text-sm mt-2">
+                  Run the subscription schema SQL to create default plans.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {plans.map((plan) => {
+                  const edits = planEdits[plan.id] || {};
+                  const hasChanges = Object.keys(edits).length > 0;
+
+                  return (
+                    <div
+                      key={plan.id}
+                      className={`p-4 rounded-lg border-2 transition-colors ${
+                        hasChanges
+                          ? "border-[#CB0000] bg-red-50/30"
+                          : "border-gray-100 bg-gray-50"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h3 className="font-bold text-lg">{plan.name}</h3>
+                          <p className="text-sm text-gray-500">
+                            ${plan.price}/{plan.billing_interval} • Slug:{" "}
+                            {plan.slug}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-2">
+                            <Switch
+                              checked={edits.is_active ?? plan.is_active}
+                              onCheckedChange={(v) =>
+                                updatePlanEdit(plan.id, "is_active", v)
+                              }
+                            />
+                            <span className="text-sm text-gray-600">
+                              Active
+                            </span>
+                          </div>
+                          <Button
+                            onClick={() => handleSavePlan(plan)}
+                            disabled={!hasChanges || savingPlans[plan.id]}
+                            size="sm"
+                            className={
+                              hasChanges
+                                ? "bg-[#CB0000] hover:bg-[#6900FF]"
+                                : ""
+                            }
+                          >
+                            {savingPlans[plan.id] ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              <Check className="w-4 h-4" />
+                            )}
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <Label className="text-xs text-gray-500">
+                            Paddle Price ID
+                          </Label>
+                          <Input
+                            value={
+                              edits.paddle_price_id ??
+                              plan.paddle_price_id ??
+                              ""
+                            }
+                            onChange={(e) =>
+                              updatePlanEdit(
+                                plan.id,
+                                "paddle_price_id",
+                                e.target.value
+                              )
+                            }
+                            placeholder="pri_xxxxxxxx"
+                            className="mt-1"
+                          />
+                          <p className="text-xs text-gray-400 mt-1">
+                            Required for checkout to work
+                          </p>
+                        </div>
+
+                        <div>
+                          <Label className="text-xs text-gray-500">
+                            Price ($)
+                          </Label>
+                          <Input
+                            type="number"
+                            value={edits.price ?? plan.price}
+                            onChange={(e) =>
+                              updatePlanEdit(
+                                plan.id,
+                                "price",
+                                parseFloat(e.target.value)
+                              )
+                            }
+                            step={0.01}
+                            min={0}
+                            className="mt-1"
+                          />
+                        </div>
+
+                        <div>
+                          <Label className="text-xs text-gray-500">
+                            Discount (%)
+                          </Label>
+                          <Input
+                            type="number"
+                            value={
+                              edits.discount_percent ?? plan.discount_percent
+                            }
+                            onChange={(e) =>
+                              updatePlanEdit(
+                                plan.id,
+                                "discount_percent",
+                                parseFloat(e.target.value)
+                              )
+                            }
+                            step={0.5}
+                            min={0}
+                            max={100}
+                            className="mt-1"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="mt-4 p-4 bg-amber-50 rounded-lg border border-amber-200">
+              <p className="text-sm text-amber-800">
+                <strong>💡 To fix subscription buttons:</strong> Enter your
+                Paddle price IDs above. Get them from your{" "}
+                <a
+                  href="https://vendors.paddle.com/products"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-amber-900"
+                >
+                  Paddle Dashboard
+                </a>{" "}
+                → Products → Price → Copy ID (format: pri_xxxxxxxx).
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}

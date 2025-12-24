@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
@@ -38,6 +39,7 @@ import { Product, formats } from "@/lib/data/products";
 import { useCartStore } from "@/lib/store/cart-store";
 import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
 import { QuickViewModal } from "@/components/products/QuickViewModal";
+import { Pagination, PageSizeSelector } from "@/components/ui/pagination";
 
 // Convert DB product to Product type
 function dbProductToProduct(p: Record<string, unknown>): Product {
@@ -101,6 +103,8 @@ export default function ShopPage() {
     Record<string, { rating: number; count: number }>
   >({});
   const [isSubscriber, setIsSubscriber] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(12);
 
   // Fetch subscription status
   useEffect(() => {
@@ -198,6 +202,18 @@ export default function ShopPage() {
     priceRange,
     searchQuery,
   ]);
+
+  // Pagination calculations
+  const totalPages = Math.ceil(filteredProducts.length / pageSize);
+  const paginatedProducts = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return filteredProducts.slice(start, start + pageSize);
+  }, [filteredProducts, currentPage, pageSize]);
+
+  // Reset page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [categoryFilter, formatFilter, searchQuery, priceRange, featuredOnly]);
 
   // Dynamic categories extracted from products
   const categories = useMemo(() => {
@@ -522,13 +538,28 @@ export default function ShopPage() {
             <div className="flex-1">
               {/* Results Info */}
               <div className="flex items-center justify-between mb-4">
-                <p className="text-sm text-gray-600">
-                  Showing{" "}
-                  <span className="font-semibold text-[#070707]">
-                    {filteredProducts.length}
-                  </span>{" "}
-                  {filteredProducts.length === 1 ? "product" : "products"}
-                </p>
+                <div className="flex items-center gap-4">
+                  <p className="text-sm text-gray-600">
+                    Showing{" "}
+                    <span className="font-semibold text-[#070707]">
+                      {paginatedProducts.length}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-semibold text-[#070707]">
+                      {filteredProducts.length}
+                    </span>{" "}
+                    {filteredProducts.length === 1 ? "product" : "products"}
+                  </p>
+                  <PageSizeSelector
+                    pageSize={pageSize}
+                    options={[12, 24, 48]}
+                    onPageSizeChange={(size) => {
+                      setPageSize(size);
+                      setCurrentPage(1);
+                    }}
+                    className="hidden sm:flex"
+                  />
+                </div>
 
                 {hasActiveFilters && (
                   <button
@@ -552,7 +583,7 @@ export default function ShopPage() {
                 viewMode === "grid" ? (
                   /* Grid View */
                   <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                    {filteredProducts.map((product) => {
+                    {paginatedProducts.map((product) => {
                       const inCart = isInCart(product.id);
                       const discount = product.originalPrice
                         ? Math.round(
@@ -575,7 +606,7 @@ export default function ShopPage() {
                                   {product.formatLabel}
                                 </Badge>
                                 {product.isSubscriberExclusive && (
-                                  <Badge className="bg-gradient-to-r from-[#6900FF] to-[#9B4DFF] text-white text-sm border-0 font-semibold shadow-sm px-2.5 py-0.5 flex items-center gap-1">
+                                  <Badge className="bg-linear-to-r from-[#6900FF] to-[#9B4DFF] text-white text-sm border-0 font-semibold shadow-sm px-2.5 py-0.5 flex items-center gap-1">
                                     <Crown className="w-3 h-3" />
                                     Premium
                                   </Badge>
@@ -731,7 +762,7 @@ export default function ShopPage() {
                 ) : (
                   /* List View */
                   <div className="space-y-4">
-                    {filteredProducts.map((product) => {
+                    {paginatedProducts.map((product) => {
                       const inCart = isInCart(product.id);
                       const discount = product.originalPrice
                         ? Math.round(
@@ -860,6 +891,20 @@ export default function ShopPage() {
                   >
                     Clear Filters
                   </Button>
+                </div>
+              )}
+
+              {/* Pagination Controls */}
+              {totalPages > 1 && (
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <p className="text-sm text-gray-500">
+                    Page {currentPage} of {totalPages}
+                  </p>
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={setCurrentPage}
+                  />
                 </div>
               )}
             </div>

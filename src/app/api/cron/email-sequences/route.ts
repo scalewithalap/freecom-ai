@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Get active sequences that are due for next email
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: sequences, error } = await (supabase as any)
       .from("email_sequences")
       .select("*")
@@ -105,7 +105,8 @@ export async function POST(req: NextRequest) {
             subject: getPostPurchaseSubject(nextStep),
             react: PostPurchaseEmail({
               firstName: sequence.metadata?.first_name,
-              purchasedProduct: sequence.metadata?.product_name || "your recent purchase",
+              purchasedProduct:
+                sequence.metadata?.product_name || "your recent purchase",
               recommendations: DEFAULT_RECOMMENDATIONS,
             }),
             emailType: "post_purchase",
@@ -117,12 +118,12 @@ export async function POST(req: NextRequest) {
         }
 
         if (result.success) {
-          const isCompleted = 
+          const isCompleted =
             (sequence.sequence_name === "post_purchase" && nextStep >= 2) ||
             (sequence.sequence_name === "welcome" && nextStep >= 2);
 
           // Update sequence
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           await (supabase as any)
             .from("email_sequences")
             .update({

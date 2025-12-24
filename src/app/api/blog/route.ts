@@ -10,7 +10,6 @@ export async function GET(req: NextRequest) {
     const category = searchParams.get("category");
     const limit = searchParams.get("limit");
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let query = (supabase as any)
       .from("blog_posts")
       .select(

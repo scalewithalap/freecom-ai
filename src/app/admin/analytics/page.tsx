@@ -174,7 +174,7 @@ export default function AnalyticsDashboard() {
         maximumFractionDigits: 2,
       })}`,
       icon: DollarSign,
-      color: "bg-gradient-to-br from-green-400 to-green-600",
+      color: "bg-linear-to-br from-green-400 to-green-600",
       trend: previousData
         ? (((data?.summary.totalRevenue || 0) - previousData.totalRevenue) /
             (previousData.totalRevenue || 1)) *
@@ -185,7 +185,7 @@ export default function AnalyticsDashboard() {
       title: "Total Orders",
       value: data?.summary.totalOrders || 0,
       icon: ShoppingBag,
-      color: "bg-gradient-to-br from-blue-400 to-blue-600",
+      color: "bg-linear-to-br from-blue-400 to-blue-600",
       trend: previousData
         ? (((data?.summary.totalOrders || 0) - previousData.totalOrders) /
             (previousData.totalOrders || 1)) *
@@ -196,7 +196,7 @@ export default function AnalyticsDashboard() {
       title: "Avg. Order Value",
       value: `$${(data?.summary.averageOrderValue || 0).toFixed(2)}`,
       icon: TrendingUp,
-      color: "bg-gradient-to-br from-purple-400 to-purple-600",
+      color: "bg-linear-to-br from-purple-400 to-purple-600",
       trend: previousData
         ? (((data?.summary.averageOrderValue || 0) -
             previousData.averageOrderValue) /
@@ -208,7 +208,7 @@ export default function AnalyticsDashboard() {
       title: "Total Customers",
       value: data?.summary.totalCustomers || 0,
       icon: Users,
-      color: "bg-gradient-to-br from-orange-400 to-orange-600",
+      color: "bg-linear-to-br from-orange-400 to-orange-600",
       trend: previousData
         ? (((data?.summary.totalCustomers || 0) - previousData.totalCustomers) /
             (previousData.totalCustomers || 1)) *

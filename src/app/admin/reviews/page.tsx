@@ -279,7 +279,7 @@ export default function AdminReviewsPage() {
                   >
                     <div className="flex items-start gap-4">
                       {/* Avatar */}
-                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center shrink-0">
+                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center shrink-0">
                         {review.user_avatar ? (
                           <Image
                             src={review.user_avatar}

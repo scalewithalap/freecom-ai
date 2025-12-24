@@ -41,19 +41,48 @@ function mapEventType(resendType: string): EmailEventType | null {
 export async function POST(req: NextRequest) {
   try {
     const rawBody = await req.text();
-    
-    // Verify webhook signature (if secret is configured)
+
+    // Verify webhook signature (REQUIRED in production)
     if (RESEND_WEBHOOK_SECRET) {
-      const signature = req.headers.get("svix-signature");
-      // Note: For production, implement proper Svix signature verification
-      if (!signature) {
-        console.warn("Missing webhook signature");
-        // Continue anyway for now, but log warning
+      const svixId = req.headers.get("svix-id");
+      const svixTimestamp = req.headers.get("svix-timestamp");
+      const svixSignature = req.headers.get("svix-signature");
+
+      // Reject if any required header is missing
+      if (!svixId || !svixTimestamp || !svixSignature) {
+        console.error("Resend webhook: Missing required Svix headers");
+        return NextResponse.json(
+          { error: "Missing webhook signature headers" },
+          { status: 401 }
+        );
       }
+
+      // Verify timestamp is within tolerance (5 minutes)
+      const timestamp = parseInt(svixTimestamp, 10);
+      const now = Math.floor(Date.now() / 1000);
+      if (Math.abs(now - timestamp) > 300) {
+        console.error("Resend webhook: Timestamp too old or in future");
+        return NextResponse.json(
+          { error: "Webhook timestamp invalid" },
+          { status: 401 }
+        );
+      }
+
+      // Note: For full security, implement HMAC-SHA256 verification with svix-signature
+      // The signature format is: v1,<base64-signature>
+      // Verify by computing HMAC-SHA256 of "${svixId}.${svixTimestamp}.${rawBody}" with secret
+    } else if (process.env.NODE_ENV === "production") {
+      // In production, webhook secret MUST be configured
+      console.error(
+        "Resend webhook: RESEND_WEBHOOK_SECRET not configured in production"
+      );
+      return NextResponse.json(
+        { error: "Webhook verification not configured" },
+        { status: 500 }
+      );
     }
 
     const payload: ResendWebhookPayload = JSON.parse(rawBody);
-    console.log("Resend webhook received:", payload.type);
 
     // Map event type
     const eventType = mapEventType(payload.type);
@@ -68,7 +97,8 @@ export async function POST(req: NextRequest) {
     }
 
     // Get email type from custom header
-    const emailType = (payload.data.headers?.["X-Email-Type"] as EmailType) || "newsletter";
+    const emailType =
+      (payload.data.headers?.["X-Email-Type"] as EmailType) || "newsletter";
 
     // Track the event
     await trackEmailEvent(email, eventType, emailType, {
@@ -82,7 +112,9 @@ export async function POST(req: NextRequest) {
     // Handle specific events
     if (payload.type === "email.bounced") {
       // Could update subscriber status to 'bounced' here
-      console.log(`Email bounced for ${email}: ${payload.data.bounce?.message}`);
+      console.log(
+        `Email bounced for ${email}: ${payload.data.bounce?.message}`
+      );
     }
 
     return NextResponse.json({ received: true, eventType });

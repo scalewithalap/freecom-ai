@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { use, useState, useEffect } from "react";
+import { use, useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -40,6 +40,7 @@ import { ShareButtons } from "@/components/products/ShareButtons";
 import { ImageGallery } from "@/components/products/ImageGallery";
 import { StickyAddToCart } from "@/components/products/StickyAddToCart";
 import { RelatedProducts } from "@/components/recommendations/RelatedProducts";
+import { sanitizeRichContent } from "@/lib/sanitize";
 
 // Save for Later button component
 function SaveForLaterButton({ productId }: { productId: string }) {
@@ -610,7 +611,9 @@ export default function ProductPage({
                   [&_code]:bg-gray-100 [&_code]:px-2 [&_code]:py-1 [&_code]:rounded [&_code]:font-mono [&_code]:text-sm [&_code]:break-all
                   [&_pre]:bg-gray-900 [&_pre]:text-gray-100 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto
                   [&_img]:max-w-full [&_img]:h-auto"
-                dangerouslySetInnerHTML={{ __html: product.description }}
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeRichContent(product.description),
+                }}
               />
             </div>
           </div>

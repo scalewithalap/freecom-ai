@@ -38,7 +38,7 @@ export async function GET() {
     }
 
     // Get purchases for this customer
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: purchases, error: purchasesError } = await (supabase as any)
       .from("purchases")
       .select("*")
@@ -55,7 +55,7 @@ export async function GET() {
       const purchaseData = await Promise.all(
         purchases.map(async (purchase: Record<string, unknown>) => {
           // Get order item for this purchase
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           const { data: orderItem } = await (supabase as any)
             .from("order_items")
             .select("*")
@@ -64,7 +64,7 @@ export async function GET() {
             .single();
 
           // Get order info
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           const { data: order } = await (supabase as any)
             .from("orders")
             .select("order_id, status, created_at")
@@ -72,7 +72,7 @@ export async function GET() {
             .single();
 
           // Get product info for image, slug, and description
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
           const { data: product } = await (supabase as any)
             .from("products")
             .select("slug, image_url, short_description")
@@ -103,7 +103,7 @@ export async function GET() {
     }
 
     // Fallback: Get orders directly for this customer and extract items
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: orders } = await (supabase as any)
       .from("orders")
       .select("*, order_items(*)")

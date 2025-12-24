@@ -12,7 +12,7 @@ export async function GET() {
     const supabase = createServerSupabaseClient();
 
     // Get all active subscription plans
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: plans, error } = await (supabase as any)
       .from("subscription_plans")
       .select("*")

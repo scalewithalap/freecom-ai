@@ -27,7 +27,7 @@ export async function GET() {
     const supabase = createServerSupabaseClient();
 
     // Get customer by clerk_id
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: customer } = await (supabase as any)
       .from("customers")
       .select("id")
@@ -44,7 +44,7 @@ export async function GET() {
     }
 
     // Get subscription with plan details
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: subscriptionRow } = await (supabase as any)
       .from("subscriptions")
       .select(

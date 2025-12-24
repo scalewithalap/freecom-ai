@@ -11,7 +11,10 @@ interface PageParams {
 export async function GET(req: Request, { params }: PageParams) {
   const adminContext = await verifyAdmin();
   if (!adminContext || !adminContext.isAdmin) {
-    return NextResponse.json({ error: "Admin access required" }, { status: 403 });
+    return NextResponse.json(
+      { error: "Admin access required" },
+      { status: 403 }
+    );
   }
 
   const { id } = await params;
@@ -20,7 +23,7 @@ export async function GET(req: Request, { params }: PageParams) {
     const supabase = createServerSupabaseClient();
 
     // Get customer
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: customer, error: customerError } = await (supabase as any)
       .from("customers")
       .select("*")
@@ -28,7 +31,10 @@ export async function GET(req: Request, { params }: PageParams) {
       .single();
 
     if (customerError || !customer) {
-      return NextResponse.json({ error: "Customer not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Customer not found" },
+        { status: 404 }
+      );
     }
 
     // Fetch Clerk user data for name and avatar
@@ -52,7 +58,7 @@ export async function GET(req: Request, { params }: PageParams) {
     };
 
     // Get customer's orders
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: orders } = await (supabase as any)
       .from("orders")
       .select("*")
@@ -71,13 +77,14 @@ export async function GET(req: Request, { params }: PageParams) {
     const stats = {
       totalOrders: completedOrders.length,
       totalSpent,
-      avgOrderValue: completedOrders.length > 0 ? totalSpent / completedOrders.length : 0,
-      firstOrder: completedOrders.length > 0 
-        ? completedOrders[completedOrders.length - 1]?.created_at 
-        : null,
-      lastOrder: completedOrders.length > 0 
-        ? completedOrders[0]?.created_at 
-        : null,
+      avgOrderValue:
+        completedOrders.length > 0 ? totalSpent / completedOrders.length : 0,
+      firstOrder:
+        completedOrders.length > 0
+          ? completedOrders[completedOrders.length - 1]?.created_at
+          : null,
+      lastOrder:
+        completedOrders.length > 0 ? completedOrders[0]?.created_at : null,
     };
 
     return NextResponse.json({

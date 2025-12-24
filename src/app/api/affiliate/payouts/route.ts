@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
   const supabase = createServerSupabaseClient();
 
   // Get affiliate
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const { data: affiliate } = await (supabase as any)
     .from("affiliates")
     .select(
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
   }
 
   // Get payouts
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const {
     data: payouts,
     error,
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Get affiliate
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: affiliate } = await (supabase as any)
       .from("affiliates")
       .select("*")
@@ -131,7 +131,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Check for pending payout request
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: pendingPayout } = await (supabase as any)
       .from("affiliate_payouts")
       .select("id")
@@ -147,7 +147,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create payout request
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const { data: payout, error } = await (supabase as any)
       .from("affiliate_payouts")
       .insert({
