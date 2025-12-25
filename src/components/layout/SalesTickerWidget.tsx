@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ShoppingBag, X } from "lucide-react";
 
@@ -43,7 +43,6 @@ export function SalesTickerWidget() {
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [notificationCount, setNotificationCount] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
   // Detect mobile
@@ -60,9 +59,18 @@ export function SalesTickerWidget() {
   useEffect(() => {
     const fetchTickerData = async () => {
       try {
-        const res = await fetch("/api/sales-ticker");
+        // Add cache-busting to prevent stale data
+        const res = await fetch(`/api/sales-ticker?t=${Date.now()}`, {
+          cache: "no-store",
+        });
         if (res.ok) {
           const tickerData = await res.json();
+          console.log("[SalesTickerWidget] Received settings:", {
+            intervalSeconds: tickerData.intervalSeconds,
+            displayDurationSeconds: tickerData.displayDurationSeconds,
+            maxNotificationsPerSession: tickerData.maxNotificationsPerSession,
+            position: tickerData.position,
+          });
           setData({
             enabled: tickerData.enabled ?? true,
             notifications: tickerData.notifications ?? [],
@@ -88,64 +96,81 @@ export function SalesTickerWidget() {
     return () => clearInterval(refreshInterval);
   }, []);
 
-  // Show next notification
-  const showNext = useCallback(() => {
-    if (!data.notifications?.length || isDismissed) return;
+  // Use refs to track state without causing re-renders
+  const notificationCountRef = useRef(0);
+  const isShowingRef = useRef(false);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const showNextRef = useRef<() => void>(() => {});
+
+  // Show next notification with proper sequential timing
+  const showNextNotification = useCallback(() => {
+    if (!data.notifications?.length || isDismissed || isShowingRef.current)
+      return;
 
     // Check if max notifications per session reached
     if (
       data.maxNotificationsPerSession > 0 &&
-      notificationCount >= data.maxNotificationsPerSession
+      notificationCountRef.current >= data.maxNotificationsPerSession
     ) {
       return;
     }
 
+    isShowingRef.current = true;
+    notificationCountRef.current += 1;
     setIsAnimating(true);
     setIsVisible(true);
-    setNotificationCount((prev) => prev + 1);
 
-    // Hide after display duration
-    const duration = (data.displayDurationSeconds || 4) * 1000;
-    setTimeout(() => {
+    const displayDuration = (data.displayDurationSeconds || 4) * 1000;
+    const intervalDuration = (data.intervalSeconds || 6) * 1000;
+
+    // After display duration, start hide animation
+    timeoutRef.current = setTimeout(() => {
       setIsAnimating(false);
-      setTimeout(() => {
+
+      // After hide animation (300ms), hide completely and wait for interval
+      timeoutRef.current = setTimeout(() => {
         setIsVisible(false);
         setCurrentIndex((prev) => (prev + 1) % data.notifications.length);
-      }, 300);
-    }, duration);
-  }, [data, isDismissed, notificationCount]);
+        isShowingRef.current = false;
 
-  // Cycle through notifications
+        // After interval duration, show next notification (use ref for recursive call)
+        timeoutRef.current = setTimeout(() => {
+          showNextRef.current();
+        }, intervalDuration);
+      }, 300);
+    }, displayDuration);
+  }, [data, isDismissed]);
+
+  // Keep the ref updated with the latest function
+  useEffect(() => {
+    showNextRef.current = showNextNotification;
+  }, [showNextNotification]);
+
+  // Start the notification cycle
   useEffect(() => {
     if (!data.enabled || !data.notifications?.length || isDismissed) return;
 
-    // Check if max notifications reached
-    if (
-      data.maxNotificationsPerSession > 0 &&
-      notificationCount >= data.maxNotificationsPerSession
-    ) {
-      return;
-    }
+    // Reset refs when data changes
+    notificationCountRef.current = 0;
+    isShowingRef.current = false;
 
-    // Initial delay before first notification
+    // Initial delay before first notification (3 seconds)
     const initialDelay = setTimeout(() => {
-      showNext();
+      showNextNotification();
     }, 3000);
-
-    // Set up interval for subsequent notifications
-    const totalInterval =
-      (data.intervalSeconds || 6) * 1000 +
-      (data.displayDurationSeconds || 4) * 1000 +
-      500;
-    const interval = setInterval(() => {
-      showNext();
-    }, totalInterval);
 
     return () => {
       clearTimeout(initialDelay);
-      clearInterval(interval);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
     };
-  }, [data, isDismissed, showNext, notificationCount]);
+  }, [
+    data.enabled,
+    data.notifications?.length,
+    isDismissed,
+    showNextNotification,
+  ]);
 
   // Check if should hide based on route or settings
   const isProductPage = pathname?.startsWith("/product/");

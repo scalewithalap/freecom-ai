@@ -20,13 +20,28 @@ export async function GET() {
     const notifications: TickerNotification[] = [];
 
     // Fetch settings first - order by updated_at to get most recent, use limit(1) to handle duplicates
-    const { data: settingsRows } = await (supabase as any)
+    const { data: settingsRows, error: settingsError } = await (supabase as any)
       .from("sales_ticker_settings")
       .select("*")
       .order("updated_at", { ascending: false })
       .limit(1);
 
+    if (settingsError) {
+      console.error(
+        "[PublicSalesTicker] Error fetching settings:",
+        settingsError
+      );
+    }
+
     const settings = settingsRows?.[0] || null;
+
+    console.log("[PublicSalesTicker] Fetched settings from DB:", {
+      interval_seconds: settings?.interval_seconds,
+      display_duration_seconds: settings?.display_duration_seconds,
+      max_notifications_per_session: settings?.max_notifications_per_session,
+      position: settings?.position,
+      enabled: settings?.enabled,
+    });
 
     // Default response for disabled or missing settings
     const defaultResponse = {
