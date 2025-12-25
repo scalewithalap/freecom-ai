@@ -1,5 +1,3 @@
-/* eslint-disable react-hooks/set-state-in-effect */
-/* eslint-disable react/no-unescaped-entities */
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
@@ -35,7 +33,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Product, formats } from "@/lib/data/products";
+import { Product } from "@/lib/data/products";
 import { useCartStore } from "@/lib/store/cart-store";
 import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
 import { QuickViewModal } from "@/components/products/QuickViewModal";
@@ -245,19 +243,29 @@ export default function ShopPage() {
 
   // Dynamic formats from products
   const availableFormats = useMemo(() => {
-    const formatCounts = products.reduce(
-      (acc, p) => {
-        acc[p.format] = (acc[p.format] || 0) + 1;
-        return acc;
-      },
-      {} as Record<string, number>
-    );
+    // Build format data from products
+    const formatMap = new Map<string, { label: string; count: number }>();
+
+    products.forEach((product) => {
+      const existing = formatMap.get(product.format);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        formatMap.set(product.format, {
+          label: product.formatLabel || product.format,
+          count: 1,
+        });
+      }
+    });
+
+    // Convert to array and sort by count (descending)
+    const dynamicFormats = Array.from(formatMap.entries())
+      .map(([id, data]) => ({ id, label: data.label, count: data.count }))
+      .sort((a, b) => b.count - a.count);
 
     return [
       { id: "all", label: "All Formats", count: products.length },
-      ...formats
-        .filter((f) => formatCounts[f.id])
-        .map((f) => ({ ...f, count: formatCounts[f.id] || 0 })),
+      ...dynamicFormats,
     ];
   }, [products]);
 
@@ -882,7 +890,7 @@ export default function ShopPage() {
                     No products found!
                   </h3>
                   <p className="text-gray-600 mb-6 mx-auto text-lg max-w-xl">
-                    We couldn't find a product for that keyword. Try another
+                    We could not find a product for that keyword. Try another
                     keyword or browse the full product library.
                   </p>
                   <Button

@@ -75,11 +75,11 @@ export function ProductCard({
       `}
       >
         {/* Image Area */}
-        <div className="relative aspect-[4/3] bg-linear-to-br from-gray-100 to-gray-50 overflow-hidden">
+        <div className="relative aspect-4/3 bg-linear-to-br from-gray-100 to-gray-50 overflow-hidden">
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             {isExclusive && (
-              <Badge className="bg-gradient-to-r from-[#6900FF] to-[#9B4DFF] text-white border-0 flex items-center gap-1">
+              <Badge className="bg-linear-to-r from-[#6900FF] to-[#9B4DFF] text-white border-0 flex items-center gap-1">
                 <Crown className="w-3 h-3 fill-current" />
                 Premium Only
               </Badge>

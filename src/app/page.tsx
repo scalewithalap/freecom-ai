@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,6 +10,9 @@ import {
   Shield,
   Clock,
   Users,
+  CheckCircle,
+  Star,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,33 +25,15 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/products/ProductCard";
 import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
-import { getFeaturedProducts, getBundles } from "@/lib/data/products";
+import {
+  fetchFeaturedProducts,
+  fetchBundles,
+  type Product,
+  type Bundle,
+} from "@/lib/data/products";
 
-// CMS Content type
-interface CMSContent {
-  hero_headline?: string;
-  hero_subheadline?: string;
-  hero_cta_text?: string;
-  hero_cta_link?: string;
-  testimonials?: Array<{
-    name: string;
-    title: string;
-    quote: string;
-    rating: number;
-  }>;
-}
-
-// Hero Section
-function Hero({ cmsContent }: { cmsContent: CMSContent }) {
-  // Use CMS content or fallback to defaults
-  const headline =
-    cmsContent.hero_headline || "Digital Products for Ambitious Minds";
-  const subheadline =
-    cmsContent.hero_subheadline ||
-    "Premium digital products that eliminate complexity. Ebooks, templates, and systems designed for founders who value execution over perfection.";
-  const ctaText = cmsContent.hero_cta_text || "Browse Products";
-  const ctaLink = cmsContent.hero_cta_link || "/shop";
-
+// Hero Section - ATTENTION (AIDA)
+function Hero() {
   return (
     <section className="relative bg-[#0B0B0B] pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
       {/* Background Gradient Effects */}
@@ -63,25 +48,29 @@ function Hero({ cmsContent }: { cmsContent: CMSContent }) {
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full border border-white/20 mb-8">
             <Zap className="w-4 h-4 text-[#F5A623]" />
             <span className="text-sm text-white/90 font-medium">
-              Digital Resources for Entrepreneurs
+              Trusted by 2,500+ Founders Worldwide
             </span>
           </div>
 
-          {/* Headline - Dynamic from CMS */}
+          {/* Headline */}
           <h1 className="font-heading text-4xl md:text-5xl lg:text-7xl font-black text-white mb-6 leading-tight">
-            {headline}
+            Stop Overthinking.
+            <br />
+            <span className="text-[#CB0000]">Start Executing.</span>
           </h1>
 
-          {/* Subheadline - Dynamic from CMS */}
+          {/* Subheadline */}
           <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10">
-            {subheadline}
+            Battle-tested templates, systems, and playbooks that eliminate
+            decision fatigue and help you ship faster. Built for founders who
+            refuse to stay stuck.
           </p>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href={ctaLink}>
+            <Link href="/shop">
               <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold text-lg px-8 py-6 rounded-full transition-all duration-300 transform hover:scale-105">
-                {ctaText}
+                Browse Products
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
@@ -90,7 +79,7 @@ function Hero({ cmsContent }: { cmsContent: CMSContent }) {
                 variant="outline"
                 className="border-white/30 bg-transparent text-white hover:bg-white/10 font-semibold text-lg px-8 py-6 rounded-full"
               >
-                View Bundles
+                Save 66% with Bundles
               </Button>
             </Link>
           </div>
@@ -99,15 +88,15 @@ function Hero({ cmsContent }: { cmsContent: CMSContent }) {
           <div className="flex flex-wrap items-center justify-center gap-8 mt-12 text-white/60">
             <div className="flex items-center gap-2">
               <Users className="w-5 h-5" />
-              <span className="text-sm">2,500+ Customers</span>
+              <span className="text-sm">2,500+ Happy Customers</span>
             </div>
             <div className="flex items-center gap-2">
               <Shield className="w-5 h-5" />
-              <span className="text-sm">Instant Delivery</span>
+              <span className="text-sm">Instant Digital Delivery</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5" />
-              <span className="text-sm">Lifetime Access</span>
+              <span className="text-sm">Lifetime Access Guaranteed</span>
             </div>
           </div>
         </div>
@@ -116,26 +105,26 @@ function Hero({ cmsContent }: { cmsContent: CMSContent }) {
   );
 }
 
-// Problem Agitation Section
+// Problem Agitation Section - INTEREST (AIDA)
 function ProblemSection() {
   const problems = [
     {
       icon: Target,
-      title: "Drowning in Information",
+      title: "Paralyzed by Too Many Options?",
       description:
-        "You've read 100 books but still feel stuck. Information overload without implementation frameworks.",
+        "You've consumed endless content but still can't take action. Information overload is killing your momentum and burning out your motivation.",
     },
     {
       icon: Clock,
-      title: "Wasting Time on Low-Leverage Tasks",
+      title: "Wasting Hours on Low-Impact Work?",
       description:
-        "Busy ≠ Productive. Most founders spend 80% of time on tasks that don't move the needle.",
+        "Busy but not productive. You're drowning in tasks that don't move the needle while your competition ships and scales.",
     },
     {
       icon: TrendingUp,
-      title: "No Systems, No Scale",
+      title: "Growing Slowly Without Real Systems?",
       description:
-        "Flying by instinct instead of proven systems means you're leaving money and growth on the table.",
+        "Operating on gut instinct means inconsistent results. Without proven frameworks, you're leaving serious money on the table.",
     },
   ];
 
@@ -144,14 +133,15 @@ function ProblemSection() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 bg-red-50 text-[#CB0000] rounded-full text-sm font-semibold mb-4">
-            The Problem
+            The Reality Check
           </span>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-[#070707] mb-4">
-            Sound Familiar?
+            Does This Sound Like You?
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Most entrepreneurs are trapped in a cycle of consumption without
-            execution. Here&apos;s what&apos;s really holding you back.
+            Most entrepreneurs stay stuck in an endless loop of learning without
+            doing. Here&apos;s what&apos;s really costing you time, money, and
+            sanity.
           </p>
         </div>
 
@@ -176,9 +166,16 @@ function ProblemSection() {
   );
 }
 
-// Featured Products Section
+// Featured Products Section - DESIRE (AIDA)
 function FeaturedProducts() {
-  const products = getFeaturedProducts();
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchFeaturedProducts()
+      .then(setProducts)
+      .finally(() => setLoading(false));
+  }, []);
 
   return (
     <section className="py-20 bg-white">
@@ -186,10 +183,10 @@ function FeaturedProducts() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
           <div>
             <span className="inline-block px-4 py-1.5 bg-purple-50 text-[#6900FF] rounded-full text-sm font-semibold mb-4">
-              Featured Products
+              Proven Resources
             </span>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
-              Resources That Actually Work
+              Tools That Actually Get Results
             </h2>
           </div>
           <Link
@@ -201,19 +198,45 @@ function FeaturedProducts() {
           </Link>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {products.slice(0, 4).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {loading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+          </div>
+        ) : products.length > 0 ? (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {products.slice(0, 4).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-gray-500 py-12">
+            No products available. Check back soon!
+          </p>
+        )}
       </div>
     </section>
   );
 }
 
-// Bundle Promo Section
+// Bundle Promo Section - DESIRE + URGENCY (AIDA)
 function BundlePromo() {
-  const bundle = getBundles()[0];
+  const [bundle, setBundle] = useState<Bundle | null>(null);
+
+  useEffect(() => {
+    fetchBundles().then((bundles) => {
+      if (bundles.length > 0) {
+        setBundle(bundles[0]);
+      }
+    });
+  }, []);
+
+  const bundleFeatures = [
+    "Complete library of premium templates & playbooks",
+    "Step-by-step implementation guides included",
+    "Lifetime access + all future updates FREE",
+    "Priority email support when you need help",
+    "Exclusive bonuses worth $200+ included",
+  ];
 
   return (
     <section className="py-20 bg-[#0B0B0B] relative overflow-hidden">
@@ -230,31 +253,33 @@ function BundlePromo() {
             <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#F5A623]/20 rounded-full mb-6">
               <Zap className="w-4 h-4 text-[#F5A623]" />
               <span className="text-sm text-[#F5A623] font-semibold">
-                Save 66% with Bundle
+                Limited Time: Save 66% Today
               </span>
             </span>
 
             <h2 className="font-heading text-3xl md:text-5xl font-bold text-white mb-6">
               Get Everything.
               <br />
-              <span className="text-[#CB0000]">Pay Once.</span>
+              <span className="text-[#CB0000]">Pay Once. Own Forever.</span>
             </h2>
 
             <p className="text-white/70 text-lg mb-8">
-              The Zero Headache Ultimate Bundle includes all 7 products plus
-              exclusive bonuses. One purchase. Lifetime access. Maximum value.
+              Why buy separately when you can unlock the entire vault? The
+              Ultimate Bundle gives you every product, every template, and every
+              system — at a fraction of the cost. This is how smart founders
+              invest.
             </p>
 
             <ul className="space-y-3 mb-8">
-              {bundle?.whatYouGet.slice(0, 5).map((item, index) => (
+              {bundleFeatures.map((feature, index) => (
                 <li
                   key={index}
                   className="flex items-center gap-3 text-white/80"
                 >
                   <div className="w-5 h-5 rounded-full bg-[#CB0000] flex items-center justify-center shrink-0">
-                    <span className="text-white text-xs">✓</span>
+                    <CheckCircle className="w-3 h-3 text-white" />
                   </div>
-                  {item}
+                  {feature}
                 </li>
               ))}
             </ul>
@@ -270,9 +295,9 @@ function BundlePromo() {
               </div>
             </div>
 
-            <Link href={`/product/${bundle?.slug}`}>
+            <Link href={`/bundles/${bundle?.slug}`}>
               <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold text-lg px-8 py-6 rounded-full transition-all duration-300">
-                Get the Bundle
+                Unlock the Bundle Now
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
@@ -293,51 +318,45 @@ function BundlePromo() {
   );
 }
 
-// Testimonials Section
-function Testimonials({ cmsContent }: { cmsContent: CMSContent }) {
-  // Default testimonials as fallback
-  const defaultTestimonials = [
+// Testimonials Section - SOCIAL PROOF (AIDA)
+function Testimonials() {
+  const testimonials = [
     {
       quote:
-        "The MVP Playbook saved me 3 months of trial and error. Shipped my product in 6 weeks.",
+        "I went from idea to launched MVP in 6 weeks instead of 6 months. The playbook paid for itself 100x over.",
       name: "Sarah Chen",
-      title: "Founder, TechStartup",
+      title: "Founder, TechFlow",
       rating: 5,
     },
     {
       quote:
-        "Finally, AI tools that make sense for business. Worth 10x the price.",
+        "These aren't just templates — they're complete operating systems. My team's productivity doubled overnight.",
       name: "Marcus Johnson",
-      title: "Agency Owner",
+      title: "Agency CEO",
       rating: 5,
     },
     {
       quote:
-        "The Notion templates transformed how I organize my entire business. Game changer.",
+        "Finally, resources that respect my time. No fluff, just actionable frameworks I implemented the same day.",
       name: "Emily Rodriguez",
-      title: "Content Creator",
+      title: "Creator, 200K+ Audience",
       rating: 5,
     },
   ];
-
-  // Use CMS testimonials if available, otherwise use defaults
-  const testimonials =
-    cmsContent.testimonials && cmsContent.testimonials.length > 0
-      ? cmsContent.testimonials
-      : defaultTestimonials;
 
   return (
     <section className="py-20 bg-linear-to-b from-gray-50 to-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 bg-green-50 text-green-700 rounded-full text-sm font-semibold mb-4">
-            Testimonials
+            Real Results
           </span>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-[#070707] mb-4">
-            Trusted by Entrepreneurs
+            Founders Who Took Action
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Join thousands of founders who have leveled up their execution game.
+            Join thousands of entrepreneurs who stopped making excuses and
+            started making progress. Here&apos;s what they have to say.
           </p>
         </div>
 
@@ -349,15 +368,11 @@ function Testimonials({ cmsContent }: { cmsContent: CMSContent }) {
             >
               {/* Stars */}
               <div className="flex gap-1 mb-4">
-                {[...Array(testimonial.rating || 5)].map((_, i) => (
-                  <svg
+                {[...Array(testimonial.rating)].map((_, i) => (
+                  <Star
                     key={i}
-                    className="w-5 h-5 text-[#F5A623]"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
+                    className="w-5 h-5 text-[#F5A623] fill-current"
+                  />
                 ))}
               </div>
 
@@ -383,29 +398,29 @@ function Testimonials({ cmsContent }: { cmsContent: CMSContent }) {
 function FAQ() {
   const faqs = [
     {
-      question: "How do I access my products after purchase?",
+      question: "How fast will I get access after purchasing?",
       answer:
-        "Immediately after payment, you'll receive an email with download links. You can also access all your purchases from your account dashboard anytime.",
+        "Instantly. The moment your payment processes, you'll receive an email with download links. You can also access everything from your account dashboard 24/7. No waiting, no delays.",
     },
     {
-      question: "Are these products available in other languages?",
+      question: "Are updates included or do I pay extra?",
       answer:
-        "Currently, all products are available in English only. We're working on translations for major languages.",
+        "All updates are FREE for life. When we improve a product or add new features, you get them automatically. One purchase, lifetime value.",
     },
     {
-      question: "What's your refund policy?",
+      question: "What if these don't work for my business?",
       answer:
-        "Due to the digital nature of our products, all sales are final. We encourage you to read product descriptions carefully before purchasing.",
+        "Our products are designed to be universally applicable across industries. However, we recommend reviewing the detailed product descriptions to ensure fit. Due to the digital nature, all sales are final.",
     },
     {
-      question: "Do you offer team or enterprise pricing?",
+      question: "Do you offer team or bulk licensing?",
       answer:
-        "Yes! Contact us for custom pricing on team licenses for 5+ users. We offer significant discounts for bulk purchases.",
+        "Absolutely! Contact us for team pricing (5+ users) and we'll create a custom package with significant volume discounts. Enterprise solutions available.",
     },
     {
-      question: "Will I get updates to products I've purchased?",
+      question: "Can I get support if I'm stuck implementing something?",
       answer:
-        "Absolutely. All product purchases include lifetime updates at no extra cost. When we improve a product, you get the new version automatically.",
+        "Yes! All purchases include access to our support team via email. Bundle customers get priority support with faster response times.",
     },
   ];
 
@@ -414,10 +429,10 @@ function FAQ() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <span className="inline-block px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-semibold mb-4">
-            FAQ
+            Questions Answered
           </span>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-[#070707] mb-4">
-            Frequently Asked Questions
+            Everything You Need to Know
           </h2>
         </div>
 
@@ -439,13 +454,13 @@ function FAQ() {
         </Accordion>
 
         <div className="text-center mt-10">
-          <p className="text-gray-600 mb-4">Still have questions?</p>
+          <p className="text-gray-600 mb-4">Have a different question?</p>
           <Link href="/contact">
             <Button
               variant="outline"
               className="border-[#070707] text-[#070707] hover:bg-[#070707] hover:text-white font-semibold"
             >
-              Contact Support
+              Contact Our Team
             </Button>
           </Link>
         </div>
@@ -454,22 +469,26 @@ function FAQ() {
   );
 }
 
-// CTA Section
+// CTA Section - ACTION (AIDA)
 function CtaSection() {
   return (
     <section className="py-20 bg-linear-to-br from-[#CB0000] to-[#6900FF]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="font-heading text-3xl md:text-5xl font-bold text-white mb-6">
-          Ready to Level Up?
+          Your Competition Isn&apos;t Waiting.
+          <br />
+          Why Are You?
         </h2>
         <p className="text-white/80 text-lg mb-10 max-w-2xl mx-auto">
-          Stop consuming. Start executing. Get the tools and frameworks you need
-          to build, launch, and scale—without the headache.
+          Every day you delay is a day your competitors pull ahead. Get the
+          tools, templates, and systems you need to execute faster — starting
+          right now.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link href="/shop">
             <Button className="bg-white text-[#CB0000] hover:bg-gray-100 font-bold text-lg px-8 py-6 rounded-full">
-              Shop Products
+              Start Executing Today
+              <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </Link>
           <Link href="/bundles">
@@ -477,7 +496,7 @@ function CtaSection() {
               variant="outline"
               className="border-white bg-transparent text-white hover:bg-white/10 font-semibold text-lg px-8 py-6 rounded-full"
             >
-              Get the Bundle
+              Unlock Everything for $97
             </Button>
           </Link>
         </div>
@@ -487,29 +506,15 @@ function CtaSection() {
 }
 
 export default function HomePage() {
-  const [cmsContent, setCmsContent] = useState<CMSContent>({});
-
-  // Fetch CMS content on mount
-  useEffect(() => {
-    fetch("/api/cms/content")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && !data.error) {
-          setCmsContent(data);
-        }
-      })
-      .catch((err) => console.error("Failed to fetch CMS content:", err));
-  }, []);
-
   return (
     <>
       <Header />
       <main>
-        <Hero cmsContent={cmsContent} />
+        <Hero />
         <ProblemSection />
         <FeaturedProducts />
         <BundlePromo />
-        <Testimonials cmsContent={cmsContent} />
+        <Testimonials />
         <FAQ />
         <RecentlyViewedSection type="all" title="Continue Browsing" />
         <CtaSection />
@@ -518,4 +523,3 @@ export default function HomePage() {
     </>
   );
 }
-

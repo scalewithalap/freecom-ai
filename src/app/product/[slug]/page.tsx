@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { ProductCard } from "@/components/products/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -30,7 +29,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { getProductBySlug, Product } from "@/lib/data/products";
+import { Product } from "@/lib/data/products";
 import { useCartStore } from "@/lib/store/cart-store";
 import { useWishlistStore } from "@/lib/store/wishlist-store";
 import { useRecentlyViewedStore } from "@/lib/store/recently-viewed-store";
@@ -114,8 +113,7 @@ export default function ProductPage({
 }) {
   const { slug } = use(params);
   const router = useRouter();
-  const staticProduct = getProductBySlug(slug);
-  const [product, setProduct] = useState<Product | null>(staticProduct || null);
+  const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -133,7 +131,7 @@ export default function ProductPage({
   const [isSubscriber, setIsSubscriber] = useState(false);
   const { addItem, setItems, isInCart } = useCartStore();
 
-  // Always try to fetch from DB first, use static as fallback
+  // Fetch product from API
   useEffect(() => {
     fetch(`/api/products/${slug}`)
       .then((res) => {
@@ -146,19 +144,14 @@ export default function ProductPage({
           router.replace("/shop");
           return;
         }
-        // Use DB product (has latest image from admin)
+        // Use DB product
         setProduct(dbProductToProduct(data.product));
         setLoading(false);
       })
       .catch(() => {
-        // Product not in DB, use static product if available
-        if (staticProduct) {
-          setProduct(staticProduct);
-          setLoading(false);
-        } else {
-          // Redirect to shop page for non-existent products
-          router.replace("/shop");
-        }
+        // Redirect to shop page for non-existent products
+        setLoading(false);
+        router.replace("/shop");
       });
 
     // Fetch subscription status
@@ -170,7 +163,7 @@ export default function ProductPage({
         }
       })
       .catch(() => {});
-  }, [slug, staticProduct, router]);
+  }, [slug, router]);
 
   // Fetch featured/bestseller products from Supabase for "You Might Also Like"
   useEffect(() => {

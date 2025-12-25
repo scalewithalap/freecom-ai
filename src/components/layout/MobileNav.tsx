@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Home, ShoppingBag, ShoppingCart, User } from "lucide-react";
@@ -18,6 +19,12 @@ export function MobileNav() {
   const { getItemCount, openCart } = useCartStore();
   const { isSignedIn } = useUser();
   const itemCount = getItemCount();
+  const [mounted, setMounted] = useState(false);
+
+  // Prevent hydration mismatch - only show cart count after client mount
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Don't show on admin pages
   if (pathname.startsWith("/admin")) return null;
@@ -43,7 +50,7 @@ export function MobileNav() {
               >
                 <div className="relative">
                   <item.icon className="w-5 h-5" />
-                  {itemCount > 0 && (
+                  {mounted && itemCount > 0 && (
                     <span className="absolute -top-2 -right-2 w-4 h-4 bg-[#CB0000] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
                       {itemCount > 9 ? "9+" : itemCount}
                     </span>

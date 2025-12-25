@@ -149,8 +149,14 @@ function UserDropdown() {
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const { getItemCount, openCart } = useCartStore();
   const itemCount = getItemCount();
+
+  // Prevent hydration mismatch - only show cart count after client mount
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <>
@@ -195,7 +201,7 @@ export function Header() {
                 aria-label="Open cart"
               >
                 <ShoppingCart className="w-5 h-5" />
-                {itemCount > 0 && (
+                {mounted && itemCount > 0 && (
                   <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-[#CB0000] text-white text-xs border-0">
                     {itemCount}
                   </Badge>
