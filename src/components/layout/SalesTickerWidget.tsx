@@ -2,12 +2,16 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { ShoppingBag, X } from "lucide-react";
 
 interface TickerNotification {
   id: string;
   location: string;
   product_name: string;
+  image_url: string | null;
+  slug: string | null;
+  item_type: "product" | "bundle";
   is_real: boolean;
   timestamp: string;
 }
@@ -248,18 +252,53 @@ export function SalesTickerWidget() {
 
         {/* Close button */}
         <button
-          onClick={() => setIsDismissed(true)}
-          className="absolute top-2 right-2 text-gray-400 hover:text-gray-600 transition-colors opacity-0 group-hover:opacity-100"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setIsDismissed(true);
+          }}
+          className="absolute top-2 right-2 text-gray-400 hover:text-gray-600 transition-colors opacity-0 group-hover:opacity-100 z-10"
           aria-label="Dismiss notifications"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="flex items-start gap-3 relative">
-          {/* Icon */}
-          <div className="w-10 h-10 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-lg flex items-center justify-center shrink-0 animate-pulse">
-            <ShoppingBag className="w-5 h-5 text-white" />
-          </div>
+        {/* Clickable content wrapper */}
+        <a
+          href={
+            currentNotification.slug
+              ? currentNotification.item_type === "bundle"
+                ? `/bundles/${currentNotification.slug}`
+                : `/product/${currentNotification.slug}`
+              : "#"
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-start gap-3 relative cursor-pointer"
+          aria-label={`View ${currentNotification.product_name}`}
+          onClick={(e) => {
+            if (!currentNotification.slug) {
+              e.preventDefault();
+            }
+          }}
+        >
+          {/* Product/Bundle Image or Fallback Icon */}
+          {currentNotification.image_url ? (
+            <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-gray-100">
+              <Image
+                src={currentNotification.image_url}
+                alt={currentNotification.product_name}
+                width={48}
+                height={48}
+                className="w-full h-full object-cover"
+                unoptimized
+              />
+            </div>
+          ) : (
+            <div className="w-12 h-12 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-lg flex items-center justify-center shrink-0">
+              <ShoppingBag className="w-6 h-6 text-white" />
+            </div>
+          )}
 
           {/* Content */}
           <div className="flex-1 min-w-0">
@@ -270,14 +309,14 @@ export function SalesTickerWidget() {
               </span>{" "}
               <span className="text-gray-500">just purchased</span>
             </p>
-            <p className="font-bold text-[#CB0000] truncate mt-0.5">
+            <p className="font-bold text-[#CB0000] truncate mt-0.5 hover:underline">
               {currentNotification.product_name}
             </p>
             <p className="text-xs text-gray-400 mt-1">
               {getTimeAgo(currentNotification.timestamp)}
             </p>
           </div>
-        </div>
+        </a>
 
         {/* Progress bar */}
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-100">

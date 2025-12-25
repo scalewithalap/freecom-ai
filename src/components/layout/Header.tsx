@@ -165,10 +165,14 @@ export function Header() {
           <div className="flex items-center justify-between relative">
             {/* Logo */}
             <Link href="/" className="shrink-0 z-10">
-              <span className="font-heading text-xl sm:text-2xl font-black">
-                <span className="text-[#CB0000]">ZERO</span>
-                <span className="text-[#070707]"> HEADACHE</span>
-              </span>
+              <Image
+                src="/Logo.png"
+                alt="Zero Headache"
+                width={160}
+                height={40}
+                className="h-8 sm:h-10 w-auto"
+                priority
+              />
             </Link>
 
             {/* Desktop Navigation - Centered */}

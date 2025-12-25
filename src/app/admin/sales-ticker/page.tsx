@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import {
   Loader2,
@@ -17,6 +17,11 @@ import {
   EyeOff,
   Copy,
   CheckCircle2,
+  Play,
+  Pause,
+  RefreshCw,
+  Boxes,
+  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -76,25 +81,55 @@ const animationStyles = [
 
 const bulkLocations = [
   "New York",
-  "London",
-  "Sydney",
-  "Toronto",
-  "Los Angeles",
-  "Chicago",
-  "Miami",
-  "Berlin",
-  "Paris",
+  "San Francisco",
   "Tokyo",
   "Singapore",
+  "Los Angeles",
+  "London",
+  "Paris",
+  "Hong Kong",
+  "Sydney",
+  "Chicago",
+  "Milan",
+  "Beijing",
+  "Osaka",
+  "Shanghai",
+  "Toronto",
+  "Melbourne",
+  "Houston",
   "Dubai",
+  "Frankfurt",
+  "Zurich",
+  "Dallas",
+  "Geneva",
+  "Munich",
+  "Seoul",
   "Amsterdam",
-  "Austin",
-  "Seattle",
-  "San Francisco",
-  "Boston",
-  "Denver",
-  "Atlanta",
+  "Mumbai",
+  "Shenzhen",
   "Vancouver",
+  "Boston",
+  "Seattle",
+  "Miami",
+  "Rome",
+  "Austin",
+  "Hangzhou",
+  "Perth",
+  "Stockholm",
+  "Taipei",
+  "Delhi",
+  "Vienna",
+  "Washington D.C.",
+  "Brussels",
+  "Philadelphia",
+  "Atlanta",
+  "San Diego",
+  "Phoenix",
+  "Las Vegas",
+  "Manchester",
+  "Nice",
+  "Guangzhou",
+  "Lisbon",
 ];
 
 export default function SalesTickerAdmin() {
@@ -117,8 +152,20 @@ export default function SalesTickerAdmin() {
   const [bulkCount, setBulkCount] = useState(5);
   const [addingBulk, setAddingBulk] = useState(false);
 
-  // Products list for dropdown
+  // Products and Bundles list for dropdown
   const [products, setProducts] = useState<{ id: string; name: string }[]>([]);
+  const [bundles, setBundles] = useState<{ id: string; name: string }[]>([]);
+
+  // Dropdown open states
+  const [isProductDropdownOpen, setIsProductDropdownOpen] = useState(false);
+  const [isBulkDropdownOpen, setIsBulkDropdownOpen] = useState(false);
+
+  // WYSIWYG Preview state
+  const [isPreviewPlaying, setIsPreviewPlaying] = useState(true);
+  const [previewKey, setPreviewKey] = useState(0);
+  const [previewIndex, setPreviewIndex] = useState(0);
+  const [isPreviewVisible, setIsPreviewVisible] = useState(false);
+  const [isPreviewAnimating, setIsPreviewAnimating] = useState(false);
 
   const fetchTickerData = async () => {
     setTickerLoading(true);
@@ -152,6 +199,23 @@ export default function SalesTickerAdmin() {
     }
   };
 
+  const fetchBundles = async () => {
+    try {
+      const res = await fetch("/api/bundles");
+      if (res.ok) {
+        const data = await res.json();
+        setBundles(
+          (data.bundles || []).map((b: { id: string; name: string }) => ({
+            id: b.id,
+            name: b.name,
+          }))
+        );
+      }
+    } catch (error) {
+      console.error("Error fetching bundles:", error);
+    }
+  };
+
   useEffect(() => {
     async function checkAdmin() {
       try {
@@ -166,7 +230,7 @@ export default function SalesTickerAdmin() {
 
         setIsAdmin(true);
         await fetchTickerData();
-        await fetchProducts();
+        await Promise.all([fetchProducts(), fetchBundles()]);
       } catch (error) {
         console.error("Error:", error);
         setIsAdmin(false);
@@ -316,6 +380,118 @@ export default function SalesTickerAdmin() {
       );
     } catch (error) {
       console.error("Error toggling entry:", error);
+    }
+  };
+
+  // WYSIWYG Preview: Sample notifications for preview
+  const previewNotifications = [
+    {
+      id: "preview-1",
+      location: "New York",
+      product_name:
+        tickerEntries[0]?.product_name || products[0]?.name || "Sample Product",
+      image_url: null,
+      item_type: "product" as const,
+    },
+    {
+      id: "preview-2",
+      location: "London",
+      product_name:
+        tickerEntries[1]?.product_name ||
+        products[1]?.name ||
+        "Another Product",
+      image_url: null,
+      item_type: "product" as const,
+    },
+    {
+      id: "preview-3",
+      location: "Tokyo",
+      product_name:
+        tickerEntries[2]?.product_name || products[2]?.name || "Third Product",
+      image_url: null,
+      item_type: "bundle" as const,
+    },
+  ];
+
+  // WYSIWYG Preview animation effect
+  useEffect(() => {
+    if (!isPreviewPlaying || !tickerSettings.enabled) {
+      setIsPreviewVisible(false);
+      return;
+    }
+
+    const displayDuration =
+      (tickerSettings.display_duration_seconds || 4) * 1000;
+    const intervalDuration = (tickerSettings.interval_seconds || 6) * 1000;
+
+    // Show notification
+    setIsPreviewAnimating(true);
+    setIsPreviewVisible(true);
+
+    // Hide after display duration
+    const hideTimeout = setTimeout(() => {
+      setIsPreviewAnimating(false);
+      setTimeout(() => {
+        setIsPreviewVisible(false);
+        // After interval, show next
+        setTimeout(() => {
+          setPreviewIndex((prev) => (prev + 1) % previewNotifications.length);
+        }, intervalDuration);
+      }, 300);
+    }, displayDuration);
+
+    return () => clearTimeout(hideTimeout);
+  }, [
+    previewKey,
+    previewIndex,
+    isPreviewPlaying,
+    tickerSettings.enabled,
+    tickerSettings.display_duration_seconds,
+    tickerSettings.interval_seconds,
+    previewNotifications.length,
+  ]);
+
+  // Reset preview when settings change
+  const resetPreview = useCallback(() => {
+    setPreviewKey((k) => k + 1);
+    setPreviewIndex(0);
+    setIsPreviewVisible(false);
+    setTimeout(() => setIsPreviewPlaying(true), 100);
+  }, []);
+
+  // Position classes for preview
+  const previewPositionClasses: Record<string, string> = {
+    "bottom-left": "bottom-4 left-4",
+    "bottom-right": "bottom-4 right-4",
+    "top-left": "top-4 left-4",
+    "top-right": "top-4 right-4",
+  };
+
+  // Get animation classes for preview
+  const getPreviewAnimationClasses = () => {
+    const baseVisible = "opacity-100 transform";
+    const baseHidden = "opacity-0 transform";
+
+    if (!isPreviewAnimating) {
+      switch (tickerSettings.animation_style) {
+        case "slide":
+          return `${baseHidden} ${tickerSettings.position.includes("bottom") ? "translate-y-4" : "-translate-y-4"}`;
+        case "bounce":
+          return `${baseHidden} scale-75`;
+        case "fade":
+        default:
+          return baseHidden;
+      }
+    }
+
+    switch (tickerSettings.animation_style) {
+      case "slide":
+        return `${baseVisible} translate-y-0`;
+      case "bounce":
+        return `${baseVisible} scale-100`;
+      case "fade":
+      default:
+        return baseVisible;
     }
   };
 
@@ -666,8 +842,171 @@ export default function SalesTickerAdmin() {
             </div>
           </div>
 
-          {/* Right Column - Notifications */}
+          {/* Right Column - WYSIWYG Preview & Notifications */}
           <div className="space-y-6">
+            {/* WYSIWYG Live Preview */}
+            <div className="bg-white rounded-xl p-6 shadow-sm top-4">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 rounded-lg flex items-center justify-center">
+                    <Eye className="w-4 h-4 text-[#CB0000]" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-bold text-lg">
+                      Live Preview
+                    </h3>
+                    <p className="text-xs text-gray-500">
+                      Real-time visualization
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setIsPreviewPlaying(!isPreviewPlaying)}
+                    className={`p-2 rounded-lg transition-colors ${
+                      isPreviewPlaying
+                        ? "bg-green-100 text-green-600 hover:bg-green-200"
+                        : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                    }`}
+                    title={isPreviewPlaying ? "Pause" : "Play"}
+                  >
+                    {isPreviewPlaying ? (
+                      <Pause className="w-4 h-4" />
+                    ) : (
+                      <Play className="w-4 h-4" />
+                    )}
+                  </button>
+                  <button
+                    onClick={resetPreview}
+                    className="p-2 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors"
+                    title="Reset preview"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Preview Container */}
+              <div className="relative bg-gray-900 rounded-lg overflow-hidden aspect-4/3 min-h-[250px]">
+                {/* Screen mockup */}
+                <div className="absolute inset-0 bg-linear-to-br from-gray-800 to-gray-900 p-3">
+                  {/* Browser frame */}
+                  <div className="w-full h-full bg-gray-100 rounded-lg overflow-hidden relative">
+                    {/* Fake browser content */}
+                    <div className="absolute inset-0 bg-linear-to-br from-gray-50 to-gray-100 p-4">
+                      <div className="h-4 w-32 bg-gray-300 rounded mb-3"></div>
+                      <div className="h-3 w-48 bg-gray-200 rounded mb-2"></div>
+                      <div className="h-3 w-40 bg-gray-200 rounded"></div>
+                    </div>
+
+                    {/* Position indicator */}
+                    <div className="absolute inset-2 border-2 border-dashed border-gray-300 rounded pointer-events-none">
+                      {[
+                        "bottom-left",
+                        "bottom-right",
+                        "top-left",
+                        "top-right",
+                      ].map((pos) => (
+                        <div
+                          key={pos}
+                          className={`absolute w-3 h-3 rounded-full transition-all ${
+                            tickerSettings.position === pos
+                              ? "bg-[#CB0000] ring-2 ring-[#CB0000]/30"
+                              : "bg-gray-300"
+                          } ${
+                            pos === "bottom-left"
+                              ? "bottom-1 left-1"
+                              : pos === "bottom-right"
+                                ? "bottom-1 right-1"
+                                : pos === "top-left"
+                                  ? "top-1 left-1"
+                                  : "top-1 right-1"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Ticker Preview Notification */}
+                    {tickerSettings.enabled &&
+                      isPreviewVisible &&
+                      previewNotifications[previewIndex] && (
+                        <div
+                          className={`absolute ${previewPositionClasses[tickerSettings.position] || "bottom-4 left-4"} transition-all duration-300 ease-out ${getPreviewAnimationClasses()}`}
+                          style={{ maxWidth: "200px" }}
+                        >
+                          <div className="bg-white rounded-lg shadow-xl border border-gray-100 p-3 text-xs">
+                            <div className="flex items-start gap-2">
+                              <div className="w-8 h-8 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded flex items-center justify-center shrink-0">
+                                <ShoppingBag className="w-4 h-4 text-white" />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-gray-600 leading-tight">
+                                  Someone in{" "}
+                                  <span className="font-semibold text-gray-800">
+                                    {
+                                      previewNotifications[previewIndex]
+                                        .location
+                                    }
+                                  </span>{" "}
+                                  just purchased
+                                </p>
+                                <p className="font-bold text-[#CB0000] truncate mt-0.5">
+                                  {
+                                    previewNotifications[previewIndex]
+                                      .product_name
+                                  }
+                                </p>
+                              </div>
+                            </div>
+                            {/* Mini progress bar */}
+                            <div className="h-0.5 bg-gray-100 mt-2 rounded-full overflow-hidden">
+                              <div
+                                className="h-full bg-linear-to-r from-[#CB0000] to-[#6900FF] transition-all ease-linear"
+                                style={{
+                                  width: isPreviewAnimating ? "0%" : "100%",
+                                  transitionDuration: isPreviewAnimating
+                                    ? `${(tickerSettings.display_duration_seconds || 4) * 1000}ms`
+                                    : "0ms",
+                                }}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                    {/* Disabled overlay */}
+                    {!tickerSettings.enabled && (
+                      <div className="absolute inset-0 bg-gray-900/50 flex items-center justify-center">
+                        <div className="bg-white rounded-lg p-3 text-center">
+                          <EyeOff className="w-6 h-6 text-gray-400 mx-auto mb-1" />
+                          <p className="text-xs text-gray-500">
+                            Ticker Disabled
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Current Settings Quick View */}
+              <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+                <div className="bg-gray-50 rounded-lg p-2 flex items-center gap-2">
+                  <Clock className="w-3 h-3 text-gray-400" />
+                  <span className="text-gray-600">
+                    {tickerSettings.display_duration_seconds}s display /{" "}
+                    {tickerSettings.interval_seconds}s interval
+                  </span>
+                </div>
+                <div className="bg-gray-50 rounded-lg p-2 flex items-center gap-2">
+                  <Sparkles className="w-3 h-3 text-gray-400" />
+                  <span className="text-gray-600 capitalize">
+                    {tickerSettings.animation_style} animation
+                  </span>
+                </div>
+              </div>
+            </div>
+
             {/* Add Single Notification */}
             <div className="bg-white rounded-xl p-6 shadow-sm">
               <h3 className="font-heading font-bold text-lg mb-4">
@@ -687,21 +1026,102 @@ export default function SalesTickerAdmin() {
                   </div>
                 </div>
                 <div>
-                  <Label className="text-sm text-gray-600">Product Name</Label>
+                  <Label className="text-sm text-gray-600">
+                    Product or Bundle
+                  </Label>
                   <div className="relative mt-1">
-                    <ShoppingBag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                    <Input
-                      value={newProductName}
-                      onChange={(e) => setNewProductName(e.target.value)}
-                      placeholder="e.g. The MVP Playbook"
-                      className="pl-9"
-                      list="products-list"
-                    />
-                    <datalist id="products-list">
-                      {products.map((p) => (
-                        <option key={p.id} value={p.name} />
-                      ))}
-                    </datalist>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setIsProductDropdownOpen(!isProductDropdownOpen)
+                      }
+                      className="w-full flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-lg bg-white hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000] transition-colors text-left"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        {newProductName ? (
+                          <>
+                            <ShoppingBag className="w-4 h-4 text-gray-400 shrink-0" />
+                            <span className="truncate text-gray-900">
+                              {newProductName}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingBag className="w-4 h-4 text-gray-400 shrink-0" />
+                            <span className="text-gray-400">
+                              Select product or bundle...
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 text-gray-400 transition-transform ${isProductDropdownOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+
+                    {/* Dropdown menu */}
+                    {isProductDropdownOpen && (
+                      <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-64 overflow-auto">
+                        {/* Products section */}
+                        {products.length > 0 && (
+                          <>
+                            <div className="px-3 py-2 bg-gray-50 border-b border-gray-100">
+                              <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
+                                <ShoppingBag className="w-3 h-3" />
+                                Products
+                              </span>
+                            </div>
+                            {products.map((p) => (
+                              <button
+                                key={p.id}
+                                type="button"
+                                onClick={() => {
+                                  setNewProductName(p.name);
+                                  setIsProductDropdownOpen(false);
+                                }}
+                                className="w-full px-3 py-2.5 text-left hover:bg-gray-50 flex items-center gap-2 transition-colors"
+                              >
+                                <ShoppingBag className="w-4 h-4 text-[#CB0000]" />
+                                <span className="text-gray-700">{p.name}</span>
+                              </button>
+                            ))}
+                          </>
+                        )}
+
+                        {/* Bundles section */}
+                        {bundles.length > 0 && (
+                          <>
+                            <div className="px-3 py-2 bg-gray-50 border-b border-t border-gray-100">
+                              <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
+                                <Boxes className="w-3 h-3" />
+                                Bundles
+                              </span>
+                            </div>
+                            {bundles.map((b) => (
+                              <button
+                                key={b.id}
+                                type="button"
+                                onClick={() => {
+                                  setNewProductName(b.name);
+                                  setIsProductDropdownOpen(false);
+                                }}
+                                className="w-full px-3 py-2.5 text-left hover:bg-gray-50 flex items-center gap-2 transition-colors"
+                              >
+                                <Boxes className="w-4 h-4 text-[#6900FF]" />
+                                <span className="text-gray-700">{b.name}</span>
+                              </button>
+                            ))}
+                          </>
+                        )}
+
+                        {/* Empty state */}
+                        {products.length === 0 && bundles.length === 0 && (
+                          <div className="px-3 py-4 text-center text-gray-400 text-sm">
+                            No products or bundles available
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
                 <Button
@@ -734,21 +1154,100 @@ export default function SalesTickerAdmin() {
               </p>
               <div className="space-y-3">
                 <div>
-                  <Label className="text-sm text-gray-600">Product Name</Label>
+                  <Label className="text-sm text-gray-600">
+                    Product or Bundle
+                  </Label>
                   <div className="relative mt-1">
-                    <ShoppingBag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                    <Input
-                      value={bulkProductName}
-                      onChange={(e) => setBulkProductName(e.target.value)}
-                      placeholder="Select or type product name"
-                      className="pl-9"
-                      list="products-list-bulk"
-                    />
-                    <datalist id="products-list-bulk">
-                      {products.map((p) => (
-                        <option key={p.id} value={p.name} />
-                      ))}
-                    </datalist>
+                    <button
+                      type="button"
+                      onClick={() => setIsBulkDropdownOpen(!isBulkDropdownOpen)}
+                      className="w-full flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-lg bg-white hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#6900FF]/20 focus:border-[#6900FF] transition-colors text-left"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        {bulkProductName ? (
+                          <>
+                            <ShoppingBag className="w-4 h-4 text-gray-400 shrink-0" />
+                            <span className="truncate text-gray-900">
+                              {bulkProductName}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingBag className="w-4 h-4 text-gray-400 shrink-0" />
+                            <span className="text-gray-400">
+                              Select product or bundle...
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 text-gray-400 transition-transform ${isBulkDropdownOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+
+                    {/* Dropdown menu */}
+                    {isBulkDropdownOpen && (
+                      <div className="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-64 overflow-auto">
+                        {/* Products section */}
+                        {products.length > 0 && (
+                          <>
+                            <div className="px-3 py-2 bg-gray-50 border-b border-gray-100">
+                              <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
+                                <ShoppingBag className="w-3 h-3" />
+                                Products
+                              </span>
+                            </div>
+                            {products.map((p) => (
+                              <button
+                                key={p.id}
+                                type="button"
+                                onClick={() => {
+                                  setBulkProductName(p.name);
+                                  setIsBulkDropdownOpen(false);
+                                }}
+                                className="w-full px-3 py-2.5 text-left hover:bg-gray-50 flex items-center gap-2 transition-colors"
+                              >
+                                <ShoppingBag className="w-4 h-4 text-[#CB0000]" />
+                                <span className="text-gray-700">{p.name}</span>
+                              </button>
+                            ))}
+                          </>
+                        )}
+
+                        {/* Bundles section */}
+                        {bundles.length > 0 && (
+                          <>
+                            <div className="px-3 py-2 bg-gray-50 border-b border-t border-gray-100">
+                              <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide flex items-center gap-1.5">
+                                <Boxes className="w-3 h-3" />
+                                Bundles
+                              </span>
+                            </div>
+                            {bundles.map((b) => (
+                              <button
+                                key={b.id}
+                                type="button"
+                                onClick={() => {
+                                  setBulkProductName(b.name);
+                                  setIsBulkDropdownOpen(false);
+                                }}
+                                className="w-full px-3 py-2.5 text-left hover:bg-gray-50 flex items-center gap-2 transition-colors"
+                              >
+                                <Boxes className="w-4 h-4 text-[#6900FF]" />
+                                <span className="text-gray-700">{b.name}</span>
+                              </button>
+                            ))}
+                          </>
+                        )}
+
+                        {/* Empty state */}
+                        {products.length === 0 && bundles.length === 0 && (
+                          <div className="px-3 py-4 text-center text-gray-400 text-sm">
+                            No products or bundles available
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
                 <div>
@@ -784,89 +1283,89 @@ export default function SalesTickerAdmin() {
                 </Button>
               </div>
             </div>
-
-            {/* Existing Entries */}
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-heading font-bold text-lg">
-                  Fake Notifications ({tickerEntries.length})
-                </h3>
-                {tickerEntries.length > 0 && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleDeleteAll}
-                    className="text-red-500 hover:text-red-700 hover:bg-red-50"
-                  >
-                    <Trash2 className="w-4 h-4 mr-1" />
-                    Delete All
-                  </Button>
-                )}
-              </div>
-
-              {tickerLoading ? (
-                <div className="flex items-center justify-center py-8">
-                  <Loader2 className="w-6 h-6 text-[#CB0000] animate-spin" />
-                </div>
-              ) : tickerEntries.length > 0 ? (
-                <div className="space-y-2 max-h-[400px] overflow-y-auto">
-                  {tickerEntries.map((entry) => (
-                    <div
-                      key={entry.id}
-                      className={`flex items-center justify-between p-3 rounded-lg border transition-opacity ${
-                        entry.is_active
-                          ? "bg-white border-gray-200"
-                          : "bg-gray-50 border-gray-100 opacity-60"
-                      }`}
-                    >
-                      <div className="flex-1 min-w-0 mr-3">
-                        <p className="text-sm text-gray-800 truncate">
-                          <span className="font-medium">{entry.location}</span>
-                          <span className="text-gray-400 mx-1">→</span>
-                          <span className="text-[#CB0000] font-semibold">
-                            {entry.product_name}
-                          </span>
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() =>
-                            handleToggleEntry(entry.id, !entry.is_active)
-                          }
-                          className={`p-1.5 rounded transition-colors ${
-                            entry.is_active
-                              ? "text-green-600 hover:bg-green-50"
-                              : "text-gray-400 hover:bg-gray-100"
-                          }`}
-                          title={entry.is_active ? "Disable" : "Enable"}
-                        >
-                          {entry.is_active ? (
-                            <Eye className="w-4 h-4" />
-                          ) : (
-                            <EyeOff className="w-4 h-4" />
-                          )}
-                        </button>
-                        <button
-                          onClick={() => handleDeleteEntry(entry.id)}
-                          className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="py-8 text-center text-gray-500">
-                  <ShoppingBag className="w-10 h-10 mx-auto mb-3 opacity-30" />
-                  <p className="text-sm">No fake notifications yet</p>
-                  <p className="text-xs text-gray-400 mt-1">
-                    Add some above to boost social proof!
-                  </p>
-                </div>
-              )}
-            </div>
           </div>
+        </div>
+
+        {/* Existing Entries */}
+        <div className="bg-white rounded-xl p-6 shadow-sm mt-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-heading font-bold text-lg">
+              Fake Notifications ({tickerEntries.length})
+            </h3>
+            {tickerEntries.length > 0 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleDeleteAll}
+                className="text-red-500 hover:text-red-700 hover:bg-red-50"
+              >
+                <Trash2 className="w-4 h-4 mr-1" />
+                Delete All
+              </Button>
+            )}
+          </div>
+
+          {tickerLoading ? (
+            <div className="flex items-center justify-center py-8">
+              <Loader2 className="w-6 h-6 text-[#CB0000] animate-spin" />
+            </div>
+          ) : tickerEntries.length > 0 ? (
+            <div className="space-y-2 max-h-[400px] overflow-y-auto">
+              {tickerEntries.map((entry) => (
+                <div
+                  key={entry.id}
+                  className={`flex items-center justify-between p-3 rounded-lg border transition-opacity ${
+                    entry.is_active
+                      ? "bg-white border-gray-200"
+                      : "bg-gray-50 border-gray-100 opacity-60"
+                  }`}
+                >
+                  <div className="flex-1 min-w-0 mr-3">
+                    <p className="text-sm text-gray-800 truncate">
+                      <span className="font-medium">{entry.location}</span>
+                      <span className="text-gray-400 mx-1">→</span>
+                      <span className="text-[#CB0000] font-semibold">
+                        {entry.product_name}
+                      </span>
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() =>
+                        handleToggleEntry(entry.id, !entry.is_active)
+                      }
+                      className={`p-1.5 rounded transition-colors ${
+                        entry.is_active
+                          ? "text-green-600 hover:bg-green-50"
+                          : "text-gray-400 hover:bg-gray-100"
+                      }`}
+                      title={entry.is_active ? "Disable" : "Enable"}
+                    >
+                      {entry.is_active ? (
+                        <Eye className="w-4 h-4" />
+                      ) : (
+                        <EyeOff className="w-4 h-4" />
+                      )}
+                    </button>
+                    <button
+                      onClick={() => handleDeleteEntry(entry.id)}
+                      className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="py-8 text-center text-gray-500">
+              <ShoppingBag className="w-10 h-10 mx-auto mb-3 opacity-30" />
+              <p className="text-sm">No fake notifications yet</p>
+              <p className="text-xs text-gray-400 mt-1">
+                Add some notifications above to boost social proof!
+              </p>
+            </div>
+          )}
         </div>
       </main>
     </div>

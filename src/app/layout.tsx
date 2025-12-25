@@ -41,6 +41,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Zero Headache" }],
   manifest: "/manifest.json",
+  icons: {
+    icon: "/Siteicon.png",
+    shortcut: "/Siteicon.png",
+    apple: "/Siteicon.png",
+  },
   openGraph: {
     title: "Zero Headache - Worry Less. Execute Smarter. Grow Faster.",
     description:
