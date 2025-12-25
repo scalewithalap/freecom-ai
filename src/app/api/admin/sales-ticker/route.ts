@@ -26,16 +26,18 @@ export async function GET() {
       console.error("Error fetching sales ticker entries:", entriesError);
     }
 
-    // Fetch settings
-
-    const { data: settings, error: settingsError } = await (supabase as any)
+    // Fetch settings - use order + limit to handle potential duplicates
+    const { data: settingsRows, error: settingsError } = await (supabase as any)
       .from("sales_ticker_settings")
       .select("*")
-      .single();
+      .order("updated_at", { ascending: false })
+      .limit(1);
 
     if (settingsError) {
       console.error("Error fetching sales ticker settings:", settingsError);
     }
+
+    const settings = settingsRows?.[0] || null;
 
     return NextResponse.json({
       entries: entries || [],
@@ -140,17 +142,84 @@ export async function PUT(request: NextRequest) {
         custom_message_template,
       } = body.settings;
 
-      // First, try to get existing settings ID
-      const { data: existingRows } = await (supabase as any)
+      console.log("[SalesTicker] Saving settings:", { enabled, position });
+
+      // CRITICAL: First, clean up ALL duplicate rows - there should only be ONE row
+      // This fixes the phantom save bug caused by multiple rows existing
+      const { data: allRows, error: fetchAllError } = await (supabase as any)
         .from("sales_ticker_settings")
-        .select("id")
-        .limit(1);
+        .select("id, updated_at")
+        .order("updated_at", { ascending: false });
 
-      const existingId = existingRows?.[0]?.id;
+      if (fetchAllError) {
+        console.error("[SalesTicker] Error fetching rows:", fetchAllError);
+        throw new Error(`Failed to fetch settings: ${fetchAllError.message}`);
+      }
 
-      if (existingId) {
-        // Update existing row
-        const { error: updateError } = await (supabase as any)
+      console.log("[SalesTicker] Found", allRows?.length || 0, "existing rows");
+
+      // If there are multiple rows, delete all and insert fresh
+      // If there's one row, update it
+      // If there are no rows, insert new
+
+      if (allRows && allRows.length > 1) {
+        // DELETE all rows - we'll insert a fresh one
+        console.log(
+          "[SalesTicker] Cleaning up",
+          allRows.length,
+          "duplicate rows"
+        );
+        const { error: deleteError } = await (supabase as any)
+          .from("sales_ticker_settings")
+          .delete()
+          .neq("id", "00000000-0000-0000-0000-000000000000"); // Delete all rows
+
+        if (deleteError) {
+          console.error(
+            "[SalesTicker] Error deleting duplicates:",
+            deleteError
+          );
+          throw new Error(
+            `Failed to cleanup duplicates: ${deleteError.message}`
+          );
+        }
+
+        // Now insert the single correct row
+        const { data: insertData, error: insertError } = await (supabase as any)
+          .from("sales_ticker_settings")
+          .insert({
+            enabled,
+            show_real_orders,
+            show_fake_orders,
+            interval_seconds,
+            display_duration_seconds,
+            position,
+            animation_style,
+            max_notifications_per_session,
+            hide_on_mobile,
+            hide_on_product_page,
+            custom_message_template,
+            updated_at: new Date().toISOString(),
+          })
+          .select()
+          .single();
+
+        if (insertError) {
+          console.error("[SalesTicker] Error inserting:", insertError);
+          throw new Error(`Failed to save settings: ${insertError.message}`);
+        }
+
+        console.log(
+          "[SalesTicker] Cleaned up duplicates and inserted:",
+          insertData
+        );
+        return NextResponse.json({ success: true, savedSettings: insertData });
+      }
+
+      if (allRows && allRows.length === 1) {
+        // Single row exists - update it
+        const existingId = allRows[0].id;
+        const { data: updateData, error: updateError } = await (supabase as any)
           .from("sales_ticker_settings")
           .update({
             enabled,
@@ -166,36 +235,45 @@ export async function PUT(request: NextRequest) {
             custom_message_template,
             updated_at: new Date().toISOString(),
           })
-          .eq("id", existingId);
+          .eq("id", existingId)
+          .select()
+          .single();
 
         if (updateError) {
-          console.error("[AdminSalesTicker] Update error:", updateError);
-          throw updateError;
+          console.error("[SalesTicker] Update error:", updateError);
+          throw new Error(`Failed to update settings: ${updateError.message}`);
         }
-      } else {
-        // Insert new row
-        const { error: insertError } = await (supabase as any)
-          .from("sales_ticker_settings")
-          .insert({
-            enabled,
-            show_real_orders,
-            show_fake_orders,
-            interval_seconds,
-            display_duration_seconds,
-            position,
-            animation_style,
-            max_notifications_per_session,
-            hide_on_mobile,
-            hide_on_product_page,
-            custom_message_template,
-          });
 
-        if (insertError) {
-          throw insertError;
-        }
+        console.log("[SalesTicker] Updated settings:", updateData);
+        return NextResponse.json({ success: true, savedSettings: updateData });
       }
 
-      return NextResponse.json({ success: true });
+      // No rows exist - insert new
+      const { data: insertData, error: insertError } = await (supabase as any)
+        .from("sales_ticker_settings")
+        .insert({
+          enabled,
+          show_real_orders,
+          show_fake_orders,
+          interval_seconds,
+          display_duration_seconds,
+          position,
+          animation_style,
+          max_notifications_per_session,
+          hide_on_mobile,
+          hide_on_product_page,
+          custom_message_template,
+        })
+        .select()
+        .single();
+
+      if (insertError) {
+        console.error("[SalesTicker] Insert error:", insertError);
+        throw new Error(`Failed to insert settings: ${insertError.message}`);
+      }
+
+      console.log("[SalesTicker] Inserted new settings:", insertData);
+      return NextResponse.json({ success: true, savedSettings: insertData });
     }
 
     // Toggle entry active status

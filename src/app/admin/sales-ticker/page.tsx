@@ -23,6 +23,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { toast } from "sonner";
 
 interface TickerEntry {
   id: string;
@@ -175,21 +176,31 @@ export default function SalesTickerAdmin() {
     }
 
     checkAdmin();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleSaveSettings = async () => {
     setSavingSettings(true);
     try {
-      await fetch("/api/admin/sales-ticker", {
+      const res = await fetch("/api/admin/sales-ticker", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ settings: tickerSettings }),
       });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || "Failed to save settings");
+      }
+
       setSettingsSaved(true);
       setTimeout(() => setSettingsSaved(false), 2000);
+      toast.success("Settings saved successfully!");
     } catch (error) {
       console.error("Error saving settings:", error);
+      toast.error(
+        error instanceof Error ? error.message : "Failed to save settings"
+      );
     }
     setSavingSettings(false);
   };

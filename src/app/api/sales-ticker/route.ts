@@ -19,10 +19,11 @@ export async function GET() {
     const supabase = createServerSupabaseClient();
     const notifications: TickerNotification[] = [];
 
-    // Fetch settings first - use limit(1) to avoid single() errors on empty table
+    // Fetch settings first - order by updated_at to get most recent, use limit(1) to handle duplicates
     const { data: settingsRows } = await (supabase as any)
       .from("sales_ticker_settings")
       .select("*")
+      .order("updated_at", { ascending: false })
       .limit(1);
 
     const settings = settingsRows?.[0] || null;
@@ -162,7 +163,7 @@ export async function GET() {
     }
 
     return NextResponse.json({
-      enabled: true,
+      enabled: settings?.enabled !== false, // Default to true only if settings exist and enabled isn't false
       notifications: finalNotifications,
       intervalSeconds: settings?.interval_seconds || 6,
       displayDurationSeconds: settings?.display_duration_seconds || 4,
