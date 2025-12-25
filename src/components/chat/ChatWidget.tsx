@@ -2,16 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useUser } from "@clerk/nextjs";
-import {
-  MessageCircle,
-  X,
-  Send,
-  Paperclip,
-  Loader2,
-  ChevronLeft,
-  Plus,
-} from "lucide-react";
-import { createClient } from "@supabase/supabase-js";
+import { MessageCircle, X, Loader2, ChevronLeft, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ChatMessage } from "./ChatMessage";
 import { ChatInput } from "./ChatInput";
@@ -117,39 +108,63 @@ export function ChatWidget() {
     fetchMessages();
   }, [activeConversation]);
 
-  // Subscribe to realtime messages
+  // Subscribe to realtime messages using shared Supabase client
   useEffect(() => {
     if (!activeConversation) return;
 
+    // Import the shared client - avoid creating new instances
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
     if (!supabaseUrl || !supabaseKey) return;
 
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    // Use dynamic import to get the shared client
+    let isMounted = true;
+    let cleanupFn: (() => void) | null = null;
 
-    const channel = supabase
-      .channel(`chat:${activeConversation.id}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "support_messages",
-          filter: `conversation_id=eq.${activeConversation.id}`,
-        },
-        (payload) => {
-          const newMessage = payload.new as Message;
-          setMessages((prev) => {
-            if (prev.some((m) => m.id === newMessage.id)) return prev;
-            return [...prev, newMessage];
-          });
-        }
-      )
-      .subscribe();
+    const setupSubscription = async () => {
+      try {
+        // Import the shared supabase instance
+        const { supabase } = await import("@/lib/supabase/client");
+
+        if (!isMounted) return;
+
+        const channel = supabase
+          .channel(`chat:${activeConversation.id}`)
+          .on(
+            "postgres_changes",
+            {
+              event: "INSERT",
+              schema: "public",
+              table: "support_messages",
+              filter: `conversation_id=eq.${activeConversation.id}`,
+            },
+            (payload) => {
+              if (!isMounted) return;
+              const newMessage = payload.new as Message;
+              setMessages((prev) => {
+                if (prev.some((m) => m.id === newMessage.id)) return prev;
+                return [...prev, newMessage];
+              });
+            }
+          )
+          .subscribe();
+
+        cleanupFn = () => {
+          supabase.removeChannel(channel);
+        };
+      } catch (error) {
+        console.error("Failed to setup realtime subscription:", error);
+      }
+    };
+
+    setupSubscription();
 
     return () => {
-      supabase.removeChannel(channel);
+      isMounted = false;
+      if (cleanupFn) {
+        cleanupFn();
+      }
     };
   }, [activeConversation]);
 
@@ -235,7 +250,7 @@ export function ChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 bg-gradient-to-r from-[#CB0000] to-[#6900FF] rounded-full shadow-lg flex items-center justify-center text-white hover:scale-110 transition-transform"
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 bg-linear-to-r from-[#CB0000] to-[#6900FF] rounded-full shadow-lg flex items-center justify-center text-white hover:scale-110 transition-transform"
           aria-label="Open support chat"
         >
           <MessageCircle className="w-6 h-6" />
@@ -251,7 +266,7 @@ export function ChatWidget() {
       {isOpen && (
         <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-[350px] md:w-[400px] h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#CB0000] to-[#6900FF] text-white p-4 flex items-center justify-between">
+          <div className="bg-linear-to-r from-[#CB0000] to-[#6900FF] text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               {(activeConversation || newConversation) && (
                 <button

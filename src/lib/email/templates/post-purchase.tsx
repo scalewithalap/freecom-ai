@@ -15,6 +15,7 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { emailConfig } from "../email-urls";
 
 interface Product {
   name: string;
@@ -86,7 +87,7 @@ export function PostPurchaseEmail({
                 <span style={discountCodeStyle}>{discountCode}</span> at
                 checkout for {discountPercent}% off your next order!
               </Text>
-              <Button style={button} href="https://zeroheadache.co/shop">
+              <Button style={button} href={emailConfig.shop}>
                 Shop Now
               </Button>
             </Section>
@@ -100,15 +101,15 @@ export function PostPurchaseEmail({
           </Text>
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.co" style={link}>
+            <Link href={emailConfig.home} style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/account" style={link}>
+            <Link href={emailConfig.account} style={link}>
               My Account
             </Link>
             {" | "}
-            <Link href="{{{unsubscribe_url}}}" style={link}>
+            <Link href={emailConfig.unsubscribe} style={link}>
               Unsubscribe
             </Link>
           </Text>

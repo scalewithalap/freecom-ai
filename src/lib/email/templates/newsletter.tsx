@@ -1,96 +1,67 @@
-import * as React from "react";
+/**
+ * Newsletter Email Template
+ */
+
 import {
-  Html,
-  Head,
   Body,
   Container,
-  Section,
-  Heading,
-  Text,
-  Button,
-  Hr,
+  Head,
+  Html,
   Img,
+  Link,
   Preview,
+  Section,
+  Text,
 } from "@react-email/components";
-import { sanitizeEmailContent } from "@/lib/sanitize";
+import { emailConfig } from "../email-urls";
 
 interface NewsletterEmailProps {
-  title: string;
-  previewText?: string;
+  subject: string;
   content: string;
-  ctaText?: string;
-  ctaUrl?: string;
-  recipientName?: string;
+  previewText?: string;
 }
 
 export function NewsletterEmail({
-  title,
-  previewText,
+  subject,
   content,
-  ctaText,
-  ctaUrl,
-  recipientName,
+  previewText,
 }: NewsletterEmailProps) {
   return (
     <Html>
       <Head />
-      <Preview>{previewText || title}</Preview>
+      <Preview>{previewText || subject}</Preview>
       <Body style={main}>
         <Container style={container}>
-          {/* Header */}
+          {/* Header with Logo */}
           <Section style={header}>
             <Img
-              src="https://zeroheadache.co/logo.png"
-              alt="Zero Headache"
+              src={emailConfig.logoUrl}
+              alt={emailConfig.siteName}
               width="150"
-              height="40"
+              height="auto"
               style={logo}
             />
           </Section>
 
-          {/* Main Content */}
-          <Section style={mainContent}>
-            {recipientName && (
-              <Text style={greeting}>Hey {recipientName},</Text>
-            )}
-
-            <Heading style={heading}>{title}</Heading>
-
-            <div
-              style={contentStyle}
-              dangerouslySetInnerHTML={{
-                __html: sanitizeEmailContent(content),
-              }}
-            />
-
-            {ctaText && ctaUrl && (
-              <Section style={ctaSection}>
-                <Button href={ctaUrl} style={ctaButton}>
-                  {ctaText}
-                </Button>
-              </Section>
-            )}
+          {/* Content */}
+          <Section style={contentSection}>
+            <div dangerouslySetInnerHTML={{ __html: content }} />
           </Section>
-
-          <Hr style={divider} />
 
           {/* Footer */}
           <Section style={footer}>
             <Text style={footerText}>
-              You&apos;re receiving this because you&apos;re a Zero Headache
-              subscriber.
+              You are receiving this email because you subscribed to our
+              newsletter.
             </Text>
             <Text style={footerLinks}>
-              <a href="https://zeroheadache.co/account" style={link}>
+              <Link href={emailConfig.account} style={link}>
                 Manage Preferences
-              </a>
+              </Link>
               {" | "}
-              <a href="https://zeroheadache.co/unsubscribe" style={link}>
+              <Link href={emailConfig.unsubscribe} style={link}>
                 Unsubscribe
-              </a>
-            </Text>
-            <Text style={copyright}>
-              © {new Date().getFullYear()} Zero Headache. All rights reserved.
+              </Link>
             </Text>
           </Section>
         </Container>
@@ -101,98 +72,54 @@ export function NewsletterEmail({
 
 // Styles
 const main = {
-  backgroundColor: "#f6f6f6",
+  backgroundColor: "#f6f9fc",
   fontFamily:
-    "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif",
+    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif',
 };
 
 const container = {
+  backgroundColor: "#ffffff",
   margin: "0 auto",
-  padding: "40px 20px",
+  padding: "0",
   maxWidth: "600px",
+  borderRadius: "8px",
+  overflow: "hidden",
 };
 
 const header = {
+  backgroundColor: "#070707",
+  padding: "24px",
   textAlign: "center" as const,
-  padding: "20px 0",
 };
 
 const logo = {
   margin: "0 auto",
 };
 
-const mainContent = {
-  backgroundColor: "#ffffff",
-  borderRadius: "8px",
-  padding: "40px",
-  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.05)",
-};
-
-const greeting = {
-  fontSize: "16px",
-  color: "#666666",
-  marginBottom: "20px",
-};
-
-const heading = {
-  fontSize: "28px",
-  fontWeight: "bold",
-  color: "#070707",
-  marginBottom: "24px",
-  lineHeight: 1.3,
-};
-
-const contentStyle = {
-  fontSize: "16px",
-  lineHeight: "1.6",
-  color: "#333333",
-};
-
-const ctaSection = {
-  textAlign: "center" as const,
-  marginTop: "32px",
-};
-
-const ctaButton = {
-  backgroundColor: "#CB0000",
-  color: "#ffffff",
-  fontSize: "16px",
-  fontWeight: "bold",
-  padding: "14px 32px",
-  borderRadius: "8px",
-  textDecoration: "none",
-  display: "inline-block",
-};
-
-const divider = {
-  borderColor: "#e6e6e6",
-  margin: "32px 0",
+const contentSection = {
+  padding: "32px 24px",
 };
 
 const footer = {
+  backgroundColor: "#f9fafb",
+  padding: "24px",
   textAlign: "center" as const,
 };
 
 const footerText = {
+  color: "#8898aa",
   fontSize: "12px",
-  color: "#999999",
-  marginBottom: "8px",
+  margin: "0 0 8px",
 };
 
 const footerLinks = {
+  color: "#8898aa",
   fontSize: "12px",
-  color: "#999999",
-  marginBottom: "16px",
 };
 
 const link = {
   color: "#CB0000",
   textDecoration: "underline",
-};
-
-const copyright = {
-  fontSize: "11px",
-  color: "#cccccc",
 };
 
 export default NewsletterEmail;

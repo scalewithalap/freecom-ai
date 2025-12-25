@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { trackEmailEvent, EmailEventType, EmailType } from "@/lib/email";
+import crypto from "crypto";
 
-// Resend webhook signing secret (optional but recommended)
+// Resend webhook signing secret (REQUIRED in production)
 const RESEND_WEBHOOK_SECRET = process.env.RESEND_WEBHOOK_SECRET;
 
 interface ResendWebhookPayload {
@@ -37,6 +38,75 @@ function mapEventType(resendType: string): EmailEventType | null {
   return mapping[resendType] || null;
 }
 
+/**
+ * Verify Resend/Svix webhook signature using HMAC-SHA256
+ *
+ * Svix signature format: v1,<base64-signature> (may have multiple signatures separated by spaces)
+ * Signed payload: "${svixId}.${svixTimestamp}.${rawBody}"
+ */
+function verifyWebhookSignature(
+  secret: string,
+  svixId: string,
+  svixTimestamp: string,
+  rawBody: string,
+  svixSignature: string
+): boolean {
+  // The secret may be prefixed with "whsec_" - extract the base64 part
+  const secretKey = secret.startsWith("whsec_") ? secret.slice(6) : secret;
+
+  // Decode the base64 secret
+  let decodedSecret: Buffer;
+  try {
+    decodedSecret = Buffer.from(secretKey, "base64");
+  } catch {
+    console.error("Resend webhook: Failed to decode webhook secret");
+    return false;
+  }
+
+  // Build the signed payload
+  const signedPayload = `${svixId}.${svixTimestamp}.${rawBody}`;
+
+  // Calculate expected signature
+  const expectedSignature = crypto
+    .createHmac("sha256", decodedSecret)
+    .update(signedPayload)
+    .digest("base64");
+
+  // Svix signature format: "v1,<sig1> v1,<sig2> ..."
+  // We need to check if any of the provided signatures match
+  const signatures = svixSignature.split(" ");
+
+  for (const sig of signatures) {
+    const [version, signatureValue] = sig.split(",");
+
+    if (version !== "v1") {
+      continue; // Only support v1 signatures
+    }
+
+    if (!signatureValue) {
+      continue;
+    }
+
+    // Use timing-safe comparison to prevent timing attacks
+    try {
+      const expectedBuffer = Buffer.from(expectedSignature);
+      const receivedBuffer = Buffer.from(signatureValue);
+
+      if (expectedBuffer.length !== receivedBuffer.length) {
+        continue;
+      }
+
+      if (crypto.timingSafeEqual(expectedBuffer, receivedBuffer)) {
+        return true;
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  return false;
+}
+
 // POST /api/webhooks/resend - Handle Resend webhook events
 export async function POST(req: NextRequest) {
   try {
@@ -68,9 +138,22 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // Note: For full security, implement HMAC-SHA256 verification with svix-signature
-      // The signature format is: v1,<base64-signature>
-      // Verify by computing HMAC-SHA256 of "${svixId}.${svixTimestamp}.${rawBody}" with secret
+      // Verify HMAC-SHA256 signature
+      const isValid = verifyWebhookSignature(
+        RESEND_WEBHOOK_SECRET,
+        svixId,
+        svixTimestamp,
+        rawBody,
+        svixSignature
+      );
+
+      if (!isValid) {
+        console.error("Resend webhook: Invalid signature");
+        return NextResponse.json(
+          { error: "Invalid webhook signature" },
+          { status: 401 }
+        );
+      }
     } else if (process.env.NODE_ENV === "production") {
       // In production, webhook secret MUST be configured
       console.error(
@@ -79,6 +162,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "Webhook verification not configured" },
         { status: 500 }
+      );
+    } else {
+      // Development mode warning
+      console.warn(
+        "⚠️ Resend webhook: Signature verification disabled in development. " +
+          "Set RESEND_WEBHOOK_SECRET to test verification."
       );
     }
 

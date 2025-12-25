@@ -15,76 +15,59 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { emailConfig } from "../email-urls";
 
 interface WelcomeEmailProps {
   firstName?: string;
+  isSubscriber?: boolean;
 }
 
-export function WelcomeEmail({ firstName }: WelcomeEmailProps) {
-  const name = firstName || "there";
-
+export function WelcomeEmail({
+  firstName = "there",
+  isSubscriber = false,
+}: WelcomeEmailProps) {
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Zero Headache - Premium Digital Resources</Preview>
+      <Preview>
+        Welcome to {emailConfig.siteName}!{" "}
+        {isSubscriber
+          ? "Your subscription is active."
+          : "Start exploring our products."}
+      </Preview>
       <Body style={main}>
         <Container style={container}>
-          <Heading style={heading}>Welcome to Zero Headache! 🚀</Heading>
+          <Heading style={heading}>
+            Welcome to {emailConfig.siteName}! 🎉
+          </Heading>
 
-          <Text style={paragraph}>Hey {name},</Text>
-
-          <Text style={paragraph}>
-            Thanks for joining the Zero Headache community! You&apos;re now part
-            of a group of ambitious entrepreneurs who value execution over
-            perfection.
-          </Text>
+          <Text style={paragraph}>Hey {firstName},</Text>
 
           <Text style={paragraph}>
-            Here&apos;s what you can expect from us:
+            {isSubscriber
+              ? `Thank you for subscribing! You now have access to premium benefits including exclusive discounts, priority support, and subscriber-only products.`
+              : `Thank you for joining ${emailConfig.siteName}! We're excited to help you worry less, execute smarter, and grow faster.`}
           </Text>
 
-          <Text style={listItem}>
-            ✅ Exclusive tips on building and scaling your business
-          </Text>
-          <Text style={listItem}>
-            ✅ Early access to new products and features
-          </Text>
-          <Text style={listItem}>
-            ✅ Special discounts and limited-time offers
-          </Text>
-
-          <Section style={buttonContainer}>
-            <Button style={button} href="https://zeroheadache.co/shop">
-              Browse Our Products
+          <Section style={ctaSection}>
+            <Button style={button} href={emailConfig.shop}>
+              Explore Our Shop
             </Button>
           </Section>
 
           <Hr style={hr} />
 
           <Text style={footer}>
-            If you have any questions, just reply to this email. We read every
-            message.
+            Questions? Reply to this email – we are here to help!
           </Text>
-
-          <Text style={footer}>
-            Best,
-            <br />
-            The Zero Headache Team
-          </Text>
-
-          <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.co" style={link}>
+            <Link href={emailConfig.home} style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/shop" style={link}>
+            <Link href={emailConfig.shop} style={link}>
               Shop
-            </Link>
-            {" | "}
-            <Link href="{{{unsubscribe_url}}}" style={link}>
-              Unsubscribe
             </Link>
           </Text>
         </Container>
@@ -123,15 +106,7 @@ const paragraph = {
   margin: "16px 0",
 };
 
-const listItem = {
-  color: "#555555",
-  fontSize: "16px",
-  lineHeight: "26px",
-  margin: "8px 0",
-  paddingLeft: "8px",
-};
-
-const buttonContainer = {
+const ctaSection = {
   textAlign: "center" as const,
   margin: "32px 0",
 };
@@ -157,6 +132,7 @@ const footer = {
   color: "#8898aa",
   fontSize: "14px",
   lineHeight: "24px",
+  textAlign: "center" as const,
 };
 
 const footerLinks = {

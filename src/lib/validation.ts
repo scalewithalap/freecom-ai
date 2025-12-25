@@ -91,11 +91,13 @@ export function validateSortOrder(
 
 /**
  * Validate and sanitize a UUID
+ * Supports UUID versions 1-8 (including modern v6, v7, v8)
  */
 export function isValidUUID(value: string | null | undefined): boolean {
   if (!value) return false;
+  // Supports UUID v1-v8: the version nibble can be 1-8, variant bits 8-b
   const uuidRegex =
-    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   return uuidRegex.test(value);
 }
 
@@ -110,10 +112,19 @@ export function isValidSlug(value: string | null | undefined): boolean {
 
 /**
  * Validate email format
+ * Uses a more thorough regex that validates:
+ * - Local part: alphanumeric with dots, hyphens, underscores, plus signs
+ * - Domain: proper domain structure with at least one dot
+ * - TLD: at least 2 characters
  */
 export function isValidEmail(value: string | null | undefined): boolean {
   if (!value) return false;
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // More thorough email validation
+  // - Local part allows: letters, numbers, dots, hyphens, underscores, plus
+  // - Domain must have at least one dot
+  // - TLD must be 2+ chars
+  const emailRegex =
+    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
   return emailRegex.test(value) && value.length <= 255;
 }
 

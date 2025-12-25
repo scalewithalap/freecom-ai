@@ -5,12 +5,21 @@
  * - Configurable limits per route/tier
  * - IP + route-based tracking
  * - Automatic cleanup of expired entries
- * - Memory-efficient with TTL
+ * - LRU eviction to prevent unbounded memory growth
+ *
+ * IMPORTANT: This implementation uses in-memory storage which works for
+ * single-instance deployments. For multi-instance/serverless deployments,
+ * upgrade to a distributed store like Redis or Upstash.
+ *
+ * For production at scale, consider using:
+ * - Upstash Ratelimit: https://github.com/upstash/ratelimit
+ * - Redis with sliding window algorithm
  */
 
 interface RateLimitEntry {
   tokens: number;
   lastRefill: number;
+  lastAccess: number; // Track for LRU eviction
 }
 
 interface RateLimitConfig {
@@ -52,24 +61,148 @@ export const RateLimitTiers = {
   },
 } as const;
 
-// In-memory store for rate limit entries
-const rateLimitStore = new Map<string, RateLimitEntry>();
+// Configuration constants
+const MAX_ENTRIES = 10000; // Maximum number of entries to prevent unbounded growth
+const ENTRY_TTL_MS = 600000; // 10 minutes TTL for entries
+const CLEANUP_INTERVAL_MS = 60000; // Run cleanup every 1 minute (more frequent)
+const LRU_EVICTION_BATCH = 1000; // Number of entries to evict when at capacity
 
-// Cleanup interval (runs every 5 minutes)
-let cleanupInterval: NodeJS.Timeout | null = null;
+// In-memory store for rate limit entries with LRU capability
+class RateLimitStore {
+  private store = new Map<string, RateLimitEntry>();
+  private cleanupInterval: NodeJS.Timeout | null = null;
+  private isShuttingDown = false;
 
-function startCleanup() {
-  if (cleanupInterval) return;
+  constructor() {
+    // Log warning about single-instance limitation
+    if (process.env.NODE_ENV === "production") {
+      console.warn(
+        "⚠️ Rate limiting is using in-memory storage. " +
+          "For multi-instance deployments, upgrade to Redis or Upstash."
+      );
+    }
+  }
 
-  cleanupInterval = setInterval(() => {
+  get(key: string): RateLimitEntry | undefined {
+    const entry = this.store.get(key);
+    if (entry) {
+      // Update last access time for LRU
+      entry.lastAccess = Date.now();
+    }
+    return entry;
+  }
+
+  set(key: string, entry: RateLimitEntry): void {
+    // Check if we need to evict entries
+    if (this.store.size >= MAX_ENTRIES && !this.store.has(key)) {
+      this.evictLRUEntries();
+    }
+
+    entry.lastAccess = Date.now();
+    this.store.set(key, entry);
+  }
+
+  delete(key: string): boolean {
+    return this.store.delete(key);
+  }
+
+  get size(): number {
+    return this.store.size;
+  }
+
+  entries(): IterableIterator<[string, RateLimitEntry]> {
+    return this.store.entries();
+  }
+
+  keys(): IterableIterator<string> {
+    return this.store.keys();
+  }
+
+  /**
+   * Evict least recently used entries when at capacity
+   */
+  private evictLRUEntries(): void {
+    const entries = Array.from(this.store.entries());
+    // Sort by lastAccess (oldest first)
+    entries.sort((a, b) => a[1].lastAccess - b[1].lastAccess);
+
+    // Remove the oldest entries
+    const toRemove = Math.min(
+      LRU_EVICTION_BATCH,
+      Math.floor(entries.length * 0.1)
+    );
+    for (let i = 0; i < toRemove; i++) {
+      this.store.delete(entries[i][0]);
+    }
+  }
+
+  /**
+   * Start the cleanup interval
+   */
+  startCleanup(): void {
+    if (this.cleanupInterval || this.isShuttingDown) return;
+
+    this.cleanupInterval = setInterval(() => {
+      this.cleanup();
+    }, CLEANUP_INTERVAL_MS);
+
+    // Prevent the interval from keeping the process alive
+    if (this.cleanupInterval.unref) {
+      this.cleanupInterval.unref();
+    }
+  }
+
+  /**
+   * Stop the cleanup interval (for graceful shutdown)
+   */
+  stopCleanup(): void {
+    this.isShuttingDown = true;
+    if (this.cleanupInterval) {
+      clearInterval(this.cleanupInterval);
+      this.cleanupInterval = null;
+    }
+  }
+
+  /**
+   * Clean up expired entries
+   */
+  private cleanup(): void {
     const now = Date.now();
-    for (const [key, entry] of rateLimitStore.entries()) {
-      // Remove entries that haven't been accessed in 10 minutes
-      if (now - entry.lastRefill > 600000) {
-        rateLimitStore.delete(key);
+    let removed = 0;
+
+    for (const [key, entry] of this.store.entries()) {
+      // Remove entries that haven't been accessed in TTL period
+      if (now - entry.lastAccess > ENTRY_TTL_MS) {
+        this.store.delete(key);
+        removed++;
       }
     }
-  }, 300000); // Every 5 minutes
+
+    if (removed > 0 && process.env.NODE_ENV === "development") {
+      console.log(`Rate limit cleanup: removed ${removed} expired entries`);
+    }
+  }
+
+  /**
+   * Clear all entries (useful for testing)
+   */
+  clear(): void {
+    this.store.clear();
+  }
+}
+
+// Singleton instance
+const rateLimitStore = new RateLimitStore();
+
+// Register cleanup on process exit
+if (typeof process !== "undefined") {
+  const cleanup = () => {
+    rateLimitStore.stopCleanup();
+  };
+
+  process.on("SIGTERM", cleanup);
+  process.on("SIGINT", cleanup);
+  process.on("beforeExit", cleanup);
 }
 
 /**
@@ -112,7 +245,7 @@ export function checkRateLimit(
   retryAfter: number;
 } {
   // Start cleanup if not running
-  startCleanup();
+  rateLimitStore.startCleanup();
 
   const key = getRateLimitKey(ip, route);
   const now = Date.now();
@@ -124,6 +257,7 @@ export function checkRateLimit(
     entry = {
       tokens: config.maxTokens - 1, // Consume one token immediately
       lastRefill: now,
+      lastAccess: now,
     };
     rateLimitStore.set(key, entry);
 
@@ -233,13 +367,29 @@ export async function withRateLimit<T>(
   return handler();
 }
 
+/**
+ * Stop the cleanup interval (for graceful shutdown or testing)
+ */
+export function stopRateLimitCleanup(): void {
+  rateLimitStore.stopCleanup();
+}
+
+/**
+ * Clear all rate limit entries (for testing)
+ */
+export function clearRateLimitStore(): void {
+  rateLimitStore.clear();
+}
+
 // Export for debugging/monitoring
 export function getRateLimitStats(): {
   totalEntries: number;
+  maxEntries: number;
   entries: string[];
 } {
   return {
     totalEntries: rateLimitStore.size,
+    maxEntries: MAX_ENTRIES,
     entries: Array.from(rateLimitStore.keys()),
   };
 }

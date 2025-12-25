@@ -123,7 +123,7 @@ export function getEnv(name: EnvVarName, defaultValue?: string): string {
  * Get admin emails as an array
  */
 export function getAdminEmails(): string[] {
-  const emails = process.env.ADMIN_EMAILS;
+  const emails = process.env.NEXT_PUBLIC_ADMIN_EMAILS;
   if (!emails) return [];
   return emails
     .split(",")

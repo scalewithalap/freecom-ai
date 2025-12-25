@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import crypto from "crypto";
@@ -95,8 +94,9 @@ export async function POST(request: NextRequest) {
     const rawBody = await request.text();
     const signature = request.headers.get("paddle-signature");
 
-    // Verify webhook signature in production
-    if (PADDLE_WEBHOOK_SECRET && process.env.NODE_ENV === "production") {
+    // Verify webhook signature whenever secret is configured
+    // This ensures security testing works in development/staging too
+    if (PADDLE_WEBHOOK_SECRET) {
       const isValid = verifyPaddleSignature(
         rawBody,
         signature,
@@ -109,9 +109,20 @@ export async function POST(request: NextRequest) {
           { status: 401 }
         );
       }
-    } else if (process.env.NODE_ENV !== "production") {
+    } else if (process.env.NODE_ENV === "production") {
+      // In production, webhook secret MUST be configured
+      console.error(
+        "CRITICAL: PADDLE_WEBHOOK_SECRET not configured in production"
+      );
+      return NextResponse.json(
+        { error: "Webhook verification not configured" },
+        { status: 500 }
+      );
+    } else {
+      // Development mode without secret - warn but allow
       console.warn(
-        "⚠️ Webhook signature verification is disabled in development mode"
+        "⚠️ Paddle webhook: Signature verification disabled. " +
+          "Set PADDLE_WEBHOOK_SECRET to test verification."
       );
     }
 
@@ -520,6 +531,9 @@ export async function POST(request: NextRequest) {
 
       // Send order confirmation email
       if (customerEmail) {
+        // Import site config for URLs
+        const { siteConfig } = await import("@/lib/site-config");
+
         try {
           await sendEmail({
             to: customerEmail,
@@ -530,7 +544,7 @@ export async function POST(request: NextRequest) {
               items: orderItems.map((item) => ({
                 name: item.name,
                 price: item.price,
-                downloadUrl: `https://zeroheadache.co/account`,
+                downloadUrl: siteConfig.pages.account,
               })),
               total,
             }),

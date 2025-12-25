@@ -5,7 +5,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 // Admin emails from environment variable (use ADMIN_EMAILS in .env.local)
 // Format: comma-separated list, e.g., "admin1@example.com,admin2@example.com"
 const ADMIN_EMAILS =
-  process.env.ADMIN_EMAILS?.split(",")
+  process.env.NEXT_PUBLIC_ADMIN_EMAILS?.split(",")
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean) || [];
 

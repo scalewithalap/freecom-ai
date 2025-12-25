@@ -12,8 +12,11 @@ interface ErrorProps {
 
 export default function GlobalError({ error, reset }: ErrorProps) {
   useEffect(() => {
-    // Log the error to console for debugging
-    console.error("Application error:", error);
+    // Only log detailed errors in development
+    // In production, errors are captured by Next.js and assigned a digest
+    if (process.env.NODE_ENV === "development") {
+      console.error("Application error:", error);
+    }
   }, [error]);
 
   return (
@@ -33,7 +36,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
           Please try again or return to the homepage.
         </p>
 
-        {/* Error Details (development only) */}
+        {/* Error Details - Development shows full message, Production shows only digest */}
         {process.env.NODE_ENV === "development" && error.message && (
           <div className="bg-gray-100 rounded-lg p-4 mb-6 text-left">
             <p className="text-xs font-mono text-gray-600 break-all">
@@ -45,6 +48,11 @@ export default function GlobalError({ error, reset }: ErrorProps) {
               </p>
             )}
           </div>
+        )}
+        {process.env.NODE_ENV === "production" && error.digest && (
+          <p className="text-xs text-gray-400 mb-6">
+            Reference: {error.digest}
+          </p>
         )}
 
         {/* Action Buttons */}

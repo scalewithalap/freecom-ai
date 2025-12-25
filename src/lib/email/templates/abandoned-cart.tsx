@@ -16,6 +16,7 @@ import {
   Text,
   Img,
 } from "@react-email/components";
+import { emailConfig } from "../email-urls";
 
 interface CartItem {
   name: string;
@@ -34,9 +35,10 @@ export function AbandonedCartEmail({
   firstName,
   items,
   total,
-  cartUrl = "https://zeroheadache.co/cart",
+  cartUrl,
 }: AbandonedCartEmailProps) {
   const name = firstName || "there";
+  const finalCartUrl = cartUrl || emailConfig.cart;
 
   return (
     <Html>
@@ -84,7 +86,7 @@ export function AbandonedCartEmail({
           </Section>
 
           <Section style={buttonContainer}>
-            <Button style={button} href={cartUrl}>
+            <Button style={button} href={finalCartUrl}>
               Complete Your Purchase
             </Button>
           </Section>
@@ -100,15 +102,15 @@ export function AbandonedCartEmail({
           </Text>
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.co" style={link}>
+            <Link href={emailConfig.home} style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/shop" style={link}>
+            <Link href={emailConfig.shop} style={link}>
               Shop
             </Link>
             {" | "}
-            <Link href="{{{unsubscribe_url}}}" style={link}>
+            <Link href={emailConfig.unsubscribe} style={link}>
               Unsubscribe
             </Link>
           </Text>

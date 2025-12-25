@@ -14,9 +14,8 @@ import {
   Preview,
   Section,
   Text,
-  Row,
-  Column,
 } from "@react-email/components";
+import { emailConfig } from "../email-urls";
 
 interface OrderItem {
   name: string;
@@ -29,95 +28,91 @@ interface OrderConfirmationEmailProps {
   customerName?: string;
   items: OrderItem[];
   total: number;
+  discountAmount?: number;
+  discountCode?: string;
 }
 
 export function OrderConfirmationEmail({
   orderId,
-  customerName,
+  customerName = "Customer",
   items,
   total,
+  discountAmount,
+  discountCode,
 }: OrderConfirmationEmailProps) {
-  const name = customerName || "there";
-
   return (
     <Html>
       <Head />
-      <Preview>Your Zero Headache Order #{orderId} is confirmed!</Preview>
+      <Preview>
+        Your order #{orderId} is confirmed! Access your downloads now.
+      </Preview>
       <Body style={main}>
         <Container style={container}>
           <Heading style={heading}>Order Confirmed! 🎉</Heading>
 
-          <Text style={paragraph}>Hey {name},</Text>
+          <Text style={paragraph}>Hey {customerName},</Text>
 
           <Text style={paragraph}>
             Thank you for your purchase! Your order <strong>#{orderId}</strong>{" "}
-            has been confirmed and your products are ready to download.
+            has been confirmed. You can access your downloads immediately.
           </Text>
 
+          {/* Order Summary */}
           <Section style={orderBox}>
             <Text style={orderTitle}>Order Summary</Text>
-
             {items.map((item, index) => (
-              <Row key={index} style={itemRow}>
-                <Column style={itemName}>{item.name}</Column>
-                <Column style={itemPrice}>${item.price.toFixed(2)}</Column>
-              </Row>
+              <Section key={index} style={itemRow}>
+                <Text style={itemName}>{item.name}</Text>
+                <Text style={itemPrice}>${item.price.toFixed(2)}</Text>
+                {item.downloadUrl && (
+                  <Button style={downloadButton} href={item.downloadUrl}>
+                    Download
+                  </Button>
+                )}
+              </Section>
             ))}
 
-            <Hr style={hrSmall} />
+            <Hr style={divider} />
 
-            <Row style={totalRow}>
-              <Column style={totalLabel}>Total</Column>
-              <Column style={totalValue}>${total.toFixed(2)}</Column>
-            </Row>
+            {discountAmount && discountAmount > 0 && (
+              <Section style={discountRow}>
+                <Text style={discountLabel}>
+                  Discount {discountCode && `(${discountCode})`}
+                </Text>
+                <Text style={discountValue}>-${discountAmount.toFixed(2)}</Text>
+              </Section>
+            )}
+
+            <Section style={totalRow}>
+              <Text style={totalLabel}>Total</Text>
+              <Text style={totalValue}>${total.toFixed(2)}</Text>
+            </Section>
           </Section>
 
-          <Heading as="h2" style={subheading}>
-            Download Your Products
-          </Heading>
-
-          <Text style={paragraph}>
-            Click the buttons below to download your products. You can also
-            access them anytime from your account dashboard.
-          </Text>
-
-          {items.map((item, index) => (
-            <Section key={index} style={downloadSection}>
-              <Text style={downloadName}>{item.name}</Text>
-              <Button
-                style={button}
-                href={item.downloadUrl || "https://zeroheadache.co/account"}
-              >
-                Download Now
-              </Button>
-            </Section>
-          ))}
-
-          <Hr style={hr} />
-
-          <Text style={helpText}>
-            <strong>Need help?</strong> Simply reply to this email and
-            we&apos;ll get back to you within 24 hours.
-          </Text>
+          <Section style={ctaSection}>
+            <Button style={button} href={emailConfig.account}>
+              Access Your Downloads
+            </Button>
+          </Section>
 
           <Hr style={hr} />
 
           <Text style={footer}>
-            Thank you for choosing Zero Headache!
-            <br />— The Zero Headache Team
+            Questions about your order? Reply to this email – we&apos;re here to
+            help!
           </Text>
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.co" style={link}>
+            <Link href={emailConfig.home} style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/account" style={link}>
+            <Link href={emailConfig.account} style={link}>
               My Account
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/contact" style={link}>
-              Support
+            <Link href={emailConfig.contact} style={link}>
+              Contact Support
             </Link>
           </Text>
         </Container>
@@ -149,13 +144,6 @@ const heading = {
   margin: "0 0 30px",
 };
 
-const subheading = {
-  color: "#070707",
-  fontSize: "20px",
-  fontWeight: "600",
-  margin: "32px 0 16px",
-};
-
 const paragraph = {
   color: "#555555",
   fontSize: "16px",
@@ -166,95 +154,109 @@ const paragraph = {
 const orderBox = {
   backgroundColor: "#f9fafb",
   borderRadius: "8px",
-  padding: "20px",
+  padding: "24px",
   margin: "24px 0",
 };
 
 const orderTitle = {
   color: "#070707",
-  fontSize: "14px",
+  fontSize: "18px",
   fontWeight: "600",
-  textTransform: "uppercase" as const,
   margin: "0 0 16px",
 };
 
 const itemRow = {
-  margin: "8px 0",
+  marginBottom: "12px",
 };
 
 const itemName = {
-  color: "#555555",
-  fontSize: "15px",
+  color: "#070707",
+  fontSize: "16px",
+  fontWeight: "500",
+  margin: "0 0 4px",
 };
 
 const itemPrice = {
-  color: "#555555",
-  fontSize: "15px",
-  textAlign: "right" as const,
+  color: "#666666",
+  fontSize: "14px",
+  margin: "0 0 8px",
 };
 
-const hrSmall = {
-  borderColor: "#e6ebf1",
+const downloadButton = {
+  backgroundColor: "#CB0000",
+  borderRadius: "50px",
+  color: "#ffffff",
+  fontSize: "12px",
+  fontWeight: "600",
+  textDecoration: "none",
+  textAlign: "center" as const,
+  display: "inline-block",
+  padding: "8px 16px",
+};
+
+const divider = {
+  borderColor: "#e5e7eb",
   margin: "16px 0",
 };
 
+const discountRow = {
+  display: "flex",
+  justifyContent: "space-between",
+  marginBottom: "8px",
+};
+
+const discountLabel = {
+  color: "#16a34a",
+  fontSize: "14px",
+  margin: "0",
+};
+
+const discountValue = {
+  color: "#16a34a",
+  fontSize: "14px",
+  fontWeight: "600",
+  margin: "0",
+};
+
 const totalRow = {
-  margin: "8px 0",
+  display: "flex",
+  justifyContent: "space-between",
 };
 
 const totalLabel = {
   color: "#070707",
   fontSize: "16px",
   fontWeight: "600",
+  margin: "0",
 };
 
 const totalValue = {
   color: "#070707",
-  fontSize: "16px",
-  fontWeight: "600",
-  textAlign: "right" as const,
+  fontSize: "18px",
+  fontWeight: "700",
+  margin: "0",
 };
 
-const downloadSection = {
-  backgroundColor: "#f9fafb",
-  borderRadius: "8px",
-  padding: "16px 20px",
-  margin: "12px 0",
+const ctaSection = {
   textAlign: "center" as const,
-};
-
-const downloadName = {
-  color: "#070707",
-  fontSize: "15px",
-  fontWeight: "500",
-  margin: "0 0 12px",
+  margin: "32px 0",
 };
 
 const button = {
   backgroundColor: "#CB0000",
   borderRadius: "50px",
   color: "#ffffff",
-  fontSize: "14px",
+  fontSize: "16px",
   fontWeight: "600",
   textDecoration: "none",
   textAlign: "center" as const,
   display: "inline-block",
-  padding: "12px 24px",
+  padding: "14px 32px",
 };
 
 const hr = {
   borderColor: "#e6ebf1",
   margin: "32px 0",
-};
-
-const helpText = {
-  color: "#555555",
-  fontSize: "14px",
-  lineHeight: "24px",
-  backgroundColor: "#f0fdf4",
-  padding: "16px",
-  borderRadius: "8px",
-  borderLeft: "4px solid #22c55e",
 };
 
 const footer = {

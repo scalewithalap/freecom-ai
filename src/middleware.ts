@@ -6,8 +6,45 @@ const isProtectedRoute = createRouteMatcher([
   "/account(.*)",
   "/checkout(.*)",
   "/admin(.*)",
-  "/affiliate(.*)", // Add affiliate dashboard as protected
+  "/affiliate(.*)",
 ]);
+
+/**
+ * Track affiliate referral asynchronously
+ * Uses a timeout to ensure the tracking doesn't block the response
+ * but still has a chance to complete before serverless shutdown
+ */
+async function trackAffiliateReferral(
+  trackingUrl: string,
+  referralCode: string,
+  landingPage: string,
+  referrerUrl: string | null
+): Promise<void> {
+  try {
+    const controller = new AbortController();
+    // Set a timeout to abort if taking too long
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+    await fetch(trackingUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        referral_code: referralCode,
+        landing_page: landingPage,
+        referrer_url: referrerUrl,
+      }),
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
+  } catch (error) {
+    // Log tracking failures for monitoring (don't throw)
+    if (error instanceof Error && error.name !== "AbortError") {
+      console.warn("Affiliate tracking failed:", error.message);
+    }
+    // Silently ignore AbortError (timeout) - tracking is best-effort
+  }
+}
 
 export default clerkMiddleware(async (auth, req) => {
   const url = req.nextUrl.clone();
@@ -27,18 +64,21 @@ export default clerkMiddleware(async (auth, req) => {
       sameSite: "lax",
     });
 
-    // Also trigger tracking via API (fire and forget)
+    // Track the referral asynchronously with timeout
+    // Note: In Edge runtime, this may not complete before function ends
+    // The cookie is the source of truth; API tracking is supplementary for analytics
     const trackingUrl = new URL("/api/affiliate/track", req.url);
-    fetch(trackingUrl.toString(), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        referral_code: refCode,
-        landing_page: url.pathname,
-        referrer_url: req.headers.get("referer"),
-      }),
-    }).catch(() => {
-      // Ignore tracking errors
+    trackAffiliateReferral(
+      trackingUrl.toString(),
+      refCode,
+      url.pathname,
+      req.headers.get("referer")
+    ).catch((err) => {
+      // Log in development for debugging, silent in production
+      // Tracking is best-effort; cookie is source of truth
+      if (process.env.NODE_ENV === "development" && err) {
+        console.debug("Affiliate tracking background error:", err);
+      }
     });
 
     return response;
