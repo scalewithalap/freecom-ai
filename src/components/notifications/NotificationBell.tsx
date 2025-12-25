@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -15,7 +16,6 @@ import {
   Users,
   Loader2,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 interface Notification {
   id: string;
@@ -78,6 +78,7 @@ export function NotificationBell() {
       const interval = setInterval(fetchNotifications, 60000);
       return () => clearInterval(interval);
     }
+
   }, [isLoaded, user]);
 
   // Close dropdown when clicking outside

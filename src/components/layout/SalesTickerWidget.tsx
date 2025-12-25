@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { ShoppingBag, X } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 
 interface TickerNotification {
   id: string;
@@ -45,7 +45,7 @@ export function SalesTickerWidget() {
   const [data, setData] = useState<TickerSettings>(defaultSettings);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
+  const [isDismissed] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -249,19 +249,6 @@ export function SalesTickerWidget() {
       <div className="bg-white rounded-xl shadow-2xl border border-gray-100 p-4 max-w-sm relative overflow-hidden group">
         {/* Animated gradient border */}
         <div className="absolute inset-0 bg-linear-to-r from-[#CB0000] via-[#6900FF] to-[#CB0000] opacity-10 rounded-xl" />
-
-        {/* Close button */}
-        <button
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            setIsDismissed(true);
-          }}
-          className="absolute top-2 right-2 text-gray-400 hover:text-gray-600 transition-colors opacity-0 group-hover:opacity-100 z-10"
-          aria-label="Dismiss notifications"
-        >
-          <X className="w-4 h-4" />
-        </button>
 
         {/* Clickable content wrapper */}
         <a

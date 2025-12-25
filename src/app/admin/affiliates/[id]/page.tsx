@@ -226,7 +226,7 @@ export default function AdminAffiliateDetailPage({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
       </div>
     );
@@ -256,7 +256,7 @@ export default function AdminAffiliateDetailPage({
     <div className="min-h-screen bg-gray-100">
       <AdminSidebar />
 
-      <main className="ml-64 p-8">
+      <main className="ml-[265px] p-8">
         {/* Header */}
         <Link
           href="/admin/affiliates"
@@ -328,7 +328,7 @@ export default function AdminAffiliateDetailPage({
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <DollarSign className="w-8 h-8 p-1.5 bg-green-100 text-green-600 rounded-lg mb-3" />
             <p className="text-sm text-gray-500">Total Earnings</p>
             <p className="font-heading text-2xl font-bold">

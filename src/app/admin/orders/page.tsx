@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Loader2,
   AlertCircle,
-  Search,
   Eye,
   ChevronLeft,
   ChevronRight,
@@ -16,8 +15,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -167,7 +166,7 @@ export default function AdminOrders() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
       </div>
     );
@@ -175,8 +174,8 @@ export default function AdminOrders() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-lg">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
           <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
@@ -198,30 +197,22 @@ export default function AdminOrders() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#FAFAFA]">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 p-8">
-        <div className="mb-8">
-          <h1 className="font-heading text-3xl font-bold text-[#070707]">
-            Orders
-          </h1>
-          <p className="text-gray-600">Manage customer orders</p>
-        </div>
-
+      <main className="ml-[265px] p-8">
+        <AdminHeader
+          title="Orders"
+          subtitle="Manage customer orders"
+          showSearch
+          searchPlaceholder="Search orders..."
+          searchValue={searchQuery}
+          onSearch={setSearchQuery}
+        />
         {/* Filters */}
         <div className="flex flex-wrap gap-4 mb-6">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <Input
-              placeholder="Search orders..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </div>
           <div className="flex gap-2">
             {["", "pending", "completed", "refunded"].map((status) => (
               <Button
@@ -238,7 +229,7 @@ export default function AdminOrders() {
         </div>
 
         {/* Orders Table */}
-        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           {/* Bulk Actions Bar */}
           {selectedOrders.size > 0 && (
             <div className="bg-blue-50 px-6 py-3 flex items-center justify-between border-b">

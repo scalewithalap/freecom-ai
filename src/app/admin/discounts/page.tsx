@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface DiscountCode {
   id: string;
@@ -223,7 +224,7 @@ export default function AdminDiscountsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -231,14 +232,16 @@ export default function AdminDiscountsPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
           </h1>
           <Link href="/">
-            <Button>Return Home</Button>
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Return Home
+            </Button>
           </Link>
         </div>
       </div>
@@ -285,39 +288,35 @@ export default function AdminDiscountsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-[#FAFAFA] flex">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 flex-1 p-8">
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Discount Codes
-            </h1>
-            <p className="text-gray-600">
-              Create and manage promotional discounts
-            </p>
-          </div>
-          <Button
-            onClick={openCreateModal}
-            className="bg-[#CB0000] hover:bg-[#6900FF]"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            Create Discount
-          </Button>
-        </div>
+      <main className="ml-[265px] flex-1 p-8">
+        <AdminHeader
+          title="Discount Codes"
+          subtitle="Create and manage promotional discounts"
+          actions={
+            <Button
+              onClick={openCreateModal}
+              className="bg-[#CB0000] hover:bg-[#6900FF]"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Create Discount
+            </Button>
+          }
+        />
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">Total Discounts</p>
             <p className="font-heading text-2xl font-bold text-[#070707]">
               {discounts.length}
             </p>
           </div>
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">Active</p>
             <p className="font-heading text-2xl font-bold text-green-600">
               {
@@ -329,13 +328,13 @@ export default function AdminDiscountsPage() {
               }
             </p>
           </div>
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">Total Uses</p>
             <p className="font-heading text-2xl font-bold text-blue-600">
               {discounts.reduce((sum, d) => sum + d.times_used, 0)}
             </p>
           </div>
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">Total Savings</p>
             <p className="font-heading text-2xl font-bold text-purple-600">
               $
@@ -347,7 +346,7 @@ export default function AdminDiscountsPage() {
         </div>
 
         {/* Discounts Table */}
-        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="p-6 border-b border-gray-100">
             <h2 className="font-heading text-lg font-bold text-[#070707]">
               All Discount Codes

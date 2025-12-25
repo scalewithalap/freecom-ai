@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface DripCampaign {
   id: string;
@@ -278,7 +279,7 @@ export default function AdminDripCampaignsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -286,17 +287,16 @@ export default function AdminDripCampaignsPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
           </h1>
-          <p className="text-gray-600 mb-4">
-            You don&apos;t have admin permissions.
-          </p>
           <Link href="/">
-            <Button>Return Home</Button>
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Return Home
+            </Button>
           </Link>
         </div>
       </div>
@@ -304,49 +304,45 @@ export default function AdminDripCampaignsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-[#FAFAFA] flex">
       <AdminSidebar />
 
-      <main className="ml-64 flex-1 p-8">
+      <main className="ml-[265px] flex-1 p-8">
         {/* Header */}
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Drip Campaigns
-            </h1>
-            <p className="text-gray-600">
-              Create automated email sequences that nurture your audience
-            </p>
-          </div>
-          <Button
-            onClick={openCreateModal}
-            className="bg-[#CB0000] hover:bg-[#a00000]"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            New Drip Campaign
-          </Button>
-        </div>
+        <AdminHeader
+          title="Drip Campaigns"
+          subtitle="Create automated email sequences that nurture your audience"
+          actions={
+            <Button
+              onClick={openCreateModal}
+              className="bg-[#CB0000] hover:bg-[#a00000]"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              New Drip Campaign
+            </Button>
+          }
+        />
 
         {/* Stats Cards */}
         {stats && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Total Campaigns</p>
               <p className="font-heading text-2xl font-bold">{stats.total}</p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Active</p>
               <p className="font-heading text-2xl font-bold text-green-600">
                 {stats.active}
               </p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Total Enrolled</p>
               <p className="font-heading text-2xl font-bold text-blue-600">
                 {stats.totalEnrolled}
               </p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Completed Journeys</p>
               <p className="font-heading text-2xl font-bold text-purple-600">
                 {stats.totalCompleted}
@@ -358,7 +354,7 @@ export default function AdminDripCampaignsPage() {
         {/* Campaigns List */}
         <div className="space-y-4">
           {campaigns.length === 0 ? (
-            <div className="bg-white rounded-xl p-12 shadow-sm text-center">
+            <div className="bg-white rounded-2xl p-12 shadow-sm border border-gray-100 text-center">
               <Layers className="w-12 h-12 mx-auto mb-4 text-gray-300" />
               <p className="text-gray-500">
                 No drip campaigns yet. Create your first sequence!
@@ -368,7 +364,7 @@ export default function AdminDripCampaignsPage() {
             campaigns.map((campaign) => (
               <div
                 key={campaign.id}
-                className="bg-white rounded-xl shadow-sm overflow-hidden"
+                className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
               >
                 {/* Campaign Header */}
                 <div className="p-6 flex items-center justify-between">

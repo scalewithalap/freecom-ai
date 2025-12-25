@@ -9,7 +9,6 @@ import {
   Trash2,
   Loader2,
   AlertCircle,
-  Search,
   Eye,
   EyeOff,
   Package,
@@ -18,7 +17,6 @@ import {
   Crown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,6 +28,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface Bundle {
   id: string;
@@ -137,7 +136,7 @@ export default function AdminBundles() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading...</p>
@@ -148,8 +147,8 @@ export default function AdminBundles() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-lg">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
           <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
@@ -168,43 +167,29 @@ export default function AdminBundles() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="ml-64 p-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Bundles
-            </h1>
-            <p className="text-gray-600">
-              Manage product bundles and special offers
-            </p>
-          </div>
-          <Link href="/admin/bundles/new">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
-              <Plus className="w-4 h-4 mr-2" />
-              Create Bundle
-            </Button>
-          </Link>
-        </div>
-
-        {/* Search */}
-        <div className="bg-white rounded-xl shadow-sm p-4 mb-6">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-            <Input
-              type="text"
-              placeholder="Search bundles..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-        </div>
+      <main className="ml-[265px] p-8">
+        <AdminHeader
+          title="Bundles"
+          subtitle="Manage product bundles and special offers"
+          showSearch
+          searchPlaceholder="Search bundles..."
+          searchValue={searchQuery}
+          onSearch={setSearchQuery}
+          actions={
+            <Link href="/admin/bundles/new">
+              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                <Plus className="w-4 h-4 mr-2" />
+                Create Bundle
+              </Button>
+            </Link>
+          }
+        />
 
         {/* Bundles Table */}
-        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           {filteredBundles.length === 0 ? (
             <div className="p-12 text-center">
               <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
@@ -264,7 +249,7 @@ export default function AdminBundles() {
                     <tr key={bundle.id} className="border-b hover:bg-gray-50">
                       <td className="p-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
+                          <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden shrink-0">
                             {bundle.image_url ? (
                               <Image
                                 src={bundle.image_url}

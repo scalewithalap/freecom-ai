@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 import {
   Table,
   TableBody,
@@ -77,10 +78,6 @@ export default function AdminAffiliatesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchData();
-  }, [statusFilter]);
-
   const fetchData = async () => {
     try {
       // Check admin status
@@ -123,6 +120,11 @@ export default function AdminAffiliatesPage() {
     }
   };
 
+  useEffect(() => {
+    fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [statusFilter]);
+
   const handleStatusChange = async (affiliateId: string, newStatus: string) => {
     setActionLoading(affiliateId);
     try {
@@ -152,7 +154,7 @@ export default function AdminAffiliatesPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
       </div>
     );
@@ -160,15 +162,12 @@ export default function AdminAffiliatesPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-lg">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
           <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
           </h1>
-          <p className="text-gray-600 mb-6">
-            You do not have permission to access this page.
-          </p>
           <Link href="/">
             <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
               Return to Homepage
@@ -180,20 +179,18 @@ export default function AdminAffiliatesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="ml-64 p-8">
-        <div className="mb-8">
-          <h1 className="font-heading text-3xl font-bold text-[#070707]">
-            Affiliates
-          </h1>
-          <p className="text-gray-600">Manage your affiliate program</p>
-        </div>
+      <main className="ml-[265px] p-8">
+        <AdminHeader
+          title="Affiliates"
+          subtitle="Manage your affiliate program"
+        />
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3 mb-3">
               <Users className="w-8 h-8 p-1.5 bg-blue-100 text-blue-600 rounded-lg" />
               <span className="text-sm text-gray-500">Total Affiliates</span>
@@ -206,7 +203,7 @@ export default function AdminAffiliatesPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3 mb-3">
               <DollarSign className="w-8 h-8 p-1.5 bg-green-100 text-green-600 rounded-lg" />
               <span className="text-sm text-gray-500">Total Earnings</span>
@@ -219,7 +216,7 @@ export default function AdminAffiliatesPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3 mb-3">
               <MousePointerClick className="w-8 h-8 p-1.5 bg-purple-100 text-purple-600 rounded-lg" />
               <span className="text-sm text-gray-500">Total Clicks</span>
@@ -229,7 +226,7 @@ export default function AdminAffiliatesPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3 mb-3">
               <TrendingUp className="w-8 h-8 p-1.5 bg-orange-100 text-orange-600 rounded-lg" />
               <span className="text-sm text-gray-500">Conversions</span>
@@ -244,7 +241,7 @@ export default function AdminAffiliatesPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-xl p-4 mb-6 shadow-sm">
+        <div className="bg-white rounded-2xl p-4 mb-6 shadow-sm border border-gray-100">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -271,7 +268,7 @@ export default function AdminAffiliatesPage() {
         </div>
 
         {/* Affiliates Table */}
-        <div className="bg-white rounded-xl shadow-sm">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100">
           <Table>
             <TableHeader>
               <TableRow>

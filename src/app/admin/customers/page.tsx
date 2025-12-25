@@ -7,6 +7,7 @@ import { Loader2, AlertCircle, Search, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface Customer {
   id: string;
@@ -58,7 +59,7 @@ export default function AdminCustomersPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -66,17 +67,16 @@ export default function AdminCustomersPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
           </h1>
-          <p className="text-gray-600 mb-4">
-            You don&apos;t have admin permissions.
-          </p>
           <Link href="/">
-            <Button>Return Home</Button>
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Return Home
+            </Button>
           </Link>
         </div>
       </div>
@@ -99,28 +99,30 @@ export default function AdminCustomersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-[#FAFAFA] flex">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 flex-1 p-8">
-        <div className="mb-8">
-          <h1 className="font-heading text-3xl font-bold text-[#070707]">
-            Customers
-          </h1>
-          <p className="text-gray-600">Manage your customer base</p>
-        </div>
+      <main className="ml-[265px] flex-1 p-8">
+        <AdminHeader
+          title="Customers"
+          subtitle="Manage your customer base"
+          showSearch
+          searchPlaceholder="Search customers..."
+          searchValue={searchTerm}
+          onSearch={setSearchTerm}
+        />
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">Total Customers</p>
             <p className="font-heading text-2xl font-bold text-[#070707]">
               {customers.length}
             </p>
           </div>
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">This Month</p>
             <p className="font-heading text-2xl font-bold text-green-600">
               {
@@ -135,7 +137,7 @@ export default function AdminCustomersPage() {
               }
             </p>
           </div>
-          <div className="bg-white rounded-xl p-6 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">With Orders</p>
             <p className="font-heading text-2xl font-bold text-blue-600">
               {customers.filter((c) => (c.order_count || 0) > 0).length}

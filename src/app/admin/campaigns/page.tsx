@@ -12,15 +12,14 @@ import {
   Loader2,
   Edit,
   Trash2,
-  Eye,
   BarChart3,
   TestTube,
-  Users,
   FlaskConical,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface Campaign {
   id: string;
@@ -277,7 +276,7 @@ export default function AdminCampaignsPage() {
       { bg: string; text: string; icon: React.ReactNode }
     > = {
       draft: {
-        bg: "bg-gray-100",
+        bg: "bg-[#FAFAFA]",
         text: "text-gray-700",
         icon: <Edit className="w-3 h-3" />,
       },
@@ -315,7 +314,7 @@ export default function AdminCampaignsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -323,17 +322,16 @@ export default function AdminCampaignsPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
           </h1>
-          <p className="text-gray-600 mb-4">
-            You don&apos;t have admin permissions.
-          </p>
           <Link href="/">
-            <Button>Return Home</Button>
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Return Home
+            </Button>
           </Link>
         </div>
       </div>
@@ -341,55 +339,51 @@ export default function AdminCampaignsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-[#FAFAFA] flex">
       <AdminSidebar />
 
-      <main className="ml-64 flex-1 p-8">
+      <main className="ml-[265px] flex-1 p-8">
         {/* Header */}
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Email Campaigns
-            </h1>
-            <p className="text-gray-600">
-              Create and manage email marketing campaigns
-            </p>
-          </div>
-          <Button
-            onClick={openCreateModal}
-            className="bg-[#CB0000] hover:bg-[#a00000]"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            New Campaign
-          </Button>
-        </div>
+        <AdminHeader
+          title="Email Campaigns"
+          subtitle="Create and manage email marketing campaigns"
+          actions={
+            <Button
+              onClick={openCreateModal}
+              className="bg-[#CB0000] hover:bg-[#a00000]"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              New Campaign
+            </Button>
+          }
+        />
 
         {/* Stats Cards */}
         {stats && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Total Campaigns</p>
               <p className="font-heading text-2xl font-bold">{stats.total}</p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Drafts</p>
               <p className="font-heading text-2xl font-bold text-gray-600">
                 {stats.draft}
               </p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Scheduled</p>
               <p className="font-heading text-2xl font-bold text-blue-600">
                 {stats.scheduled}
               </p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Sending</p>
               <p className="font-heading text-2xl font-bold text-yellow-600">
                 {stats.sending}
               </p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Sent</p>
               <p className="font-heading text-2xl font-bold text-green-600">
                 {stats.sent}
@@ -399,7 +393,7 @@ export default function AdminCampaignsPage() {
         )}
 
         {/* Campaigns Table */}
-        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-50">

@@ -9,7 +9,6 @@ import {
   Trash2,
   Loader2,
   AlertCircle,
-  Search,
   Eye,
   EyeOff,
   AlertTriangle,
@@ -19,11 +18,9 @@ import {
   Sparkles,
   Download,
   Upload,
-  FileSpreadsheet,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -35,6 +32,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface Product {
   id: string;
@@ -219,7 +217,7 @@ export default function AdminProducts() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
       </div>
     );
@@ -227,8 +225,8 @@ export default function AdminProducts() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-lg">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
           <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
@@ -250,85 +248,74 @@ export default function AdminProducts() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#FAFAFA]">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 p-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Products
-            </h1>
-            <p className="text-gray-600">Manage your product catalog</p>
-          </div>
-          <div className="flex items-center gap-3">
-            {/* Export */}
-            <Button
-              variant="outline"
-              onClick={handleExport}
-              disabled={isExporting || products.length === 0}
-              className="flex items-center gap-2"
-            >
-              {isExporting ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Download className="w-4 h-4" />
-              )}
-              Export CSV
-            </Button>
-
-            {/* Import */}
-            <label>
-              <input
-                type="file"
-                accept=".csv"
-                onChange={handleImport}
-                className="hidden"
-                disabled={isImporting}
-              />
+      <main className="ml-[265px] p-8">
+        <AdminHeader
+          title="Products"
+          subtitle="Manage your product catalog"
+          showSearch
+          searchPlaceholder="Search products..."
+          searchValue={searchQuery}
+          onSearch={setSearchQuery}
+          actions={
+            <div className="flex items-center gap-3">
+              {/* Export */}
               <Button
                 variant="outline"
-                disabled={isImporting}
-                className="flex items-center gap-2 cursor-pointer"
-                asChild
+                onClick={handleExport}
+                disabled={isExporting || products.length === 0}
+                className="flex items-center gap-2 rounded-xl"
               >
-                <span>
-                  {isImporting ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Upload className="w-4 h-4" />
-                  )}
-                  Import CSV
-                </span>
+                {isExporting ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Download className="w-4 h-4" />
+                )}
+                Export CSV
               </Button>
-            </label>
 
-            <Link href="/admin/products/new">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
-                <Plus className="w-4 h-4 mr-2" />
-                Add Product
-              </Button>
-            </Link>
-          </div>
-        </div>
+              {/* Import */}
+              <label>
+                <input
+                  type="file"
+                  accept=".csv"
+                  onChange={handleImport}
+                  className="hidden"
+                  disabled={isImporting}
+                />
+                <Button
+                  variant="outline"
+                  disabled={isImporting}
+                  className="flex items-center gap-2 cursor-pointer rounded-xl"
+                  asChild
+                >
+                  <span>
+                    {isImporting ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Upload className="w-4 h-4" />
+                    )}
+                    Import CSV
+                  </span>
+                </Button>
+              </label>
 
-        {/* Search */}
-        <div className="mb-6">
-          <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <Input
-              placeholder="Search products..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-        </div>
+              <Link href="/admin/products/new">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Product
+                </Button>
+              </Link>
+            </div>
+          }
+        />
 
         {/* Products Table */}
-        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           {filteredProducts.length === 0 ? (
             <div className="p-12 text-center">
               <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />

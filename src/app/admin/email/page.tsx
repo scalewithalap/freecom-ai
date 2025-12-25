@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface Subscriber {
   id: string;
@@ -117,7 +118,7 @@ export default function AdminEmailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -125,17 +126,16 @@ export default function AdminEmailPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
           </h1>
-          <p className="text-gray-600 mb-4">
-            You don&apos;t have admin permissions.
-          </p>
           <Link href="/">
-            <Button>Return Home</Button>
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Return Home
+            </Button>
           </Link>
         </div>
       </div>
@@ -158,46 +158,42 @@ export default function AdminEmailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-[#FAFAFA] flex">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 flex-1 p-8">
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Email Marketing
-            </h1>
-            <p className="text-gray-600">
-              Manage subscribers, campaigns, and analytics
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button
-              variant={activeTab === "analytics" ? "default" : "outline"}
-              onClick={() => setActiveTab("analytics")}
-              className={activeTab === "analytics" ? "bg-[#CB0000]" : ""}
-            >
-              <BarChart3 className="w-4 h-4 mr-2" />
-              Analytics
-            </Button>
-            <Button
-              variant={activeTab === "subscribers" ? "default" : "outline"}
-              onClick={() => setActiveTab("subscribers")}
-              className={activeTab === "subscribers" ? "bg-[#CB0000]" : ""}
-            >
-              <Users className="w-4 h-4 mr-2" />
-              Subscribers
-            </Button>
-          </div>
-        </div>
+      <main className="ml-[265px] flex-1 p-8">
+        <AdminHeader
+          title="Email Marketing"
+          subtitle="Manage subscribers, campaigns, and analytics"
+          actions={
+            <div className="flex gap-2">
+              <Button
+                variant={activeTab === "analytics" ? "default" : "outline"}
+                onClick={() => setActiveTab("analytics")}
+                className={activeTab === "analytics" ? "bg-[#CB0000]" : ""}
+              >
+                <BarChart3 className="w-4 h-4 mr-2" />
+                Analytics
+              </Button>
+              <Button
+                variant={activeTab === "subscribers" ? "default" : "outline"}
+                onClick={() => setActiveTab("subscribers")}
+                className={activeTab === "subscribers" ? "bg-[#CB0000]" : ""}
+              >
+                <Users className="w-4 h-4 mr-2" />
+                Subscribers
+              </Button>
+            </div>
+          }
+        />
 
         {activeTab === "analytics" && analytics && (
           <>
             {/* Main Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              <div className="bg-white rounded-xl p-6 shadow-sm">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-500">Total Subscribers</p>
@@ -214,7 +210,7 @@ export default function AdminEmailPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl p-6 shadow-sm">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-500">Emails Sent</p>
@@ -231,7 +227,7 @@ export default function AdminEmailPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl p-6 shadow-sm">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-500">Open Rate</p>
@@ -248,7 +244,7 @@ export default function AdminEmailPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl p-6 shadow-sm">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-500">Click Rate</p>
@@ -269,7 +265,7 @@ export default function AdminEmailPage() {
             {/* Secondary Stats */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
               {/* Subscriber Sources */}
-              <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div className="p-6 border-b border-gray-100">
                   <h2 className="font-heading text-lg font-bold text-[#070707]">
                     Subscriber Sources
@@ -308,7 +304,7 @@ export default function AdminEmailPage() {
               </div>
 
               {/* Abandoned Cart Recovery */}
-              <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div className="p-6 border-b border-gray-100">
                   <h2 className="font-heading text-lg font-bold text-[#070707]">
                     Abandoned Cart Recovery
@@ -409,7 +405,7 @@ export default function AdminEmailPage() {
             {/* Stats Cards */}
             {stats && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div className="bg-white rounded-xl p-6 shadow-sm">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500">Total Subscribers</p>
@@ -423,7 +419,7 @@ export default function AdminEmailPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-xl p-6 shadow-sm">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500">Active</p>
@@ -437,7 +433,7 @@ export default function AdminEmailPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-xl p-6 shadow-sm">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500">Emails Sent</p>
@@ -451,7 +447,7 @@ export default function AdminEmailPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-xl p-6 shadow-sm">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500">Open Rate</p>
@@ -468,7 +464,7 @@ export default function AdminEmailPage() {
             )}
 
             {/* Subscribers Table */}
-            <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
               <div className="p-6 border-b border-gray-100">
                 <h2 className="font-heading text-lg font-bold text-[#070707]">
                   Subscribers

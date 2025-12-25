@@ -36,6 +36,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface Category {
   id: string;
@@ -254,7 +255,7 @@ export default function AdminCategories() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -262,14 +263,16 @@ export default function AdminCategories() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
           </h1>
           <Link href="/">
-            <Button>Return Home</Button>
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Return Home
+            </Button>
           </Link>
         </div>
       </div>
@@ -281,29 +284,25 @@ export default function AdminCategories() {
   const ItemIcon = activeTab === "categories" ? Tag : FileType;
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-[#FAFAFA] flex">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 flex-1 p-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Categories & Formats
-            </h1>
-            <p className="text-gray-500 mt-1">
-              Manage product categories and formats for your store
-            </p>
-          </div>
-          <Button
-            onClick={openCreateDialog}
-            className="bg-[#CB0000] hover:bg-[#6900FF] text-white"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            Add {itemLabel}
-          </Button>
-        </div>
+      <main className="ml-[265px] flex-1 p-8">
+        <AdminHeader
+          title="Categories & Formats"
+          subtitle="Manage product categories and formats for your store"
+          actions={
+            <Button
+              onClick={openCreateDialog}
+              className="bg-[#CB0000] hover:bg-[#6900FF] text-white"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Add {itemLabel}
+            </Button>
+          }
+        />
 
         {/* Tabs */}
         <div className="flex gap-2 mb-6">
@@ -332,7 +331,7 @@ export default function AdminCategories() {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>

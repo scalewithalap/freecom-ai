@@ -219,7 +219,7 @@ export default function EditBlogPost({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -247,7 +247,7 @@ export default function EditBlogPost({
     <div className="min-h-screen bg-gray-100">
       <AdminSidebar />
 
-      <main className="ml-64 p-8">
+      <main className="ml-[265px] p-8">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Link href="/admin/blog">
@@ -276,7 +276,7 @@ export default function EditBlogPost({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-xl p-6 shadow-sm">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <h2 className="font-heading font-bold text-lg mb-4">
                 Post Details
               </h2>

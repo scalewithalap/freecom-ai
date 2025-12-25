@@ -240,7 +240,7 @@ export default function AdminChatPage() {
       case "pending":
         return "bg-yellow-100 text-yellow-800";
       case "closed":
-        return "bg-gray-100 text-gray-800";
+        return "bg-[#FAFAFA] text-gray-800";
       default:
         return "bg-gray-100 text-gray-800";
     }
@@ -259,9 +259,9 @@ export default function AdminChatPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen bg-[#FAFAFA]">
         <AdminSidebar />
-        <main className="ml-[280px] p-8">
+        <main className="ml-[265px] p-8">
           <h1 className="text-2xl font-bold mb-6">Support Chat</h1>
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
@@ -272,9 +272,9 @@ export default function AdminChatPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
-      <main className="ml-[280px] p-8">
+      <main className="ml-[265px] p-8">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <MessageCircle className="w-6 h-6" />
@@ -299,7 +299,7 @@ export default function AdminChatPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-200px)]">
           {/* Conversations List */}
-          <div className="lg:col-span-1 bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+          <div className="lg:col-span-1 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
             <div className="p-4 border-b border-gray-200">
               <h2 className="font-semibold">Conversations</h2>
             </div>
@@ -357,7 +357,7 @@ export default function AdminChatPage() {
           </div>
 
           {/* Chat View */}
-          <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+          <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
             {selectedConversation ? (
               <>
                 {/* Chat Header */}

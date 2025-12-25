@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import {
   Loader2,
@@ -28,7 +28,9 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 import { toast } from "sonner";
+import { useClickOutside } from "@/hooks/useClickOutside";
 
 interface TickerEntry {
   id: string;
@@ -159,6 +161,22 @@ export default function SalesTickerAdmin() {
   // Dropdown open states
   const [isProductDropdownOpen, setIsProductDropdownOpen] = useState(false);
   const [isBulkDropdownOpen, setIsBulkDropdownOpen] = useState(false);
+
+  // Refs for dropdown click-outside detection
+  const productDropdownRef = useRef<HTMLDivElement>(null);
+  const bulkDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns when clicking outside
+  useClickOutside(
+    productDropdownRef,
+    () => setIsProductDropdownOpen(false),
+    isProductDropdownOpen
+  );
+  useClickOutside(
+    bulkDropdownRef,
+    () => setIsBulkDropdownOpen(false),
+    isBulkDropdownOpen
+  );
 
   // WYSIWYG Preview state
   const [isPreviewPlaying, setIsPreviewPlaying] = useState(true);
@@ -497,7 +515,7 @@ export default function SalesTickerAdmin() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
       </div>
     );
@@ -522,24 +540,20 @@ export default function SalesTickerAdmin() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="ml-64 p-8">
-        <div className="mb-8">
-          <h1 className="font-heading text-3xl font-bold text-[#070707]">
-            Live Sales Ticker
-          </h1>
-          <p className="text-gray-600">
-            Manage social proof notifications to boost conversions
-          </p>
-        </div>
+      <main className="ml-[265px] p-8">
+        <AdminHeader
+          title="Live Sales Ticker"
+          subtitle="Manage social proof notifications to boost conversions"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column - Settings */}
           <div className="lg:col-span-2 space-y-6">
             {/* Master Controls */}
-            <div className="bg-white rounded-xl p-6 shadow-sm">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 rounded-lg flex items-center justify-center">
@@ -1029,7 +1043,7 @@ export default function SalesTickerAdmin() {
                   <Label className="text-sm text-gray-600">
                     Product or Bundle
                   </Label>
-                  <div className="relative mt-1">
+                  <div className="relative mt-1" ref={productDropdownRef}>
                     <button
                       type="button"
                       onClick={() =>
@@ -1157,7 +1171,7 @@ export default function SalesTickerAdmin() {
                   <Label className="text-sm text-gray-600">
                     Product or Bundle
                   </Label>
-                  <div className="relative mt-1">
+                  <div className="relative mt-1" ref={bulkDropdownRef}>
                     <button
                       type="button"
                       onClick={() => setIsBulkDropdownOpen(!isBulkDropdownOpen)}

@@ -22,6 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 
 interface CustomerSegment {
   user_id: string;
@@ -99,7 +100,7 @@ const TIER_CONFIG: Record<
   lost: {
     name: "Lost",
     color: "text-gray-600",
-    bgColor: "bg-gray-100",
+    bgColor: "bg-[#FAFAFA]",
     icon: <AlertTriangle className="w-4 h-4" />,
   },
 };
@@ -216,7 +217,7 @@ export default function AdminSegmentsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -224,27 +225,26 @@ export default function AdminSegmentsPage() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
           </h1>
-          <p className="text-gray-600 mb-4">
-            You don&apos;t have admin permissions.
-          </p>
           <Link href="/">
-            <Button>Return Home</Button>
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Return Home
+            </Button>
           </Link>
         </div>
       </div>
     );
   }
 
-  const getTierLabel = (tier: string) => {
-    const config = TIER_CONFIG[tier];
-    return config?.name || tier;
-  };
+  // const getTierLabel = (tier: string) => {
+  //   const config = TIER_CONFIG[tier];
+  //   return config?.name || tier;
+  // };
 
   const getTagStyle = (tag: string) => {
     return (
@@ -255,37 +255,33 @@ export default function AdminSegmentsPage() {
   const formatCurrency = (value: number) => `$${value.toFixed(2)}`;
 
   return (
-    <div className="min-h-screen bg-gray-100 flex">
+    <div className="min-h-screen bg-[#FAFAFA] flex">
       <AdminSidebar />
 
-      <main className="ml-64 flex-1 p-8">
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Customer Segments
-            </h1>
-            <p className="text-gray-600">
-              RFM analysis, CLV tracking, and customer tagging
-            </p>
-          </div>
-          <Button
-            onClick={handleRecalculate}
-            disabled={isRecalculating}
-            className="bg-[#CB0000] hover:bg-[#a00000]"
-          >
-            {isRecalculating ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-            ) : (
-              <RefreshCw className="w-4 h-4 mr-2" />
-            )}
-            Recalculate All
-          </Button>
-        </div>
+      <main className="ml-[265px] flex-1 p-8">
+        <AdminHeader
+          title="Customer Segments"
+          subtitle="RFM analysis, CLV tracking, and customer tagging"
+          actions={
+            <Button
+              onClick={handleRecalculate}
+              disabled={isRecalculating}
+              className="bg-[#CB0000] hover:bg-[#a00000]"
+            >
+              {isRecalculating ? (
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              ) : (
+                <RefreshCw className="w-4 h-4 mr-2" />
+              )}
+              Recalculate All
+            </Button>
+          }
+        />
 
         {/* Stats Cards */}
         {stats && (
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <div className="bg-white rounded-xl p-6 shadow-sm">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Total Customers</p>
@@ -299,7 +295,7 @@ export default function AdminSegmentsPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 shadow-sm">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Total LTV</p>
@@ -313,7 +309,7 @@ export default function AdminSegmentsPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 shadow-sm">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Avg CLV</p>
@@ -327,7 +323,7 @@ export default function AdminSegmentsPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl p-6 shadow-sm">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Champions</p>
@@ -345,7 +341,7 @@ export default function AdminSegmentsPage() {
 
         {/* Tier Distribution */}
         {stats && Object.keys(stats.byTier).length > 0 && (
-          <div className="bg-white rounded-xl p-6 shadow-sm mb-8">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
             <h2 className="font-heading text-lg font-bold text-[#070707] mb-4">
               Customer Distribution by Tier
             </h2>
@@ -379,7 +375,7 @@ export default function AdminSegmentsPage() {
         )}
 
         {/* Filters */}
-        <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="p-6 border-b border-gray-100">
             <div className="flex flex-wrap items-center gap-4">
               <div className="relative flex-1 min-w-[200px]">

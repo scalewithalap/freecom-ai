@@ -269,7 +269,7 @@ export default function BundleEditor() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading...</p>
@@ -303,7 +303,7 @@ export default function BundleEditor() {
     <div className="min-h-screen bg-gray-100">
       <AdminSidebar />
 
-      <main className="ml-64 p-8">
+      <main className="ml-[265px] p-8">
         <div className="mb-8">
           <Link
             href="/admin/bundles"

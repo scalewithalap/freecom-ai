@@ -147,7 +147,7 @@ export default function OrderDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
       </div>
     );
@@ -235,7 +235,7 @@ export default function OrderDetailPage() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 flex-1 p-8">
+      <main className="ml-[265px] flex-1 p-8">
         {/* Back Button */}
         <Link href="/admin/orders">
           <Button variant="ghost" className="mb-6">
@@ -245,7 +245,7 @@ export default function OrderDetailPage() {
         </Link>
 
         {/* Order Header */}
-        <div className="bg-white rounded-xl p-6 shadow-sm mb-8">
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-3 mb-2">

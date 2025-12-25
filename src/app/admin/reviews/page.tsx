@@ -6,13 +6,13 @@ import {
   Star,
   Trash2,
   Check,
-  X,
   Award,
   Loader2,
   Search,
   Filter,
 } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -164,48 +164,42 @@ export default function AdminReviewsPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="flex-1 p-8 ml-64">
+      <main className="flex-1 p-8 ml-[265px]">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="font-heading text-3xl font-bold text-[#070707]">
-                Reviews Management
-              </h1>
-              <p className="text-gray-500 mt-1">
-                Manage customer reviews and ratings
-              </p>
-            </div>
-          </div>
+          <AdminHeader
+            title="Reviews Management"
+            subtitle="Manage customer reviews and ratings"
+          />
 
           {/* Stats Cards */}
           <div className="grid grid-cols-5 gap-4 mb-8">
-            <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Total Reviews</p>
               <p className="text-2xl font-bold text-[#070707]">{stats.total}</p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Approved</p>
               <p className="text-2xl font-bold text-green-600">
                 {stats.approved}
               </p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Pending</p>
               <p className="text-2xl font-bold text-yellow-600">
                 {stats.pending}
               </p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Featured</p>
               <p className="text-2xl font-bold text-[#6900FF]">
                 {stats.featured}
               </p>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+            <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Avg. Rating</p>
               <div className="flex items-center gap-1">
                 <Star className="w-5 h-5 text-yellow-400 fill-yellow-400" />
@@ -217,7 +211,7 @@ export default function AdminReviewsPage() {
           </div>
 
           {/* Filters */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100 mb-6">
+          <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 mb-6">
             <div className="flex items-center gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -258,7 +252,7 @@ export default function AdminReviewsPage() {
           </div>
 
           {/* Reviews List */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             {loading ? (
               <div className="flex items-center justify-center py-12">
                 <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin" />

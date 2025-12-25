@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 import {
   RevenueChart,
   ProductsChart,
@@ -135,7 +136,7 @@ export default function AnalyticsDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading analytics...</p>
@@ -146,8 +147,8 @@ export default function AnalyticsDashboard() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-lg">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
           <h1 className="font-heading text-2xl font-bold mb-2">
             Access Denied
@@ -220,41 +221,37 @@ export default function AnalyticsDashboard() {
   const hasData = (data?.summary.totalOrders || 0) > 0;
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#FAFAFA]">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 p-8">
+      <main className="ml-[265px] p-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
-              Analytics
-            </h1>
-            <p className="text-gray-600">
-              Track your store performance and growth
-            </p>
-          </div>
-          <div className="flex items-center gap-4">
-            <PeriodSelector value={period} onChange={handlePeriodChange} />
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleRefresh}
-              disabled={refreshing}
-              className="gap-2"
-            >
-              <RefreshCw
-                className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`}
-              />
-              Refresh
-            </Button>
-          </div>
-        </div>
+        <AdminHeader
+          title="Analytics"
+          subtitle="Track your store performance and growth"
+          actions={
+            <div className="flex items-center gap-4">
+              <PeriodSelector value={period} onChange={handlePeriodChange} />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleRefresh}
+                disabled={refreshing}
+                className="gap-2 rounded-xl"
+              >
+                <RefreshCw
+                  className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`}
+                />
+                Refresh
+              </Button>
+            </div>
+          }
+        />
 
         {!hasData ? (
-          <div className="bg-white rounded-xl shadow-sm p-8">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
             <EmptyAnalyticsState />
           </div>
         ) : (
@@ -264,7 +261,7 @@ export default function AnalyticsDashboard() {
               {summaryCards.map((stat) => (
                 <div
                   key={stat.title}
-                  className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow"
+                  className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <div
@@ -296,7 +293,7 @@ export default function AnalyticsDashboard() {
             </div>
 
             {/* Revenue Chart */}
-            <div className="bg-white rounded-xl shadow-sm p-6 mb-8">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h2 className="font-heading font-bold text-xl">
@@ -323,7 +320,7 @@ export default function AnalyticsDashboard() {
             {/* Two Column Layout */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
               {/* Best Selling Products */}
-              <div className="bg-white rounded-xl shadow-sm p-6">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                 <div className="mb-6">
                   <h2 className="font-heading font-bold text-xl">
                     Best Selling Products
@@ -382,7 +379,7 @@ export default function AnalyticsDashboard() {
               </div>
 
               {/* Conversion Funnel */}
-              <div className="bg-white rounded-xl shadow-sm p-6">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                 <div className="mb-6">
                   <h2 className="font-heading font-bold text-xl">
                     Customer Funnel
@@ -441,7 +438,7 @@ export default function AnalyticsDashboard() {
             </div>
 
             {/* Customer Acquisition Metrics */}
-            <div className="bg-white rounded-xl shadow-sm p-6">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
               <div className="mb-6">
                 <h2 className="font-heading font-bold text-xl">
                   Customer Acquisition
@@ -462,7 +459,7 @@ export default function AnalyticsDashboard() {
             {/* Underperforming Products - Views but No Sales */}
             {data?.underperformingProducts &&
               data.underperformingProducts.length > 0 && (
-                <div className="bg-white rounded-xl shadow-sm p-6 mt-8">
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mt-8">
                   <div className="mb-6">
                     <h2 className="font-heading font-bold text-xl flex items-center gap-2">
                       <AlertCircle className="w-5 h-5 text-amber-500" />

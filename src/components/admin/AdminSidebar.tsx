@@ -13,7 +13,6 @@ import {
   Settings,
   Mail,
   Tag,
-  Ticket,
   PenSquare,
   Star,
   MessageSquare,
@@ -28,40 +27,78 @@ import {
   Briefcase,
   ChevronLeft,
   ChevronRight,
+  LogOut,
+  Ticket,
+  ExternalLink,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useClerk } from "@clerk/nextjs";
 
-const adminNavItems = [
-  { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { name: "Orders", href: "/admin/orders", icon: ShoppingCart },
-  { name: "Analytics", href: "/admin/analytics", icon: BarChart3 },
-  { name: "Products", href: "/admin/products", icon: Package },
-  { name: "Bundles", href: "/admin/bundles", icon: Boxes },
-  { name: "Categories & Formats", href: "/admin/categories", icon: Tag },
-  { name: "Blogs", href: "/admin/blog", icon: PenSquare },
-  { name: "Customers", href: "/admin/customers", icon: Users },
-  { name: "Customer Segments", href: "/admin/segments", icon: UserCog },
-  { name: "Affiliates", href: "/admin/affiliates", icon: Users2 },
-  { name: "Support Chat", href: "/admin/chat", icon: MessageCircle },
-  { name: "Reviews", href: "/admin/reviews", icon: Star },
-  { name: "Testimonials", href: "/admin/testimonials", icon: MessageSquare },
-  { name: "Discounts", href: "/admin/discounts", icon: Ticket },
-  { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
-  { name: "Email Marketing", href: "/admin/email", icon: Mail },
-  { name: "Email Campaigns", href: "/admin/campaigns", icon: Send },
-  { name: "Email Workflows", href: "/admin/workflows", icon: Zap },
-  { name: "Email Drip Campaigns", href: "/admin/drip-campaigns", icon: Layers },
+// Navigation structure with groups
+const navGroups = [
   {
-    name: "Business Settings",
-    href: "/admin/business-settings",
-    icon: Briefcase,
+    label: "Menu",
+    items: [
+      { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
+      { name: "Orders", href: "/admin/orders", icon: ShoppingCart },
+      { name: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+    ],
   },
-  { name: "Settings", href: "/admin/settings", icon: Settings },
+  {
+    label: "CMS",
+    items: [
+      { name: "Products", href: "/admin/products", icon: Package },
+      { name: "Bundles", href: "/admin/bundles", icon: Boxes },
+      { name: "Categories & Formats", href: "/admin/categories", icon: Tag },
+      { name: "Blogs", href: "/admin/blog", icon: PenSquare },
+    ],
+  },
+  {
+    label: "Users",
+    items: [
+      { name: "Customers", href: "/admin/customers", icon: Users },
+      { name: "Segments", href: "/admin/segments", icon: UserCog },
+      { name: "Affiliates", href: "/admin/affiliates", icon: Users2 },
+      { name: "Support Chat", href: "/admin/chat", icon: MessageCircle },
+    ],
+  },
+  {
+    label: "Marketing",
+    items: [
+      { name: "Reviews", href: "/admin/reviews", icon: Star },
+      {
+        name: "Testimonials",
+        href: "/admin/testimonials",
+        icon: MessageSquare,
+      },
+      { name: "Discounts", href: "/admin/discounts", icon: Ticket },
+      { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
+      { name: "Email Marketing", href: "/admin/email", icon: Mail },
+      { name: "Email Campaigns", href: "/admin/campaigns", icon: Send },
+      { name: "Email Workflows", href: "/admin/workflows", icon: Zap },
+      {
+        name: "Drip Campaigns",
+        href: "/admin/drip-campaigns",
+        icon: Layers,
+      },
+    ],
+  },
+  {
+    label: "Settings",
+    items: [
+      {
+        name: "Business Settings",
+        href: "/admin/business-settings",
+        icon: Briefcase,
+      },
+      { name: "General Settings", href: "/admin/settings", icon: Settings },
+    ],
+  },
 ];
 
 export function AdminSidebar() {
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const { signOut } = useClerk();
 
   const isActive = (href: string) => {
     if (href === "/admin") {
@@ -70,10 +107,14 @@ export function AdminSidebar() {
     return pathname.startsWith(href);
   };
 
+  const handleLogout = () => {
+    signOut({ redirectUrl: "/" });
+  };
+
   return (
     <>
       <aside
-        className={`overflow-auto scrollbar-hide fixed left-0 top-0 h-screen bg-white text-[#0B0B0B] p-4 z-50 transition-all duration-300 ease-in-out ${
+        className={`overflow-auto scrollbar-hide fixed left-0 top-0 h-screen bg-white border-r border-gray-100 p-4 z-50 transition-all duration-300 ease-in-out flex flex-col ${
           isCollapsed ? "w-[80px]" : "w-[265px]"
         }`}
         style={{
@@ -83,9 +124,9 @@ export function AdminSidebar() {
       >
         {/* Header */}
         <div className={`mb-6 ${isCollapsed ? "px-1 mt-2" : ""}`}>
-          <div className="flex items-center gap-2">
-            <Link href="/">
-              {isCollapsed ? null : (
+          <div className="flex items-center justify-between">
+            {!isCollapsed ? (
+              <Link href="/">
                 <Image
                   src="/Logo.png"
                   alt="Zero Headache"
@@ -93,70 +134,107 @@ export function AdminSidebar() {
                   height={0}
                   className="h-12 w-auto"
                 />
-              )}
-            </Link>
+              </Link>
+            ) : null}
 
             {/* Collapse Toggle Button */}
             <button
               onClick={() => setIsCollapsed(!isCollapsed)}
-              className="absolute right-5 w-6 h-6 bg-[#CB0000] hover:bg-[#6900FF] rounded-full flex items-center justify-center transition-colors shadow-lg z-50"
+              className="ml-1.5 w-7 h-7 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors"
               title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
               {isCollapsed ? (
-                <ChevronRight className="w-4 h-4 text-white" />
+                <ChevronRight className="w-4 h-4 text-gray-600" />
               ) : (
-                <ChevronLeft className="w-4 h-4 text-white" />
+                <ChevronLeft className="w-4 h-4 text-gray-600" />
               )}
             </button>
           </div>
         </div>
 
-        {/* Navigation */}
-        <nav className="space-y-1">
-          {adminNavItems.map((item) => (
-            <Link key={item.href} href={item.href}>
-              <div
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors relative group ${
-                  isActive(item.href)
-                    ? "bg-[#CB0000] text-white"
-                    : "text-gray-900 hover:bg-gray-300"
-                } ${isCollapsed ? "justify-center px-3" : ""}`}
-                title={isCollapsed ? item.name : undefined}
-              >
-                <item.icon className="w-5 h-5 shrink-0" />
-                {!isCollapsed && <span className="truncate">{item.name}</span>}
+        {/* Navigation Groups */}
+        <nav className="flex-1 space-y-6">
+          {navGroups.map((group) => (
+            <div key={group.label}>
+              {/* Group Label */}
+              {!isCollapsed && (
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 mb-2">
+                  {group.label}
+                </p>
+              )}
 
-                {/* Tooltip for collapsed state */}
-                {isCollapsed && (
-                  <div className="absolute left-full ml-2 px-2 py-1 bg-gray-900 text-white text-sm rounded-md whitespace-nowrap opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none">
-                    {item.name}
-                  </div>
-                )}
+              {/* Group Items */}
+              <div className="space-y-1">
+                {group.items.map((item) => (
+                  <Link key={item.href} href={item.href}>
+                    <div
+                      className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 relative group ${
+                        isActive(item.href)
+                          ? "bg-[#CB0000] text-white shadow-sm"
+                          : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                      } ${isCollapsed ? "justify-center px-3" : ""}`}
+                      title={isCollapsed ? item.name : undefined}
+                    >
+                      <item.icon
+                        className={`w-5 h-5 shrink-0 ${isActive(item.href) ? "" : "text-gray-500"}`}
+                      />
+                      {!isCollapsed && (
+                        <span className="text-sm font-medium truncate">
+                          {item.name}
+                        </span>
+                      )}
+
+                      {/* Tooltip for collapsed state */}
+                      {isCollapsed && (
+                        <div className="absolute left-full ml-3 px-3 py-1.5 bg-gray-900 text-white text-sm rounded-lg whitespace-nowrap opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none shadow-lg">
+                          {item.name}
+                        </div>
+                      )}
+                    </div>
+                  </Link>
+                ))}
               </div>
-            </Link>
+            </div>
           ))}
         </nav>
 
-        {/* View Store Button */}
-        <div className="mt-2 bottom-6 left-6 right-6">
-          <Link href="/">
-            <Button
-              variant="outline"
-              className={`w-full border-gray-700 bg-transparent text-gray-300 hover:bg-gray-800 hover:text-white ${
-                isCollapsed ? "px-2" : ""
+        {/* Bottom Actions */}
+        <div className="pt-4 border-t border-gray-100 space-y-2">
+          {/* View Store */}
+          <Link href="/" target="_blank">
+            <div
+              className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors ${
+                isCollapsed ? "justify-center px-3" : ""
               }`}
               title={isCollapsed ? "View Store" : undefined}
             >
-              {isCollapsed ? "🏪" : "View Store"}
-            </Button>
+              <ExternalLink className="w-5 h-5 shrink-0 text-gray-500" />
+              {!isCollapsed && (
+                <span className="text-sm font-medium">View Store</span>
+              )}
+            </div>
           </Link>
+
+          {/* Log Out */}
+          <button
+            onClick={handleLogout}
+            className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-red-500 hover:bg-red-50 transition-colors ${
+              isCollapsed ? "justify-center px-3" : ""
+            }`}
+            title={isCollapsed ? "Log out" : undefined}
+          >
+            <LogOut className="w-5 h-5 shrink-0" />
+            {!isCollapsed && (
+              <span className="text-sm font-medium">Log out</span>
+            )}
+          </button>
         </div>
       </aside>
 
-      {/* Spacer div to push main content - exported as CSS class utility */}
+      {/* Dynamic margin style for main content */}
       <style jsx global>{`
         .admin-main-content {
-          margin-left: ${isCollapsed ? "72px" : "250px"};
+          margin-left: ${isCollapsed ? "80px" : "265px"};
           transition: margin-left 0.3s ease-in-out;
         }
       `}</style>
@@ -165,5 +243,5 @@ export function AdminSidebar() {
 }
 
 // Export collapsed state width for use in other components
-export const SIDEBAR_WIDTH_EXPANDED = "250px";
-export const SIDEBAR_WIDTH_COLLAPSED = "72px";
+export const SIDEBAR_WIDTH_EXPANDED = "265px";
+export const SIDEBAR_WIDTH_COLLAPSED = "80px";

@@ -13,6 +13,7 @@ import {
   Pencil,
 } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { AdminHeader } from "@/components/admin/AdminHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -214,45 +215,41 @@ export default function AdminTestimonialsPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="flex-1 p-8 ml-64">
+      <main className="flex-1 p-8 ml-[265px]">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="font-heading text-3xl font-bold text-[#070707]">
-                Testimonials
-              </h1>
-              <p className="text-gray-500 mt-1">
-                Manage customer testimonials for products
-              </p>
-            </div>
-            <Button
-              onClick={() => {
-                if (showForm) {
-                  resetForm();
-                }
-                setShowForm(!showForm);
-              }}
-              className="bg-[#CB0000] hover:bg-[#6900FF] text-white"
-            >
-              {showForm ? (
-                <>
-                  <X className="w-4 h-4 mr-2" /> Cancel
-                </>
-              ) : (
-                <>
-                  <Plus className="w-4 h-4 mr-2" /> Add Testimonial
-                </>
-              )}
-            </Button>
-          </div>
+          <AdminHeader
+            title="Testimonials"
+            subtitle="Manage customer testimonials for products"
+            actions={
+              <Button
+                onClick={() => {
+                  if (showForm) {
+                    resetForm();
+                  }
+                  setShowForm(!showForm);
+                }}
+                className="bg-[#CB0000] hover:bg-[#6900FF] text-white"
+              >
+                {showForm ? (
+                  <>
+                    <X className="w-4 h-4 mr-2" /> Cancel
+                  </>
+                ) : (
+                  <>
+                    <Plus className="w-4 h-4 mr-2" /> Add Testimonial
+                  </>
+                )}
+              </Button>
+            }
+          />
 
           {/* Form */}
           {showForm && (
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 mb-8">
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
               <h2 className="font-heading font-bold text-xl mb-6">
                 {editingId ? "Edit Testimonial" : "New Testimonial"}
               </h2>
@@ -457,7 +454,7 @@ export default function AdminTestimonialsPage() {
           )}
 
           {/* Testimonials List */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div className="p-4 border-b border-gray-100">
               <h2 className="font-heading font-bold text-lg">
                 Added Testimonials ({testimonials.length})

@@ -387,7 +387,7 @@ export default function EditProductPage({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
       </div>
     );
@@ -417,7 +417,7 @@ export default function EditProductPage({
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-64 p-8">
+      <main className="ml-[265px] p-8">
         <div className="flex items-center gap-4 mb-8">
           <Link href="/admin/products">
             <Button variant="outline" size="sm">
@@ -438,7 +438,7 @@ export default function EditProductPage({
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-6">
               {/* Basic Info */}
-              <div className="bg-white rounded-xl p-6 shadow-sm">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                 <h2 className="font-heading font-bold text-lg mb-4">
                   Basic Information
                 </h2>

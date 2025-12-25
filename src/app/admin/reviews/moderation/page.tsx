@@ -198,10 +198,10 @@ export default function ReviewModerationPage() {
   const pendingCount = reviews.filter((r) => !r.is_approved).length;
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="ml-64 p-8">
+      <main className="ml-[265px] p-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
