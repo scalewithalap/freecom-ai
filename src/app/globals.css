@@ -442,3 +442,246 @@
     background-position: 0% 50%;
   }
 }
+
+/* ============================================
+   HIGH-KEY GLASSMORPHISM EXTENDED UTILITIES
+   ============================================ */
+
+/* Light Footer Glassmorphism */
+.glass-footer {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(248, 250, 252, 0.9) 50%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Full-width Glass Sections */
+.section-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(248, 250, 252, 0.6) 50%,
+    rgba(255, 255, 255, 0.8) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glass Section with Gradient Orbs */
+.section-glass-orbs {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glass Input Fields */
+.glass-input {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--zh-primary);
+  box-shadow: 0 0 0 3px rgba(203, 0, 0, 0.1);
+}
+
+/* Additional Gradient Orb Colors */
+.gradient-orb-coral {
+  background: var(--pastel-coral);
+}
+
+.gradient-orb-rose {
+  background: rgba(255, 228, 230, 0.4);
+}
+
+.gradient-orb-amber {
+  background: rgba(254, 243, 199, 0.4);
+}
+
+.gradient-orb-teal {
+  background: rgba(153, 246, 228, 0.3);
+}
+
+/* Glass Hero Section */
+.glass-hero {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(248, 250, 252, 0.85) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Glass Page Header */
+.glass-page-header {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(248, 250, 252, 0.9) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+/* Glass Sidebar */
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.08);
+}
+
+/* Glass Product Card */
+.glass-product-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 24px rgba(31, 38, 135, 0.08);
+  transition: all 0.3s ease;
+}
+
+.glass-product-card:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 40px rgba(31, 38, 135, 0.12);
+  transform: translateY(-4px);
+}
+
+/* Glass Pricing Card */
+.glass-pricing-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+}
+
+.glass-pricing-card-featured {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 2px solid var(--zh-primary);
+  box-shadow: 0 16px 48px rgba(203, 0, 0, 0.15);
+}
+
+/* Glass Form Container */
+.glass-form {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.08);
+}
+
+/* Glass Info Card */
+.glass-info-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 16px rgba(31, 38, 135, 0.06);
+}
+
+/* Glass Badge */
+.glass-badge {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Pastel Gradient Backgrounds for Sections */
+.bg-pastel-pink-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 182, 193, 0.15) 0%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(200, 162, 200, 0.1) 100%
+  );
+}
+
+.bg-pastel-sky-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(135, 206, 250, 0.12) 0%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(152, 255, 179, 0.1) 100%
+  );
+}
+
+.bg-pastel-mixed-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 182, 193, 0.1) 0%,
+    rgba(255, 255, 255, 1) 25%,
+    rgba(135, 206, 250, 0.08) 50%,
+    rgba(255, 255, 255, 1) 75%,
+    rgba(200, 162, 200, 0.08) 100%
+  );
+}
+
+/* Glass Table */
+.glass-table {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-table th {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.glass-table tr:nth-child(even) {
+  background: rgba(248, 250, 252, 0.5);
+}
+
+/* Glass Newsletter Section */
+.glass-newsletter {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(248, 250, 252, 0.85) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Light Text on Glass (for accessibility) */
+.glass-text-primary {
+  color: var(--zh-headline);
+}
+
+.glass-text-secondary {
+  color: rgba(26, 26, 26, 0.7);
+}
+
+.glass-text-muted {
+  color: rgba(26, 26, 26, 0.5);
+}
+
+/* Glass Link Styles */
+.glass-link {
+  color: var(--zh-body);
+  transition: color 0.2s ease;
+}
+
+.glass-link:hover {
+  color: var(--zh-primary);
+}

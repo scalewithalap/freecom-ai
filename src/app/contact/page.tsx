@@ -13,6 +13,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import Link from "next/link";
 
 const categories = [
   { value: "general", label: "General Inquiry" },
@@ -86,7 +87,7 @@ export default function ContactPage() {
       <Header />
       <main className="pt-24 pb-20">
         {/* Page Header */}
-        <div className="bg-gradient-to-b from-gray-50 to-white py-16">
+        <div className="bg-linear-to-b from-gray-50 to-white py-16">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-[#070707] mb-4">
               Get in Touch
@@ -108,7 +109,7 @@ export default function ContactPage() {
                 </h2>
                 <div className="space-y-4">
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-[#CB0000]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 bg-[#CB0000]/10 rounded-lg flex items-center justify-center shrink-0">
                       <Mail className="w-5 h-5 text-[#CB0000]" />
                     </div>
                     <div>
@@ -122,7 +123,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-[#CB0000]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 bg-[#CB0000]/10 rounded-lg flex items-center justify-center shrink-0">
                       <MessageSquare className="w-5 h-5 text-[#CB0000]" />
                     </div>
                     <div>
@@ -143,12 +144,12 @@ export default function ContactPage() {
                 <p className="text-sm text-gray-600 mb-3">
                   Check our FAQ for instant answers to common questions.
                 </p>
-                <a
+                <Link
                   href="/#faq"
                   className="text-[#CB0000] text-sm font-medium hover:underline"
                 >
                   View FAQ →
-                </a>
+                </Link>
               </div>
             </div>
 
