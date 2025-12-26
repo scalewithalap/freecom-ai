@@ -1,6 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import { Lock, Mail } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { Mail, Lock, ArrowRight, Sparkles } from "lucide-react";
 import { FooterNewsletterForm } from "@/components/email/FooterNewsletterForm";
+import {
+  MinimalOrbs,
+  fadeInUp,
+  staggerContainer,
+} from "@/components/shared/PageAnimations";
 
 const shopLinks = [
   { href: "/shop", label: "All Products" },
@@ -13,7 +21,7 @@ const shopLinks = [
 const supportLinks = [
   { href: "/contact", label: "Contact Us" },
   { href: "/about", label: "About" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/blog", label: "Blog" },
   { href: "/account", label: "My Account" },
 ];
 
@@ -25,116 +33,154 @@ const legalLinks = [
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
 
   return (
-    <footer className="bg-[#0B0B0B] text-white">
+    <footer className="glass-footer-light relative" role="contentinfo">
+      {/* Subtle gradient orbs */}
+      <MinimalOrbs />
+
       {/* Newsletter Section */}
-      <div className="border-b border-gray-800">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="text-center md:text-left">
-              <div className="flex items-center gap-2 justify-center md:justify-start mb-2">
-                <Mail className="w-5 h-5 text-[#CB0000]" />
-                <h3 className="font-heading font-bold text-lg text-white">
-                  Join Our Newsletter
-                </h3>
+      <div className="relative z-10 border-b border-gray-200/60">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <motion.div
+            className="glass-content-card rounded-2xl p-8 md:p-10"
+            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+            whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+              <div className="text-center lg:text-left max-w-md">
+                <div className="flex items-center gap-2 justify-center lg:justify-start mb-3">
+                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-[#CB0000]" />
+                  </div>
+                  <h3 className="font-heading font-bold text-xl text-[#070707]">
+                    Get Exclusive Insights
+                  </h3>
+                </div>
+                <p className="text-[#1a1a1a]/70">
+                  Join 5,000+ entrepreneurs receiving actionable tips, early
+                  access to new products, and 10% off your first order.
+                </p>
               </div>
-              <p className="text-gray-400 text-sm">
-                Get exclusive tips, early access, and 10% off your first order.
-              </p>
+              <div className="w-full lg:w-auto lg:min-w-[380px]">
+                <FooterNewsletterForm />
+              </div>
             </div>
-            <div className="w-full md:w-auto md:min-w-[320px]">
-              <FooterNewsletterForm />
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Main Footer Content */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+          initial={shouldAnimate ? "hidden" : undefined}
+          whileInView={shouldAnimate ? "visible" : undefined}
+          viewport={{ once: true, amount: 0.1 }}
+          variants={staggerContainer}
+        >
           {/* Brand Column */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="inline-block mb-4">
+          <motion.div variants={fadeInUp} className="lg:col-span-1">
+            <Link href="/" className="inline-block mb-4 group">
               <span className="font-heading text-xl font-black">
-                <span className="text-[#CB0000]">ZERO</span>
-                <span className="text-white"> HEADACHE</span>
+                <span className="text-[#CB0000] group-hover:text-[#6900FF] transition-colors">
+                  ZERO
+                </span>
+                <span className="text-[#070707]"> HEADACHE</span>
               </span>
             </Link>
-            <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-              Digital products and resources for entrepreneurs who want to
-              eliminate complexity and focus on what matters.
+            <p className="text-[#1a1a1a]/70 text-sm mb-4 leading-relaxed">
+              Premium digital products and battle-tested systems for
+              entrepreneurs who want to eliminate complexity and accelerate
+              growth.
             </p>
-            <p className="text-gray-500 text-sm italic">
+            <p className="text-[#1a1a1a]/50 text-sm italic">
               &ldquo;Worry Less. Execute Smarter. Grow Faster.&rdquo;
             </p>
-          </div>
+          </motion.div>
 
           {/* Shop Links */}
-          <div>
-            <h4 className="font-heading font-bold text-white mb-4">Shop</h4>
-            <ul className="space-y-2">
+          <motion.div variants={fadeInUp}>
+            <h4 className="font-heading font-bold text-[#070707] mb-4">Shop</h4>
+            <ul className="space-y-2.5">
               {shopLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 hover:text-[#CB0000] text-sm transition-colors"
+                    className="text-[#1a1a1a]/70 hover:text-[#CB0000] text-sm transition-colors inline-flex items-center gap-1 group"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <ArrowRight className="w-3 h-3 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Support Links */}
-          <div>
-            <h4 className="font-heading font-bold text-white mb-4">Support</h4>
-            <ul className="space-y-2">
+          <motion.div variants={fadeInUp}>
+            <h4 className="font-heading font-bold text-[#070707] mb-4">
+              Support
+            </h4>
+            <ul className="space-y-2.5">
               {supportLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 hover:text-[#CB0000] text-sm transition-colors"
+                    className="text-[#1a1a1a]/70 hover:text-[#CB0000] text-sm transition-colors inline-flex items-center gap-1 group"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <ArrowRight className="w-3 h-3 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Legal Links */}
-          <div>
-            <h4 className="font-heading font-bold text-white mb-4">Legal</h4>
-            <ul className="space-y-2">
+          <motion.div variants={fadeInUp}>
+            <h4 className="font-heading font-bold text-[#070707] mb-4">
+              Legal
+            </h4>
+            <ul className="space-y-2.5">
               {legalLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 hover:text-[#CB0000] text-sm transition-colors"
+                    className="text-[#1a1a1a]/70 hover:text-[#CB0000] text-sm transition-colors inline-flex items-center gap-1 group"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <ArrowRight className="w-3 h-3 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-gray-800">
+      <div className="relative z-10 border-t border-gray-200/60">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <motion.div
+            className="flex flex-col md:flex-row items-center justify-between gap-4"
+            initial={shouldAnimate ? { opacity: 0 } : undefined}
+            whileInView={shouldAnimate ? { opacity: 1 } : undefined}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             {/* Copyright */}
-            <p className="text-gray-500 text-sm">
+            <p className="text-[#1a1a1a]/50 text-sm">
               © {currentYear} Zero Headache. All rights reserved.
             </p>
 
             {/* Payment Icons / Trust Badges */}
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 text-gray-500 text-xs">
+            <div className="flex items-center gap-6">
+              <div className="flex items-center gap-2 text-[#1a1a1a]/50 text-xs">
                 <Lock className="w-4 h-4" />
                 <span>Secure Checkout</span>
               </div>
@@ -142,26 +188,26 @@ export function Footer() {
               {/* Payment Method Icons */}
               <div className="flex items-center gap-2">
                 {/* Stripe */}
-                <div className="bg-gray-800 rounded px-2 py-1 text-xs font-semibold text-white">
+                <div className="glass-badge rounded px-2.5 py-1 text-xs font-semibold text-[#6772E5]">
                   stripe
                 </div>
                 {/* PayPal */}
-                <div className="bg-gray-800 rounded px-2 py-1 text-xs font-bold">
-                  <span className="text-blue-400">Pay</span>
-                  <span className="text-blue-300">Pal</span>
+                <div className="glass-badge rounded px-2.5 py-1 text-xs font-bold">
+                  <span className="text-[#003087]">Pay</span>
+                  <span className="text-[#009CDE]">Pal</span>
                 </div>
                 {/* Visa */}
-                <div className="bg-gray-800 rounded px-2 py-1 text-xs font-bold text-blue-500">
+                <div className="glass-badge rounded px-2.5 py-1 text-xs font-bold text-[#1A1F71]">
                   VISA
                 </div>
                 {/* Mastercard */}
-                <div className="bg-gray-800 rounded px-2 py-1 text-xs font-bold">
-                  <span className="text-red-500">●</span>
-                  <span className="text-yellow-500">●</span>
+                <div className="glass-badge rounded px-2.5 py-1 text-xs font-bold flex items-center gap-0.5">
+                  <span className="text-[#EB001B]">●</span>
+                  <span className="text-[#F79E1B]">●</span>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </footer>

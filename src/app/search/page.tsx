@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import {
   Search,
   Loader2,
@@ -18,6 +19,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SearchFacets } from "@/components/search/SearchFacets";
+import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 
 interface Product {
   id: string;
@@ -224,16 +226,25 @@ function SearchContent() {
     setSuggestions(matching);
   }, [searchInput, recentSearches, popularSearches]);
 
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <HeroOrbs />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Search Header */}
-          <div className="mb-8">
+          <motion.div
+            className="mb-8"
+            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.4 }}
+          >
             <form onSubmit={handleSearch} className="relative max-w-2xl">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#1a1a1a]/40" />
                 <Input
                   type="text"
                   value={searchInput}
@@ -243,11 +254,11 @@ function SearchContent() {
                     setTimeout(() => setShowSuggestions(false), 200)
                   }
                   placeholder="Search products and bundles..."
-                  className="pl-12 pr-24 py-6 text-lg rounded-full border-gray-200"
+                  className="pl-12 pr-24 py-6 text-lg rounded-full border-gray-200/60 bg-white/70 backdrop-blur-sm"
                 />
                 <Button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-6 rounded-full bg-[#CB0000] hover:bg-[#6900FF]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 px-6 rounded-full bg-[#CB0000] hover:bg-[#6900FF] font-bold"
                 >
                   Search
                 </Button>
@@ -330,7 +341,7 @@ function SearchContent() {
                 </div>
               )}
             </form>
-          </div>
+          </motion.div>
 
           {/* Results Header */}
           <div className="flex items-center justify-between mb-6">
@@ -429,16 +440,18 @@ function SearchContent() {
             {/* Results */}
             <div>
               {loading ? (
-                <div className="flex items-center justify-center py-20">
+                <div className="glass-content-card p-12 flex items-center justify-center">
                   <Loader2 className="w-10 h-10 text-[#CB0000] animate-spin" />
                 </div>
               ) : totalResults === 0 ? (
-                <div className="text-center py-20">
-                  <Package className="w-20 h-20 mx-auto text-gray-300 mb-4" />
+                <div className="glass-content-card p-12 text-center">
+                  <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+                    <Package className="w-10 h-10 text-[#1a1a1a]/30" />
+                  </div>
                   <h2 className="font-heading text-xl font-bold text-[#070707] mb-2">
                     No results found
                   </h2>
-                  <p className="text-gray-600 mb-6">
+                  <p className="text-[#1a1a1a]/60 mb-6">
                     Try adjusting your search or filters to find what
                     you&apos;re looking for.
                   </p>
@@ -461,7 +474,7 @@ function SearchContent() {
                     </div>
                   )}
                   <Link href="/shop">
-                    <Button className="bg-[#CB0000] hover:bg-[#6900FF]">
+                    <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
                       Browse All Products
                     </Button>
                   </Link>

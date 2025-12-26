@@ -3,7 +3,8 @@
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Clock, Loader2, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, Clock, Loader2, ArrowRight, BookOpen } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +14,16 @@ import { BlogShareButtons } from "@/components/blog/BlogShareButtons";
 import { AuthorCard } from "@/components/blog/AuthorCard";
 import { NewsletterSignupInline } from "@/components/blog/NewsletterSignupInline";
 import { sanitizeRichContent } from "@/lib/sanitize";
+import {
+  HeroOrbs,
+  MinimalOrbs,
+  staggerContainer,
+  cardReveal,
+} from "@/components/shared/PageAnimations";
+import {
+  ArticleSchema,
+  BreadcrumbSchema,
+} from "@/components/seo/StructuredData";
 
 interface Author {
   id: string;
@@ -98,12 +109,21 @@ export default function BlogPostPage({
     fetchPost();
   }, [slug]);
 
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+
   if (loading) {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
+            <div className="glass-content-card p-12 text-center">
+              <Loader2 className="w-8 h-8 animate-spin text-[#CB0000] mx-auto mb-4" />
+              <p className="text-[#1a1a1a]/60">Loading article...</p>
+            </div>
+          </div>
         </main>
         <Footer />
       </>
@@ -114,21 +134,32 @@ export default function BlogPostPage({
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
-              Post Not Found
-            </h1>
-            <p className="text-gray-600 mb-6">
-              The blog post you&apos;re looking for doesn&apos;t exist or has
-              been removed.
-            </p>
-            <Link href="/blog">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF]">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Blog
-              </Button>
-            </Link>
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
+            <motion.div
+              className="glass-content-card p-12 text-center max-w-md"
+              initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+                <BookOpen className="w-8 h-8 text-[#1a1a1a]/30" />
+              </div>
+              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
+                Post Not Found
+              </h1>
+              <p className="text-[#1a1a1a]/60 mb-6">
+                The blog post you&apos;re looking for doesn&apos;t exist or has
+                been removed.
+              </p>
+              <Link href="/blog">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-6 group">
+                  <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
+                  Back to Blog
+                </Button>
+              </Link>
+            </motion.div>
           </div>
         </main>
         <Footer />
@@ -143,92 +174,128 @@ export default function BlogPostPage({
   return (
     <>
       <Header />
+      {/* SEO Structured Data */}
+      <ArticleSchema
+        headline={post.title}
+        description={post.excerpt || post.title}
+        image={post.featured_image || "/Siteicon.png"}
+        url={`${process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co"}/blog/${post.slug}`}
+        datePublished={post.published_at}
+        authorName={author?.name || post.author}
+        category={post.categories?.[0] || post.category || undefined}
+        readingTime={post.reading_time}
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "/" },
+          { name: "Blog", url: "/blog" },
+          ...(post.categories?.[0]
+            ? [
+                {
+                  name: post.categories[0],
+                  url: `/blog/category/${encodeURIComponent(post.categories[0])}`,
+                },
+              ]
+            : []),
+          { name: post.title },
+        ]}
+      />
       <main className="pt-24 pb-20 overflow-x-hidden">
         {/* Hero */}
-        <div className="bg-linear-to-b from-gray-50 to-white py-12">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/blog"
-              className="inline-flex items-center text-gray-500 hover:text-[#CB0000] mb-6 transition-colors"
+        <section className="glass-hero-section py-12 relative">
+          <HeroOrbs />
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.5 }}
             >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Blog
-            </Link>
+              <Link
+                href="/blog"
+                className="inline-flex items-center text-[#1a1a1a]/60 hover:text-[#CB0000] mb-6 transition-colors group"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
+                Back to Blog
+              </Link>
 
-            <div className="flex items-center gap-3 mb-4 flex-wrap">
-              {/* Categories */}
-              {post.categories && post.categories.length > 0 ? (
-                post.categories.map((cat) => (
+              <div className="flex items-center gap-3 mb-4 flex-wrap">
+                {/* Categories */}
+                {post.categories && post.categories.length > 0 ? (
+                  post.categories.map((cat) => (
+                    <Badge
+                      key={cat}
+                      variant="outline"
+                      className="text-[#6900FF] border-[#6900FF]/30"
+                    >
+                      {cat}
+                    </Badge>
+                  ))
+                ) : (
                   <Badge
-                    key={cat}
                     variant="outline"
                     className="text-[#6900FF] border-[#6900FF]/30"
                   >
-                    {cat}
+                    {post.category || "General"}
                   </Badge>
-                ))
-              ) : (
-                <Badge
-                  variant="outline"
-                  className="text-[#6900FF] border-[#6900FF]/30"
-                >
-                  {post.category || "General"}
-                </Badge>
-              )}
-              <span className="text-sm text-gray-500 flex items-center gap-1">
-                <Clock className="w-3 h-3" />
-                {readTime}
-              </span>
-            </div>
-
-            <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-[#070707] mb-6">
-              {post.title}
-            </h1>
-
-            {/* Author and Date */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-gray-500">
-              {author ? (
-                <AuthorCard author={author} variant="compact" />
-              ) : (
-                <span className="font-medium text-[#070707]">
-                  {post.author}
+                )}
+                <span className="text-sm text-gray-500 flex items-center gap-1">
+                  <Clock className="w-3 h-3" />
+                  {readTime}
                 </span>
-              )}
-              <span className="text-gray-300 hidden sm:block">•</span>
-              <span>
-                {new Date(post.published_at).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </span>
-            </div>
-
-            {/* Tags */}
-            {post.tags && post.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-4">
-                {post.tags.map((tag) => (
-                  <Link key={tag} href={`/blog/tag/${encodeURIComponent(tag)}`}>
-                    <Badge
-                      variant="secondary"
-                      className="text-xs hover:bg-gray-200 cursor-pointer"
-                    >
-                      #{tag}
-                    </Badge>
-                  </Link>
-                ))}
               </div>
-            )}
 
-            {/* Share Buttons */}
-            <div className="mt-6">
-              <BlogShareButtons
-                title={post.title}
-                description={post.excerpt || ""}
-              />
-            </div>
+              <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-[#070707] mb-6">
+                {post.title}
+              </h1>
+
+              {/* Author and Date */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-gray-500">
+                {author ? (
+                  <AuthorCard author={author} variant="compact" />
+                ) : (
+                  <span className="font-medium text-[#070707]">
+                    {post.author}
+                  </span>
+                )}
+                <span className="text-gray-300 hidden sm:block">•</span>
+                <span>
+                  {new Date(post.published_at).toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </span>
+              </div>
+
+              {/* Tags */}
+              {post.tags && post.tags.length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {post.tags.map((tag) => (
+                    <Link
+                      key={tag}
+                      href={`/blog/tag/${encodeURIComponent(tag)}`}
+                    >
+                      <Badge
+                        variant="secondary"
+                        className="text-xs hover:bg-gray-200 cursor-pointer"
+                      >
+                        #{tag}
+                      </Badge>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* Share Buttons */}
+              <div className="mt-6">
+                <BlogShareButtons
+                  title={post.title}
+                  description={post.excerpt || ""}
+                />
+              </div>
+            </motion.div>
           </div>
-        </div>
+        </section>
 
         {/* Featured Image */}
         {post.featured_image && (
@@ -301,41 +368,57 @@ export default function BlogPostPage({
 
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
-          <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-gray-100">
-            <h2 className="font-heading font-bold text-2xl text-[#070707] mb-8">
-              Related Articles
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {relatedPosts.map((relatedPost) => (
-                <Link
-                  key={relatedPost.slug}
-                  href={`/blog/${relatedPost.slug}`}
-                  className="group block bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-all duration-300"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    <Badge
-                      variant="outline"
-                      className="text-[#6900FF] border-[#6900FF]/30 text-xs"
+          <section className="glass-page-section py-16 relative border-t border-gray-200/60">
+            <MinimalOrbs />
+            <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+              <motion.h2
+                className="font-heading font-bold text-2xl text-[#070707] mb-8"
+                initial={shouldAnimate ? { opacity: 0, y: 10 } : undefined}
+                whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 }}
+              >
+                Related Articles
+              </motion.h2>
+              <motion.div
+                className="grid md:grid-cols-3 gap-6"
+                initial={shouldAnimate ? "hidden" : undefined}
+                whileInView={shouldAnimate ? "visible" : undefined}
+                viewport={{ once: true, amount: 0.1 }}
+                variants={staggerContainer}
+              >
+                {relatedPosts.map((relatedPost) => (
+                  <motion.div key={relatedPost.slug} variants={cardReveal}>
+                    <Link
+                      href={`/blog/${relatedPost.slug}`}
+                      className="group block glass-content-card p-6 hover:shadow-lg transition-all duration-300"
                     >
-                      {relatedPost.category || "General"}
-                    </Badge>
-                    <span className="text-xs text-gray-500 flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      {relatedPost.reading_time || 3} min read
-                    </span>
-                  </div>
-                  <h3 className="font-heading font-semibold text-lg text-[#070707] mb-2 group-hover:text-[#CB0000] transition-colors line-clamp-2">
-                    {relatedPost.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm line-clamp-2 mb-4">
-                    {relatedPost.excerpt}
-                  </p>
-                  <span className="text-[#CB0000] text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
-                    Read More
-                    <ArrowRight className="w-4 h-4" />
-                  </span>
-                </Link>
-              ))}
+                      <div className="flex items-center gap-3 mb-3">
+                        <Badge
+                          variant="outline"
+                          className="text-[#6900FF] border-[#6900FF]/30 text-xs"
+                        >
+                          {relatedPost.category || "General"}
+                        </Badge>
+                        <span className="text-xs text-[#1a1a1a]/50 flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          {relatedPost.reading_time || 3} min read
+                        </span>
+                      </div>
+                      <h3 className="font-heading font-semibold text-lg text-[#070707] mb-2 group-hover:text-[#CB0000] transition-colors line-clamp-2">
+                        {relatedPost.title}
+                      </h3>
+                      <p className="text-[#1a1a1a]/60 text-sm line-clamp-2 mb-4">
+                        {relatedPost.excerpt}
+                      </p>
+                      <span className="text-[#CB0000] text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Read More
+                        <ArrowRight className="w-4 h-4" />
+                      </span>
+                    </Link>
+                  </motion.div>
+                ))}
+              </motion.div>
             </div>
           </section>
         )}

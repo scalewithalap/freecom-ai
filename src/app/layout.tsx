@@ -10,6 +10,10 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { CookieConsent } from "@/components/CookieConsent";
 import { LoadingBarWrapper } from "@/components/ui/LoadingBarWrapper";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import {
+  OrganizationSchema,
+  WebSiteSchema,
+} from "@/components/seo/StructuredData";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -82,6 +86,9 @@ export default function RootLayout({
           />
         </head>
         <body className="antialiased min-h-screen pb-16 md:pb-0">
+          {/* Global SEO Structured Data */}
+          <OrganizationSchema />
+          <WebSiteSchema />
           <LoadingBarWrapper />
           <PaddleProvider>{children}</PaddleProvider>
           <MobileNav />

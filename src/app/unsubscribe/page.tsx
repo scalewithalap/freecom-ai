@@ -3,14 +3,18 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { MailX, CheckCircle, Loader2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { HeroOrbs } from "@/components/shared/PageAnimations";
 
 function UnsubscribeContent() {
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
 
   const [isUnsubscribing, setIsUnsubscribing] = useState(false);
   const [isUnsubscribed, setIsUnsubscribed] = useState(false);
@@ -58,20 +62,25 @@ function UnsubscribeContent() {
   };
 
   return (
-    <div className="max-w-md w-full text-center">
+    <motion.div
+      className="glass-content-card p-8 max-w-md w-full text-center"
+      initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+      animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: 0.5 }}
+    >
       {isUnsubscribed ? (
         <div className="space-y-6">
-          <div className="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center">
+          <div className="w-20 h-20 mx-auto bg-linear-to-br from-green-100 to-green-50 rounded-full flex items-center justify-center">
             <CheckCircle className="w-10 h-10 text-green-600" />
           </div>
           <h1 className="font-heading text-3xl font-bold text-[#070707]">
             You&apos;ve Been Unsubscribed
           </h1>
-          <p className="text-gray-600">
+          <p className="text-[#1a1a1a]/60">
             We&apos;re sorry to see you go! You won&apos;t receive any more
             marketing emails from us.
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-[#1a1a1a]/50">
             Changed your mind? You can always{" "}
             <Link href="/subscribe" className="text-[#CB0000] hover:underline">
               re-subscribe
@@ -81,7 +90,7 @@ function UnsubscribeContent() {
           <Link href="/">
             <Button
               variant="outline"
-              className="border-gray-300 hover:border-[#CB0000] hover:text-[#CB0000]"
+              className="border-gray-200/60 hover:border-[#CB0000] hover:text-[#CB0000] rounded-full px-6"
             >
               Return Home
               <ArrowRight className="w-4 h-4 ml-2" />
@@ -90,13 +99,13 @@ function UnsubscribeContent() {
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="w-20 h-20 mx-auto bg-gray-100 rounded-full flex items-center justify-center">
-            <MailX className="w-10 h-10 text-gray-600" />
+          <div className="w-20 h-20 mx-auto bg-linear-to-br from-gray-100 to-gray-50 rounded-full flex items-center justify-center">
+            <MailX className="w-10 h-10 text-[#1a1a1a]/40" />
           </div>
           <h1 className="font-heading text-3xl font-bold text-[#070707]">
             Unsubscribe
           </h1>
-          <p className="text-gray-600">
+          <p className="text-[#1a1a1a]/60">
             We&apos;re sorry to see you go. Enter your email below to
             unsubscribe from our mailing list.
           </p>
@@ -108,7 +117,7 @@ function UnsubscribeContent() {
               value={enteredEmail}
               onChange={(e) => setEnteredEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-[#CB0000] focus:border-transparent"
+              className="w-full px-4 py-3 border border-gray-200/60 rounded-lg text-center bg-white/70 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-[#CB0000] focus:border-transparent"
             />
 
             {error && <p className="text-sm text-red-600">{error}</p>}
@@ -117,7 +126,7 @@ function UnsubscribeContent() {
               type="submit"
               disabled={isUnsubscribing || !enteredEmail}
               variant="outline"
-              className="w-full border-gray-300 hover:border-[#CB0000] hover:text-[#CB0000]"
+              className="w-full border-gray-200/60 hover:border-[#CB0000] hover:text-[#CB0000] rounded-full"
             >
               {isUnsubscribing ? (
                 <>
@@ -130,30 +139,33 @@ function UnsubscribeContent() {
             </Button>
           </form>
 
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-[#1a1a1a]/40">
             You can re-subscribe anytime from our website.
           </p>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
 
 export default function UnsubscribePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-20">
-        <Suspense
-          fallback={
-            <div className="flex items-center justify-center">
-              <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
-            </div>
-          }
-        >
-          <UnsubscribeContent />
-        </Suspense>
+      <main className="flex-1 flex items-center justify-center px-4 py-20 glass-page-section relative">
+        <HeroOrbs />
+        <div className="relative z-10">
+          <Suspense
+            fallback={
+              <div className="glass-content-card p-12 flex items-center justify-center">
+                <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+              </div>
+            }
+          >
+            <UnsubscribeContent />
+          </Suspense>
+        </div>
       </main>
 
       <Footer />

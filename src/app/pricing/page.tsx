@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import {
   Check,
   X,
@@ -20,6 +21,12 @@ import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { usePaddle } from "@/components/providers/paddle-provider";
 import { useUser } from "@clerk/nextjs";
+import {
+  HeroOrbs,
+  MinimalOrbs,
+  staggerContainer,
+  cardReveal,
+} from "@/components/shared/PageAnimations";
 
 interface Plan {
   id: string;
@@ -165,75 +172,91 @@ export default function PricingPage() {
     },
   ];
 
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+
   return (
     <>
       <Header />
       <main className="pt-24 pb-20">
         {/* Hero Section */}
-        <section className="bg-linear-to-br from-[#0B0B0B] via-gray-900 to-[#0B0B0B] py-20 relative overflow-hidden">
-          <div className="absolute inset-0">
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#6900FF]/20 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#CB0000]/20 rounded-full blur-3xl" />
-          </div>
-          <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
-              <Crown className="w-4 h-4 text-[#F5A623]" />
-              <span className="text-white/90 text-sm font-medium">
-                Zero Headache Premium
-              </span>
-            </div>
-            <h1 className="font-heading text-4xl md:text-6xl font-bold text-white mb-6">
-              Unlock Your
-              <br />
-              <span className="bg-linear-to-r from-[#CB0000] to-[#FF6B6B] bg-clip-text text-transparent">
-                Full Potential
-              </span>
-            </h1>
-            <p className="text-xl text-white/70 max-w-2xl mx-auto mb-8">
-              Get exclusive access, lifetime discounts, and premium-only
-              products. One subscription, unlimited value.
-            </p>
-
-            {/* Billing Toggle */}
-            <div className="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full p-1">
-              <button
-                onClick={() => setBillingCycle("monthly")}
-                className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${
-                  billingCycle === "monthly"
-                    ? "bg-white text-[#070707]"
-                    : "text-white/70 hover:text-white"
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setBillingCycle("yearly")}
-                className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all flex items-center gap-2 ${
-                  billingCycle === "yearly"
-                    ? "bg-white text-[#070707]"
-                    : "text-white/70 hover:text-white"
-                }`}
-              >
-                Yearly
-                <span className="bg-green-500 text-white text-xs px-2 py-0.5 rounded-full">
-                  Save ${yearlySavings}
+        <section className="glass-hero-section py-20 relative">
+          <HeroOrbs />
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <motion.div
+              initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="inline-flex items-center gap-2 glass-card px-4 py-2 rounded-full mb-6">
+                <Crown className="w-4 h-4 text-[#F5A623]" />
+                <span className="text-[#070707] text-sm font-medium">
+                  Zero Headache Premium
                 </span>
-              </button>
-            </div>
+              </div>
+              <h1 className="font-heading text-4xl md:text-6xl font-bold text-[#070707] mb-6">
+                Unlock Your
+                <br />
+                <span className="gradient-text">Full Potential</span>
+              </h1>
+              <p className="text-xl text-[#1a1a1a]/70 max-w-2xl mx-auto mb-8">
+                Get exclusive access, lifetime discounts, and premium-only
+                products. One subscription, unlimited value.
+              </p>
+
+              {/* Billing Toggle */}
+              <div className="inline-flex items-center glass-card rounded-full p-1">
+                <button
+                  onClick={() => setBillingCycle("monthly")}
+                  className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                    billingCycle === "monthly"
+                      ? "bg-[#070707] text-white"
+                      : "text-[#1a1a1a]/70 hover:text-[#070707]"
+                  }`}
+                >
+                  Monthly
+                </button>
+                <button
+                  onClick={() => setBillingCycle("yearly")}
+                  className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all flex items-center gap-2 ${
+                    billingCycle === "yearly"
+                      ? "bg-[#070707] text-white"
+                      : "text-[#1a1a1a]/70 hover:text-[#070707]"
+                  }`}
+                >
+                  Yearly
+                  <span className="bg-green-500 text-white text-xs px-2 py-0.5 rounded-full">
+                    Save ${yearlySavings}
+                  </span>
+                </button>
+              </div>
+            </motion.div>
           </div>
         </section>
 
         {/* Pricing Cards */}
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-5xl mx-auto px-4">
+        <section className="py-16 glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 max-w-5xl mx-auto px-4">
             {loading ? (
               <div className="flex justify-center py-16">
-                <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin" />
+                <div className="glass-content-card p-12">
+                  <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin mx-auto" />
+                  <p className="text-[#1a1a1a]/60 mt-4">Loading plans...</p>
+                </div>
               </div>
             ) : (
-              <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              <motion.div
+                className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto"
+                initial={shouldAnimate ? "hidden" : undefined}
+                animate={shouldAnimate ? "visible" : undefined}
+                variants={staggerContainer}
+              >
                 {/* Free Tier */}
-                <div className="bg-white rounded-3xl shadow-lg border border-gray-200 overflow-hidden">
+                <motion.div
+                  className="glass-content-card overflow-hidden"
+                  variants={cardReveal}
+                >
                   <div className="p-8">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
@@ -277,11 +300,11 @@ export default function PricingPage() {
                       ].map((feature, i) => (
                         <li key={i} className="flex items-center gap-3">
                           {feature.included ? (
-                            <div className="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <div className="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center shrink-0">
                               <Check className="w-3 h-3 text-green-600" />
                             </div>
                           ) : (
-                            <div className="w-5 h-5 bg-gray-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <div className="w-5 h-5 bg-gray-100 rounded-full flex items-center justify-center shrink-0">
                               <X className="w-3 h-3 text-gray-400" />
                             </div>
                           )}
@@ -298,11 +321,14 @@ export default function PricingPage() {
                       ))}
                     </ul>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Premium Tier */}
                 {currentPlan ? (
-                  <div className="bg-white rounded-3xl shadow-2xl border-2 border-[#6900FF] overflow-hidden relative">
+                  <motion.div
+                    className="glass-content-card overflow-hidden border-2 border-[#6900FF] relative"
+                    variants={cardReveal}
+                  >
                     {/* Popular badge */}
                     <div className="absolute top-0 right-0 bg-[#6900FF] text-white text-sm font-bold px-6 py-2 rounded-bl-2xl">
                       BEST VALUE
@@ -384,7 +410,7 @@ export default function PricingPage() {
                         ].map((feature, i) => (
                           <li key={i} className="flex items-center gap-3">
                             <div
-                              className={`w-5 h-5 ${feature.highlight ? "bg-[#6900FF]" : "bg-green-100"} rounded-full flex items-center justify-center flex-shrink-0`}
+                              className={`w-5 h-5 ${feature.highlight ? "bg-[#6900FF]" : "bg-green-100"} rounded-full flex items-center justify-center shrink-0`}
                             >
                               <Check
                                 className={`w-3 h-3 ${feature.highlight ? "text-white" : "text-green-600"}`}
@@ -399,13 +425,18 @@ export default function PricingPage() {
                         ))}
                       </ul>
                     </div>
-                  </div>
+                  </motion.div>
                 ) : (
-                  <div className="bg-white rounded-3xl shadow-lg border border-gray-200 p-8 flex items-center justify-center">
-                    <p className="text-gray-500">Premium plan unavailable</p>
-                  </div>
+                  <motion.div
+                    className="glass-content-card p-8 flex items-center justify-center"
+                    variants={cardReveal}
+                  >
+                    <p className="text-[#1a1a1a]/60">
+                      Premium plan unavailable
+                    </p>
+                  </motion.div>
                 )}
-              </div>
+              </motion.div>
             )}
           </div>
         </section>
@@ -595,20 +626,29 @@ export default function PricingPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-20 bg-[#070707]">
-          <div className="max-w-3xl mx-auto px-4 text-center">
-            <Crown className="w-12 h-12 text-[#F5A623] mx-auto mb-6" />
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-white mb-4">
+        <section className="py-20 glass-cta-section relative">
+          <MinimalOrbs />
+          <motion.div
+            className="relative z-10 max-w-3xl mx-auto px-4 text-center"
+            initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
+            whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#F5A623]/20 to-[#CB0000]/10 flex items-center justify-center mx-auto mb-6">
+              <Crown className="w-8 h-8 text-[#F5A623]" />
+            </div>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-[#070707] mb-4">
               Ready to Go Premium?
             </h2>
-            <p className="text-white/70 text-lg mb-8">
+            <p className="text-[#1a1a1a]/70 text-lg mb-8">
               Join today and start saving on every purchase. Cancel anytime,
               keep your purchases forever.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
                 onClick={() => currentPlan && handleSubscribe(currentPlan)}
-                className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold text-lg px-8 py-6 rounded-full"
+                className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold text-lg px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group"
                 disabled={!currentPlan || subscribing}
               >
                 {subscribing ? (
@@ -617,20 +657,20 @@ export default function PricingPage() {
                   <>
                     Start Premium for ${currentPlan?.price}/
                     {billingCycle === "yearly" ? "year" : "month"}
-                    <ArrowRight className="w-5 h-5 ml-2" />
+                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </Button>
               <Link href="/shop">
                 <Button
                   variant="outline"
-                  className="border-white/20 text-white hover:bg-white/10 font-semibold px-8 py-6 rounded-full"
+                  className="border-[#070707]/20 text-[#070707] hover:bg-[#070707]/5 font-semibold px-8 py-6 rounded-full"
                 >
                   Browse Products First
                 </Button>
               </Link>
             </div>
-          </div>
+          </motion.div>
         </section>
       </main>
       <Footer />

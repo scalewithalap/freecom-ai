@@ -3,6 +3,7 @@
 import { Suspense, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
 import {
   Check,
   Clock,
@@ -14,6 +15,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { HeroOrbs } from "@/components/shared/PageAnimations";
 
 interface UpsellProduct {
   id: string;
@@ -30,6 +34,8 @@ function UpsellContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const orderId = searchParams.get("orderId");
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
 
   const [upsell, setUpsell] = useState<UpsellProduct | null>(null);
   const [loading, setLoading] = useState(true);
@@ -114,9 +120,16 @@ function UpsellContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
-      </div>
+      <>
+        <Header />
+        <main className="min-h-screen glass-page-section relative flex items-center justify-center">
+          <HeroOrbs />
+          <div className="relative z-10 glass-content-card p-12">
+            <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+          </div>
+        </main>
+        <Footer />
+      </>
     );
   }
 
@@ -126,125 +139,140 @@ function UpsellContent() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-gray-50 to-white">
-      {/* Urgency Bar */}
-      <div className="bg-[#070707] text-white py-3 px-4">
-        <div className="max-w-4xl mx-auto flex items-center justify-center gap-4">
-          <Clock className="w-5 h-5 text-[#F5A623]" />
-          <span className="font-medium">
-            This exclusive offer expires in{" "}
-            <span className="text-[#CB0000] font-bold">
-              {formatTime(countdown)}
+    <>
+      <Header />
+      <main className="min-h-screen glass-page-section relative pt-24 pb-20">
+        <HeroOrbs />
+        {/* Urgency Bar */}
+        <div className="fixed top-20 left-0 right-0 z-40 bg-[#070707] text-white py-3 px-4">
+          <div className="max-w-4xl mx-auto flex items-center justify-center gap-4">
+            <Clock className="w-5 h-5 text-[#F5A623]" />
+            <span className="font-medium">
+              This exclusive offer expires in{" "}
+              <span className="text-[#CB0000] font-bold">
+                {formatTime(countdown)}
+              </span>
             </span>
-          </span>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <Check className="w-4 h-4" />
-            Order Confirmed!
           </div>
-          <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707] mb-4">
-            Wait! Don&apos;t Miss This One-Time Offer
-          </h1>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            {upsell.headline}
-          </p>
         </div>
 
-        {/* Upsell Card */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden mb-8">
-          <div className="md:flex">
-            {/* Image */}
-            <div className="relative md:w-1/2 aspect-square md:aspect-auto">
-              <Image
-                src={upsell.image_url}
-                alt={upsell.name}
-                fill
-                className="object-cover"
-              />
-              {/* Discount Badge */}
-              <div className="absolute top-4 left-4 bg-[#CB0000] text-white px-4 py-2 rounded-full font-bold text-lg">
-                {upsell.discount_percent}% OFF
+        <div className="relative z-10 max-w-4xl mx-auto px-4 py-12 pt-20">
+          {/* Header */}
+          <motion.div
+            className="text-center mb-10"
+            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="inline-flex items-center gap-2 bg-linear-to-r from-green-100 to-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+              <Check className="w-4 h-4" />
+              Order Confirmed!
+            </div>
+            <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707] mb-4">
+              Wait! Don&apos;t Miss This One-Time Offer
+            </h1>
+            <p className="text-[#1a1a1a]/60 text-lg max-w-2xl mx-auto">
+              {upsell.headline}
+            </p>
+          </motion.div>
+
+          {/* Upsell Card */}
+          <motion.div
+            className="glass-content-card overflow-hidden mb-8"
+            initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            <div className="md:flex">
+              {/* Image */}
+              <div className="relative md:w-1/2 aspect-square md:aspect-auto">
+                <Image
+                  src={upsell.image_url}
+                  alt={upsell.name}
+                  fill
+                  className="object-cover"
+                />
+                {/* Discount Badge */}
+                <div className="absolute top-4 left-4 bg-[#CB0000] text-white px-4 py-2 rounded-full font-bold text-lg">
+                  {upsell.discount_percent}% OFF
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
+                <h2 className="font-heading text-2xl font-bold text-[#070707] mb-4">
+                  {upsell.name}
+                </h2>
+                <p className="text-[#1a1a1a]/60 mb-6">{upsell.description}</p>
+
+                {/* Price */}
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="text-4xl font-bold text-[#CB0000]">
+                    ${upsell.upsell_price.toFixed(2)}
+                  </span>
+                  <span className="text-xl text-[#1a1a1a]/40 line-through">
+                    ${upsell.original_price.toFixed(2)}
+                  </span>
+                </div>
+
+                {/* Benefits */}
+                <div className="space-y-2 mb-8">
+                  <div className="flex items-center gap-2 text-sm text-[#1a1a1a]/60">
+                    <Zap className="w-4 h-4 text-[#F5A623]" />
+                    Instant digital delivery
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-[#1a1a1a]/60">
+                    <Shield className="w-4 h-4 text-green-600" />
+                    30-day money-back guarantee
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-[#1a1a1a]/60">
+                    <Gift className="w-4 h-4 text-[#6900FF]" />
+                    Exclusive one-time offer
+                  </div>
+                </div>
+
+                {/* CTA */}
+                <Button
+                  onClick={handleAccept}
+                  disabled={processing}
+                  className="w-full bg-[#CB0000] hover:bg-[#A50000] text-white py-6 text-lg font-bold rounded-xl"
+                >
+                  {processing ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <>
+                      YES! Add to My Order
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </>
+                  )}
+                </Button>
+
+                {/* Decline */}
+                <button
+                  onClick={handleDecline}
+                  className="mt-4 text-sm text-[#1a1a1a]/50 hover:text-[#1a1a1a]/70 underline"
+                >
+                  No thanks, I&apos;ll pass on this offer
+                </button>
               </div>
             </div>
+          </motion.div>
 
-            {/* Content */}
-            <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
-              <h2 className="font-heading text-2xl font-bold text-[#070707] mb-4">
-                {upsell.name}
-              </h2>
-              <p className="text-gray-600 mb-6">{upsell.description}</p>
-
-              {/* Price */}
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-4xl font-bold text-[#CB0000]">
-                  ${upsell.upsell_price.toFixed(2)}
-                </span>
-                <span className="text-xl text-gray-400 line-through">
-                  ${upsell.original_price.toFixed(2)}
-                </span>
-              </div>
-
-              {/* Benefits */}
-              <div className="space-y-2 mb-8">
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <Zap className="w-4 h-4 text-[#F5A623]" />
-                  Instant digital delivery
-                </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <Shield className="w-4 h-4 text-green-600" />
-                  30-day money-back guarantee
-                </div>
-                <div className="flex items-center gap-2 text-sm text-gray-600">
-                  <Gift className="w-4 h-4 text-[#6900FF]" />
-                  Exclusive one-time offer
-                </div>
-              </div>
-
-              {/* CTA */}
-              <Button
-                onClick={handleAccept}
-                disabled={processing}
-                className="w-full bg-[#CB0000] hover:bg-[#A50000] text-white py-6 text-lg font-bold rounded-xl"
-              >
-                {processing ? (
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                ) : (
-                  <>
-                    YES! Add to My Order
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </>
-                )}
-              </Button>
-
-              {/* Decline */}
-              <button
-                onClick={handleDecline}
-                className="mt-4 text-sm text-gray-500 hover:text-gray-700 underline"
-              >
-                No thanks, I&apos;ll pass on this offer
-              </button>
+          {/* Trust Elements */}
+          <div className="flex items-center justify-center gap-8 text-sm text-[#1a1a1a]/50">
+            <div className="flex items-center gap-2">
+              <Shield className="w-4 h-4" />
+              Secure Checkout
+            </div>
+            <div className="flex items-center gap-2">
+              <Check className="w-4 h-4" />
+              Satisfaction Guaranteed
             </div>
           </div>
         </div>
-
-        {/* Trust Elements */}
-        <div className="flex items-center justify-center gap-8 text-sm text-gray-500">
-          <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4" />
-            Secure Checkout
-          </div>
-          <div className="flex items-center gap-2">
-            <Check className="w-4 h-4" />
-            Satisfaction Guaranteed
-          </div>
-        </div>
-      </div>
-    </div>
+      </main>
+      <Footer />
+    </>
   );
 }
 
@@ -252,9 +280,16 @@ export default function UpsellPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
-        </div>
+        <>
+          <Header />
+          <main className="min-h-screen glass-page-section relative flex items-center justify-center">
+            <HeroOrbs />
+            <div className="relative z-10 glass-content-card p-12">
+              <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+            </div>
+          </main>
+          <Footer />
+        </>
       }
     >
       <UpsellContent />

@@ -1,9 +1,9 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   Package,
@@ -37,6 +37,7 @@ import { useCartStore } from "@/lib/store/cart-store";
 import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
 import { BundleQuickViewModal } from "@/components/products/BundleQuickViewModal";
 import { Pagination, PageSizeSelector } from "@/components/ui/pagination";
+import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 
 interface BundleProduct {
   id: string;
@@ -318,11 +319,12 @@ export default function BundlesPage() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-          <div className="flex items-center justify-center py-32">
-            <div className="text-center">
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 flex items-center justify-center py-32">
+            <div className="glass-content-card p-12 text-center">
               <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
-              <p className="text-gray-600">Loading bundles...</p>
+              <p className="text-[#1a1a1a]/60">Loading bundles...</p>
             </div>
           </div>
         </main>
@@ -335,24 +337,27 @@ export default function BundlesPage() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
-            <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Package className="w-10 h-10 text-gray-400" />
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
+            <div className="glass-content-card p-12 max-w-md mx-auto">
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+                <Package className="w-10 h-10 text-[#1a1a1a]/30" />
+              </div>
+              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
+                Bundles Coming Soon
+              </h1>
+              <p className="text-[#1a1a1a]/60 mb-8">
+                We&apos;re crafting exclusive bundle deals. Check back soon for
+                massive savings!
+              </p>
+              <Link href="/shop">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8 py-6 text-lg group">
+                  Browse Products
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
             </div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
-              Bundles Coming Soon
-            </h1>
-            <p className="text-gray-600 mb-8 max-w-md mx-auto">
-              We&apos;re crafting exclusive bundle deals. Check back soon for
-              massive savings!
-            </p>
-            <Link href="/shop">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white px-8 py-6 text-lg group">
-                Browse Products
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
           </div>
         </main>
         <Footer />
@@ -363,10 +368,11 @@ export default function BundlesPage() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
+      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <HeroOrbs />
         {/* Page Header */}
-        <div className="bg-white border-b">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="glass-content-card mx-4 sm:mx-6 lg:mx-8 mt-4 mb-8 rounded-2xl max-w-[1440px] xl:mx-auto">
+          <div className="p-8">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
                 <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">

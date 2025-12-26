@@ -1,9 +1,9 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
-/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { useUser, useClerk } from "@clerk/nextjs";
 import {
   Download,
@@ -31,6 +31,7 @@ import { Product } from "@/lib/data/products";
 import { SubscriptionTab } from "@/components/subscription/SubscriptionTab";
 import { OrdersTab } from "@/components/account/OrdersTab";
 import { SettingsTab } from "@/components/account/SettingsTab";
+import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 
 interface Purchase {
   id: string;
@@ -169,19 +170,21 @@ function SavedItemsTab() {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl p-12 border-gray-300 border">
+      <div className="glass-content-card p-12">
         <div className="flex flex-col items-center justify-center">
           <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mb-4" />
-          <p className="text-gray-500">Loading saved items...</p>
+          <p className="text-[#1a1a1a]/60">Loading saved items...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-xl p-6 border-gray-300 border">
+    <div className="glass-content-card p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="font-heading font-bold text-xl">Saved Items</h2>
+        <h2 className="font-heading font-bold text-xl text-[#070707]">
+          Saved Items
+        </h2>
         {products.length > 0 && (
           <Badge className="bg-pink-100 text-pink-700 border-0 font-semibold px-3 py-1">
             <Heart className="w-3 h-3 mr-1 fill-pink-700" />
@@ -192,15 +195,17 @@ function SavedItemsTab() {
 
       {products.length === 0 ? (
         <div className="text-center py-12">
-          <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          <h3 className="font-heading font-bold text-xl text-gray-900 mb-2">
+          <div className="w-16 h-16 rounded-full bg-linear-to-br from-pink-100 to-pink-50 flex items-center justify-center mx-auto mb-4">
+            <Heart className="w-8 h-8 text-pink-300" />
+          </div>
+          <h3 className="font-heading font-bold text-xl text-[#070707] mb-2">
             No Saved Items
           </h3>
-          <p className="text-gray-500 mb-6">
+          <p className="text-[#1a1a1a]/60 mb-6">
             Products you save will appear here for easy access.
           </p>
           <Link href="/shop">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-6">
               Browse Products
             </Button>
           </Link>
@@ -275,7 +280,7 @@ export default function AccountPage() {
         }
       }
     } catch (error) {
-      console.warn("API download failed, using direct URL");
+      console.warn("API download failed, using direct URL:", error);
     }
 
     // Fallback: Direct download from stored URL
@@ -288,15 +293,21 @@ export default function AccountPage() {
     setDownloadingId(null);
   };
 
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+
   if (!isLoaded) {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div className="animate-pulse">
-              <div className="h-8 bg-gray-200 rounded w-48 mb-4"></div>
-              <div className="h-4 bg-gray-200 rounded w-32"></div>
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="glass-content-card p-8">
+              <div className="animate-pulse">
+                <div className="h-8 bg-gray-200/60 rounded w-48 mb-4"></div>
+                <div className="h-4 bg-gray-200/60 rounded w-32"></div>
+              </div>
             </div>
           </div>
         </main>
@@ -308,15 +319,21 @@ export default function AccountPage() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <HeroOrbs />
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+          <motion.div
+            className="flex flex-col md:flex-row md:items-center md:justify-between mb-8"
+            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.5 }}
+          >
             <div>
               <h1 className="font-heading text-3xl font-bold text-[#070707]">
                 My Account
               </h1>
-              <p className="text-gray-600 mt-1">
+              <p className="text-[#1a1a1a]/60 mt-1">
                 Welcome back,{" "}
                 {user?.firstName || user?.emailAddresses[0]?.emailAddress}
               </p>
@@ -324,40 +341,40 @@ export default function AccountPage() {
             <Button
               onClick={handleSignOut}
               variant="outline"
-              className="mt-4 md:mt-0 text-gray-600 hover:text-black hover:border-black hover:bg-transparent"
+              className="mt-4 md:mt-0 text-[#070707]/60 hover:text-[#CB0000] hover:border-[#CB0000] hover:bg-transparent rounded-full px-6"
             >
               <LogOut className="w-4 h-4" />
               Sign out
             </Button>
-          </div>
+          </motion.div>
 
           {/* Tabs */}
           <Tabs defaultValue="downloads" className="w-full">
-            <TabsList className="w-full justify-start border-gray-300 border bg-white mb-6 py-5 px-0 rounded-lg">
+            <TabsList className="w-full justify-start glass-content-card mb-6 py-5 px-0 rounded-xl">
               <TabsTrigger
                 value="downloads"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3"
+                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <Download className="w-4 h-4 mr-1" />
                 Downloads
               </TabsTrigger>
               <TabsTrigger
                 value="orders"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3"
+                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <ShoppingBag className="w-4 h-4 mr-1" />
                 Orders
               </TabsTrigger>
               <TabsTrigger
                 value="subscription"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3"
+                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <CreditCard className="w-4 h-4 mr-1" />
                 Premium
               </TabsTrigger>
               <TabsTrigger
                 value="saved"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3"
+                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <Heart className="w-4 h-4 mr-1" />
                 Saved
@@ -365,14 +382,14 @@ export default function AccountPage() {
 
               <TabsTrigger
                 value="profile"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3"
+                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <User className="w-4 h-4 mr-1" />
                 Profile
               </TabsTrigger>
               <TabsTrigger
                 value="settings"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3"
+                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <Settings className="w-4 h-4 mr-1" />
                 Settings
@@ -382,10 +399,12 @@ export default function AccountPage() {
             {/* Downloads Tab */}
             <TabsContent value="downloads">
               {purchasesLoading ? (
-                <div className="bg-white rounded-xl p-12">
+                <div className="glass-content-card p-12">
                   <div className="flex flex-col items-center justify-center">
                     <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mb-4" />
-                    <p className="text-gray-500">Loading your purchases...</p>
+                    <p className="text-[#1a1a1a]/60">
+                      Loading your purchases...
+                    </p>
                   </div>
                 </div>
               ) : (
@@ -393,10 +412,10 @@ export default function AccountPage() {
                   {/* Stats Dashboard */}
                   {purchases.length > 0 && (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                      <div className="bg-white rounded-xl p-5 border border-gray-300">
+                      <div className="glass-feature-card p-5">
                         <div className="flex items-center gap-3 mb-2">
                           <Package className="w-6 h-6 text-[#CB0000]" />
-                          <span className="text-gray-800 text-lg font-bold">
+                          <span className="text-[#070707] text-lg font-bold">
                             Products Purchased
                           </span>
                         </div>
@@ -404,10 +423,10 @@ export default function AccountPage() {
                           {purchases.length}
                         </p>
                       </div>
-                      <div className="bg-white rounded-xl p-5 border border-gray-300">
+                      <div className="glass-feature-card p-5">
                         <div className="flex items-center gap-3 mb-2">
                           <CreditCard className="w-6 h-6 text-[#CB0000]" />
-                          <span className="text-gray-800 text-lg font-bold">
+                          <span className="text-[#070707] text-lg font-bold">
                             Total Spent
                           </span>
                         </div>
@@ -418,10 +437,10 @@ export default function AccountPage() {
                             .toFixed(2)}
                         </p>
                       </div>
-                      <div className="bg-white rounded-xl p-5 border border-gray-300">
+                      <div className="glass-feature-card p-5">
                         <div className="flex items-center gap-3 mb-2">
                           <Star className="w-6 h-6 text-[#CB0000]" />
-                          <span className="text-gray-800 text-lg font-bold">
+                          <span className="text-[#070707] text-lg font-bold">
                             Reviews Left
                           </span>
                         </div>
@@ -432,9 +451,9 @@ export default function AccountPage() {
                     </div>
                   )}
 
-                  <div className="bg-white rounded-xl p-6 border border-gray-300">
+                  <div className="glass-content-card p-6">
                     <div className="flex items-center justify-between mb-6">
-                      <h2 className="font-heading font-bold text-xl">
+                      <h2 className="font-heading font-bold text-xl text-[#070707]">
                         Your Purchased Products
                       </h2>
                       {purchases.length > 0 && (
@@ -447,16 +466,18 @@ export default function AccountPage() {
 
                     {purchases.length === 0 ? (
                       <div className="text-center py-12">
-                        <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                        <h3 className="font-heading font-bold text-xl text-gray-900 mb-2">
+                        <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+                          <Package className="w-8 h-8 text-[#1a1a1a]/30" />
+                        </div>
+                        <h3 className="font-heading font-bold text-xl text-[#070707] mb-2">
                           No Purchases Yet
                         </h3>
-                        <p className="text-gray-500 mb-6">
+                        <p className="text-[#1a1a1a]/60 mb-6">
                           Your purchased products will appear here for easy
                           access.
                         </p>
                         <Link href="/shop">
-                          <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                          <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-6">
                             Browse Products
                           </Button>
                         </Link>
@@ -466,7 +487,7 @@ export default function AccountPage() {
                         {purchases.map((purchase, index) => (
                           <div
                             key={purchase.id || index}
-                            className="flex items-center justify-between p-4 bg-gray-50 rounded-xl"
+                            className="flex items-center justify-between p-4 glass-feature-card"
                           >
                             <div className="flex items-center gap-4 flex-1 min-w-0">
                               {/* Product Image */}
@@ -577,13 +598,13 @@ export default function AccountPage() {
 
             {/* Profile Tab */}
             <TabsContent value="profile">
-              <div className="bg-white rounded-xl p-6 border-gray-300 border">
-                <h2 className="font-heading font-bold text-xl mb-6">
+              <div className="glass-content-card p-6">
+                <h2 className="font-heading font-bold text-xl text-[#070707] mb-6">
                   Profile Information
                 </h2>
 
                 <div className="space-y-6">
-                  <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center gap-4 p-4 glass-feature-card">
                     <div className="relative w-16 h-16 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center overflow-hidden shrink-0">
                       {user?.imageUrl ? (
                         <Image
@@ -606,19 +627,21 @@ export default function AccountPage() {
                       )}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg">
+                      <h3 className="font-semibold text-lg text-[#070707]">
                         {user?.firstName} {user?.lastName}
                       </h3>
-                      <p className="text-gray-500">
+                      <p className="text-[#1a1a1a]/60">
                         {user?.emailAddresses[0]?.emailAddress}
                       </p>
                     </div>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="p-4 bg-gray-50 rounded-xl">
-                      <p className="text-sm text-gray-500 mb-1">Member Since</p>
-                      <p className="font-medium">
+                    <div className="p-4 glass-feature-card">
+                      <p className="text-sm text-[#1a1a1a]/50 mb-1">
+                        Member Since
+                      </p>
+                      <p className="font-medium text-[#070707]">
                         {user?.createdAt
                           ? new Date(user.createdAt).toLocaleDateString(
                               "en-US",
@@ -631,20 +654,25 @@ export default function AccountPage() {
                           : "N/A"}
                       </p>
                     </div>
-                    <div className="p-4 bg-gray-50 rounded-xl">
-                      <p className="text-sm text-gray-500 mb-1">
+                    <div className="p-4 glass-feature-card">
+                      <p className="text-sm text-[#1a1a1a]/50 mb-1">
                         Products Owned
                       </p>
-                      <p className="font-medium">{purchases.length} products</p>
+                      <p className="font-medium text-[#070707]">
+                        {purchases.length} products
+                      </p>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t">
-                    <h3 className="font-semibold mb-4">Account Actions</h3>
+                  <div className="pt-4 border-t border-gray-200/60">
+                    <h3 className="font-semibold text-[#070707] mb-4">
+                      Account Actions
+                    </h3>
                     <div className="flex flex-wrap gap-4">
                       <Button
                         variant="outline"
                         onClick={() => openUserProfile()}
+                        className="rounded-full px-6"
                       >
                         Manage Account
                       </Button>

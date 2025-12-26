@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import {
   DollarSign,
   MousePointerClick,
@@ -39,6 +40,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 
 interface AffiliateStats {
   overview: {
@@ -163,10 +165,15 @@ export default function AffiliateDashboard() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-          <div className="max-w-6xl mx-auto px-4 py-16 text-center">
-            <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
-            <p className="text-gray-600">Loading affiliate dashboard...</p>
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 py-16 text-center">
+            <div className="glass-content-card p-12 max-w-md mx-auto">
+              <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
+              <p className="text-[#1a1a1a]/60">
+                Loading affiliate dashboard...
+              </p>
+            </div>
           </div>
         </main>
         <Footer />
@@ -178,20 +185,25 @@ export default function AffiliateDashboard() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-          <div className="max-w-lg mx-auto px-4 py-16 text-center">
-            <AlertCircle className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h1 className="font-heading text-2xl font-bold mb-2">
-              Sign in required
-            </h1>
-            <p className="text-gray-600 mb-6">
-              Please sign in to access your affiliate dashboard.
-            </p>
-            <Link href="/login">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
-                Sign In
-              </Button>
-            </Link>
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
+            <div className="glass-content-card p-12">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+                <AlertCircle className="w-8 h-8 text-[#1a1a1a]/30" />
+              </div>
+              <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
+                Sign in required
+              </h1>
+              <p className="text-[#1a1a1a]/60 mb-6">
+                Please sign in to access your affiliate dashboard.
+              </p>
+              <Link href="/login">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                  Sign In
+                </Button>
+              </Link>
+            </div>
           </div>
         </main>
         <Footer />
@@ -307,8 +319,9 @@ export default function AffiliateDashboard() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <HeroOrbs />
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
             <div>

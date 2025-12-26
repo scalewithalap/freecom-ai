@@ -1,9 +1,9 @@
-/* eslint-disable react/no-unescaped-entities */
 "use client";
 
 import { use, useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ShoppingCart,
   Download,
@@ -18,6 +18,7 @@ import {
   Heart,
   Crown,
   Lock,
+  Package,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -40,6 +41,12 @@ import { ImageGallery } from "@/components/products/ImageGallery";
 import { StickyAddToCart } from "@/components/products/StickyAddToCart";
 import { RelatedProducts } from "@/components/recommendations/RelatedProducts";
 import { sanitizeRichContent } from "@/lib/sanitize";
+import { MinimalOrbs } from "@/components/shared/PageAnimations";
+import {
+  ProductSchema,
+  BreadcrumbSchema,
+  FAQSchema,
+} from "@/components/seo/StructuredData";
 
 // Save for Later button component
 function SaveForLaterButton({ productId }: { productId: string }) {
@@ -233,13 +240,22 @@ export default function ProductPage({
     router.push("/checkout");
   };
 
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+
   if (loading) {
     return (
       <>
         <Header />
-        <div className="min-h-screen pt-24 flex items-center justify-center">
-          <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
-        </div>
+        <main className="min-h-screen pt-24 glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
+            <div className="glass-content-card p-12 text-center">
+              <Loader2 className="w-12 h-12 text-[#CB0000] mx-auto mb-4 animate-spin" />
+              <p className="text-[#1a1a1a]/60">Loading product...</p>
+            </div>
+          </div>
+        </main>
         <Footer />
       </>
     );
@@ -249,19 +265,32 @@ export default function ProductPage({
     return (
       <>
         <Header />
-        <div className="min-h-screen pt-24 flex flex-col items-center justify-center text-center px-4">
-          <h1 className="font-heading text-4xl font-bold mb-4">
-            Product Not Found
-          </h1>
-          <p className="text-gray-600 mb-8">
-            The product you&apos;re looking for doesn&apos;t exist.
-          </p>
-          <Link href="/shop">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
-              Browse Products
-            </Button>
-          </Link>
-        </div>
+        <main className="min-h-screen pt-24 glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 min-h-[60vh]">
+            <motion.div
+              className="glass-content-card p-12 max-w-md"
+              initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+                <Package className="w-8 h-8 text-[#1a1a1a]/30" />
+              </div>
+              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
+                Product Not Found
+              </h1>
+              <p className="text-[#1a1a1a]/60 mb-8">
+                The product you&apos;re looking for doesn&apos;t exist.
+              </p>
+              <Link href="/shop">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                  Browse Products
+                </Button>
+              </Link>
+            </motion.div>
+          </div>
+        </main>
         <Footer />
       </>
     );
@@ -277,9 +306,34 @@ export default function ProductPage({
   return (
     <>
       <Header />
+      {/* SEO Structured Data */}
+      <ProductSchema
+        name={product.name}
+        description={product.shortDescription || product.description}
+        image={product.image}
+        url={`${process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co"}/product/${product.slug}`}
+        price={product.price}
+        sku={product.id}
+        category={product.categoryLabel}
+        rating={reviewStats?.averageRating}
+        reviewCount={reviewStats?.totalReviews}
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "/" },
+          { name: "Shop", url: "/shop" },
+          {
+            name: product.categoryLabel,
+            url: `/shop?category=${product.category}`,
+          },
+          { name: product.name },
+        ]}
+      />
+      {product.faq.length > 0 && <FAQSchema items={product.faq} />}
       <StickyAddToCart product={product} />
-      <main className="pt-20 pb-20 bg-gray-50">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-20 pb-20 glass-page-section relative">
+        <MinimalOrbs />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Two Column Layout */}
           <div className="grid lg:grid-cols-2 gap-10">
             {/* Left Column - Product Image Gallery */}
@@ -584,7 +638,7 @@ export default function ProductPage({
 
           {/* Full-Width Overview Section */}
           <div className="mt-10">
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 overflow-hidden">
+            <div className="glass-content-card p-8 overflow-hidden">
               <h2 className="font-heading text-2xl font-bold text-[#070707] mb-6 flex items-center gap-3">
                 <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-[#6900FF] rounded-full" />
                 Product Overview

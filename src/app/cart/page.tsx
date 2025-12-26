@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ShoppingBag,
   Trash2,
@@ -22,6 +23,11 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/lib/store/cart-store";
 import { CrossSellWidget } from "@/components/recommendations/CrossSellWidget";
+import {
+  MinimalOrbs,
+  staggerContainer,
+  cardReveal,
+} from "@/components/shared/PageAnimations";
 
 interface AppliedDiscount {
   type: "percentage" | "fixed";
@@ -89,59 +95,88 @@ export default function CartPage() {
     setDiscountError("");
   };
 
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <MinimalOrbs />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Page Header */}
-          <div className="flex items-center justify-between mb-8">
+          <motion.div
+            className="flex items-center justify-between mb-8"
+            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.5 }}
+          >
             <div>
-              <h1 className="font-heading text-3xl font-bold text-[#070707]">
-                Your Cart
-              </h1>
-              <p className="text-gray-600 mt-1">
-                {items.length} {items.length === 1 ? "item" : "items"}
+              <div className="flex items-center gap-3 mb-1">
+                <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                  <ShoppingBag className="w-5 h-5 text-[#CB0000]" />
+                </div>
+                <h1 className="font-heading text-3xl font-bold text-[#070707]">
+                  Your Cart
+                </h1>
+              </div>
+              <p className="text-[#1a1a1a]/70 mt-1">
+                {items.length} {items.length === 1 ? "item" : "items"} ready for
+                checkout
               </p>
             </div>
             {items.length > 0 && (
               <Button
                 variant="ghost"
                 onClick={clearCart}
-                className="text-gray-500 hover:text-red-500"
+                className="text-[#1a1a1a]/50 hover:text-red-500"
               >
                 Clear All
               </Button>
             )}
-          </div>
+          </motion.div>
 
           {items.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center">
-              <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h2 className="font-heading text-2xl font-bold text-gray-900 mb-2">
+            <motion.div
+              className="glass-content-card p-12 text-center"
+              initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+                <ShoppingBag className="w-10 h-10 text-[#1a1a1a]/30" />
+              </div>
+              <h2 className="font-heading text-2xl font-bold text-[#070707] mb-2">
                 Your cart is empty
               </h2>
-              <p className="text-gray-500 mb-8">
-                Browse our products and add something you love!
+              <p className="text-[#1a1a1a]/60 mb-8 max-w-md mx-auto">
+                Discover premium digital products designed to accelerate your
+                growth.
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold px-8 py-3">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Browse Products
-                  <ArrowRight className="w-4 h-4 ml-2" />
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-            </div>
+            </motion.div>
           ) : (
             <div className="grid lg:grid-cols-3 gap-8">
               {/* Cart Items */}
-              <div className="lg:col-span-2 space-y-4">
+              <motion.div
+                className="lg:col-span-2 space-y-4"
+                initial={shouldAnimate ? "hidden" : undefined}
+                animate={shouldAnimate ? "visible" : undefined}
+                variants={staggerContainer}
+              >
                 {items.map((item) => (
-                  <div
+                  <motion.div
                     key={item.product.id}
-                    className="bg-white rounded-xl p-6 flex gap-6"
+                    className="glass-feature-card p-6 flex gap-6"
+                    variants={cardReveal}
                   >
                     {/* Product Image */}
-                    <div className="w-24 h-24 bg-linear-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <div className="w-24 h-24 bg-linear-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center shrink-0">
                       <div className="w-16 h-20 bg-linear-to-br from-gray-200 to-gray-300 rounded-lg shadow">
                         <div className="p-2">
                           <div className="h-1.5 bg-gray-400 rounded mb-1.5 w-3/4" />
@@ -192,22 +227,27 @@ export default function CartPage() {
                         )}
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
 
                 {/* Continue Shopping */}
                 <Link
                   href="/shop"
-                  className="flex items-center text-gray-600 hover:text-[#CB0000] transition-colors mt-4"
+                  className="flex items-center text-[#1a1a1a]/60 hover:text-[#CB0000] transition-colors mt-4 group"
                 >
-                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
                   Continue Shopping
                 </Link>
-              </div>
+              </motion.div>
 
               {/* Order Summary */}
               <div className="lg:col-span-1">
-                <div className="bg-white rounded-xl p-6 sticky top-28">
+                <motion.div
+                  className="glass-content-card p-6 sticky top-28"
+                  initial={shouldAnimate ? { opacity: 0, x: 20 } : undefined}
+                  animate={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                >
                   <h2 className="font-heading font-bold text-xl mb-6">
                     Order Summary
                   </h2>
@@ -325,7 +365,7 @@ export default function CartPage() {
 
                   {/* All Sales Final Notice */}
                   <div className="flex items-start gap-2 p-3 bg-amber-50 rounded-lg mb-6">
-                    <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     <p className="text-xs text-amber-800">
                       <strong>All Sales Final</strong> - Digital products are
                       non-refundable after purchase.
@@ -343,17 +383,17 @@ export default function CartPage() {
                   </Link>
 
                   {/* Trust Badges */}
-                  <div className="flex items-center justify-center gap-6 mt-6 pt-6 border-t">
-                    <div className="flex items-center gap-1.5 text-gray-500 text-xs">
+                  <div className="flex items-center justify-center gap-6 mt-6 pt-6 border-t border-gray-200/60">
+                    <div className="flex items-center gap-1.5 text-[#1a1a1a]/50 text-xs">
                       <Shield className="w-4 h-4" />
                       <span>Secure</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-gray-500 text-xs">
+                    <div className="flex items-center gap-1.5 text-[#1a1a1a]/50 text-xs">
                       <Zap className="w-4 h-4" />
                       <span>Instant Delivery</span>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Cross-Sell Recommendations */}
                 <CrossSellWidget

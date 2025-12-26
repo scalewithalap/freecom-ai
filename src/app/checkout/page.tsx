@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
+import { motion, useReducedMotion } from "motion/react";
 import {
   Lock,
   ShoppingBag,
@@ -28,6 +29,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/lib/store/cart-store";
 import { usePaddle } from "@/components/providers/paddle-provider";
+import { MinimalOrbs } from "@/components/shared/PageAnimations";
 
 interface AppliedDiscount {
   type: "percentage" | "fixed";
@@ -55,10 +57,13 @@ function CheckoutLoading() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-        <div className="max-w-lg mx-auto px-4 py-16 text-center">
-          <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
-          <p className="text-gray-600">Loading checkout...</p>
+      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <MinimalOrbs />
+        <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
+          <div className="glass-content-card p-12">
+            <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
+            <p className="text-[#1a1a1a]/70">Loading checkout...</p>
+          </div>
         </div>
       </main>
       <Footer />
@@ -318,24 +323,38 @@ function CheckoutContent() {
     setTimeout(() => setIsProcessing(false), 2000);
   };
 
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+
   if (items.length === 0) {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-          <div className="max-w-lg mx-auto px-4 py-16 text-center">
-            <ShoppingBag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h1 className="font-heading text-2xl font-bold text-gray-900 mb-2">
-              Your cart is empty
-            </h1>
-            <p className="text-gray-500 mb-8">
-              Add some products to your cart before checking out.
-            </p>
-            <Link href="/shop">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
-                Browse Products
-              </Button>
-            </Link>
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
+            <motion.div
+              className="glass-content-card p-12"
+              initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+                <ShoppingBag className="w-8 h-8 text-[#1a1a1a]/30" />
+              </div>
+              <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
+                Your cart is empty
+              </h1>
+              <p className="text-[#1a1a1a]/60 mb-8">
+                Add some products to your cart before checking out.
+              </p>
+              <Link href="/shop">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
+                  Browse Products
+                  <Zap className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+            </motion.div>
           </div>
         </main>
         <Footer />
@@ -346,14 +365,15 @@ function CheckoutContent() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <MinimalOrbs />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Back Link */}
           <Link
             href="/cart"
-            className="inline-flex items-center text-gray-600 hover:text-[#CB0000] mb-8 transition-colors"
+            className="inline-flex items-center text-[#1a1a1a]/60 hover:text-[#CB0000] mb-8 transition-colors group"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
+            <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
             Back to Cart
           </Link>
 
@@ -535,12 +555,21 @@ function CheckoutContent() {
             </div>
 
             {/* Checkout Action */}
-            <div>
-              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-8">
-                Checkout
-              </h1>
+            <motion.div
+              initial={shouldAnimate ? { opacity: 0, x: -20 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              <div className="flex items-center gap-3 mb-8">
+                <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                  <CreditCard className="w-5 h-5 text-[#CB0000]" />
+                </div>
+                <h1 className="font-heading text-3xl font-bold text-[#070707]">
+                  Secure Checkout
+                </h1>
+              </div>
 
-              <div className="bg-white rounded-xl p-6 space-y-6">
+              <div className="glass-content-card p-6 space-y-6">
                 {/* Guest Email Input - only show if not logged in */}
                 {!user && (
                   <div className="border-b pb-6">
@@ -717,7 +746,7 @@ function CheckoutContent() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </main>

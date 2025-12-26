@@ -1,10 +1,10 @@
-/* eslint-disable react/no-unescaped-entities */
 "use client";
 
 import { use, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ShoppingCart,
   Download,
@@ -40,6 +40,7 @@ import { Review } from "@/components/reviews/ReviewCard";
 import { ShareButtons } from "@/components/products/ShareButtons";
 import { ImageGallery } from "@/components/products/ImageGallery";
 import { sanitizeRichContent } from "@/lib/sanitize";
+import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 
 // Bundle type
 interface BundleProduct {
@@ -332,8 +333,14 @@ export default function BundleDetailPage({
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen flex items-center justify-center bg-gray-50">
-          <Loader2 className="w-10 h-10 animate-spin text-[#CB0000]" />
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
+            <div className="glass-content-card p-12 text-center">
+              <Loader2 className="w-10 h-10 animate-spin text-[#CB0000] mx-auto mb-4" />
+              <p className="text-[#1a1a1a]/60">Loading bundle...</p>
+            </div>
+          </div>
         </main>
         <Footer />
       </>
@@ -344,20 +351,25 @@ export default function BundleDetailPage({
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-            <Package className="w-24 h-24 mx-auto text-gray-300 mb-6" />
-            <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
-              Bundle Not Found
-            </h1>
-            <p className="text-gray-600 mb-8">
-              The bundle you're looking for doesn't exist or has been removed.
-            </p>
-            <Link href="/bundles">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF]">
-                Browse All Bundles
-              </Button>
-            </Link>
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+            <div className="glass-content-card p-12 max-w-md mx-auto">
+              <div className="w-24 h-24 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+                <Package className="w-12 h-12 text-[#1a1a1a]/30" />
+              </div>
+              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
+                Bundle Not Found
+              </h1>
+              <p className="text-[#1a1a1a]/60 mb-8">
+                The bundle you're looking for doesn't exist or has been removed.
+              </p>
+              <Link href="/bundles">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                  Browse All Bundles
+                </Button>
+              </Link>
+            </div>
           </div>
         </main>
         <Footer />
@@ -371,8 +383,9 @@ export default function BundleDetailPage({
     <>
       <Header />
       <StickyBundleAddToCart bundle={bundle} />
-      <main className="pt-20 pb-20 bg-gray-50">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-20 pb-20 glass-page-section relative">
+        <HeroOrbs />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Two Column Layout */}
           <div className="grid lg:grid-cols-2 gap-10">
             {/* Left Column - Bundle Image Gallery */}

@@ -3,6 +3,7 @@
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import {
   Heart,
   ShoppingCart,
@@ -10,7 +11,6 @@ import {
   Package,
   ArrowLeft,
   Clock,
-  Share2,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCartStore } from "@/lib/store/cart-store";
 import { BlogShareButtons } from "@/components/blog/BlogShareButtons";
+import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 
 interface Product {
   id: string;
@@ -53,6 +54,8 @@ export default function SharedWishlistPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { addItem, isInCart } = useCartStore();
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
 
   useEffect(() => {
     async function fetchWishlist() {
@@ -145,8 +148,13 @@ export default function SharedWishlistPage({
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
+            <div className="glass-content-card p-12">
+              <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+            </div>
+          </div>
         </main>
         <Footer />
       </>
@@ -157,23 +165,28 @@ export default function SharedWishlistPage({
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
-              {error === "This wishlist link has expired"
-                ? "Wishlist Expired"
-                : "Wishlist Not Found"}
-            </h1>
-            <p className="text-gray-600 mb-6">
-              {error || "This wishlist doesn't exist or has been removed."}
-            </p>
-            <Link href="/shop">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF]">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Browse Products
-              </Button>
-            </Link>
+        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
+            <div className="glass-content-card p-12 text-center">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/20 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+                <Heart className="w-8 h-8 text-[#CB0000]" />
+              </div>
+              <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
+                {error === "This wishlist link has expired"
+                  ? "Wishlist Expired"
+                  : "Wishlist Not Found"}
+              </h1>
+              <p className="text-[#1a1a1a]/60 mb-6">
+                {error || "This wishlist doesn't exist or has been removed."}
+              </p>
+              <Link href="/shop">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Browse Products
+                </Button>
+              </Link>
+            </div>
           </div>
         </main>
         <Footer />
@@ -184,10 +197,16 @@ export default function SharedWishlistPage({
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-gray-50">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <HeroOrbs />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
-          <div className="bg-white rounded-2xl p-6 mb-8">
+          <motion.div
+            className="glass-content-card p-6 mb-8"
+            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.5 }}
+          >
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
                 <div className="flex items-center gap-3 mb-2">
@@ -196,7 +215,7 @@ export default function SharedWishlistPage({
                     {wishlist.title}
                   </h1>
                 </div>
-                <div className="flex items-center gap-4 text-sm text-gray-500">
+                <div className="flex items-center gap-4 text-sm text-[#1a1a1a]/60">
                   <span>{wishlist.products.length} items</span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
@@ -211,27 +230,32 @@ export default function SharedWishlistPage({
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Products Grid */}
           {wishlist.products.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center">
-              <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h2 className="font-heading text-xl font-bold text-gray-900 mb-2">
+            <div className="glass-content-card p-12 text-center">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+                <Package className="w-8 h-8 text-[#1a1a1a]/30" />
+              </div>
+              <h2 className="font-heading text-xl font-bold text-[#070707] mb-2">
                 No products in this wishlist
               </h2>
-              <p className="text-gray-500">
+              <p className="text-[#1a1a1a]/60">
                 The products in this wishlist may no longer be available.
               </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {wishlist.products.map((product) => {
+              {wishlist.products.map((product, index) => {
                 const inCart = isInCart(product.id);
                 return (
-                  <div
+                  <motion.div
                     key={product.id}
-                    className="bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-lg transition-all"
+                    className="glass-content-card overflow-hidden hover:shadow-lg transition-all"
+                    initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+                    animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+                    transition={{ duration: 0.4, delay: index * 0.05 }}
                   >
                     <Link href={`/product/${product.slug}`}>
                       <div className="relative aspect-4/3 bg-gray-100">
@@ -268,14 +292,14 @@ export default function SharedWishlistPage({
                         </span>
                         {product.original_price &&
                           product.original_price > product.price && (
-                            <span className="text-sm text-gray-400 line-through">
+                            <span className="text-sm text-[#1a1a1a]/40 line-through">
                               ${product.original_price}
                             </span>
                           )}
                       </div>
                       <Button
                         onClick={() => handleAddToCart(product)}
-                        className={`w-full mt-4 ${
+                        className={`w-full mt-4 rounded-full font-bold ${
                           inCart
                             ? "bg-green-600 hover:bg-green-700"
                             : "bg-[#CB0000] hover:bg-[#6900FF]"
@@ -285,7 +309,7 @@ export default function SharedWishlistPage({
                         {inCart ? "In Cart" : "Add to Cart"}
                       </Button>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

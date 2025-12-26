@@ -529,29 +529,43 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      // Send order confirmation email
+      // Send order confirmation email with direct download links
       if (customerEmail) {
-        // Import site config for URLs
+        // Import site config for URLs and email download utility
         const { siteConfig } = await import("@/lib/site-config");
+        const { generateEmailDownloadUrl } =
+          await import("@/lib/email/email-downloads");
 
         try {
+          // Generate signed download URLs for each product (24-hour expiry)
+          const itemsWithDownloadUrls = await Promise.all(
+            orderItems.map(async (item) => {
+              const downloadInfo = await generateEmailDownloadUrl(item.id);
+              return {
+                name: item.name,
+                price: item.price,
+                downloadUrl: downloadInfo?.url || siteConfig.pages.account,
+              };
+            })
+          );
+
           await sendEmail({
             to: customerEmail,
             subject: `Order Confirmed! 🎉 #${orderId}`,
             react: OrderConfirmationEmail({
               orderId,
               customerName: "Customer",
-              items: orderItems.map((item) => ({
-                name: item.name,
-                price: item.price,
-                downloadUrl: siteConfig.pages.account,
-              })),
+              items: itemsWithDownloadUrls,
               total,
             }),
             emailType: "order_confirmation",
             metadata: { orderId, transactionId },
           });
-          console.log("Order confirmation email sent to:", customerEmail);
+          console.log(
+            "Order confirmation email sent to:",
+            customerEmail,
+            "with direct download links"
+          );
         } catch (emailError) {
           console.error("Failed to send order confirmation email:", emailError);
         }

@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import {
   Search,
   Loader2,
@@ -19,6 +20,7 @@ import {
   Eye,
   Crown,
   Lock,
+  Sparkles,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -38,6 +40,9 @@ import { useCartStore } from "@/lib/store/cart-store";
 import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
 import { QuickViewModal } from "@/components/products/QuickViewModal";
 import { Pagination, PageSizeSelector } from "@/components/ui/pagination";
+import {
+  MinimalOrbs,
+} from "@/components/shared/PageAnimations";
 
 // Convert DB product to Product type
 function dbProductToProduct(p: Record<string, unknown>): Product {
@@ -439,20 +444,37 @@ export default function ShopPage() {
     </div>
   );
 
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+
   return (
     <>
       <Header />
-      <main className="pt-25 pb-10 min-h-screen bg-gray-50">
+      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+        {/* Gradient Orbs Background */}
+        <MinimalOrbs />
+
         {/* Page Header */}
-        <div className="bg-white border-b">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="relative z-10 glass-hero-section border-b border-gray-200/60">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <motion.div
+              className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+              initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.5 }}
+            >
               <div>
-                <h1 className="font-heading text-3xl md:text-3xl font-bold text-[#070707]">
-                  Products
-                </h1>
-                <p className="text-gray-600 mt-1">
-                  Browse our complete collection of premium digital products.
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-[#CB0000]" />
+                  </div>
+                  <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                    Premium Products
+                  </h1>
+                </div>
+                <p className="text-[#1a1a1a]/70 mt-1 text-lg">
+                  Battle-tested digital tools to eliminate complexity and
+                  accelerate your growth.
                 </p>
               </div>
 
@@ -495,7 +517,7 @@ export default function ShopPage() {
                   </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* View Toggle + Mobile Filter */}
             <div className="flex items-center justify-end gap-2 mt-4">
@@ -533,13 +555,18 @@ export default function ShopPage() {
           <div className="flex gap-8">
             {/* Desktop Sidebar Filters */}
             <aside className="hidden lg:block w-[290px] shrink-0">
-              <div className="sticky top-28 bg-white rounded-xl p-5 shadow-sm border">
-                <h2 className="font-heading font-bold text-lg mb-4 flex items-center gap-2">
-                  <SlidersHorizontal className="w-5 h-5" />
+              <motion.div
+                className="sticky top-28 glass-content-card p-5"
+                initial={shouldAnimate ? { opacity: 0, x: -20 } : undefined}
+                animate={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                <h2 className="font-heading font-bold text-lg mb-4 flex items-center gap-2 text-[#070707]">
+                  <SlidersHorizontal className="w-5 h-5 text-[#CB0000]" />
                   Filters
                 </h2>
                 {filtersContent}
-              </div>
+              </motion.div>
             </aside>
 
             {/* Main Content */}
@@ -923,22 +950,30 @@ export default function ShopPage() {
         <RecentlyViewedSection type="products" title="Recently Viewed" />
 
         {/* Featured Bundle CTA */}
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 mt-1">
-          <div className="bg-linear-to-r from-[#070707] to-[#1a1a1a] rounded-2xl p-8 md:p-12">
+        <motion.div
+          className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 mt-1"
+          initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
+          whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="glass-cta-section rounded-3xl p-8 md:p-12 border border-gray-200/60">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <TrendingUp className="w-5 h-5 text-[#F5A623] fill-current" />
-                  <span className="text-[#F5A623] font-semibold text-xl">
+                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#F5A623]/20 to-[#CB0000]/10 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-[#F5A623]" />
+                  </div>
+                  <span className="text-[#CB0000] font-bold text-xl">
                     Save up to 85%
                   </span>
                 </div>
                 <div className="max-w-[80%]">
-                  <h3 className="font-heading text-2xl md:text-3xl font-bold text-white mb-2">
+                  <h3 className="font-heading text-2xl md:text-3xl font-bold text-[#070707] mb-2">
                     Complete Systems.{" "}
-                    <span className="text-[#F5A623]">Zero Guesswork.</span>
+                    <span className="gradient-text">Zero Guesswork.</span>
                   </h3>
-                  <p className="text-white/90 text-lg font-semibold mb-1">
+                  <p className="text-[#1a1a1a]/70 text-lg font-medium mb-1">
                     Individual tools fix leaks. Systems build empires. Save up
                     to 85% instantly when you buy our curated stacks designed to
                     dominate specific domains.
@@ -946,14 +981,14 @@ export default function ShopPage() {
                 </div>
               </div>
               <Link href="/bundles">
-                <Button className="bg-[#CB0000] hover:bg-[#F5A623] text-white hover:text-black font-bold px-6.5 py-2.5 text-xl">
+                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Explore Bundles
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
             </div>
           </div>
-        </div>
+        </motion.div>
       </main>
 
       {/* Quick View Modal */}
