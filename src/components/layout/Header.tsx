@@ -150,6 +150,8 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
   const { getItemCount, openCart } = useCartStore();
   const itemCount = getItemCount();
 
@@ -158,9 +160,50 @@ export function Header() {
     setMounted(true);
   }, []);
 
+  // Smart sticky header - hide on scroll down, show on scroll up
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const scrollThreshold = 10; // Minimum scroll amount to trigger hide/show
+
+      // Don't hide if mobile menu is open
+      if (mobileMenuOpen) {
+        setIsVisible(true);
+        return;
+      }
+
+      // At top of page - always show
+      if (currentScrollY < 50) {
+        setIsVisible(true);
+        setLastScrollY(currentScrollY);
+        return;
+      }
+
+      // Scrolling down - hide header
+      if (currentScrollY > lastScrollY + scrollThreshold) {
+        setIsVisible(false);
+        setLastScrollY(currentScrollY);
+      }
+      // Scrolling up - show header
+      else if (currentScrollY < lastScrollY - scrollThreshold) {
+        setIsVisible(true);
+        setLastScrollY(currentScrollY);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY, mobileMenuOpen]);
+
   return (
     <>
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl">
+      <header
+        className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl transition-all duration-300 ease-in-out ${
+          isVisible
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-[calc(100%+2rem)] opacity-0"
+        }`}
+      >
         <nav className="bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-gray-100 px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between relative">
             {/* Logo */}
