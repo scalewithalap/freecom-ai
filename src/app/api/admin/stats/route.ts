@@ -160,6 +160,7 @@ export async function GET(request: NextRequest) {
         totalCustomers: totalCustomers || 0,
         todayOrders:
           recentOrders?.filter((o) => {
+            if (!o.created_at) return false;
             const orderDate = new Date(o.created_at);
             const today = new Date();
             today.setHours(0, 0, 0, 0);
@@ -168,6 +169,7 @@ export async function GET(request: NextRequest) {
         todayRevenue:
           recentOrders
             ?.filter((o) => {
+              if (!o.created_at) return false;
               const orderDate = new Date(o.created_at);
               const today = new Date();
               today.setHours(0, 0, 0, 0);
