@@ -53,7 +53,7 @@ const faqs: FAQ[] = [
   {
     question: "How do I get support if I need help?",
     answer:
-      "You can reach our support team through the Contact page or by emailing support@zeroheadache.com. Free users typically receive responses within 48-72 hours, while Premium subscribers get priority support with responses within 24 hours.",
+      "You can reach our support team through the Contact page or by emailing support@zeroheadache.co. Free users typically receive responses within 48-72 hours, while Premium subscribers get priority support with responses within 24 hours.",
   },
 ];
 

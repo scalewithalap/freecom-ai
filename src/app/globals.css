@@ -799,6 +799,85 @@
   animation: shimmer 1.5s infinite;
 }
 
+/* ============================================
+   QUILL/BLOG CONTENT STYLING
+   Ensures proper paragraph spacing and formatting
+   for ReactQuill HTML output
+   ============================================ */
+
+/* Blog content wrapper - ensures Quill output has proper spacing */
+.prose p {
+  margin-bottom: 0.75em;
+  line-height: 1.75;
+}
+
+.prose p:empty {
+  display: block;
+  min-height: 0.5em;
+}
+
+/* Quill generates <p><br></p> for empty lines - preserve these but smaller */
+.prose p > br:only-child {
+  display: block;
+  content: "";
+  margin-bottom: 0.5em;
+}
+
+/* Ensure spacing after headings */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+.prose h1 + p,
+.prose h2 + p,
+.prose h3 + p,
+.prose h4 + p {
+  margin-top: 0;
+}
+
+/* Quill list styling */
+.prose ul,
+.prose ol {
+  margin: 0.75em 0;
+  padding-left: 1.25em;
+}
+
+.prose li {
+  margin-bottom: 0.35em;
+}
+
+/* Quill blockquote styling */
+.prose blockquote {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border-left: 4px solid #cb0000;
+  font-style: italic;
+  background: #fafafa;
+  border-radius: 0 0.5em 0.5em 0;
+}
+
+/* Quill code blocks */
+.prose pre {
+  margin: 1em 0;
+  padding: 1em;
+  border-radius: 0.75em;
+  overflow-x: auto;
+  background: #1a1a1a;
+  color: #e5e5e5;
+}
+
+/* Word breaking for long content */
+.wrap-break-word {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
 /* Reduced motion support for all new animations */
 @media (prefers-reduced-motion: reduce) {
   .animate-scroll-reveal,

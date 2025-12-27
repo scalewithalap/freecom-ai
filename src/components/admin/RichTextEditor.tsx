@@ -39,7 +39,6 @@ const formats = [
   "underline",
   "strike",
   "list",
-  "bullet",
   "blockquote",
   "code-block",
   "link",

@@ -55,7 +55,7 @@ export function CartRecoveryEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src="https://zeroheadache.com/logo.png"
+              src="https://zeroheadache.co/logo.png"
               alt="Zero Headache"
               width="150"
               style={logo}
@@ -134,12 +134,12 @@ export function CartRecoveryEmail({
               {customerEmail} at Zero Headache.
             </Text>
             <Text style={footerText}>
-              <Link href="https://zeroheadache.com" style={footerLink}>
+              <Link href="https://zeroheadache.co" style={footerLink}>
                 Visit Store
               </Link>{" "}
               •{" "}
               <Link
-                href="https://zeroheadache.com/unsubscribe"
+                href="https://zeroheadache.co/unsubscribe"
                 style={footerLink}
               >
                 Unsubscribe

@@ -29,7 +29,7 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
     const { data: posts } = await supabase
       .from("blog_posts")
       .select("slug")
-      .eq("published", true);
+      .eq("is_published", true);
 
     return (posts || []).map((post) => ({
       slug: post.slug,
@@ -54,7 +54,7 @@ export async function generateMetadata({
       .from("blog_posts")
       .select("*, blog_authors(*)")
       .eq("slug", slug)
-      .eq("published", true)
+      .eq("is_published", true)
       .single();
 
     if (!post) {

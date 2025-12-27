@@ -61,7 +61,7 @@ export async function GET() {
 
     // Generate referral link
     const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL || "https://zeroheadache.com";
+      process.env.NEXT_PUBLIC_BASE_URL || "https://zeroheadache.co";
     const referralCode = customer?.referral_code || "";
     const referralLink = referralCode ? `${baseUrl}?ref=${referralCode}` : null;
 
@@ -145,7 +145,7 @@ export async function POST() {
     }
 
     const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL || "https://zeroheadache.com";
+      process.env.NEXT_PUBLIC_BASE_URL || "https://zeroheadache.co";
     const referralLink = `${baseUrl}?ref=${referralCode}`;
 
     return NextResponse.json({

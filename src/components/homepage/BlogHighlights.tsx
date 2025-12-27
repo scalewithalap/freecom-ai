@@ -73,7 +73,7 @@ export function BlogHighlights() {
 
   const fetchPosts = async () => {
     try {
-      const res = await fetch("/api/blog/posts?limit=3&featured=true");
+      const res = await fetch("/api/blog?limit=3&featured=true");
       if (res.ok) {
         const data = await res.json();
         if (data.posts && data.posts.length > 0) {

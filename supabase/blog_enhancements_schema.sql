@@ -182,7 +182,7 @@ INSERT INTO blog_authors (slug, name, bio, avatar_url, website) VALUES
   'Zero Headache',
   'We help entrepreneurs build better products faster, with less stress and more clarity.',
   NULL,
-  'https://zeroheadache.com'
+  'https://zeroheadache.co'
 )
 ON CONFLICT (slug) DO NOTHING;
 
