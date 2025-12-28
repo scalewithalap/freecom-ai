@@ -129,7 +129,7 @@ export function PageSizeSelector({
 }: PageSizeSelectorProps) {
   return (
     <div className={`flex items-center gap-2 text-sm ${className}`}>
-      <span className="text-gray-600">Show:</span>
+      <span className="text-gray-700">Show</span>
       <select
         value={pageSize}
         onChange={(e) => onPageSizeChange(parseInt(e.target.value))}
@@ -141,7 +141,7 @@ export function PageSizeSelector({
           </option>
         ))}
       </select>
-      <span className="text-gray-600">per page</span>
+      <span className="text-gray-700">per page</span>
     </div>
   );
 }

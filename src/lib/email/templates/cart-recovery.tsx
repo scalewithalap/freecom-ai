@@ -46,6 +46,8 @@ export function CartRecoveryEmail({
     last_chance: "Complete your purchase before your cart expires",
   };
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
   return (
     <Html>
       <Head />
@@ -55,7 +57,7 @@ export function CartRecoveryEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src="https://zeroheadache.co/logo.png"
+              src={`${baseUrl}/logo.png`}
               alt="Zero Headache"
               width="150"
               style={logo}
@@ -134,14 +136,11 @@ export function CartRecoveryEmail({
               {customerEmail} at Zero Headache.
             </Text>
             <Text style={footerText}>
-              <Link href="https://zeroheadache.co" style={footerLink}>
+              <Link href={`${baseUrl}`} style={footerLink}>
                 Visit Store
               </Link>{" "}
               •{" "}
-              <Link
-                href="https://zeroheadache.co/unsubscribe"
-                style={footerLink}
-              >
+              <Link href={`${baseUrl}/unsubscribe`} style={footerLink}>
                 Unsubscribe
               </Link>
             </Text>

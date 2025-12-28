@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { ShoppingCart, Package } from "lucide-react";
+import Link from "next/link";
+import { ShoppingCart, Package, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Product } from "@/lib/data/products";
 import { useCartStore } from "@/lib/store/cart-store";
@@ -10,11 +11,13 @@ import { useCartStore } from "@/lib/store/cart-store";
 interface StickyAddToCartProps {
   product: Product;
   triggerOffset?: number;
+  isLocked?: boolean;
 }
 
 export function StickyAddToCart({
   product,
   triggerOffset = 600,
+  isLocked = false,
 }: StickyAddToCartProps) {
   const [isVisible, setIsVisible] = useState(false);
   const { addItem, isInCart } = useCartStore();
@@ -37,7 +40,7 @@ export function StickyAddToCart({
   if (!isVisible) return null;
 
   return (
-    <div className="hidden lg:block fixed top-0 left-0 right-0 bg-white border-b border-gray-200 shadow-md z-50 transform transition-transform duration-300">
+    <div className="hidden lg:block fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-md z-50 transform transition-transform duration-300">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-6">
           {/* Product Info */}
@@ -91,18 +94,27 @@ export function StickyAddToCart({
               )}
             </div>
 
-            {/* Add to Cart Button */}
-            <Button
-              onClick={() => addItem(product)}
-              className={`px-6 font-bold ${
-                inCart
-                  ? "bg-green-600 hover:bg-green-700 text-white"
-                  : "bg-[#CB0000] hover:bg-[#6900FF] text-white"
-              }`}
-            >
-              <ShoppingCart className="w-4 h-4 mr-2" />
-              {inCart ? "In Cart" : "Add to Cart"}
-            </Button>
+            {/* Add to Cart Button or Premium Lock */}
+            {isLocked ? (
+              <Link href="/pricing">
+                <Button className="px-6 font-bold bg-purple-600 hover:bg-purple-700 text-white">
+                  <Crown className="w-4 h-4 mr-2" />
+                  Upgrade to Premium
+                </Button>
+              </Link>
+            ) : (
+              <Button
+                onClick={() => addItem(product)}
+                className={`px-6 font-bold ${
+                  inCart
+                    ? "bg-green-600 hover:bg-green-700 text-white"
+                    : "bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                }`}
+              >
+                <ShoppingCart className="w-4 h-4 mr-2" />
+                {inCart ? "In Cart" : "Add to Cart"}
+              </Button>
+            )}
           </div>
         </div>
       </div>

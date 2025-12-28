@@ -151,10 +151,10 @@ export default function ContactPage() {
                       <div>
                         <p className="font-medium text-[#070707]">Email</p>
                         <a
-                          href="mailto:support@zeroheadache.co"
+                          href="mailto:contact@zeroheadache.co"
                           className="text-[#1a1a1a]/70 hover:text-[#CB0000] transition-colors"
                         >
-                          support@zeroheadache.co
+                          contact@zeroheadache.co
                         </a>
                       </div>
                     </div>

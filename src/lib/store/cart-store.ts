@@ -74,7 +74,7 @@ interface CartStore {
   isOpen: boolean;
 
   // Actions
-  addItem: (product: Product) => boolean;
+  addItem: (product: Product, suppressDrawer?: boolean) => boolean;
   removeItem: (productId: string) => void;
   setItems: (items: CartItem[]) => void; // For direct checkout
   clearCart: () => void;
@@ -95,7 +95,7 @@ export const useCartStore = create<CartStore>()(
       items: [],
       isOpen: false,
 
-      addItem: (product: Product): boolean => {
+      addItem: (product: Product, suppressDrawer?: boolean): boolean => {
         // Validate product before adding
         if (!isValidProduct(product)) {
           console.error("Cart: Attempted to add invalid product", product);
@@ -109,15 +109,19 @@ export const useCartStore = create<CartStore>()(
 
         if (existingItem) {
           // Digital products shouldn't have quantity > 1
-          // Item is already in cart, just open the cart drawer
-          set({ isOpen: true });
+          // Item is already in cart, just open the cart drawer (unless suppressed)
+          if (!suppressDrawer) {
+            set({ isOpen: true });
+          }
           return true;
         } else {
           set({ items: [...currentItems, { product, quantity: 1 }] });
         }
 
-        // Open cart drawer when item is added
-        set({ isOpen: true });
+        // Open cart drawer when item is added (unless suppressed)
+        if (!suppressDrawer) {
+          set({ isOpen: true });
+        }
         return true;
       },
 

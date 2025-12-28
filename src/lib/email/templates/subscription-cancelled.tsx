@@ -20,6 +20,8 @@ interface SubscriptionCancelledEmailProps {
   customerName?: string;
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export function SubscriptionCancelledEmail({
   customerName,
 }: SubscriptionCancelledEmailProps) {
@@ -64,7 +66,7 @@ export function SubscriptionCancelledEmail({
           </Text>
 
           <Section style={buttonContainer}>
-            <Button style={button} href="https://zeroheadache.co/account">
+            <Button style={button} href={`${baseUrl}/account`}>
               Resubscribe to Premium
             </Button>
           </Section>
@@ -83,11 +85,11 @@ export function SubscriptionCancelledEmail({
           <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.co" style={link}>
+            <Link href={`${baseUrl}`} style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/shop" style={link}>
+            <Link href={`${baseUrl}/shop`} style={link}>
               Shop
             </Link>
           </Text>

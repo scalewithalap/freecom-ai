@@ -21,6 +21,8 @@ import {
   Star,
   Gift,
   Sparkles,
+  Crown,
+  Lock,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -41,6 +43,7 @@ import { ShareButtons } from "@/components/products/ShareButtons";
 import { ImageGallery } from "@/components/products/ImageGallery";
 import { sanitizeRichContent } from "@/lib/sanitize";
 import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
+import { useSubscriptionOptional } from "@/lib/subscription/subscription-context";
 
 // Bundle type
 interface BundleProduct {
@@ -66,6 +69,7 @@ interface Bundle {
   video_url?: string;
   paddle_price_id: string;
   featured: boolean;
+  is_subscriber_exclusive: boolean;
   bonus_content?: string[] | string;
   products: BundleProduct[];
   product_count: number;
@@ -97,7 +101,13 @@ function SaveForLaterButton({ bundleId }: { bundleId: string }) {
 }
 
 // Sticky Add to Cart for desktop
-function StickyBundleAddToCart({ bundle }: { bundle: Bundle }) {
+function StickyBundleAddToCart({
+  bundle,
+  isLocked = false,
+}: {
+  bundle: Bundle;
+  isLocked?: boolean;
+}) {
   const [isVisible, setIsVisible] = useState(false);
   const { addItem, isInCart } = useCartStore();
   const inCart = isInCart(bundle.id);
@@ -138,7 +148,7 @@ function StickyBundleAddToCart({ bundle }: { bundle: Bundle }) {
   if (!isVisible) return null;
 
   return (
-    <div className="hidden lg:block fixed top-0 left-0 right-0 bg-white border-b border-gray-200 shadow-md z-50">
+    <div className="hidden lg:block fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-md z-50">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-6">
           <div className="flex items-center gap-4 min-w-0">
@@ -180,17 +190,26 @@ function StickyBundleAddToCart({ bundle }: { bundle: Bundle }) {
                 Save {bundle.savings_percent}%
               </span>
             </div>
-            <Button
-              onClick={handleAddToCart}
-              className={`px-6 font-bold ${
-                inCart
-                  ? "bg-green-600 hover:bg-green-700 text-white"
-                  : "bg-[#CB0000] hover:bg-[#6900FF] text-white"
-              }`}
-            >
-              <ShoppingCart className="w-4 h-4 mr-2" />
-              {inCart ? "In Cart" : "Add Bundle to Cart"}
-            </Button>
+            {isLocked ? (
+              <Link href="/pricing">
+                <Button className="px-6 font-bold bg-purple-600 hover:bg-purple-700 text-white">
+                  <Crown className="w-4 h-4 mr-2" />
+                  Upgrade to Premium
+                </Button>
+              </Link>
+            ) : (
+              <Button
+                onClick={handleAddToCart}
+                className={`px-6 font-bold ${
+                  inCart
+                    ? "bg-green-600 hover:bg-green-700 text-white"
+                    : "bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                }`}
+              >
+                <ShoppingCart className="w-4 h-4 mr-2" />
+                {inCart ? "In Cart" : "Add Bundle to Cart"}
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -222,6 +241,8 @@ export default function BundleDetailPage({
   const [relatedBundles, setRelatedBundles] = useState<Bundle[]>([]);
   const { addItem, isInCart } = useCartStore();
   const addRecentlyViewed = useRecentlyViewedStore((state) => state.addItem);
+  const subscription = useSubscriptionOptional();
+  const isSubscriber = subscription?.isSubscriber ?? false;
 
   useEffect(() => {
     async function fetchBundle() {
@@ -326,8 +347,11 @@ export default function BundleDetailPage({
 
   const handlePurchaseNow = () => {
     handleAddToCart();
-    router.push("/cart");
+    router.push("/checkout");
   };
+
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
 
   if (loading) {
     return (
@@ -354,22 +378,30 @@ export default function BundleDetailPage({
         <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-            <div className="glass-content-card p-12 max-w-md mx-auto">
-              <div className="w-24 h-24 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
-                <Package className="w-12 h-12 text-[#1a1a1a]/30" />
+            <motion.div
+              className="glass-content-card p-12 max-w-md"
+              initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="glass-content-card p-12 max-w-md mx-auto">
+                <div className="w-24 h-24 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+                  <Package className="w-12 h-12 text-[#1a1a1a]/30" />
+                </div>
+                <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
+                  Bundle not found!
+                </h1>
+                <p className="text-[#1a1a1a]/60 mb-8">
+                  The bundle you're looking for doesn't exist or has been
+                  removed.
+                </p>
+                <Link href="/bundles">
+                  <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                    Browse All Bundles
+                  </Button>
+                </Link>
               </div>
-              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
-                Bundle Not Found
-              </h1>
-              <p className="text-[#1a1a1a]/60 mb-8">
-                The bundle you're looking for doesn't exist or has been removed.
-              </p>
-              <Link href="/bundles">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
-                  Browse All Bundles
-                </Button>
-              </Link>
-            </div>
+            </motion.div>
           </div>
         </main>
         <Footer />
@@ -378,11 +410,12 @@ export default function BundleDetailPage({
   }
 
   const inCart = isInCart(bundle.id);
+  const isLocked = bundle.is_subscriber_exclusive && !isSubscriber;
 
   return (
     <>
       <Header />
-      <StickyBundleAddToCart bundle={bundle} />
+      <StickyBundleAddToCart bundle={bundle} isLocked={isLocked} />
       <main className="pt-20 pb-20 glass-page-section relative">
         <HeroOrbs />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -446,6 +479,12 @@ export default function BundleDetailPage({
                   <Badge className="bg-[#F5A623] text-white border-0 font-semibold">
                     <Sparkles className="w-3 h-3 mr-1" />
                     Featured
+                  </Badge>
+                )}
+                {bundle.is_subscriber_exclusive && (
+                  <Badge className="bg-purple-600 text-white border-0 font-semibold">
+                    <Crown className="w-3 h-3 mr-1" />
+                    Premium
                   </Badge>
                 )}
                 <Badge className="bg-green-600 text-white border-0 font-semibold">
@@ -577,29 +616,49 @@ export default function BundleDetailPage({
                 })()}
 
               {/* Add to Cart Buttons */}
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <Button
-                  onClick={handleAddToCart}
-                  size="lg"
-                  variant="outline"
-                  className={`py-6 text-lg font-bold border-2 transition-all ${
-                    inCart
-                      ? "border-black text-black hover:bg-black hover:text-white"
-                      : "border-black hover:border-[#CB0000] hover:text-white hover:bg-[#CB0000]"
-                  }`}
-                >
-                  <ShoppingCart className="w-5 h-5" />
-                  {inCart ? "Already in Cart" : "Add to Cart"}
-                </Button>
-                <Button
-                  onClick={handlePurchaseNow}
-                  size="lg"
-                  className="py-6 text-lg font-bold bg-[#CB0000] border-2 border-[#CB0000] hover:border-black hover:text-white hover:bg-black"
-                >
-                  <CircleCheckBig className="w-5 h-5" />
-                  Purchase Now
-                </Button>
-              </div>
+              {bundle.is_subscriber_exclusive && !isSubscriber ? (
+                <div className="space-y-3 pt-2">
+                  <div className="bg-purple-50 border-2 border-purple-200 rounded-xl p-4 text-center">
+                    <Lock className="w-8 h-8 text-purple-600 mx-auto mb-2" />
+                    <p className="font-semibold text-purple-800 mb-1">
+                      Premium Bundle
+                    </p>
+                    <p className="text-sm text-purple-600 mb-3">
+                      This bundle is exclusive to premium subscribers
+                    </p>
+                    <Link href="/pricing">
+                      <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-6 text-lg">
+                        <Crown className="w-5 h-5 mr-2" />
+                        Upgrade to Premium
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3 pt-2">
+                  <Button
+                    onClick={handleAddToCart}
+                    size="lg"
+                    variant="outline"
+                    className={`py-6 text-lg font-bold border-2 transition-all ${
+                      inCart
+                        ? "border-black text-black hover:bg-black hover:text-white"
+                        : "border-black hover:border-[#CB0000] hover:text-white hover:bg-[#CB0000]"
+                    }`}
+                  >
+                    <ShoppingCart className="w-5 h-5" />
+                    {inCart ? "Already in Cart" : "Add to Cart"}
+                  </Button>
+                  <Button
+                    onClick={handlePurchaseNow}
+                    size="lg"
+                    className="py-6 text-lg font-bold bg-[#CB0000] border-2 border-[#CB0000] hover:border-black hover:text-white hover:bg-black"
+                  >
+                    <CircleCheckBig className="w-5 h-5" />
+                    Purchase Now
+                  </Button>
+                </div>
+              )}
 
               {/* Save for Later */}
               <SaveForLaterButton bundleId={bundle.id} />

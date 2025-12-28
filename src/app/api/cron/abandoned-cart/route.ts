@@ -72,6 +72,8 @@ export async function POST(req: NextRequest) {
           cart.recovery_emails_sent < interval.emailNumber
       );
 
+      const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
       if (emailToSend) {
         // Send abandoned cart email
         const result = await sendEmail({
@@ -80,7 +82,7 @@ export async function POST(req: NextRequest) {
           react: AbandonedCartEmail({
             items: cart.cart_items,
             total: cart.total,
-            cartUrl: `https://zeroheadache.co/cart?recover=${cart.id}`,
+            cartUrl: `${baseUrl}/cart?recover=${cart.id}`,
           }),
           emailType: "abandoned_cart",
           metadata: {

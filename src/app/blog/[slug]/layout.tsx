@@ -14,7 +14,7 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 
 interface BlogLayoutProps {
   children: React.ReactNode;

@@ -134,8 +134,8 @@ export default function RefundPolicyPage() {
                 </ul>
                 <p>
                   In these cases, please contact us within 7 days of purchase at{" "}
-                  <a href="mailto:support@zeroheadache.co">
-                    support@zeroheadache.co
+                  <a href="mailto:contact@zeroheadache.co">
+                    contact@zeroheadache.co
                   </a>{" "}
                   with your order details and a description of the issue.
                 </p>
@@ -156,8 +156,8 @@ export default function RefundPolicyPage() {
                 <p>
                   If you have questions about this policy or need assistance,
                   please contact us at{" "}
-                  <a href="mailto:support@zeroheadache.co">
-                    support@zeroheadache.co
+                  <a href="mailto:contact@zeroheadache.co">
+                    contact@zeroheadache.co
                   </a>
                 </p>
               </div>

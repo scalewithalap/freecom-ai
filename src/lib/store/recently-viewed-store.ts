@@ -30,10 +30,12 @@ export const useRecentlyViewedStore = create<RecentlyViewedState>()(
 
       addItem: (item) => {
         set((state) => {
-          // Remove existing item with same id (to move it to front)
-          const filtered = state.items.filter((i) => i.id !== item.id);
+          // Remove existing item with same id OR same slug (to prevent duplicates and move to front)
+          const filtered = state.items.filter(
+            (i) => i.id !== item.id && i.slug !== item.slug
+          );
 
-          // Add new item at the beginning
+          // Add new item at the beginning with fresh data
           const newItems = [
             { ...item, viewedAt: Date.now() },
             ...filtered,

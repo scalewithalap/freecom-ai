@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import * as React from "react";
 import {
   Html,
@@ -42,6 +41,8 @@ interface SegmentedNewsletterEmailProps {
   discountPercent?: number;
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export function SegmentedNewsletterEmail({
   recipientName,
   segment,
@@ -73,7 +74,7 @@ export function SegmentedNewsletterEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src="https://zeroheadache.co/logo.png"
+              src={`${baseUrl}/logo.png`}
               alt="Zero Headache"
               width="150"
               height="40"
@@ -196,7 +197,7 @@ export function SegmentedNewsletterEmail({
 
             {/* Main CTA */}
             <Section style={ctaSection}>
-              <Button href="https://zeroheadache.co/shop" style={ctaButton}>
+              <Button href={`${baseUrl}/shop`} style={ctaButton}>
                 Explore All Products
               </Button>
             </Section>
@@ -220,11 +221,11 @@ export function SegmentedNewsletterEmail({
               Zero Headache | Eliminating Creative Blocks
             </Text>
             <Text style={footerLinks}>
-              <a href="https://zeroheadache.co/account" style={link}>
+              <a href={`${baseUrl}/account`} style={link}>
                 Manage Preferences
               </a>
               {" | "}
-              <a href="https://zeroheadache.co/unsubscribe" style={link}>
+              <a href={`${baseUrl}/unsubscribe`} style={link}>
                 Unsubscribe
               </a>
             </Text>

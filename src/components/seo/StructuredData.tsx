@@ -8,7 +8,7 @@
 import Script from "next/script";
 
 // Site configuration for consistent data
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
 const SITE_NAME = "Zero Headache";
 
 /**

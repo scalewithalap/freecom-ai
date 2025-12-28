@@ -148,8 +148,8 @@ export default function PrivacyPage() {
                 <p>
                   If you have any questions about this Privacy Policy, please
                   contact us at{" "}
-                  <a href="mailto:support@zeroheadache.co">
-                    support@zeroheadache.co
+                  <a href="mailto:contact@zeroheadache.co">
+                    contact@zeroheadache.co
                   </a>
                 </p>
               </div>

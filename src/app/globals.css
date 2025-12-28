@@ -451,12 +451,12 @@
 /* Glass Hero Section - Full width with gradient orb support */
 .glass-hero-section {
   position: relative;
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 1) 0%,
     rgba(248, 250, 252, 0.95) 50%,
     rgba(255, 255, 255, 1) 100%
-  );
+  ); */
   overflow: hidden;
 }
 

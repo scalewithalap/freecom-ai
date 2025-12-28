@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -61,12 +60,14 @@ export async function POST(
       );
     }
 
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
     // Prepare order items for email
     const orderItems = (order.order_items || []).map(
       (item: { product_name: string; price: string }) => ({
         name: item.product_name,
         price: parseFloat(item.price),
-        downloadUrl: "https://zeroheadache.co/account",
+        downloadUrl: `${baseUrl}/account`,
       })
     );
 

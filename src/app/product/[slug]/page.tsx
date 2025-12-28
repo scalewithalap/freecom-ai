@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState, useEffect, useMemo } from "react";
+import { use, useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
@@ -122,7 +122,6 @@ export default function ProductPage({
   const router = useRouter();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
-  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewStats, setReviewStats] = useState<{
     averageRating: number;
@@ -171,25 +170,6 @@ export default function ProductPage({
       })
       .catch(() => {});
   }, [slug, router]);
-
-  // Fetch featured/bestseller products from Supabase for "You Might Also Like"
-  useEffect(() => {
-    fetch("/api/products?featured=true&limit=4")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.products) {
-          // Filter out current product and convert to Product type
-          const featured = data.products
-            .filter((p: Record<string, unknown>) => p.slug !== slug)
-            .slice(0, 4)
-            .map(dbProductToProduct);
-          setFeaturedProducts(featured);
-        }
-      })
-      .catch(() => {
-        // Silently fail - related products section just won't show
-      });
-  }, [slug]);
 
   // Fetch reviews for this product
   useEffect(() => {
@@ -278,14 +258,14 @@ export default function ProductPage({
                 <Package className="w-8 h-8 text-[#1a1a1a]/30" />
               </div>
               <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
-                Product Not Found
+                Product not found!
               </h1>
               <p className="text-[#1a1a1a]/60 mb-8">
-                The product you&apos;re looking for doesn&apos;t exist.
+                The product you're looking for doesn't exist.
               </p>
               <Link href="/shop">
                 <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
-                  Browse Products
+                  Browse All Products
                 </Button>
               </Link>
             </motion.div>
@@ -311,7 +291,7 @@ export default function ProductPage({
         name={product.name}
         description={product.shortDescription || product.description}
         image={product.image}
-        url={`${process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co"}/product/${product.slug}`}
+        url={`${process.env.NEXT_PUBLIC_SITE_URL}/product/${product.slug}`}
         price={product.price}
         sku={product.id}
         category={product.categoryLabel}
@@ -330,7 +310,7 @@ export default function ProductPage({
         ]}
       />
       {product.faq.length > 0 && <FAQSchema items={product.faq} />}
-      <StickyAddToCart product={product} />
+      <StickyAddToCart product={product} isLocked={isLocked} />
       <main className="pt-20 pb-20 glass-page-section relative">
         <MinimalOrbs />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -795,17 +775,26 @@ export default function ProductPage({
               </div>
             )}
           </div>
-          <Button
-            onClick={() => addItem(product)}
-            className={`flex-1 py-3 font-bold ${
-              inCart
-                ? "bg-green-600 hover:bg-green-700"
-                : "bg-[#CB0000] hover:bg-[#6900FF]"
-            }`}
-          >
-            <ShoppingCart className="w-4 h-4 mr-2" />
-            {inCart ? "In Cart" : "Add to Cart"}
-          </Button>
+          {isLocked ? (
+            <Link href="/pricing" className="flex-1">
+              <Button className="w-full py-3 font-bold bg-purple-600 hover:bg-purple-700 text-white">
+                <Crown className="w-4 h-4 mr-2" />
+                Upgrade to Premium
+              </Button>
+            </Link>
+          ) : (
+            <Button
+              onClick={() => addItem(product)}
+              className={`flex-1 py-3 font-bold ${
+                inCart
+                  ? "bg-green-600 hover:bg-green-700"
+                  : "bg-[#CB0000] hover:bg-[#6900FF]"
+              }`}
+            >
+              <ShoppingCart className="w-4 h-4 mr-2" />
+              {inCart ? "In Cart" : "Add to Cart"}
+            </Button>
+          )}
         </div>
       </div>
 

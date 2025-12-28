@@ -12,19 +12,21 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 // Default product recommendations
 const DEFAULT_RECOMMENDATIONS = [
   {
     name: "The Productivity Stack",
     description: "Systems and templates for 10x productivity",
     price: 29,
-    url: "https://zeroheadache.co/shop",
+    url: `${baseUrl}/shop`,
   },
   {
     name: "AI Business Blueprint",
     description: "Leverage AI to automate your business",
     price: 49,
-    url: "https://zeroheadache.co/shop",
+    url: `${baseUrl}/shop`,
   },
 ];
 

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -60,8 +59,7 @@ export async function GET() {
     };
 
     // Generate referral link
-    const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL || "https://zeroheadache.co";
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
     const referralCode = customer?.referral_code || "";
     const referralLink = referralCode ? `${baseUrl}?ref=${referralCode}` : null;
 
@@ -144,8 +142,7 @@ export async function POST() {
       });
     }
 
-    const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL || "https://zeroheadache.co";
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
     const referralLink = `${baseUrl}?ref=${referralCode}`;
 
     return NextResponse.json({

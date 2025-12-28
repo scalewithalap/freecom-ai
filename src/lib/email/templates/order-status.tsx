@@ -87,6 +87,8 @@ export function OrderStatusEmail({
     }
   };
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
   return (
     <Html>
       <Head />
@@ -156,15 +158,15 @@ export function OrderStatusEmail({
           </Text>
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.co" style={link}>
+            <Link href={`${baseUrl}`} style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/account" style={link}>
+            <Link href={`${baseUrl}/account`} style={link}>
               My Account
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/contact" style={link}>
+            <Link href={`${baseUrl}/contact`} style={link}>
               Support
             </Link>
           </Text>

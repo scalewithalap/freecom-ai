@@ -3,7 +3,6 @@
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   Package,
@@ -20,6 +19,12 @@ import {
   Flame,
   TrendingUp,
   Eye,
+  Search,
+  DollarSign,
+  CheckCircle,
+  Boxes,
+  Crown,
+  Lock,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -38,6 +43,9 @@ import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSecti
 import { BundleQuickViewModal } from "@/components/products/BundleQuickViewModal";
 import { Pagination, PageSizeSelector } from "@/components/ui/pagination";
 import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
+import { Input } from "@/components/ui/input";
+import { motion, useReducedMotion } from "motion/react";
+import { useSubscriptionOptional } from "@/lib/subscription/subscription-context";
 
 interface BundleProduct {
   id: string;
@@ -60,6 +68,7 @@ interface Bundle {
   image_url: string | null;
   paddle_price_id: string | null;
   featured: boolean;
+  is_subscriber_exclusive: boolean;
   bonus_content: string | null;
   products: BundleProduct[];
   product_count: number;
@@ -76,6 +85,7 @@ type SortOption =
   | "products";
 
 export default function BundlesPage() {
+  const [searchQuery, setSearchQuery] = useState("");
   const [bundles, setBundles] = useState<Bundle[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<"all" | "featured">("all");
@@ -87,6 +97,10 @@ export default function BundlesPage() {
   const { addItem, isInCart } = useCartStore();
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(9);
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !prefersReducedMotion;
+  const subscription = useSubscriptionOptional();
+  const isSubscriber = subscription?.isSubscriber ?? false;
 
   useEffect(() => {
     async function fetchBundles() {
@@ -122,6 +136,16 @@ export default function BundlesPage() {
   // Filter and sort bundles
   const filteredBundles = useMemo(() => {
     let result = bundles;
+    // Search filter
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (b) =>
+          b.name.toLowerCase().includes(query) ||
+          b.description.toLowerCase().includes(query) ||
+          b.short_description.toLowerCase().includes(query)
+      );
+    }
 
     // Featured filter
     if (activeTab === "featured") {
@@ -159,10 +183,13 @@ export default function BundlesPage() {
     }
 
     return result;
-  }, [bundles, activeTab, priceRange, sortBy]);
+  }, [bundles, searchQuery, activeTab, priceRange, sortBy]);
 
   const hasActiveFilters =
-    priceRange[0] > 0 || priceRange[1] < maxPrice || sortBy !== "default";
+    priceRange[0] > 0 ||
+    priceRange[1] < maxPrice ||
+    sortBy !== "default" ||
+    activeTab !== "all";
 
   // Pagination calculations
   const totalPages = Math.ceil(filteredBundles.length / pageSize);
@@ -179,6 +206,7 @@ export default function BundlesPage() {
   const clearFilters = () => {
     setPriceRange([0, maxPrice]);
     setSortBy("default");
+    setActiveTab("all");
   };
 
   const handleAddToCart = (e: React.MouseEvent, bundle: Bundle) => {
@@ -223,6 +251,36 @@ export default function BundlesPage() {
   // Filter sidebar content
   const filtersContent = (
     <div className="space-y-6">
+      {/* Featured */}
+      <div>
+        <div className="space-y-2">
+          <button
+            onClick={() => {
+              setActiveTab(activeTab === "featured" ? "all" : "featured");
+            }}
+            className={`w-full flex items-center justify-between px-3 py-3 rounded-lg font-semibold text-[16px] transition-all border-2 ${
+              activeTab === "featured"
+                ? "bg-[#F5A623]/10 text-gray-800 border-[#F5A623]"
+                : "text-gray-800 bg-gray-50 border-gray-200 hover:border-[#F5A623] hover:bg-[#F5A623]/10"
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <Flame className="w-4 h-4" />
+              <span>Featured Bundles</span>
+            </span>
+            <span
+              className={`text-sm px-2 py-0.5 rounded-full ${
+                activeTab === "featured"
+                  ? "bg-white/20 border-gray-300 border"
+                  : "bg-gray-100 border"
+              }`}
+            >
+              {filteredBundles.filter((p) => p.featured).length}
+            </span>
+          </button>
+        </div>
+      </div>
+
       {/* Sort By */}
       <div>
         <h3 className="font-heading font-bold text-sm uppercase tracking-wide text-gray-500 mb-3">
@@ -230,19 +288,23 @@ export default function BundlesPage() {
         </h3>
         <div className="space-y-2">
           {[
-            { id: "default", label: "Best Match", icon: Star },
-            { id: "savings", label: "Most Savings", icon: TrendingDown },
-            { id: "products", label: "Most Products", icon: Package },
-            { id: "price-low", label: "Price: Low to High", icon: null },
-            { id: "price-high", label: "Price: High to Low", icon: null },
+            { id: "default", label: "Default", icon: CheckCircle },
+            { id: "savings", label: "Highest Savings", icon: DollarSign },
+            { id: "products", label: "Most Products", icon: Boxes },
+            { id: "price-low", label: "Price: Low to High", icon: TrendingUp },
+            {
+              id: "price-high",
+              label: "Price: High to Low",
+              icon: TrendingDown,
+            },
           ].map((option) => (
             <button
               key={option.id}
               onClick={() => setSortBy(option.id as SortOption)}
-              className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${
+              className={`w-full flex gap-2 items-center font-medium px-3 py-2 rounded-lg text-[15px] transition-colors ${
                 sortBy === option.id
-                  ? "bg-[#6900FF] text-white"
-                  : "text-gray-700 hover:bg-gray-100"
+                  ? "bg-[#CB0000] text-white"
+                  : "text-gray-800 hover:bg-gray-100"
               }`}
             >
               {option.icon && <option.icon className="w-4 h-4" />}
@@ -271,33 +333,6 @@ export default function BundlesPage() {
             <span className="text-gray-400">to</span>
             <span className="font-medium text-[#070707]">${priceRange[1]}</span>
           </div>
-        </div>
-      </div>
-
-      {/* Quick Filters */}
-      <div>
-        <h3 className="font-heading font-bold text-sm uppercase tracking-wide text-gray-500 mb-3">
-          Quick Filters
-        </h3>
-        <div className="space-y-2">
-          <button
-            onClick={() => {
-              setSortBy("savings");
-            }}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-green-50 text-green-700 hover:bg-green-100 transition-colors"
-          >
-            <TrendingUp className="w-4 h-4" />
-            <span>Top Savings First</span>
-          </button>
-          <button
-            onClick={() => {
-              setActiveTab("featured");
-            }}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-amber-50 text-amber-700 hover:bg-amber-100 transition-colors"
-          >
-            <Flame className="w-4 h-4" />
-            <span>Featured Bundles</span>
-          </button>
         </div>
       </div>
 
@@ -368,145 +403,128 @@ export default function BundlesPage() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+        {/* Gradient Orbs Background */}
         <HeroOrbs />
         {/* Page Header */}
-        <div className="glass-content-card mx-4 sm:mx-6 lg:mx-8 mt-4 mb-8 rounded-2xl max-w-[1440px] xl:mx-auto">
-          <div className="p-8">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div>
-                <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
-                  Bundles
-                </h1>
-                <p className="text-gray-600 mt-1">
-                  Get more value with our curated product bundles. Save big!
-                </p>
-              </div>
+        <div className="relative z-10 glass-hero-section px-4 sm:px-6 py-2">
+          <motion.div
+            className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="glass-content-card w-[95%] mx-4 sm:mx-6 lg:mx-8 mt-4 mb-4 rounded-2xl max-w-[1440px] xl:mx-auto">
+              <div className="p-8">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                        <Boxes className="w-5 h-5 text-[#CB0000]" />
+                      </div>
+                      <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                        Bundles
+                      </h1>
+                      {/* Savings Highlight */}
+                      <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-2">
+                        <div className="flex items-center gap-2">
+                          <Gift className="w-5 h-5 text-green-600" />
+                          <span className="text-green-700 font-semibold">
+                            Save up to 85%
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 mt-1">
+                      Get more value with our curated product bundles. Save big!
+                    </p>
+                  </div>
 
-              {/* Savings Highlight */}
-              <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <Gift className="w-5 h-5 text-green-600" />
-                  <span className="text-green-700 font-semibold">
-                    Save up to{" "}
-                    {Math.max(...bundles.map((b) => b.savings_percent))}%
-                  </span>
+                  <div className="flex items-center gap-2.5">
+                    {/* Search Box */}
+                    <div className="relative w-full md:w-85">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                      <Input
+                        type="text"
+                        placeholder="Search through the library for bundles..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="pl-10 bg-gray-50 border-gray-200"
+                      />
+                    </div>
+
+                    {/* View Toggle */}
+                    <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-lg">
+                      <button
+                        onClick={() => setViewMode("grid")}
+                        className={`p-2 rounded-md transition-colors ${
+                          viewMode === "grid"
+                            ? "bg-white text-[#070707] shadow-sm"
+                            : "text-gray-500 hover:text-gray-700"
+                        }`}
+                        aria-label="Grid view"
+                      >
+                        <LayoutGrid className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => setViewMode("list")}
+                        className={`p-2 rounded-md transition-colors ${
+                          viewMode === "list"
+                            ? "bg-white text-[#070707] shadow-sm"
+                            : "text-gray-500 hover:text-gray-700"
+                        }`}
+                        aria-label="List view"
+                      >
+                        <List className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* View Toggle + Mobile Filter */}
+                <div className="flex items-center justify-end gap-2 mt-4 lg:hidden">
+                  {/* Mobile Filter Button */}
+                  <Sheet
+                    open={mobileFiltersOpen}
+                    onOpenChange={setMobileFiltersOpen}
+                  >
+                    <SheetTrigger asChild className="lg:hidden">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="flex items-center gap-2"
+                      >
+                        <SlidersHorizontal className="w-4 h-4" />
+                        Filters
+                        {hasActiveFilters && (
+                          <span className="w-2 h-2 bg-[#CB0000] rounded-full" />
+                        )}
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent side="left" className="w-[280px] bg-white">
+                      <SheetHeader className="mb-6">
+                        <SheetTitle className="font-heading">
+                          Filters
+                        </SheetTitle>
+                      </SheetHeader>
+                      {filtersContent}
+                    </SheetContent>
+                  </Sheet>
                 </div>
               </div>
             </div>
-
-            {/* Tabs + View Toggle */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-6">
-              {/* Category Tabs */}
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => setActiveTab("all")}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    activeTab === "all"
-                      ? "bg-[#070707] text-white"
-                      : "text-gray-600 hover:bg-gray-100"
-                  }`}
-                >
-                  All Bundles
-                  <span
-                    className={`ml-1.5 ${
-                      activeTab === "all" ? "text-white/70" : "text-gray-400"
-                    }`}
-                  >
-                    ({bundles.length})
-                  </span>
-                </button>
-                <button
-                  onClick={() => setActiveTab("featured")}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 ${
-                    activeTab === "featured"
-                      ? "bg-[#070707] text-white"
-                      : "text-gray-600 hover:bg-gray-100"
-                  }`}
-                >
-                  <Star className="w-3.5 h-3.5" />
-                  Featured
-                  <span
-                    className={`${
-                      activeTab === "featured"
-                        ? "text-white/70"
-                        : "text-gray-400"
-                    }`}
-                  >
-                    ({bundles.filter((b) => b.featured).length})
-                  </span>
-                </button>
-              </div>
-
-              {/* View Toggle + Mobile Filter */}
-              <div className="flex items-center gap-2 shrink-0">
-                {/* Mobile Filter Button */}
-                <Sheet
-                  open={mobileFiltersOpen}
-                  onOpenChange={setMobileFiltersOpen}
-                >
-                  <SheetTrigger asChild className="lg:hidden">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex items-center gap-2"
-                    >
-                      <SlidersHorizontal className="w-4 h-4" />
-                      Filters
-                      {hasActiveFilters && (
-                        <span className="w-2 h-2 bg-[#CB0000] rounded-full" />
-                      )}
-                    </Button>
-                  </SheetTrigger>
-                  <SheetContent side="left" className="w-[280px] bg-white">
-                    <SheetHeader className="mb-6">
-                      <SheetTitle className="font-heading">
-                        Filters & Sort
-                      </SheetTitle>
-                    </SheetHeader>
-                    {filtersContent}
-                  </SheetContent>
-                </Sheet>
-
-                {/* View Toggle */}
-                <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-lg">
-                  <button
-                    onClick={() => setViewMode("grid")}
-                    className={`p-2 rounded-md transition-colors ${
-                      viewMode === "grid"
-                        ? "bg-white text-[#070707] shadow-sm"
-                        : "text-gray-500 hover:text-gray-700"
-                    }`}
-                    aria-label="Grid view"
-                  >
-                    <LayoutGrid className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setViewMode("list")}
-                    className={`p-2 rounded-md transition-colors ${
-                      viewMode === "list"
-                        ? "bg-white text-[#070707] shadow-sm"
-                        : "text-gray-500 hover:text-gray-700"
-                    }`}
-                    aria-label="List view"
-                  >
-                    <List className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Bundles Content */}
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-[1440px] mx-auto w-[95%] px-5 pt-2 pb-8">
           <div className="flex gap-8">
             {/* Desktop Sidebar Filters */}
-            <aside className="hidden lg:block w-64 shrink-0">
+            <aside className="hidden lg:block w-[290px] shrink-0">
               <div className="sticky top-28 bg-white rounded-xl p-5 shadow-sm border">
                 <h2 className="font-heading font-bold text-lg mb-4 flex items-center gap-2">
-                  <SlidersHorizontal className="w-5 h-5" />
-                  Filters & Sort
+                  <SlidersHorizontal className="w-5 h-5 text-[#CB0000]" />
+                  Filters
                 </h2>
                 {filtersContent}
               </div>
@@ -517,7 +535,7 @@ export default function BundlesPage() {
               {/* Results Info */}
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-4">
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-gray-700">
                     Showing{" "}
                     <span className="font-semibold text-[#070707]">
                       {paginatedBundles.length}
@@ -528,26 +546,25 @@ export default function BundlesPage() {
                     </span>{" "}
                     {filteredBundles.length === 1 ? "bundle" : "bundles"}
                   </p>
-                  <PageSizeSelector
-                    pageSize={pageSize}
-                    options={[9, 18, 36]}
-                    onPageSizeChange={(size) => {
-                      setPageSize(size);
-                      setCurrentPage(1);
-                    }}
-                    className="hidden sm:flex"
-                  />
+                  {hasActiveFilters && (
+                    <button
+                      onClick={clearFilters}
+                      className="text-sm text-[#CB0000] hover:underline flex items-center gap-1"
+                    >
+                      <X className="w-3 h-3" />
+                      Clear filters
+                    </button>
+                  )}
                 </div>
-
-                {hasActiveFilters && (
-                  <button
-                    onClick={clearFilters}
-                    className="text-sm text-[#CB0000] hover:underline flex items-center gap-1"
-                  >
-                    <X className="w-3 h-3" />
-                    Clear filters
-                  </button>
-                )}
+                <PageSizeSelector
+                  pageSize={pageSize}
+                  options={[9, 18, 36]}
+                  onPageSizeChange={(size) => {
+                    setPageSize(size);
+                    setCurrentPage(1);
+                  }}
+                  className="hidden sm:flex"
+                />
               </div>
 
               {filteredBundles.length > 0 ? (
@@ -571,6 +588,18 @@ export default function BundlesPage() {
                                 <Badge className="bg-[#F5A623] text-white border-0 font-bold shadow-sm">
                                   <Star className="w-3 h-3 mr-1 fill-current" />
                                   Featured
+                                </Badge>
+                              </div>
+                            )}
+
+                            {/* Premium Badge */}
+                            {bundle.is_subscriber_exclusive && (
+                              <div
+                                className={`absolute ${bundle.featured ? "top-12" : "top-4"} left-4 z-10`}
+                              >
+                                <Badge className="bg-purple-600 text-white border-0 font-bold shadow-sm">
+                                  <Crown className="w-3 h-3 mr-1 fill-current" />
+                                  Premium
                                 </Badge>
                               </div>
                             )}
@@ -614,17 +643,31 @@ export default function BundlesPage() {
                             </button>
 
                             {/* Quick Add Button */}
-                            <Button
-                              onClick={(e) => handleAddToCart(e, bundle)}
-                              className={`absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 ${
-                                inCart
-                                  ? "bg-green-600 hover:bg-green-700"
-                                  : "bg-[#CB0000] hover:bg-[#6900FF]"
-                              } text-white font-semibold`}
-                            >
-                              <ShoppingCart className="w-4 h-4 mr-2" />
-                              {inCart ? "Added to Cart" : "Add to Cart"}
-                            </Button>
+                            {bundle.is_subscriber_exclusive && !isSubscriber ? (
+                              <Button
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                }}
+                                className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 bg-purple-600 hover:bg-purple-700 text-white font-semibold cursor-not-allowed"
+                                disabled
+                              >
+                                <Lock className="w-4 h-4 mr-2" />
+                                Premium Only
+                              </Button>
+                            ) : (
+                              <Button
+                                onClick={(e) => handleAddToCart(e, bundle)}
+                                className={`absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 ${
+                                  inCart
+                                    ? "bg-green-600 hover:bg-green-700"
+                                    : "bg-[#CB0000] hover:bg-[#6900FF]"
+                                } text-white font-semibold`}
+                              >
+                                <ShoppingCart className="w-4 h-4 mr-2" />
+                                {inCart ? "Added to Cart" : "Add to Cart"}
+                              </Button>
+                            )}
                           </div>
 
                           {/* Content */}
@@ -729,6 +772,17 @@ export default function BundlesPage() {
                                 </Badge>
                               </div>
                             )}
+                            {/* Premium Badge */}
+                            {bundle.is_subscriber_exclusive && (
+                              <div
+                                className={`absolute ${bundle.featured ? "top-10" : "top-3"} left-3 z-10`}
+                              >
+                                <Badge className="bg-purple-600 text-white border-0 text-xs font-bold">
+                                  <Crown className="w-3 h-3 mr-1 fill-current" />
+                                  Premium
+                                </Badge>
+                              </div>
+                            )}
                             {bundle.image_url ? (
                               <Image
                                 src={bundle.image_url}
@@ -800,17 +854,32 @@ export default function BundlesPage() {
                                 </div>
                               </div>
 
-                              <Button
-                                onClick={(e) => handleAddToCart(e, bundle)}
-                                className={`${
-                                  inCart
-                                    ? "bg-green-600 hover:bg-green-700"
-                                    : "bg-[#CB0000] hover:bg-[#6900FF]"
-                                } text-white`}
-                              >
-                                <ShoppingCart className="w-4 h-4 mr-2" />
-                                {inCart ? "In Cart" : "Add to Cart"}
-                              </Button>
+                              {bundle.is_subscriber_exclusive &&
+                              !isSubscriber ? (
+                                <Button
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                  }}
+                                  className="bg-purple-600 hover:bg-purple-700 text-white cursor-not-allowed"
+                                  disabled
+                                >
+                                  <Lock className="w-4 h-4 mr-2" />
+                                  Premium Only
+                                </Button>
+                              ) : (
+                                <Button
+                                  onClick={(e) => handleAddToCart(e, bundle)}
+                                  className={`${
+                                    inCart
+                                      ? "bg-green-600 hover:bg-green-700"
+                                      : "bg-[#CB0000] hover:bg-[#6900FF]"
+                                  } text-white`}
+                                >
+                                  <ShoppingCart className="w-4 h-4 mr-2" />
+                                  {inCart ? "In Cart" : "Add to Cart"}
+                                </Button>
+                              )}
                             </div>
                           </div>
                         </div>

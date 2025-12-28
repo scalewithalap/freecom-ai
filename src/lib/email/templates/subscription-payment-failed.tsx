@@ -21,6 +21,8 @@ interface SubscriptionPaymentFailedEmailProps {
   gracePeriodEndsAt?: string;
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export function SubscriptionPaymentFailedEmail({
   customerName,
   gracePeriodEndsAt,
@@ -71,7 +73,7 @@ export function SubscriptionPaymentFailedEmail({
           </Text>
 
           <Section style={buttonContainer}>
-            <Button style={button} href="https://zeroheadache.co/account">
+            <Button style={button} href={`${baseUrl}/account`}>
               Update Payment Method
             </Button>
           </Section>
@@ -102,11 +104,11 @@ export function SubscriptionPaymentFailedEmail({
           <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.co" style={link}>
+            <Link href={`${baseUrl}`} style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/account" style={link}>
+            <Link href={`${baseUrl}/account`} style={link}>
               Manage Subscription
             </Link>
           </Text>

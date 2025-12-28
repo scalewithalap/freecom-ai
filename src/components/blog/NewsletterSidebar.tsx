@@ -1,0 +1,110 @@
+"use client";
+
+import { useState } from "react";
+import { Mail, Loader2, CheckCircle } from "lucide-react";
+import Link from "next/link";
+
+export function NewsletterSidebar() {
+  const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+
+    setIsLoading(true);
+    setStatus("idle");
+    setMessage("");
+
+    try {
+      const res = await fetch("/api/email/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, source: "blog-sidebar" }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        setStatus("success");
+        setMessage(data.message || "Thanks for subscribing!");
+        setEmail("");
+      } else {
+        setStatus("error");
+        setMessage(data.error || "Something went wrong");
+      }
+    } catch {
+      setStatus("error");
+      setMessage("Network error. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <div className="glass-content-card p-6">
+        <div className="flex items-center gap-3 text-green-600">
+          <CheckCircle className="w-5 h-5" />
+          <span className="font-medium">{message}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="glass-content-card p-6">
+      <h3 className="font-heading font-bold text-lg text-[#070707] mb-2">
+        Subscribe to the Newsletter
+      </h3>
+      <p className="text-sm text-[#1a1a1a]/60 mb-4">
+        Stay informed with expert analysis, industry trends, and actionable
+        tips.
+      </p>
+
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <div className="relative">
+          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1a1a1a]/40" />
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full pl-10 pr-4 py-3 border border-[#e5e5e5] rounded-lg text-sm placeholder:text-[#1a1a1a]/40 focus:outline-none focus:border-[#CB0000] focus:ring-1 focus:ring-[#CB0000]/20 transition-all"
+            disabled={isLoading}
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full py-3 bg-[#070707] hover:bg-[#1a1a1a] text-white font-medium rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+        >
+          {isLoading ? (
+            <Loader2 className="w-4 h-4 animate-spin" />
+          ) : (
+            "Subscribe"
+          )}
+        </button>
+
+        {status === "error" && (
+          <p className="text-red-500 text-xs">{message}</p>
+        )}
+
+        <p className="text-xs text-[#1a1a1a]/50">
+          We care about your{" "}
+          <Link
+            href="/legal/privacy"
+            className="underline hover:text-[#CB0000]"
+          >
+            privacy
+          </Link>
+          , we won&apos;t spam
+        </p>
+      </form>
+    </div>
+  );
+}

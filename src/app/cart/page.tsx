@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ShoppingBag,
@@ -24,9 +25,9 @@ import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/lib/store/cart-store";
 import { CrossSellWidget } from "@/components/recommendations/CrossSellWidget";
 import {
-  MinimalOrbs,
   staggerContainer,
   cardReveal,
+  HeroOrbs,
 } from "@/components/shared/PageAnimations";
 
 interface AppliedDiscount {
@@ -101,39 +102,47 @@ export default function CartPage() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
-        <MinimalOrbs />
-        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+        <HeroOrbs />
+        <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Page Header */}
           <motion.div
-            className="flex items-center justify-between mb-8"
+            className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
             initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
             animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.5 }}
           >
-            <div>
-              <div className="flex items-center gap-3 mb-1">
-                <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
-                  <ShoppingBag className="w-5 h-5 text-[#CB0000]" />
+            <div className="glass-content-card max-w-[1440px] w-full mb-8 rounded-2xl">
+              <div className="p-8">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                        <ShoppingBag className="w-5 h-5 text-[#CB0000]" />
+                      </div>
+                      <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                        My Cart
+                      </h1>
+                    </div>
+                    <p className="text-[#1a1a1a]/70 mt-1">
+                      {items.length} {items.length === 1 ? "item" : "items"}{" "}
+                      ready for checkout
+                    </p>
+                  </div>
+
+                  {items.length > 0 && (
+                    <Button
+                      variant="ghost"
+                      onClick={clearCart}
+                      className="text-[#1a1a1a]/50 hover:text-black"
+                    >
+                      <Trash2 className="w-5 h-5" />
+                      Clear Cart
+                    </Button>
+                  )}
                 </div>
-                <h1 className="font-heading text-3xl font-bold text-[#070707]">
-                  Your Cart
-                </h1>
               </div>
-              <p className="text-[#1a1a1a]/70 mt-1">
-                {items.length} {items.length === 1 ? "item" : "items"} ready for
-                checkout
-              </p>
             </div>
-            {items.length > 0 && (
-              <Button
-                variant="ghost"
-                onClick={clearCart}
-                className="text-[#1a1a1a]/50 hover:text-red-500"
-              >
-                Clear All
-              </Button>
-            )}
           </motion.div>
 
           {items.length === 0 ? (
@@ -176,14 +185,25 @@ export default function CartPage() {
                     variants={cardReveal}
                   >
                     {/* Product Image */}
-                    <div className="w-24 h-24 bg-linear-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center shrink-0">
-                      <div className="w-16 h-20 bg-linear-to-br from-gray-200 to-gray-300 rounded-lg shadow">
-                        <div className="p-2">
-                          <div className="h-1.5 bg-gray-400 rounded mb-1.5 w-3/4" />
-                          <div className="h-1.5 bg-gray-400 rounded mb-1.5" />
-                          <div className="h-1.5 bg-gray-400 rounded w-1/2" />
+                    <div className="w-24 h-24 bg-linear-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center shrink-0 overflow-hidden relative">
+                      {item.product.image &&
+                      item.product.image !== "/products/default.png" ? (
+                        <Image
+                          src={item.product.image}
+                          alt={item.product.name}
+                          fill
+                          sizes="96px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="w-16 h-20 bg-linear-to-br from-gray-200 to-gray-300 rounded-lg shadow">
+                          <div className="p-2">
+                            <div className="h-1.5 bg-gray-400 rounded mb-1.5 w-3/4" />
+                            <div className="h-1.5 bg-gray-400 rounded mb-1.5" />
+                            <div className="h-1.5 bg-gray-400 rounded w-1/2" />
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
 
                     {/* Product Info */}
@@ -197,7 +217,9 @@ export default function CartPage() {
                             {item.product.name}
                           </Link>
                           <p className="text-sm text-gray-500 mt-1">
-                            {item.product.categoryLabel} •{" "}
+                            {item.product.categoryLabel == "Bundle"
+                              ? ""
+                              : item.product.categoryLabel + " • "}
                             {item.product.formatLabel}
                           </p>
                         </div>
@@ -211,7 +233,7 @@ export default function CartPage() {
                       </div>
 
                       <div className="flex items-center gap-3 mt-4">
-                        <span className="font-heading font-bold text-xl text-[#070707]">
+                        <span className="font-heading font-bold text-xl text-[#CB0000]">
                           ${item.product.price}
                         </span>
                         {item.product.originalPrice && (
@@ -230,6 +252,13 @@ export default function CartPage() {
                   </motion.div>
                 ))}
 
+                {/* Cross-Sell Recommendations */}
+                <CrossSellWidget
+                  cartIds={items.map((item) => item.product.id)}
+                  title="You Might Also Like"
+                  suppressDrawer={true}
+                />
+
                 {/* Continue Shopping */}
                 <Link
                   href="/shop"
@@ -241,7 +270,7 @@ export default function CartPage() {
               </motion.div>
 
               {/* Order Summary */}
-              <div className="lg:col-span-1">
+              <div className="lg:col-span-1 sticky">
                 <motion.div
                   className="glass-content-card p-6 sticky top-28"
                   initial={shouldAnimate ? { opacity: 0, x: 20 } : undefined}
@@ -251,6 +280,49 @@ export default function CartPage() {
                   <h2 className="font-heading font-bold text-xl mb-6">
                     Order Summary
                   </h2>
+
+                  <div className="space-y-3 mb-4">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Subtotal</span>
+                      <span className="font-medium">
+                        ${subtotal.toFixed(2)}
+                      </span>
+                    </div>
+                    {savings > 0 && (
+                      <div className="flex justify-between text-green-600">
+                        <span>Discount</span>
+                        <span className="font-medium">
+                          -${savings.toFixed(2)}
+                        </span>
+                      </div>
+                    )}
+                    {appliedDiscount && appliedDiscount.amount > 0 && (
+                      <div className="flex justify-between text-green-600">
+                        <span>Coupon ({appliedDiscount.code})</span>
+                        <span className="font-medium">
+                          -${appliedDiscount.amount.toFixed(2)}
+                        </span>
+                      </div>
+                    )}
+                    <Separator />
+                    <div className="flex justify-between">
+                      <span className="font-heading font-bold">Total</span>
+                      <span className="font-heading font-bold text-xl">
+                        ${finalTotal.toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Savings Badge */}
+                  {(savings > 0 || discountAmount > 0) && (
+                    <div className="flex items-center gap-2 p-3 bg-green-50 rounded-lg mb-6">
+                      <Zap className="w-5 h-5 text-green-600" />
+                      <span className="text-sm font-medium text-green-800">
+                        You&apos;re saving $
+                        {(savings + discountAmount).toFixed(2)}!
+                      </span>
+                    </div>
+                  )}
 
                   {/* Discount Code Input */}
                   <div className="mb-6">
@@ -287,7 +359,7 @@ export default function CartPage() {
                           onChange={(e) =>
                             setDiscountCode(e.target.value.toUpperCase())
                           }
-                          placeholder="Enter code"
+                          placeholder="MYCODE10"
                           className="uppercase"
                           onKeyDown={(e) => {
                             if (e.key === "Enter") {
@@ -317,51 +389,6 @@ export default function CartPage() {
                       </p>
                     )}
                   </div>
-
-                  <Separator className="mb-4" />
-
-                  <div className="space-y-3 mb-6">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Subtotal</span>
-                      <span className="font-medium">
-                        ${subtotal.toFixed(2)}
-                      </span>
-                    </div>
-                    {savings > 0 && (
-                      <div className="flex justify-between text-green-600">
-                        <span>Product Discount</span>
-                        <span className="font-medium">
-                          -${savings.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    {appliedDiscount && appliedDiscount.amount > 0 && (
-                      <div className="flex justify-between text-green-600">
-                        <span>Coupon ({appliedDiscount.code})</span>
-                        <span className="font-medium">
-                          -${appliedDiscount.amount.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    <Separator />
-                    <div className="flex justify-between">
-                      <span className="font-heading font-bold">Total</span>
-                      <span className="font-heading font-bold text-xl">
-                        ${finalTotal.toFixed(2)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Savings Badge */}
-                  {(savings > 0 || discountAmount > 0) && (
-                    <div className="flex items-center gap-2 p-3 bg-green-50 rounded-lg mb-6">
-                      <Zap className="w-5 h-5 text-green-600" />
-                      <span className="text-sm font-medium text-green-800">
-                        You&apos;re saving $
-                        {(savings + discountAmount).toFixed(2)}!
-                      </span>
-                    </div>
-                  )}
 
                   {/* All Sales Final Notice */}
                   <div className="flex items-start gap-2 p-3 bg-amber-50 rounded-lg mb-6">
@@ -394,12 +421,6 @@ export default function CartPage() {
                     </div>
                   </div>
                 </motion.div>
-
-                {/* Cross-Sell Recommendations */}
-                <CrossSellWidget
-                  cartIds={items.map((item) => item.product.id)}
-                  title="Complete Your Order"
-                />
               </div>
             </div>
           )}

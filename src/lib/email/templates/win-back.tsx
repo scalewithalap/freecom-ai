@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import * as React from "react";
 import {
   Html,
@@ -30,6 +29,8 @@ interface WinBackEmailProps {
   }[];
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export function WinBackEmail({
   recipientName,
   daysSinceCancel,
@@ -48,7 +49,7 @@ export function WinBackEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src="https://zeroheadache.co/logo.png"
+              src={`${baseUrl}/logo.png`}
               alt="Zero Headache"
               width="150"
               height="40"
@@ -90,10 +91,7 @@ export function WinBackEmail({
                 <Text style={offerExpiry}>
                   ⏰ Expires in {specialOffer.expiresIn}
                 </Text>
-                <Button
-                  href="https://zeroheadache.co/subscribe"
-                  style={ctaButton}
-                >
+                <Button href={`${baseUrl}/subscribe`} style={ctaButton}>
                   Reactivate My Account
                 </Button>
               </Section>
@@ -133,10 +131,7 @@ export function WinBackEmail({
             {/* No Offer CTA */}
             {!specialOffer && (
               <Section style={ctaSection}>
-                <Button
-                  href="https://zeroheadache.co/subscribe"
-                  style={ctaButton}
-                >
+                <Button href={`${baseUrl}/subscribe`} style={ctaButton}>
                   Come Back & Explore
                 </Button>
               </Section>
@@ -159,7 +154,7 @@ export function WinBackEmail({
               Zero Headache.
             </Text>
             <Text style={footerLinks}>
-              <a href="https://zeroheadache.co/unsubscribe" style={link}>
+              <a href={`${baseUrl}/unsubscribe`} style={link}>
                 Unsubscribe from these emails
               </a>
             </Text>

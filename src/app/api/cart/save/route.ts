@@ -64,8 +64,7 @@ export async function POST(req: NextRequest) {
     );
 
     // Generate recovery URL
-    const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL || "https://zeroheadache.co";
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
     const recoveryUrl = `${baseUrl}/cart/restore/${recoveryToken}`;
 
     // Send cart saved email

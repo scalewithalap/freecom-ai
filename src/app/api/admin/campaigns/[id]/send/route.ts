@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -228,7 +227,7 @@ function personalizeContent(content: string, subscriber: Subscriber): string {
 
   // Add unsubscribe link if not present
   if (!personalized.includes("unsubscribe")) {
-    const unsubscribeLink = `${process.env.NEXT_PUBLIC_APP_URL || "https://zeroheadache.co"}/api/email/unsubscribe?email=${encodeURIComponent(subscriber.email)}`;
+    const unsubscribeLink = `${process.env.NEXT_PUBLIC_APP_URL}/api/email/unsubscribe?email=${encodeURIComponent(subscriber.email)}`;
     personalized += `<p style="text-align: center; font-size: 12px; color: #999; margin-top: 32px;">
       <a href="${unsubscribeLink}" style="color: #999;">Unsubscribe</a>
     </p>`;

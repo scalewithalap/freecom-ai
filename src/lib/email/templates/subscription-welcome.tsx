@@ -20,6 +20,8 @@ interface SubscriptionWelcomeEmailProps {
   customerName?: string;
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export function SubscriptionWelcomeEmail({
   customerName,
 }: SubscriptionWelcomeEmailProps) {
@@ -62,8 +64,8 @@ export function SubscriptionWelcomeEmail({
           </Text>
 
           <Section style={buttonContainer}>
-            <Button style={button} href="https://zeroheadache.co/shop">
-              Start Shopping with Your Discount
+            <Button style={button} href={`${baseUrl}/shop`}>
+              Start Shopping with Your Extra Discount
             </Button>
           </Section>
 
@@ -88,11 +90,11 @@ export function SubscriptionWelcomeEmail({
           <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href="https://zeroheadache.co" style={link}>
+            <Link href={`${baseUrl}`} style={link}>
               Website
             </Link>
             {" | "}
-            <Link href="https://zeroheadache.co/account" style={link}>
+            <Link href={`${baseUrl}/account`} style={link}>
               Manage Subscription
             </Link>
           </Text>

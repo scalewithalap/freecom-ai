@@ -143,6 +143,6 @@ export async function GET(request: NextRequest) {
     dailyStats,
     recentCommissions: recentCommissions || [],
     referralCode: affiliate.referral_code,
-    referralLink: `${process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co"}?ref=${affiliate.referral_code}`,
+    referralLink: `${process.env.NEXT_PUBLIC_SITE_URL}?ref=${affiliate.referral_code}`,
   });
 }

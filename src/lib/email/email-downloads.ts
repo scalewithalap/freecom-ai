@@ -61,8 +61,7 @@ export async function generateEmailDownloadUrl(productId: string): Promise<{
     if (error || !signedUrlData) {
       console.error(`Error creating signed URL for ${productId}:`, error);
       // Fallback: return the account page download link
-      const siteUrl =
-        process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co";
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
       return {
         url: `${siteUrl}/account?download=${productId}`,
         expiresAt: new Date(Date.now() + EMAIL_DOWNLOAD_EXPIRY_SECONDS * 1000),
@@ -143,8 +142,7 @@ export async function getOrderItemsWithSignedUrls(orderId: string): Promise<
     // Combine order items with download URLs
     return orderItems.map((item) => {
       const urlInfo = downloadUrls.get(item.product_id);
-      const siteUrl =
-        process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co";
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
       return {
         productId: item.product_id,

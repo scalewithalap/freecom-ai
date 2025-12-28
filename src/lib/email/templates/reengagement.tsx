@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import * as React from "react";
 import {
   Html,
@@ -27,6 +26,8 @@ interface ReengagementEmailProps {
   discountPercent?: number;
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export function ReengagementEmail({
   recipientName,
   daysSinceLastPurchase,
@@ -43,7 +44,7 @@ export function ReengagementEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src="https://zeroheadache.co/logo.png"
+              src={`${baseUrl}/logo.png`}
               alt="Zero Headache"
               width="150"
               height="40"
@@ -92,7 +93,7 @@ export function ReengagementEmail({
             )}
 
             <Section style={ctaSection}>
-              <Button href="https://zeroheadache.co/shop" style={ctaButton}>
+              <Button href={`${baseUrl}/shop`} style={ctaButton}>
                 Browse All Products
               </Button>
             </Section>
@@ -107,7 +108,7 @@ export function ReengagementEmail({
               Headache.
             </Text>
             <Text style={footerLinks}>
-              <a href="https://zeroheadache.co/unsubscribe" style={link}>
+              <a href={`${baseUrl}/unsubscribe`} style={link}>
                 Unsubscribe from these emails
               </a>
             </Text>

@@ -1,8 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { ReviewCard, Review } from "./ReviewCard";
 import { StarRating } from "./StarRating";
-import { MessageSquare } from "lucide-react";
+import { MessageSquare, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const REVIEWS_PER_PAGE = 5;
 
 interface ReviewStats {
   averageRating: number;
@@ -29,6 +33,8 @@ export function TestimonialsSection({
   featuredOnly = false,
   showProductName = false,
 }: TestimonialsSectionProps) {
+  const [currentPage, setCurrentPage] = useState(1);
+
   // Sort reviews: featured first, then by date
   const sortedReviews = [...reviews].sort((a, b) => {
     // Featured reviews come first
@@ -42,12 +48,29 @@ export function TestimonialsSection({
     ? sortedReviews.filter((r) => r.is_featured)
     : sortedReviews;
 
+  // Pagination calculations
+  const totalPages = Math.ceil(displayReviews.length / REVIEWS_PER_PAGE);
+  const startIndex = (currentPage - 1) * REVIEWS_PER_PAGE;
+  const endIndex = startIndex + REVIEWS_PER_PAGE;
+  const paginatedReviews = displayReviews.slice(startIndex, endIndex);
+
+  // Handle page changes
+  const goToPage = (page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+      // Scroll to top of reviews section
+      document
+        .getElementById("testimonials-section")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   if (displayReviews.length === 0) {
     return null;
   }
 
   return (
-    <section className="mt-10">
+    <section id="testimonials-section" className="mt-10">
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         {/* Header with Stats */}
         <div className="p-6 border-b border-gray-100">
@@ -105,10 +128,10 @@ export function TestimonialsSection({
 
         {/* Reviews List */}
         <div className="p-6 space-y-6">
-          {displayReviews.length > 0 ? (
+          {paginatedReviews.length > 0 ? (
             featuredOnly ? (
               <div className="grid md:grid-cols-2 gap-4">
-                {displayReviews.map((review) => (
+                {paginatedReviews.map((review) => (
                   <ReviewCard
                     key={review.id}
                     review={review}
@@ -118,7 +141,7 @@ export function TestimonialsSection({
                 ))}
               </div>
             ) : (
-              displayReviews.map((review) => (
+              paginatedReviews.map((review) => (
                 <ReviewCard
                   key={review.id}
                   review={review}
@@ -134,6 +157,98 @@ export function TestimonialsSection({
                 Be the first to review this product!
               </p>
             </div>
+          )}
+
+          {/* Pagination Controls */}
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center gap-2 pt-6 border-t border-gray-100">
+              {/* Previous Button */}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => goToPage(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="flex items-center gap-1"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                Previous
+              </Button>
+
+              {/* Page Numbers */}
+              <div className="flex items-center gap-1">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => {
+                    // Show first page, last page, current page, and pages around current
+                    const showPage =
+                      page === 1 ||
+                      page === totalPages ||
+                      Math.abs(page - currentPage) <= 1;
+
+                    // Show ellipsis for gaps
+                    const showEllipsisBefore =
+                      page === currentPage - 2 && currentPage > 3;
+                    const showEllipsisAfter =
+                      page === currentPage + 2 && currentPage < totalPages - 2;
+
+                    if (
+                      !showPage &&
+                      !showEllipsisBefore &&
+                      !showEllipsisAfter
+                    ) {
+                      return null;
+                    }
+
+                    if (showEllipsisBefore || showEllipsisAfter) {
+                      return (
+                        <span
+                          key={`ellipsis-${page}`}
+                          className="px-2 text-gray-400"
+                        >
+                          ...
+                        </span>
+                      );
+                    }
+
+                    return (
+                      <Button
+                        key={page}
+                        variant={currentPage === page ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => goToPage(page)}
+                        className={`w-9 h-9 p-0 ${
+                          currentPage === page
+                            ? "bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                            : ""
+                        }`}
+                      >
+                        {page}
+                      </Button>
+                    );
+                  }
+                )}
+              </div>
+
+              {/* Next Button */}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => goToPage(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="flex items-center gap-1"
+              >
+                Next
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </div>
+          )}
+
+          {/* Page Info */}
+          {totalPages > 1 && (
+            <p className="text-center text-sm text-gray-500">
+              Showing {startIndex + 1}-
+              {Math.min(endIndex, displayReviews.length)} of{" "}
+              {displayReviews.length} reviews
+            </p>
           )}
         </div>
       </div>

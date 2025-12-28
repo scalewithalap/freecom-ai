@@ -142,8 +142,8 @@ export default function TermsPage() {
                 <h2>10. Contact</h2>
                 <p>
                   For questions about these Terms of Service, contact us at{" "}
-                  <a href="mailto:support@zeroheadache.co">
-                    support@zeroheadache.co
+                  <a href="mailto:contact@zeroheadache.co">
+                    contact@zeroheadache.co
                   </a>
                 </p>
               </div>

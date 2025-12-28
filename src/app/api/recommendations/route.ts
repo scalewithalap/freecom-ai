@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
         const { data: related } = await (supabase as any)
           .from("products")
           .select(
-            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured"
+            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured, is_subscriber_exclusive"
           )
           .eq("is_active", true)
           .eq("category", product.category)
@@ -92,7 +92,7 @@ export async function GET(req: NextRequest) {
         const { data: complementary } = await (supabase as any)
           .from("products")
           .select(
-            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured"
+            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured, is_subscriber_exclusive"
           )
           .eq("is_active", true)
           .neq("id", productId)
@@ -128,7 +128,7 @@ export async function GET(req: NextRequest) {
         const { data: crossSell } = await (supabase as any)
           .from("products")
           .select(
-            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured"
+            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured, is_subscriber_exclusive"
           )
           .eq("is_active", true)
           .not("id", "in", `(${cartIds.join(",")})`)
@@ -149,7 +149,7 @@ export async function GET(req: NextRequest) {
         const { data: recent } = await (supabase as any)
           .from("products")
           .select(
-            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured"
+            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured, is_subscriber_exclusive"
           )
           .eq("is_active", true)
           .in("id", recentIds)
@@ -164,7 +164,7 @@ export async function GET(req: NextRequest) {
         const { data: popular } = await (supabase as any)
           .from("products")
           .select(
-            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured"
+            "id, slug, name, short_description, price, original_price, image_url, category_label, format_label, featured, is_subscriber_exclusive"
           )
           .eq("is_active", true)
           .or("featured.eq.true,bestseller.eq.true")

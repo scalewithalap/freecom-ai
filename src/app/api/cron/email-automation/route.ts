@@ -39,27 +39,11 @@ interface DripEnrollment {
   next_send_at: string;
 }
 
-interface DripStep {
-  id: string;
-  drip_campaign_id: string;
-  step_order: number;
-  step_name: string | null;
-  subject: string;
-  html_content: string | null;
-}
-
 interface CustomerSegment {
   user_id: string;
   email?: string;
   tags: string[];
   last_purchase_at: string | null;
-}
-
-interface Subscriber {
-  id: string;
-  email: string;
-  first_name: string | null;
-  subscribed_at: string;
 }
 
 interface Product {
@@ -420,7 +404,7 @@ async function sendTriggerEmail(
     const featuredProducts = (products || []).map((p: Product) => ({
       name: p.name,
       price: p.price,
-      url: `${process.env.NEXT_PUBLIC_APP_URL || "https://zeroheadache.co"}/products/${p.slug}`,
+      url: `${process.env.NEXT_PUBLIC_APP_URL}/products/${p.slug}`,
     }));
 
     // Determine email content

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
 import { trackSearchClick } from "@/lib/search";
 import { auth } from "@clerk/nextjs/server";

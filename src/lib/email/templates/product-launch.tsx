@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import * as React from "react";
 import {
   Html,
@@ -28,6 +27,8 @@ interface ProductLaunchEmailProps {
   recipientName?: string;
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export function ProductLaunchEmail({
   productName,
   productDescription,
@@ -46,7 +47,7 @@ export function ProductLaunchEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src="https://zeroheadache.co/logo.png"
+              src={`${baseUrl}/logo.png`}
               alt="Zero Headache"
               width="150"
               height="40"
@@ -113,7 +114,7 @@ export function ProductLaunchEmail({
               updates.
             </Text>
             <Text style={footerLinks}>
-              <a href="https://zeroheadache.co/unsubscribe" style={link}>
+              <a href={`${baseUrl}/unsubscribe`} style={link}>
                 Unsubscribe
               </a>
             </Text>
