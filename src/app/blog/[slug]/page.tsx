@@ -63,6 +63,7 @@ async function getBlogPost(slug: string): Promise<{
   post: BlogPost | null;
   author: Author | null;
   relatedPosts: RelatedPost[];
+  categoryMap: Record<string, string>;
 }> {
   const supabase = createServerSupabaseClient();
 
@@ -75,7 +76,7 @@ async function getBlogPost(slug: string): Promise<{
     .single();
 
   if (error || !post) {
-    return { post: null, author: null, relatedPosts: [] };
+    return { post: null, author: null, relatedPosts: [], categoryMap: {} };
   }
 
   // Fetch author if author_id exists
@@ -89,10 +90,21 @@ async function getBlogPost(slug: string): Promise<{
     author = authorData;
   }
 
+  // Fetch categories to build slug-to-name mapping
+  const { data: categories } = await supabase
+    .from("categories")
+    .select("slug, name")
+    .eq("is_active", true);
+
+  const categoryMap: Record<string, string> = {};
+  (categories || []).forEach((c: { slug: string; name: string }) => {
+    categoryMap[c.slug] = c.name;
+  });
+
   // Get related posts
   const relatedPosts = await getRelatedPosts(supabase, post as BlogPost);
 
-  return { post: post as BlogPost, author, relatedPosts };
+  return { post: post as BlogPost, author, relatedPosts, categoryMap };
 }
 
 async function getRelatedPosts(
@@ -206,17 +218,23 @@ function formatLongDate(dateString: string): string {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const { post, author, relatedPosts } = await getBlogPost(slug);
+  const { post, author, relatedPosts, categoryMap } = await getBlogPost(slug);
 
   if (!post) {
     notFound();
   }
 
-  const displayCategories = post.categories?.length
+  // Map category slugs to names using categoryMap
+  const categorySlugs = post.categories?.length
     ? post.categories
     : post.category
       ? [post.category]
       : [];
+
+  const displayCategories = categorySlugs.map((slug) => ({
+    slug,
+    name: categoryMap[slug] || slug,
+  }));
 
   return (
     <>
@@ -260,18 +278,18 @@ export default async function BlogPostPage({ params }: PageProps) {
             {/* Categories */}
             {displayCategories.map((cat) => (
               <Link
-                key={cat}
-                href={`/blog?category=${encodeURIComponent(cat)}`}
+                key={cat.slug}
+                href={`/blog?category=${encodeURIComponent(cat.slug)}`}
                 className="capitalize text-sm font-semibold text-center border border-[#CB0000] hover:border-[#6900FF] rounded-2xl px-4 py-2 text-[#CB0000] hover:text-[#6900FF] transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <Package2 className="w-4 h-4" />
-                  {cat}
+                  {cat.name}
                 </div>
               </Link>
             ))}
 
-            <div className="text-[#6900FF] hover:text-[#CB0000] transition-colors rounded-full px-3 py-1.5 border border-[#6900FF] hover:border-[#CB0000]">
+            <div className=" rounded-full px-3 py-1.5 border border-[#6900FF] hover:border-[#CB0000]">
               {/* Tags */}
               {post.tags &&
                 post.tags.length > 0 &&
@@ -279,7 +297,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <Link
                     key={tag}
                     href={`/blog?tag=${encodeURIComponent(tag)}`}
-                    className="capitalize text-sm font-medium text-center mr-2"
+                    className="capitalize text-sm font-medium text-center mr-2.5 text-[#6900FF] hover:text-[#CB0000] transition-colors"
                   >
                     #{tag}
                   </Link>

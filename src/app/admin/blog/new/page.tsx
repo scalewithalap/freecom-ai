@@ -270,7 +270,7 @@ export default function NewBlogPost() {
     <div className="min-h-screen bg-gray-100">
       <AdminSidebar />
 
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <div className="flex items-center gap-4 mb-8">
           <Link href="/admin/blog">
             <Button variant="outline" size="sm">

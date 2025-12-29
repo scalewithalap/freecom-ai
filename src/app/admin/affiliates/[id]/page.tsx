@@ -256,7 +256,7 @@ export default function AdminAffiliateDetailPage({
     <div className="min-h-screen bg-gray-100">
       <AdminSidebar />
 
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         {/* Header */}
         <Link
           href="/admin/affiliates"

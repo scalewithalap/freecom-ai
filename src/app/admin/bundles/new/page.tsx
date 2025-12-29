@@ -303,7 +303,7 @@ export default function BundleEditor() {
     <div className="min-h-screen bg-gray-100">
       <AdminSidebar />
 
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <div className="mb-8">
           <Link
             href="/admin/bundles"

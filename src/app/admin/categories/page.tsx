@@ -289,7 +289,7 @@ export default function AdminCategories() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] flex-1 p-8">
+      <main className="admin-main-content flex-1 p-8">
         <AdminHeader
           title="Categories & Formats"
           subtitle="Manage product categories and formats for your store"

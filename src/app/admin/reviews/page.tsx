@@ -167,7 +167,7 @@ export default function AdminReviewsPage() {
     <div className="flex min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="flex-1 p-8 ml-[265px]">
+      <main className="admin-main-content flex-1 p-8">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <AdminHeader

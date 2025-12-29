@@ -186,7 +186,7 @@ export default function AdminDashboard() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] p-8 transition-all duration-300">
+      <main className="admin-main-content p-8 transition-all duration-300">
         {/* Header */}
         <AdminHeader
           title="Sales Overview"

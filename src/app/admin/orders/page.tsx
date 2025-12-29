@@ -202,7 +202,7 @@ export default function AdminOrders() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <AdminHeader
           title="Orders"
           subtitle="Manage customer orders"

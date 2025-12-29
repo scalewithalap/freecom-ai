@@ -51,6 +51,7 @@ export default function AdminBlog() {
   const [statusFilter, setStatusFilter] = useState<
     "all" | "published" | "draft"
   >("all");
+  const [categoryMap, setCategoryMap] = useState<Record<string, string>>({});
 
   // Delete dialog states
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -73,6 +74,20 @@ export default function AdminBlog() {
         }
 
         setIsAdmin(true);
+
+        // Fetch categories to build slug-to-name mapping
+        const catRes = await fetch("/api/admin/categories");
+        if (catRes.ok) {
+          const catData = await catRes.json();
+          const map: Record<string, string> = {};
+          (catData.categories || []).forEach(
+            (c: { slug: string; name: string }) => {
+              map[c.slug] = c.name;
+            }
+          );
+          setCategoryMap(map);
+        }
+
         await fetchPosts();
       } catch {
         setIsAdmin(false);
@@ -180,7 +195,7 @@ export default function AdminBlog() {
     <div className="min-h-screen bg-[#FAFAFA] flex">
       <AdminSidebar />
 
-      <main className="ml-[265px] flex-1 p-8">
+      <main className="admin-main-content flex-1 p-8">
         <AdminHeader
           title="Blog Posts"
           subtitle="Manage your blog content"
@@ -235,13 +250,13 @@ export default function AdminBlog() {
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">
                   Category
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">
+                <th className="px-6 py-4 text-center text-xs font-semibold text-gray-500 uppercase">
                   Status
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase">
+                <th className="px-6 py-4 text-center text-xs font-semibold text-gray-500 uppercase">
                   Date
                 </th>
-                <th className="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase">
+                <th className="px-6 py-4 text-center text-xs font-semibold text-gray-500 uppercase">
                   Actions
                 </th>
               </tr>
@@ -251,7 +266,7 @@ export default function AdminBlog() {
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center">
                     <PenSquare className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-gray-500 mb-4">No blog posts yet</p>
+                    <p className="text-gray-500 mb-4">No blog posts yet!</p>
                     <Link href="/admin/blog/new">
                       <Button size="sm">
                         <Plus className="w-4 h-4 mr-2" />
@@ -280,8 +295,10 @@ export default function AdminBlog() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-gray-500">
-                      {post.category || "—"}
+                    <td className="px-6 py-4 text-gray-500 w-52">
+                      {post.category
+                        ? categoryMap[post.category] || post.category
+                        : "—"}
                     </td>
                     <td className="px-6 py-4">
                       <button
@@ -346,8 +363,8 @@ export default function AdminBlog() {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Blog Post</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete &quot;{postToDelete?.title}&quot;?
-              This action cannot be undone.
+              Are you sure you want to delete "{postToDelete?.title}"? This
+              action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

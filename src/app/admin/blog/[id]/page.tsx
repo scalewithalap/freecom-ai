@@ -12,6 +12,9 @@ import {
   Eye,
   Upload,
   Trash2,
+  Plus,
+  X,
+  Search,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,9 +40,13 @@ interface BlogFormData {
   content: string;
   featured_image: string;
   category: string;
+  tags: string[];
   author: string;
   is_published: boolean;
   is_featured: boolean;
+  meta_title: string;
+  meta_description: string;
+  og_image: string;
 }
 
 const defaultFormData: BlogFormData = {
@@ -49,9 +56,13 @@ const defaultFormData: BlogFormData = {
   content: "",
   featured_image: "",
   category: "",
+  tags: [],
   author: "Zero Headache",
   is_published: false,
   is_featured: false,
+  meta_title: "",
+  meta_description: "",
+  og_image: "",
 };
 
 export default function EditBlogPost({
@@ -71,6 +82,8 @@ export default function EditBlogPost({
   >([]);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [tagInput, setTagInput] = useState("");
+  const [showSeoFields, setShowSeoFields] = useState(false);
 
   useEffect(() => {
     async function checkAdminAndFetch() {
@@ -115,9 +128,13 @@ export default function EditBlogPost({
             content: p.content || "",
             featured_image: p.featured_image || "",
             category: p.category || "",
+            tags: p.tags || [],
             author: p.author || "Zero Headache",
             is_published: p.is_published || false,
             is_featured: p.is_featured || false,
+            meta_title: p.meta_title || "",
+            meta_description: p.meta_description || "",
+            og_image: p.og_image || "",
           });
         } else {
           alert("Failed to load post");
@@ -160,6 +177,28 @@ export default function EditBlogPost({
       alert("Failed to upload image");
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleAddTag = () => {
+    const tag = tagInput.trim().toLowerCase();
+    if (tag && !formData.tags.includes(tag)) {
+      setFormData((prev) => ({ ...prev, tags: [...prev.tags, tag] }));
+    }
+    setTagInput("");
+  };
+
+  const handleRemoveTag = (tagToRemove: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      tags: prev.tags.filter((t) => t !== tagToRemove),
+    }));
+  };
+
+  const handleTagKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      handleAddTag();
     }
   };
 
@@ -247,7 +286,7 @@ export default function EditBlogPost({
     <div className="min-h-screen bg-gray-100">
       <AdminSidebar />
 
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Link href="/admin/blog">
@@ -340,6 +379,137 @@ export default function EditBlogPost({
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Tags */}
+            <div className="bg-white rounded-xl p-6 shadow-sm">
+              <h2 className="font-heading font-bold text-lg mb-4">Tags</h2>
+              <div className="space-y-3">
+                <div className="flex gap-2">
+                  <Input
+                    value={tagInput}
+                    onChange={(e) => setTagInput(e.target.value)}
+                    onKeyDown={handleTagKeyDown}
+                    placeholder="Add a tag and press Enter..."
+                    className="flex-1"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleAddTag}
+                    disabled={!tagInput.trim()}
+                  >
+                    <Plus className="w-4 h-4" />
+                  </Button>
+                </div>
+                {formData.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {formData.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center gap-1 px-3 py-1 bg-gray-100 rounded-full text-sm"
+                      >
+                        #{tag}
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveTag(tag)}
+                          className="text-gray-400 hover:text-red-500"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* SEO Fields */}
+            <div className="bg-white rounded-xl p-6 shadow-sm">
+              <button
+                type="button"
+                onClick={() => setShowSeoFields(!showSeoFields)}
+                className="flex items-center gap-2 font-heading font-bold text-lg w-full text-left"
+              >
+                <Search className="w-5 h-5" />
+                SEO Settings
+                <span className="text-sm font-normal text-gray-500 ml-auto">
+                  {showSeoFields ? "Hide" : "Show"}
+                </span>
+              </button>
+
+              {showSeoFields && (
+                <div className="space-y-4 mt-4">
+                  <div>
+                    <Label htmlFor="meta_title">
+                      Meta Title{" "}
+                      <span className="text-gray-400 font-normal">
+                        (defaults to post title)
+                      </span>
+                    </Label>
+                    <Input
+                      id="meta_title"
+                      value={formData.meta_title}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          meta_title: e.target.value,
+                        }))
+                      }
+                      placeholder="Custom SEO title..."
+                      maxLength={60}
+                    />
+                    <p className="text-xs text-gray-400 mt-1">
+                      {formData.meta_title.length}/60 characters
+                    </p>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="meta_description">
+                      Meta Description{" "}
+                      <span className="text-gray-400 font-normal">
+                        (defaults to excerpt)
+                      </span>
+                    </Label>
+                    <Textarea
+                      id="meta_description"
+                      value={formData.meta_description}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          meta_description: e.target.value,
+                        }))
+                      }
+                      placeholder="Custom SEO description..."
+                      rows={2}
+                      maxLength={160}
+                    />
+                    <p className="text-xs text-gray-400 mt-1">
+                      {formData.meta_description.length}/160 characters
+                    </p>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="og_image">
+                      Open Graph Image URL{" "}
+                      <span className="text-gray-400 font-normal">
+                        (defaults to featured image)
+                      </span>
+                    </Label>
+                    <Input
+                      id="og_image"
+                      value={formData.og_image}
+                      onChange={(e) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          og_image: e.target.value,
+                        }))
+                      }
+                      placeholder="https://..."
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 

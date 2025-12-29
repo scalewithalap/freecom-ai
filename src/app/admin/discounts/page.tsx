@@ -293,7 +293,7 @@ export default function AdminDiscountsPage() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] flex-1 p-8">
+      <main className="admin-main-content flex-1 p-8">
         <AdminHeader
           title="Discount Codes"
           subtitle="Create and manage promotional discounts"

@@ -226,7 +226,7 @@ export default function AnalyticsDashboard() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         {/* Header */}
         <AdminHeader
           title="Analytics"

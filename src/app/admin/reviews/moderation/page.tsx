@@ -89,8 +89,8 @@ export default function ReviewModerationPage() {
           setReviews((prev) => prev.filter((r) => r.id !== reviewId));
         }
       }
-    } catch (error) {
-      toast.error("Failed to approve review");
+    } catch (_error) {
+      toast.error("Failed to approve review!");
     } finally {
       setProcessingIds((prev) => {
         const next = new Set(prev);
@@ -111,8 +111,8 @@ export default function ReviewModerationPage() {
         toast.success("Review rejected and deleted");
         setReviews((prev) => prev.filter((r) => r.id !== reviewId));
       }
-    } catch (error) {
-      toast.error("Failed to reject review");
+    } catch (_error) {
+      toast.error("Failed to reject review!");
     } finally {
       setProcessingIds((prev) => {
         const next = new Set(prev);
@@ -159,8 +159,8 @@ export default function ReviewModerationPage() {
         setRespondingTo(null);
         setResponseText("");
       }
-    } catch (error) {
-      toast.error("Failed to add response");
+    } catch (_error) {
+      toast.error("Failed to add response!");
     } finally {
       setSubmittingResponse(false);
     }
@@ -201,7 +201,7 @@ export default function ReviewModerationPage() {
     <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">

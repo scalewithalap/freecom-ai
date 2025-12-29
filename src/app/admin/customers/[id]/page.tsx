@@ -169,7 +169,7 @@ export default function CustomerDetailPage() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] flex-1 p-8">
+      <main className="admin-main-content flex-1 p-8">
         {/* Back Button */}
         <Link href="/admin/customers">
           <Button variant="ghost" className="mb-6">

@@ -253,7 +253,7 @@ export default function AdminProducts() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <AdminHeader
           title="Products"
           subtitle="Manage your product catalog"

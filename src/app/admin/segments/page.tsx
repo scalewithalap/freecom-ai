@@ -258,7 +258,7 @@ export default function AdminSegmentsPage() {
     <div className="min-h-screen bg-[#FAFAFA] flex">
       <AdminSidebar />
 
-      <main className="ml-[265px] flex-1 p-8">
+      <main className="admin-main-content flex-1 p-8">
         <AdminHeader
           title="Customer Segments"
           subtitle="RFM analysis, CLV tracking, and customer tagging"

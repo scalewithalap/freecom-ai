@@ -342,7 +342,7 @@ export default function AdminCampaignsPage() {
     <div className="min-h-screen bg-[#FAFAFA] flex">
       <AdminSidebar />
 
-      <main className="ml-[265px] flex-1 p-8">
+      <main className="admin-main-content flex-1 p-8">
         {/* Header */}
         <AdminHeader
           title="Email Campaigns"

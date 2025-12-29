@@ -261,7 +261,7 @@ export default function AdminChatPage() {
     return (
       <div className="min-h-screen bg-[#FAFAFA]">
         <AdminSidebar />
-        <main className="ml-[265px] p-8">
+        <main className="admin-main-content p-8">
           <h1 className="text-2xl font-bold mb-6">Support Chat</h1>
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
@@ -274,7 +274,7 @@ export default function AdminChatPage() {
   return (
     <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <MessageCircle className="w-6 h-6" />

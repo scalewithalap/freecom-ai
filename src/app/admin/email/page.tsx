@@ -163,7 +163,7 @@ export default function AdminEmailPage() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] flex-1 p-8">
+      <main className="admin-main-content flex-1 p-8">
         <AdminHeader
           title="Email Marketing"
           subtitle="Manage subscribers, campaigns, and analytics"

@@ -2,38 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Loader2,
-  AlertCircle,
-  Trash2,
-  RefreshCw,
-  Check,
-  Plus,
-  ShoppingBag,
-  MapPin,
-} from "lucide-react";
+import { Loader2, AlertCircle, Trash2, RefreshCw, Check } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
-
-interface TickerEntry {
-  id: string;
-  location: string;
-  product_name: string;
-  is_active: boolean;
-  created_at: string;
-}
-
-interface TickerSettings {
-  enabled: boolean;
-  show_real_orders: boolean;
-  show_fake_orders: boolean;
-  interval_seconds: number;
-}
 
 export default function AdminSettings() {
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
@@ -42,19 +17,6 @@ export default function AdminSettings() {
   const [cacheCleared, setCacheCleared] = useState(false);
   const [devModeEnabled, setDevModeEnabled] = useState(false);
   const [lastCacheCleared, setLastCacheCleared] = useState<string | null>(null);
-
-  // Sales Ticker state
-  const [tickerEntries, setTickerEntries] = useState<TickerEntry[]>([]);
-  const [tickerSettings, setTickerSettings] = useState<TickerSettings>({
-    enabled: true,
-    show_real_orders: true,
-    show_fake_orders: true,
-    interval_seconds: 6,
-  });
-  const [tickerLoading, setTickerLoading] = useState(false);
-  const [newLocation, setNewLocation] = useState("");
-  const [newProductName, setNewProductName] = useState("");
-  const [addingEntry, setAddingEntry] = useState(false);
 
   useEffect(() => {
     async function checkAdmin() {
@@ -129,82 +91,6 @@ export default function AdminSettings() {
     document.cookie = `cache_disabled=${enabled}; path=/; max-age=31536000`;
   };
 
-  // Fetch ticker data
-  const fetchTickerData = async () => {
-    setTickerLoading(true);
-    try {
-      const res = await fetch("/api/admin/sales-ticker");
-      if (res.ok) {
-        const data = await res.json();
-        setTickerEntries(data.entries || []);
-        setTickerSettings(data.settings || tickerSettings);
-      }
-    } catch (error) {
-      console.error("Error fetching ticker:", error);
-    }
-    setTickerLoading(false);
-  };
-
-  // Load ticker data when admin is confirmed
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (isAdmin) {
-      fetchTickerData();
-    }
-  }, [isAdmin]);
-
-  const handleTickerToggle = async (enabled: boolean) => {
-    const newSettings = { ...tickerSettings, enabled };
-    setTickerSettings(newSettings);
-
-    try {
-      await fetch("/api/admin/sales-ticker", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ settings: newSettings }),
-      });
-    } catch (error) {
-      console.error("Error updating ticker settings:", error);
-    }
-  };
-
-  const handleAddTickerEntry = async () => {
-    if (!newLocation.trim() || !newProductName.trim()) return;
-
-    setAddingEntry(true);
-    try {
-      const res = await fetch("/api/admin/sales-ticker", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          location: newLocation.trim(),
-          product_name: newProductName.trim(),
-        }),
-      });
-
-      if (res.ok) {
-        const { entry } = await res.json();
-        setTickerEntries([entry, ...tickerEntries]);
-        setNewLocation("");
-        setNewProductName("");
-      }
-    } catch (error) {
-      console.error("Error adding ticker entry:", error);
-    }
-    setAddingEntry(false);
-  };
-
-  const handleDeleteTickerEntry = async (entryId: string) => {
-    try {
-      await fetch(`/api/admin/sales-ticker?id=${entryId}`, {
-        method: "DELETE",
-      });
-      setTickerEntries(tickerEntries.filter((e) => e.id !== entryId));
-    } catch (error) {
-      console.error("Error deleting ticker entry:", error);
-    }
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
@@ -237,7 +123,7 @@ export default function AdminSettings() {
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <AdminHeader title="Settings" subtitle="Admin and system settings" />
 
         <div className="space-y-6">

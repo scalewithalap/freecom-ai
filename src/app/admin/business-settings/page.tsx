@@ -193,7 +193,7 @@ export default function AdminBusinessSettings() {
     <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <AdminHeader
           title="Business Settings"
           subtitle="Configure affiliate program and subscription settings"

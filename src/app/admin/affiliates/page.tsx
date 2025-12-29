@@ -182,7 +182,7 @@ export default function AdminAffiliatesPage() {
     <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <AdminHeader
           title="Affiliates"
           subtitle="Manage your affiliate program"

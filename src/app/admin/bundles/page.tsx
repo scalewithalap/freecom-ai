@@ -170,7 +170,7 @@ export default function AdminBundles() {
     <div className="min-h-screen bg-[#FAFAFA]">
       <AdminSidebar />
 
-      <main className="ml-[265px] p-8">
+      <main className="admin-main-content p-8">
         <AdminHeader
           title="Bundles"
           subtitle="Manage product bundles and special offers"
