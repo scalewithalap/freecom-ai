@@ -60,6 +60,16 @@ export async function PUT(
     const supabase = createServerSupabaseClient();
     const body = await req.json();
 
+    // First, fetch the current category to check if slug is changing
+    const { data: currentCategory } = await (supabase as any)
+      .from("categories")
+      .select("slug")
+      .eq("id", id)
+      .single();
+
+    const oldSlug = currentCategory?.slug;
+    const newSlug = body.slug;
+
     const updateData: Record<string, unknown> = {};
     if (body.name !== undefined) updateData.name = body.name;
     if (body.slug !== undefined) updateData.slug = body.slug;
@@ -80,6 +90,29 @@ export async function PUT(
         { error: "Failed to update category" },
         { status: 500 }
       );
+    }
+
+    // If slug changed, update all related blog posts and products
+    if (oldSlug && newSlug && oldSlug !== newSlug) {
+      // Update blog_posts that reference the old category slug
+      const { error: blogUpdateError } = await (supabase as any)
+        .from("blog_posts")
+        .update({ category: newSlug })
+        .eq("category", oldSlug);
+
+      if (blogUpdateError) {
+        console.error("Error updating blog posts category:", blogUpdateError);
+      }
+
+      // Update products that reference the old category slug
+      const { error: productUpdateError } = await (supabase as any)
+        .from("products")
+        .update({ category: newSlug })
+        .eq("category", oldSlug);
+
+      if (productUpdateError) {
+        console.error("Error updating products category:", productUpdateError);
+      }
     }
 
     return NextResponse.json({ category });

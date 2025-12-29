@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { Mail, Lock, ArrowRight, Sparkles } from "lucide-react";
+import { Lock, ArrowRight, Sparkles } from "lucide-react";
 import { FooterNewsletterForm } from "@/components/email/FooterNewsletterForm";
 import {
   MinimalOrbs,

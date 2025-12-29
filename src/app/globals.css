@@ -871,7 +871,6 @@
   margin-top: 0;
 }
 
-/* Quill list styling */
 .prose ul,
 .prose ol {
   margin: 0.75em 0;
@@ -882,7 +881,6 @@
   margin-bottom: 0.35em;
 }
 
-/* Quill blockquote styling */
 .prose blockquote {
   margin: 1em 0;
   padding: 0.5em 1em;

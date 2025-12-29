@@ -1,28 +1,31 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import {
   ShareButtons,
   TableOfContents,
   extractTableOfContents,
   addHeadingIds,
 } from "@/components/blog/BlogPostClient";
+import Link from "next/link";
 
 interface BlogPostContentProps {
   content: string;
   tags: string[];
   postTitle: string;
   postSlug: string;
+  category?: string;
+  categorySlug?: string;
   showShareOnly?: boolean;
   showTocOnly?: boolean;
 }
 
 export function BlogPostContent({
   content,
-  tags,
   postTitle,
   postSlug,
+  category,
+  categorySlug,
   showShareOnly = false,
   showTocOnly = false,
 }: BlogPostContentProps) {
@@ -66,7 +69,7 @@ export function BlogPostContent({
     return <TableOfContents items={tocItems} />;
   }
 
-  // Render full content with tags and share buttons at bottom
+  // Render full content with category and share buttons at bottom
   return (
     <div className="space-y-8 w-full max-w-full">
       {/* Article Content */}
@@ -77,24 +80,17 @@ export function BlogPostContent({
         dangerouslySetInnerHTML={{ __html: processedContent }}
       />
 
-      {/* Bottom Tags & Share */}
-      <div className="pt-8 border-t border-[#e5e5e5]">
+      {/* Bottom Category & Share */}
+      <div className="pt-4 border-t border-[#e5e5e5]">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          {/* Tags */}
-          {tags.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <Link
-                  key={tag}
-                  href={`/blog/tag/${encodeURIComponent(tag)}`}
-                  className="px-3 py-1.5 rounded-full border border-[#e5e5e5] text-sm text-[#1a1a1a]/70 hover:border-[#CB0000] hover:text-[#CB0000] transition-colors"
-                >
-                  {tag}
-                </Link>
-              ))}
+          {category && (
+            <div className="text-sm text-[#1a1a1a]/80 rounded-full border border-[#e5e5e5] hover:border-[#CB0000] transition-colors px-4 py-2">
+              <span className="font-medium">Category: </span>
+              <span className="text-[#CB0000] font-semibold">
+                <Link href={`/blog?category=${categorySlug}`}>{category}</Link>
+              </span>
             </div>
           )}
-
           {/* Share Buttons */}
           <ShareButtons url={currentUrl} title={postTitle} />
         </div>

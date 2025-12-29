@@ -2,12 +2,18 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Clock, User, BookOpen, Package2 } from "lucide-react";
+import {
+  ArrowRight,
+  Clock,
+  User,
+  BookOpen,
+  ChevronLeft,
+  Package,
+} from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumb } from "@/components/blog/Breadcrumb";
-import { NewsletterSidebar } from "@/components/blog/NewsletterSidebar";
 import { BlogPostContent } from "@/app/blog/[slug]/BlogPostContent";
 import { HeroOrbs } from "@/components/shared/PageAnimations";
 
@@ -64,6 +70,7 @@ async function getBlogPost(slug: string): Promise<{
   author: Author | null;
   relatedPosts: RelatedPost[];
   categoryMap: Record<string, string>;
+  categoryInfo: { slug: string; name: string } | null;
 }> {
   const supabase = createServerSupabaseClient();
 
@@ -76,7 +83,13 @@ async function getBlogPost(slug: string): Promise<{
     .single();
 
   if (error || !post) {
-    return { post: null, author: null, relatedPosts: [], categoryMap: {} };
+    return {
+      post: null,
+      author: null,
+      relatedPosts: [],
+      categoryMap: {},
+      categoryInfo: null,
+    };
   }
 
   // Fetch author if author_id exists
@@ -90,7 +103,7 @@ async function getBlogPost(slug: string): Promise<{
     author = authorData;
   }
 
-  // Fetch categories to build slug-to-name mapping
+  // Fetch all categories to build slug-to-name mapping
   const { data: categories } = await supabase
     .from("categories")
     .select("slug, name")
@@ -101,10 +114,30 @@ async function getBlogPost(slug: string): Promise<{
     categoryMap[c.slug] = c.name;
   });
 
+  // Fetch the specific category for this post if it exists
+  let categoryInfo: { slug: string; name: string } | null = null;
+  if (post.category) {
+    const { data: categoryData } = await supabase
+      .from("categories")
+      .select("slug, name")
+      .eq("slug", post.category)
+      .single();
+
+    if (categoryData) {
+      categoryInfo = categoryData;
+    }
+  }
+
   // Get related posts
   const relatedPosts = await getRelatedPosts(supabase, post as BlogPost);
 
-  return { post: post as BlogPost, author, relatedPosts, categoryMap };
+  return {
+    post: post as BlogPost,
+    author,
+    relatedPosts,
+    categoryMap,
+    categoryInfo,
+  };
 }
 
 async function getRelatedPosts(
@@ -218,40 +251,41 @@ function formatLongDate(dateString: string): string {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const { post, author, relatedPosts, categoryMap } = await getBlogPost(slug);
+  const { post, relatedPosts, categoryMap, categoryInfo } =
+    await getBlogPost(slug);
 
   if (!post) {
     notFound();
   }
 
-  // Map category slugs to names using categoryMap
-  const categorySlugs = post.categories?.length
-    ? post.categories
+  // Use categoryInfo if available, otherwise fall back to categoryMap lookup
+  const displayCategories = categoryInfo
+    ? [{ slug: categoryInfo.slug, name: categoryInfo.name }]
     : post.category
-      ? [post.category]
+      ? [
+          {
+            slug: post.category,
+            name: categoryMap[post.category] || post.category,
+          },
+        ]
       : [];
-
-  const displayCategories = categorySlugs.map((slug) => ({
-    slug,
-    name: categoryMap[slug] || slug,
-  }));
 
   return (
     <>
       <Header />
-      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+      <main className="pt-25 pb-10 min-h-screen">
         {/* Hero Section */}
         <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Gradient Orbs Background */}
           <HeroOrbs />
           {/* Breadcrumb */}
-          <div className="mb-8 justify-center items-center flex">
+          <div className="mb-8 mx-auto justify-between items-center flex">
             <Breadcrumb
               items={[
                 ...(post.category
                   ? [
                       {
-                        label: post.category,
+                        label: categoryMap[post.category] || post.category,
                         href: `/blog?category=${encodeURIComponent(post.category)}`,
                       },
                     ]
@@ -259,55 +293,66 @@ export default async function BlogPostPage({ params }: PageProps) {
                 { label: post.title },
               ]}
             />
+            <Link
+              href="/blog"
+              className="hover:text-[#CB0000] transition-colors text-sm flex items-center group"
+            >
+              <ChevronLeft className="w-4 h-4 translate-x-0 group-hover:-translate-x-1 transition-all mr-0.5" />
+              Back to Blogs
+            </Link>
+          </div>
+
+          {/* Category*/}
+          <div className="flex flex-wrap gap-3 mb-3 w-full justify-center items-center mx-auto">
+            {displayCategories.map((cat) => (
+              <Link
+                key={cat.slug}
+                href={`/blog?category=${cat.slug}`}
+                className="px-4 py-1.5 rounded-full border border-[#cb0000] text-[18px] font-bold text-[#cb0000] hover:border-[#6900FF] hover:text-[#6900FF] transition-colors leading-relaxed"
+              >
+                <span className="flex items-center gap-1">
+                  <Package className="mr-1 w-5 h-5" />
+                  {cat.name}
+                </span>
+              </Link>
+            ))}
           </div>
 
           {/* Title */}
-          <h1 className="font-heading text-center items-center text-3xl max-w-6xl mx-auto sm:text-4xl lg:text-5xl font-bold text-[#070707] mb-4 leading-tight">
+          <h1 className="font-heading mb-6 text-center items-center text-3xl mx-auto sm:text-4xl lg:text-6xl font-bold text-[#070707] leading-[1.15]">
             {post.title}
           </h1>
 
           {/* Excerpt */}
           {post.excerpt && (
-            <p className="text-lg text-[#1a1a1a]/70 max-w-6xl mx-auto mb-6 text-center leading-relaxed">
+            <p className="text-xl text-[#1a1a1a]/80 mx-auto mb-7 font-semibold text-center leading-relaxed">
               {post.excerpt}
             </p>
           )}
 
-          {/* Category Tags, Blog Tags & Date - All on same row */}
-          <div className="flex flex-wrap gap-3 mb-8 w-full justify-center items-center mx-auto">
-            {/* Categories */}
-            {displayCategories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/blog?category=${encodeURIComponent(cat.slug)}`}
-                className="capitalize text-sm font-semibold text-center border border-[#CB0000] hover:border-[#6900FF] rounded-2xl px-4 py-2 text-[#CB0000] hover:text-[#6900FF] transition-colors"
-              >
-                <div className="flex items-center gap-2">
-                  <Package2 className="w-4 h-4" />
-                  {cat.name}
-                </div>
-              </Link>
-            ))}
-
-            <div className=" rounded-full px-3 py-1.5 border border-[#6900FF] hover:border-[#CB0000]">
-              {/* Tags */}
-              {post.tags &&
-                post.tags.length > 0 &&
-                post.tags.map((tag: string) => (
+          <div className="flex flex-wrap gap-3 justify-center items-center mx-auto mb-9">
+            <span className="text-[17px] font-semibold text-[#070707]">
+              Tags:{" "}
+            </span>
+            {/* Tags */}
+            {post.tags && post.tags.length > 0 && (
+              <div className="flex flex-wrap gap-3">
+                {post.tags.map((tag: string) => (
                   <Link
                     key={tag}
-                    href={`/blog?tag=${encodeURIComponent(tag)}`}
-                    className="capitalize text-sm font-medium text-center mr-2.5 text-[#6900FF] hover:text-[#CB0000] transition-colors"
+                    href={`/blog/tag/${encodeURIComponent(tag)}`}
+                    className="text-[17px] font-semibold px-3 capitalize py-1.5 rounded-full border border-[#070707]/30 text-[#070707]/70 hover:border-[#6900FF] hover:text-[#6900FF] transition-colors"
                   >
                     #{tag}
                   </Link>
                 ))}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Featured Image - Centered */}
           {post.featured_image && (
-            <div className="min-h-[300px] relative aspect-video max-w-6xl mx-auto rounded-xl overflow-hidden mb-8 bg-gray-100">
+            <div className="aspect-video relative mx-auto rounded-xl overflow-hidden mb-6 bg-gray-100">
               <Image
                 src={post.featured_image}
                 alt={post.title}
@@ -319,22 +364,22 @@ export default async function BlogPostPage({ params }: PageProps) {
           )}
 
           {/* Author Row & Share Buttons */}
-          <div className="flex flex-wrap items-center max-w-6xl mx-auto justify-between gap-4 pb-8 border-b border-[#e5e5e5]">
+          <div className="flex flex-wrap items-center mx-auto justify-between gap-4 pb-5 border-b border-[#e5e5e5]">
             {/* Author Info */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
               {/* Avatar */}
               <div className="shrink-0">
-                {author?.avatar_url ? (
+                {post.author ? (
                   <Image
-                    src={author.avatar_url}
-                    alt={author.name}
+                    src="/Zero-Headache-Avatar.png"
+                    alt="Zero Headache"
                     width={48}
                     height={48}
                     className="rounded-full"
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-full bg-linear-to-br from-[#CB0000]/20 to-[#6900FF]/20 flex items-center justify-center">
-                    <User className="w-6 h-6 text-[#1a1a1a]/40" />
+                  <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center">
+                    <User className="w-6 h-6 text-gray-400" />
                   </div>
                 )}
               </div>
@@ -342,14 +387,12 @@ export default async function BlogPostPage({ params }: PageProps) {
               {/* Name & Date */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
                 <div>
-                  <p className="text-xs text-[#1a1a1a]/50">Published by</p>
-                  <p className="font-medium text-[#070707]">
-                    {author?.name || post.author}
-                  </p>
+                  <p className="text-xs text-[#1a1a1a]/60">Published by</p>
+                  <p className="font-medium text-[#070707]">{post.author}</p>
                 </div>
                 <div className="hidden sm:block w-px h-8 bg-[#e5e5e5]" />
                 <div>
-                  <p className="text-xs text-[#1a1a1a]/50">Published on</p>
+                  <p className="text-xs text-[#1a1a1a]/60">Published on</p>
                   <p className="font-medium text-[#070707]">
                     {formatLongDate(post.published_at)}
                   </p>
@@ -358,40 +401,90 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             {/* Share Buttons - Client Component */}
-            <BlogPostContent
-              content=""
-              tags={[]}
-              showShareOnly
-              postTitle={post.title}
-              postSlug={post.slug}
-            />
+            <div>
+              <BlogPostContent
+                content=""
+                tags={[]}
+                postTitle={post.title}
+                postSlug={post.slug}
+                showShareOnly
+              />
+            </div>
           </div>
         </section>
 
-        {/* Two-Row Layout */}
-        <section className="max-w-6xl mx-auto">
-          <div className="flex-row gap-8 lg:gap-12">
-            <div className="flex items-stretch gap-6 mb-8">
-              {/* Table of Contents - Newsletter*/}
-              <BlogPostContent
-                content={post.content || ""}
-                tags={[]}
-                showTocOnly
-                postTitle={post.title}
-                postSlug={post.slug}
-              />
-              <NewsletterSidebar />
-            </div>
+        {/* Main Content Section - Two Column Layout */}
+        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row gap-6">
+            {/* Sticky Table of Contents - Desktop Sidebar */}
+            <aside className="hidden lg:block lg:w-fit shrink-0 self-start sticky top-10 z-10">
+              <div className="bg-white border border-[#e5e5e5]/60 rounded-2xl p-6 shadow-sm max-h-[calc(100vh-120px)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-1 h-5 bg-linear-to-b from-[#CB0000] to-[#6900FF] rounded-full" />
+                  <h3 className="font-heading font-bold text-lg text-[#070707]">
+                    Table of Contents
+                  </h3>
+                </div>
+                <BlogPostContent
+                  content={post.content || ""}
+                  tags={[]}
+                  showTocOnly
+                  postTitle={post.title}
+                  postSlug={post.slug}
+                />
+              </div>
+            </aside>
 
-            {/* Main Content - Shows first on mobile, second on desktop */}
-            <article className="flex-1 min-w-0 overflow-hidden">
-              {/* Article Content */}
-              <BlogPostContent
-                content={post.content || ""}
-                tags={post.tags || []}
-                postTitle={post.title}
-                postSlug={post.slug}
-              />
+            {/* Article Content */}
+            <article className="flex-1 min-w-0">
+              {/* Mobile TOC - Collapsible */}
+              <div className="lg:hidden mb-8">
+                <details className="group bg-white/80 backdrop-blur-sm border border-[#e5e5e5]/60 rounded-xl overflow-hidden">
+                  <summary className="flex items-center justify-between p-4 cursor-pointer list-none">
+                    <span className="font-heading font-semibold text-sm text-[#070707]">
+                      Table of Contents
+                    </span>
+                    <svg
+                      className="w-5 h-5 text-[#1a1a1a]/40 transition-transform group-open:rotate-180"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </summary>
+                  <div className="px-4">
+                    <BlogPostContent
+                      content={post.content || ""}
+                      tags={[]}
+                      showTocOnly
+                      postTitle={post.title}
+                      postSlug={post.slug}
+                    />
+                  </div>
+                </details>
+              </div>
+
+              {/* Main Blog Content */}
+              <div className="overflow-hidden ml-3">
+                <BlogPostContent
+                  content={post.content || ""}
+                  tags={post.tags || []}
+                  postTitle={post.title}
+                  postSlug={post.slug}
+                  category={
+                    post.category
+                      ? categoryMap[post.category] || post.category
+                      : undefined
+                  }
+                  categorySlug={post.category || undefined}
+                />
+              </div>
             </article>
           </div>
         </section>

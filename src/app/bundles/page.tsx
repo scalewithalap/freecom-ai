@@ -422,7 +422,7 @@ export default function BundlesPage() {
                       <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
                         <Boxes className="w-5 h-5 text-[#CB0000]" />
                       </div>
-                      <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                      <h1 className="font-heading gradient-text text-3xl md:text-4xl font-bold text-[#070707]">
                         Bundles
                       </h1>
                       {/* Savings Highlight */}

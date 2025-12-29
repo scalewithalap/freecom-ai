@@ -468,8 +468,8 @@ export default function ShopPage() {
                       <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
                         <Sparkles className="w-5 h-5 text-[#CB0000]" />
                       </div>
-                      <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
-                        Premium Products
+                      <h1 className="gradient-text font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                        Products
                       </h1>
                     </div>
                     <p className="text-[#1a1a1a]/70 mt-1 text-lg">
