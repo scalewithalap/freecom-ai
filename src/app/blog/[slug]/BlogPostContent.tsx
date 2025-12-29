@@ -71,23 +71,38 @@ export function BlogPostContent({
     <div className="space-y-8 w-full max-w-full">
       {/* Article Content */}
       <div
-        className="prose prose-lg max-w-full w-full
-          [word-break:normal] wrap-anywhere
-          prose-headings:font-heading prose-headings:text-[#070707] prose-headings:font-bold
-          prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-          prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-          prose-p:text-[#1a1a1a]/80 prose-p:leading-relaxed prose-p:mb-4
-          prose-a:text-[#CB0000] prose-a:no-underline hover:prose-a:underline
-          prose-strong:text-[#070707] prose-strong:font-semibold
-          prose-blockquote:border-l-4 prose-blockquote:border-[#CB0000] prose-blockquote:bg-[#fafafa] prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-lg prose-blockquote:italic prose-blockquote:text-[#1a1a1a]/80 prose-blockquote:not-italic prose-blockquote:font-normal
-          prose-ul:list-disc prose-ul:pl-6 prose-ul:my-4
-          prose-ol:list-decimal prose-ol:pl-6 prose-ol:my-4
-          prose-li:text-[#1a1a1a]/80 prose-li:mb-2
-          prose-code:bg-[#1a1a1a]/5 prose-code:px-2 prose-code:py-0.5 prose-code:rounded prose-code:text-[#CB0000] prose-code:text-sm
-          prose-pre:bg-[#1a1a1a] prose-pre:text-white prose-pre:rounded-xl prose-pre:p-6 prose-pre:overflow-x-auto prose-pre:max-w-full
-          prose-img:rounded-xl prose-img:my-8 prose-img:mx-auto prose-img:max-w-full
-          prose-hr:border-[#e5e5e5] prose-hr:my-8
-          prose-figcaption:text-center prose-figcaption:text-sm prose-figcaption:text-[#1a1a1a]/50 prose-figcaption:mt-2"
+        className={`
+    prose prose-lg max-w-full w-full
+    [word-break:normal] wrap-anywhere
+    
+    /* Headings */
+    prose-headings:font-heading prose-headings:font-bold prose-headings:text-[#070707]
+    prose-h2:mt-10 prose-h2:mb-4 prose-h2:text-2xl
+    prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl
+    
+    /* Body Text */
+    prose-p:leading-relaxed prose-p:mb-4 prose-p:text-[#1a1a1a]/80
+    prose-strong:font-semibold prose-strong:text-[#070707]
+    
+    /* Links */
+    prose-a:text-[#CB0000] prose-a:no-underline hover:prose-a:underline
+    
+    /* Blockquotes */
+    prose-blockquote:border-l-4 prose-blockquote:border-[#CB0000]
+    prose-blockquote:bg-[#fafafa] prose-blockquote:py-4 prose-blockquote:px-6 
+    prose-blockquote:rounded-r-lg prose-blockquote:text-[#1a1a1a]/80 
+    prose-blockquote:not-italic prose-blockquote:font-normal
+    
+    /* Lists */
+    prose-ul:my-4 prose-ul:list-disc prose-ul:pl-6
+    prose-ol:my-4 prose-ol:list-decimal prose-ol:pl-6
+    prose-li:mb-2 prose-li:text-[#1a1a1a]/80
+
+    /* Media & Code */
+    prose-img:mx-auto prose-img:my-8 prose-img:max-w-full prose-img:rounded-2xl
+    prose-code:px-2 prose-code:py-0.5 prose-code:rounded prose-code:bg-[#1a1a1a]/5 prose-code:text-[#CB0000] prose-code:text-sm
+    prose-pre:p-6 prose-pre:max-w-full prose-pre:overflow-x-auto prose-pre:rounded-xl prose-pre:bg-[#1a1a1a] prose-pre:text-white
+  `}
         dangerouslySetInnerHTML={{ __html: processedContent }}
       />
 

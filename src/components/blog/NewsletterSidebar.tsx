@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Loader2, CheckCircle } from "lucide-react";
+import { Mail, Loader2, CheckCircle, Bell } from "lucide-react";
 import Link from "next/link";
 
 export function NewsletterSidebar() {
@@ -55,9 +55,9 @@ export function NewsletterSidebar() {
   }
 
   return (
-    <div className="glass-content-card p-6">
+    <div className="glass-content-card p-6 w-full">
       <h3 className="font-heading font-bold text-lg text-[#070707] mb-2">
-        Subscribe to the Newsletter
+        Subscribe to the Zero Headache Newsletter.
       </h3>
       <p className="text-sm text-[#1a1a1a]/60 mb-4">
         Stay informed with expert analysis, industry trends, and actionable
@@ -81,12 +81,15 @@ export function NewsletterSidebar() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3 bg-[#070707] hover:bg-[#1a1a1a] text-white font-medium rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          className="font-bold w-full py-3 bg-[#6900FF] hover:bg-[#CB0000] text-white rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {isLoading ? (
             <Loader2 className="w-4 h-4 animate-spin" />
           ) : (
-            "Subscribe"
+            <span className="flex items-center">
+              Subscribe
+              <Bell className="w-4 h-4 ml-1.5" />
+            </span>
           )}
         </button>
 
@@ -94,7 +97,7 @@ export function NewsletterSidebar() {
           <p className="text-red-500 text-xs">{message}</p>
         )}
 
-        <p className="text-xs text-[#1a1a1a]/50">
+        <p className="text-sm text-center text-[#1a1a1a]/50">
           We care about your{" "}
           <Link
             href="/legal/privacy"
@@ -102,7 +105,7 @@ export function NewsletterSidebar() {
           >
             privacy
           </Link>
-          , we won&apos;t spam
+          , we won't spam you.
         </p>
       </form>
     </div>

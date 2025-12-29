@@ -2,13 +2,14 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Clock, User, BookOpen } from "lucide-react";
+import { ArrowRight, Clock, User, BookOpen, Package2 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumb } from "@/components/blog/Breadcrumb";
 import { NewsletterSidebar } from "@/components/blog/NewsletterSidebar";
 import { BlogPostContent } from "@/app/blog/[slug]/BlogPostContent";
+import { HeroOrbs } from "@/components/shared/PageAnimations";
 
 // ============================================
 // TYPES
@@ -220,11 +221,13 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen bg-white">
+      <main className="pt-25 pb-10 min-h-screen glass-page-section">
         {/* Hero Section */}
         <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Gradient Orbs Background */}
+          <HeroOrbs />
           {/* Breadcrumb */}
-          <div className="mb-8">
+          <div className="mb-8 justify-center items-center flex">
             <Breadcrumb
               items={[
                 ...(post.category
@@ -240,52 +243,65 @@ export default async function BlogPostPage({ params }: PageProps) {
             />
           </div>
 
-          {/* Category Tags */}
-          {displayCategories.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-4">
-              {displayCategories.map((cat) => (
-                <Link
-                  key={cat}
-                  href={`/blog?category=${encodeURIComponent(cat)}`}
-                  className="px-3 py-1 text-sm font-medium text-[#CB0000] hover:text-[#6900FF] transition-colors"
-                >
-                  {cat}
-                </Link>
-              ))}
-            </div>
-          )}
-
           {/* Title */}
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#070707] mb-4 leading-tight max-w-4xl">
+          <h1 className="font-heading text-center items-center text-3xl max-w-6xl mx-auto sm:text-4xl lg:text-5xl font-bold text-[#070707] mb-4 leading-tight">
             {post.title}
           </h1>
 
           {/* Excerpt */}
           {post.excerpt && (
-            <p className="text-lg text-[#1a1a1a]/70 mb-8 max-w-3xl leading-relaxed">
+            <p className="text-lg text-[#1a1a1a]/70 max-w-6xl mx-auto mb-6 text-center leading-relaxed">
               {post.excerpt}
             </p>
           )}
 
-          {/* Featured Image */}
+          {/* Category Tags, Blog Tags & Date - All on same row */}
+          <div className="flex flex-wrap gap-3 mb-8 w-full justify-center items-center mx-auto">
+            {/* Categories */}
+            {displayCategories.map((cat) => (
+              <Link
+                key={cat}
+                href={`/blog?category=${encodeURIComponent(cat)}`}
+                className="capitalize text-sm font-semibold text-center border border-[#CB0000] hover:border-[#6900FF] rounded-2xl px-4 py-2 text-[#CB0000] hover:text-[#6900FF] transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <Package2 className="w-4 h-4" />
+                  {cat}
+                </div>
+              </Link>
+            ))}
+
+            <div className="text-[#6900FF] hover:text-[#CB0000] transition-colors rounded-full px-3 py-1.5 border border-[#6900FF] hover:border-[#CB0000]">
+              {/* Tags */}
+              {post.tags &&
+                post.tags.length > 0 &&
+                post.tags.map((tag: string) => (
+                  <Link
+                    key={tag}
+                    href={`/blog?tag=${encodeURIComponent(tag)}`}
+                    className="capitalize text-sm font-medium text-center mr-2"
+                  >
+                    #{tag}
+                  </Link>
+                ))}
+            </div>
+          </div>
+
+          {/* Featured Image - Centered */}
           {post.featured_image && (
-            <div
-              className="relative w-full rounded-xl overflow-hidden mb-8 bg-gray-100"
-              style={{ aspectRatio: "16/9", minHeight: "300px" }}
-            >
+            <div className="min-h-[300px] relative aspect-video max-w-6xl mx-auto rounded-xl overflow-hidden mb-8 bg-gray-100">
               <Image
                 src={post.featured_image}
                 alt={post.title}
-                fill
                 priority
-                sizes="(max-width: 1200px) 100vw, 1200px"
+                fill
                 className="object-cover"
               />
             </div>
           )}
 
           {/* Author Row & Share Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#e5e5e5]">
+          <div className="flex flex-wrap items-center max-w-6xl mx-auto justify-between gap-4 pb-8 border-b border-[#e5e5e5]">
             {/* Author Info */}
             <div className="flex items-center gap-4">
               {/* Avatar */}
@@ -315,7 +331,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </div>
                 <div className="hidden sm:block w-px h-8 bg-[#e5e5e5]" />
                 <div>
-                  <p className="text-xs text-[#1a1a1a]/50">Updated on</p>
+                  <p className="text-xs text-[#1a1a1a]/50">Published on</p>
                   <p className="font-medium text-[#070707]">
                     {formatLongDate(post.published_at)}
                   </p>
@@ -334,25 +350,20 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Two-Column Layout */}
-        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-hidden">
-          <div className="flex flex-col-reverse lg:flex-row gap-8 lg:gap-12">
-            {/* Sidebar - Shows second on mobile (flex-col-reverse), first on desktop */}
-            <aside className="max-w-full lg:max-w-none lg:w-72 shrink-0">
-              <div className="lg:sticky lg:top-28 space-y-6">
-                {/* Newsletter CTA */}
-                <NewsletterSidebar />
-
-                {/* Table of Contents - Client Component */}
-                <BlogPostContent
-                  content={post.content || ""}
-                  tags={[]}
-                  showTocOnly
-                  postTitle={post.title}
-                  postSlug={post.slug}
-                />
-              </div>
-            </aside>
+        {/* Two-Row Layout */}
+        <section className="max-w-6xl mx-auto">
+          <div className="flex-row gap-8 lg:gap-12">
+            <div className="flex items-stretch gap-6 mb-8">
+              {/* Table of Contents - Newsletter*/}
+              <BlogPostContent
+                content={post.content || ""}
+                tags={[]}
+                showTocOnly
+                postTitle={post.title}
+                postSlug={post.slug}
+              />
+              <NewsletterSidebar />
+            </div>
 
             {/* Main Content - Shows first on mobile, second on desktop */}
             <article className="flex-1 min-w-0 overflow-hidden">

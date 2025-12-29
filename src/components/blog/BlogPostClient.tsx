@@ -145,19 +145,19 @@ export function TableOfContents({ items }: TableOfContentsProps) {
 
   return (
     <div className="glass-content-card p-6">
-      <h3 className="font-heading font-bold text-sm text-[#070707] uppercase tracking-wider mb-4">
-        Table of contents
+      <h3 className="font-heading font-bold text-lg text-[#070707] mb-2">
+        Table of Contents
       </h3>
       <nav className="space-y-1">
         {items.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
-            className={`block py-1.5 text-sm border-l-2 pl-3 transition-colors ${
+            className={`block py-1.5 font-medium text-[14px] pl-2 transition-colors ${
               activeId === item.id
-                ? "border-[#CB0000] text-[#070707] font-medium"
-                : "border-transparent text-[#1a1a1a]/60 hover:text-[#1a1a1a] hover:border-[#1a1a1a]/20"
-            } ${item.level === 3 ? "ml-3 text-xs" : ""}`}
+                ? "text-[#070707]"
+                : "text-[#1a1a1a]/80 hover:text-[#1a1a1a]"
+            } ${item.level === 3 ? "ml-2 text-xs" : ""}`}
           >
             {item.text}
           </a>
