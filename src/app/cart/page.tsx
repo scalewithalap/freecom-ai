@@ -24,11 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/lib/store/cart-store";
 import { CrossSellWidget } from "@/components/recommendations/CrossSellWidget";
-import {
-  staggerContainer,
-  cardReveal,
-  HeroOrbs,
-} from "@/components/shared/PageAnimations";
+import { HeroOrbs } from "@/components/shared/PageAnimations";
 
 interface AppliedDiscount {
   type: "percentage" | "fixed";
@@ -172,17 +168,19 @@ export default function CartPage() {
           ) : (
             <div className="grid lg:grid-cols-3 gap-8">
               {/* Cart Items */}
-              <motion.div
-                className="lg:col-span-2 space-y-4"
-                initial={shouldAnimate ? "hidden" : undefined}
-                animate={shouldAnimate ? "visible" : undefined}
-                variants={staggerContainer}
-              >
-                {items.map((item) => (
+              <div className="lg:col-span-2 space-y-4">
+                {items.map((item, index) => (
                   <motion.div
                     key={item.product.id}
                     className="glass-feature-card p-6 flex gap-6"
-                    variants={cardReveal}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, x: -100 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: shouldAnimate ? index * 0.05 : 0,
+                    }}
+                    layout
                   >
                     {/* Product Image */}
                     <div className="w-24 h-24 bg-linear-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center shrink-0 overflow-hidden relative">
@@ -267,7 +265,7 @@ export default function CartPage() {
                   <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
                   Continue Shopping
                 </Link>
-              </motion.div>
+              </div>
 
               {/* Order Summary */}
               <div className="lg:col-span-1 sticky">
