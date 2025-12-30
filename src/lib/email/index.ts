@@ -36,7 +36,8 @@ export type EmailType =
   | "drip"
   | "segmented_newsletter"
   | "reengagement"
-  | "win_back";
+  | "win_back"
+  | "gift_notification";
 
 // Event types
 export type EmailEventType =

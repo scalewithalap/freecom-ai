@@ -91,6 +91,18 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // Fetch global commission rate from site settings if not provided
+    let effectiveCommissionRate = commission_rate;
+    if (!effectiveCommissionRate) {
+      const { data: commissionSetting } = await (supabase as any)
+        .from("site_settings")
+        .select("value")
+        .eq("key", "affiliate_commission_rate")
+        .single();
+
+      effectiveCommissionRate = commissionSetting?.value?.value || 10;
+    }
+
     const { data: affiliate, error } = await (supabase as any)
       .from("affiliates")
       .insert({
@@ -98,7 +110,7 @@ export async function POST(request: NextRequest) {
         email,
         name,
         referral_code: referralCode!,
-        commission_rate: commission_rate || 10,
+        commission_rate: effectiveCommissionRate,
         status: status || "approved",
         approved_at: status === "approved" ? new Date().toISOString() : null,
       })

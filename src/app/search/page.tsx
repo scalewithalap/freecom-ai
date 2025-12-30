@@ -19,7 +19,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SearchFacets } from "@/components/search/SearchFacets";
-import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
+import { HeroOrbs } from "@/components/shared/PageAnimations";
 
 interface Product {
   id: string;
@@ -89,6 +89,12 @@ function SearchContent() {
   const [popularSearches, setPopularSearches] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
+  // Advanced facets state
+  const [selectedRating, setSelectedRating] = useState<number | null>(null);
+  const [selectedReleasePeriod, setSelectedReleasePeriod] = useState(
+    searchParams.get("release") || ""
+  );
+
   // Fetch suggestions on mount
   useEffect(() => {
     async function fetchSuggestions() {
@@ -117,6 +123,9 @@ function SearchContent() {
         if (selectedFormat) params.set("format", selectedFormat);
         if (minPrice) params.set("minPrice", minPrice.toString());
         if (maxPrice) params.set("maxPrice", maxPrice.toString());
+        if (maxPrice) params.set("maxPrice", maxPrice.toString());
+        if (selectedRating) params.set("minRating", selectedRating.toString());
+        if (selectedReleasePeriod) params.set("release", selectedReleasePeriod);
         params.set("limit", "50");
         params.set("facets", "true");
 
@@ -135,7 +144,15 @@ function SearchContent() {
     }
 
     performSearch();
-  }, [query, selectedCategory, selectedFormat, minPrice, maxPrice]);
+  }, [
+    query,
+    selectedCategory,
+    selectedFormat,
+    minPrice,
+    maxPrice,
+    selectedRating,
+    selectedReleasePeriod,
+  ]);
 
   // Update URL when filters change
   const updateURL = useCallback(
@@ -189,8 +206,36 @@ function SearchContent() {
     setSelectedFormat("");
     setMinPrice(null);
     setMaxPrice(null);
+    setSelectedRating(null);
+    setSelectedReleasePeriod("");
     router.push(`/search?q=${searchInput}`);
     setShowMobileFilters(false);
+  };
+
+  const handleRatingChange = (rating: number | null) => {
+    setSelectedRating(rating);
+    const params = new URLSearchParams();
+    if (searchInput) params.set("q", searchInput);
+    if (selectedCategory) params.set("category", selectedCategory);
+    if (selectedFormat) params.set("format", selectedFormat);
+    if (minPrice) params.set("minPrice", minPrice.toString());
+    if (maxPrice) params.set("maxPrice", maxPrice.toString());
+    if (rating) params.set("minRating", rating.toString());
+    if (selectedReleasePeriod) params.set("release", selectedReleasePeriod);
+    router.push(`/search?${params.toString()}`);
+  };
+
+  const handleReleasePeriodChange = (period: string) => {
+    setSelectedReleasePeriod(period);
+    const params = new URLSearchParams();
+    if (searchInput) params.set("q", searchInput);
+    if (selectedCategory) params.set("category", selectedCategory);
+    if (selectedFormat) params.set("format", selectedFormat);
+    if (minPrice) params.set("minPrice", minPrice.toString());
+    if (maxPrice) params.set("maxPrice", maxPrice.toString());
+    if (selectedRating) params.set("minRating", selectedRating.toString());
+    if (period) params.set("release", period);
+    router.push(`/search?${params.toString()}`);
   };
 
   // Track product click
@@ -211,7 +256,13 @@ function SearchContent() {
   };
 
   const totalResults = products.length + bundles.length;
-  const hasFilters = selectedCategory || selectedFormat || minPrice || maxPrice;
+  const hasFilters =
+    selectedCategory ||
+    selectedFormat ||
+    minPrice ||
+    maxPrice ||
+    selectedRating ||
+    selectedReleasePeriod;
 
   // Filter suggestions based on input
   useEffect(() => {
@@ -392,9 +443,13 @@ function SearchContent() {
                   selectedFormat={selectedFormat}
                   minPrice={minPrice}
                   maxPrice={maxPrice}
+                  selectedRating={selectedRating}
+                  selectedReleasePeriod={selectedReleasePeriod}
                   onCategoryChange={handleCategoryChange}
                   onFormatChange={handleFormatChange}
                   onPriceChange={handlePriceChange}
+                  onRatingChange={handleRatingChange}
+                  onReleasePeriodChange={handleReleasePeriodChange}
                   onClearAll={clearFilters}
                 />
               )}
@@ -418,6 +473,8 @@ function SearchContent() {
                     selectedFormat={selectedFormat}
                     minPrice={minPrice}
                     maxPrice={maxPrice}
+                    selectedRating={selectedRating}
+                    selectedReleasePeriod={selectedReleasePeriod}
                     onCategoryChange={(cat) => {
                       handleCategoryChange(cat);
                       setShowMobileFilters(false);
@@ -428,6 +485,14 @@ function SearchContent() {
                     }}
                     onPriceChange={(min, max) => {
                       handlePriceChange(min, max);
+                      setShowMobileFilters(false);
+                    }}
+                    onRatingChange={(rating) => {
+                      handleRatingChange(rating);
+                      setShowMobileFilters(false);
+                    }}
+                    onReleasePeriodChange={(period) => {
+                      handleReleasePeriodChange(period);
                       setShowMobileFilters(false);
                     }}
                     onClearAll={clearFilters}

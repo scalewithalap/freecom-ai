@@ -281,7 +281,7 @@ async function processScheduledCampaigns(results: {
     // Trigger the send endpoint internally
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/api/admin/campaigns/${campaign.id}/send`,
+        `${process.env.NEXT_PUBLIC_APP_URL}/api/admin/campaigns/${campaign.id}/send`,
         {
           method: "POST",
           headers: {

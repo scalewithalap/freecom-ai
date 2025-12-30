@@ -12,6 +12,8 @@ import {
   Sparkles,
   ChevronRight,
   Check,
+  Gift,
+  TrendingUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,10 +25,22 @@ import {
 import { useCartStore } from "@/lib/store/cart-store";
 
 export function CartDrawer() {
-  const { items, removeItem, getTotal, getSavings, isOpen, closeCart } =
-    useCartStore();
+  const {
+    items,
+    removeItem,
+    getTotal,
+    getSavings,
+    isOpen,
+    closeCart,
+    getVolumeDiscount,
+    getNextTierInfo,
+    getFinalTotal,
+  } = useCartStore();
   const total = getTotal();
   const savings = getSavings();
+  const volumeDiscount = getVolumeDiscount();
+  const nextTierInfo = getNextTierInfo();
+  const finalTotal = getFinalTotal();
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && closeCart()}>
@@ -174,6 +188,58 @@ export function CartDrawer() {
                 </div>
               )}
 
+              {/* Volume Tier Discount */}
+              {volumeDiscount.tier && (
+                <div className="flex items-center gap-3 p-4 bg-linear-to-r from-purple-50 to-violet-50 rounded-2xl border border-purple-100">
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#6900FF] to-purple-500 flex items-center justify-center shadow-lg shadow-purple-500/20">
+                    <Gift className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-purple-700">
+                      {volumeDiscount.tier.label}:{" "}
+                      {volumeDiscount.discountPercent}% OFF!
+                    </p>
+                    <p className="text-xs text-purple-600">
+                      Volume discount saves you $
+                      {volumeDiscount.discountAmount.toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Next Tier Teaser */}
+              {nextTierInfo &&
+                nextTierInfo.nextTier &&
+                !nextTierInfo.currentTier && (
+                  <div className="flex items-center gap-3 p-4 bg-linear-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-100">
+                    <div className="w-10 h-10 rounded-xl bg-linear-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                      <TrendingUp className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-blue-700">
+                        Unlock {nextTierInfo.nextTier.discountPercent}% Volume
+                        Discount!
+                      </p>
+                      <p className="text-xs text-blue-600">
+                        Add {nextTierInfo.itemsNeeded} more item
+                        {nextTierInfo.itemsNeeded !== 1 ? "s" : ""} to save more
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+              {/* Upgrade Tier Teaser */}
+              {nextTierInfo &&
+                nextTierInfo.nextTier &&
+                nextTierInfo.currentTier && (
+                  <div className="text-center py-2">
+                    <p className="text-xs text-purple-600">
+                      🚀 Add {nextTierInfo.itemsNeeded} more to upgrade to{" "}
+                      {nextTierInfo.nextTier.discountPercent}% off!
+                    </p>
+                  </div>
+                )}
+
               {/* All Sales Final Notice */}
               <div className="flex items-start gap-3 p-4 bg-amber-50/50 rounded-2xl border border-amber-100">
                 <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
@@ -197,9 +263,21 @@ export function CartDrawer() {
                 </div>
                 {savings > 0 && (
                   <div className="flex justify-between items-center">
-                    <span className="text-green-600 font-medium">Discount</span>
+                    <span className="text-green-600 font-medium">
+                      Product Discounts
+                    </span>
                     <span className="font-medium text-green-600">
                       -${savings.toFixed(2)}
+                    </span>
+                  </div>
+                )}
+                {volumeDiscount.discountAmount > 0 && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-purple-600 font-medium">
+                      Volume Discount ({volumeDiscount.discountPercent}%)
+                    </span>
+                    <span className="font-medium text-purple-600">
+                      -${volumeDiscount.discountAmount.toFixed(2)}
                     </span>
                   </div>
                 )}
@@ -209,7 +287,7 @@ export function CartDrawer() {
                     Total
                   </span>
                   <span className="font-heading font-bold text-2xl bg-linear-to-r from-[#CB0000] to-[#FF6B6B] bg-clip-text text-transparent">
-                    ${total.toFixed(2)}
+                    ${finalTotal.toFixed(2)}
                   </span>
                 </div>
               </div>

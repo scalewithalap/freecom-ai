@@ -41,6 +41,11 @@ interface PaddleWebhookPayload {
       discount_amount?: string;
       subscriber_discount?: string;
       affiliate_code?: string;
+      // Gift purchase fields
+      is_gift?: string;
+      gift_recipient_email?: string;
+      gift_recipient_name?: string;
+      gift_message?: string;
     };
   };
 }
@@ -331,7 +336,10 @@ export async function POST(request: NextRequest) {
         }
 
         // Create purchase records for each item (required for downloads API)
-        if (customerId) {
+        // SKIP for gift purchases - recipient will get purchase upon redemption
+        const isGiftPurchase = customData.is_gift === "true";
+
+        if (customerId && !isGiftPurchase) {
           const purchasesToInsert = orderItems.map((item) => ({
             customer_id: customerId,
             product_id: item.id,
@@ -346,6 +354,124 @@ export async function POST(request: NextRequest) {
             console.error("Error creating purchases:", purchasesError);
           } else {
             console.log(`Created ${purchasesToInsert.length} purchase records`);
+          }
+        }
+
+        // ============================================
+        // GIFT PURCHASE HANDLING
+        // ============================================
+        if (isGiftPurchase && customerId) {
+          console.log("Processing gift purchase...");
+          const giftRecipientEmail = customData.gift_recipient_email;
+          const giftRecipientName = customData.gift_recipient_name || null;
+          const giftMessage = customData.gift_message || null;
+
+          if (giftRecipientEmail) {
+            // Create gift records for each order item
+            for (const item of orderItems) {
+              // Generate unique gift code
+              const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+              let giftCode = "GIFT-";
+              for (let i = 0; i < 8; i++) {
+                giftCode += chars.charAt(
+                  Math.floor(Math.random() * chars.length)
+                );
+              }
+
+              const expiresAt = new Date();
+              expiresAt.setFullYear(expiresAt.getFullYear() + 1); // 1 year validity
+
+              const giftData = {
+                order_id: createdOrder.id,
+                order_item_id: createdOrder.id, // Will be updated with actual item ID if available
+                product_id: item.id,
+                gifter_customer_id: customerId,
+                gifter_name: customerEmail?.split("@")[0] || "Someone",
+                gifter_email: customerEmail || "",
+                recipient_email: giftRecipientEmail,
+                recipient_name: giftRecipientName,
+                gift_message: giftMessage,
+                gift_code: giftCode,
+                status: "pending",
+                send_immediately: true,
+                expires_at: expiresAt.toISOString(),
+              };
+
+              const { data: createdGift, error: giftError } = await (
+                supabase as any
+              )
+                .from("gift_purchases")
+                .insert(giftData)
+                .select()
+                .single();
+
+              if (giftError) {
+                console.error("Error creating gift record:", giftError);
+              } else {
+                console.log(
+                  "Created gift record:",
+                  createdGift.id,
+                  "Code:",
+                  giftCode
+                );
+
+                // Send gift notification email to recipient
+                try {
+                  const giftEmailHtml = `
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+                      <div style="text-align: center; padding: 30px 0;">
+                        <h1 style="color: #6900FF; margin: 0;">🎁 You've Received a Gift!</h1>
+                      </div>
+                      <div style="background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%); padding: 30px; border-radius: 16px; margin-bottom: 20px;">
+                        <p style="font-size: 18px; color: #333; margin: 0 0 10px;">Hey${giftRecipientName ? ` ${giftRecipientName}` : ""},</p>
+                        <p style="color: #666;"><strong>${customerEmail?.split("@")[0] || "Someone special"}</strong> sent you a gift!</p>
+                        ${
+                          giftMessage
+                            ? `<div style="background: white; padding: 20px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #6900FF;">
+                          <p style="margin: 0; font-style: italic; color: #555;">&quot;${giftMessage}&quot;</p>
+                        </div>`
+                            : ""
+                        }
+                        <div style="background: white; padding: 20px; border-radius: 12px; text-align: center;">
+                          <p style="margin: 0 0 10px; color: #666;">Your Gift:</p>
+                          <p style="font-size: 20px; font-weight: bold; color: #070707; margin: 0;">${item.name}</p>
+                        </div>
+                      </div>
+                      <div style="text-align: center; padding: 20px; background: #f9fafb; border-radius: 12px;">
+                        <p style="margin: 0 0 15px; color: #666;">Use this code to redeem your gift:</p>
+                        <div style="font-family: monospace; font-size: 28px; font-weight: bold; color: #6900FF; background: white; padding: 15px 30px; border-radius: 8px; display: inline-block; letter-spacing: 2px;">
+                          ${giftCode}
+                        </div>
+                        <div style="margin-top: 20px;">
+                          <a href="${process.env.NEXT_PUBLIC_APP_URL}/gift?code=${giftCode}" style="display: inline-block; background: #CB0000; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold;">Redeem Now</a>
+                        </div>
+                      </div>
+                      <p style="text-align: center; color: #999; font-size: 12px; margin-top: 30px;">This gift expires in 1 year.</p>
+                    </div>
+                  `;
+
+                  await sendEmail({
+                    to: giftRecipientEmail,
+                    subject: `🎁 ${customerEmail?.split("@")[0] || "Someone"} sent you a gift!`,
+                    html: giftEmailHtml,
+                    emailType: "gift_notification",
+                  });
+
+                  // Update gift status to sent
+                  await (supabase as any)
+                    .from("gift_purchases")
+                    .update({
+                      status: "sent",
+                      sent_at: new Date().toISOString(),
+                    })
+                    .eq("id", createdGift.id);
+
+                  console.log("Gift email sent to:", giftRecipientEmail);
+                } catch (emailError) {
+                  console.error("Error sending gift email:", emailError);
+                }
+              }
+            }
           }
         }
 

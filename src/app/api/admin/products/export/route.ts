@@ -10,14 +10,6 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // Check if user is admin
-    const authRes = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/api/admin/auth`,
-      {
-        headers: { Cookie: `__session=${userId}` },
-      }
-    );
-
     const supabase = createServerSupabaseClient();
 
     // Fetch all products

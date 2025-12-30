@@ -3,6 +3,11 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { Product } from "@/lib/data/products";
+import {
+  calculateVolumeDiscount,
+  getNextTierProgress,
+  VolumeTier,
+} from "@/lib/volume-tiers";
 
 export interface CartItem {
   product: Product;
@@ -87,6 +92,21 @@ interface CartStore {
   getTotal: () => number;
   getSavings: () => number;
   isInCart: (productId: string) => boolean;
+
+  // Volume tier methods
+  getVolumeDiscount: () => {
+    tier: VolumeTier | null;
+    discountPercent: number;
+    discountAmount: number;
+    newTotal: number;
+  };
+  getNextTierInfo: () => {
+    currentTier: VolumeTier | null;
+    nextTier: VolumeTier | null;
+    itemsNeeded: number;
+    message: string;
+  } | null;
+  getFinalTotal: () => number;
 }
 
 export const useCartStore = create<CartStore>()(
@@ -184,6 +204,24 @@ export const useCartStore = create<CartStore>()(
 
       isInCart: (productId: string) => {
         return get().items.some((item) => item.product.id === productId);
+      },
+
+      // Volume tier discount methods
+      getVolumeDiscount: () => {
+        const itemCount = get().getItemCount();
+        const subtotal = get().getTotal();
+        return calculateVolumeDiscount(itemCount, subtotal);
+      },
+
+      getNextTierInfo: () => {
+        const itemCount = get().getItemCount();
+        return getNextTierProgress(itemCount);
+      },
+
+      getFinalTotal: () => {
+        const subtotal = get().getTotal();
+        const volumeDiscount = get().getVolumeDiscount();
+        return subtotal - volumeDiscount.discountAmount;
       },
     }),
     {

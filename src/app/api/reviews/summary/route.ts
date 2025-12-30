@@ -174,7 +174,7 @@ export async function POST(req: NextRequest) {
       .eq("product_id", productId);
 
     // Call GET to regenerate
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
     const response = await fetch(
       `${baseUrl}/api/reviews/summary?productId=${productId}`
     );

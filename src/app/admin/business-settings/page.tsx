@@ -11,6 +11,9 @@ import {
   Wallet,
   CreditCard,
   Check,
+  Gift,
+  Star,
+  Layers,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -58,6 +61,24 @@ export default function AdminBusinessSettings() {
   const [planEdits, setPlanEdits] = useState<
     Record<string, Partial<SubscriptionPlan>>
   >({});
+
+  // Review Gamification settings
+  const [reviewRewardEnabled, setReviewRewardEnabled] = useState(true);
+  const [reviewRewardPercent, setReviewRewardPercent] = useState(10);
+  const [reviewRewardExpiryDays, setReviewRewardExpiryDays] = useState(90);
+  const [savingReviewSettings, setSavingReviewSettings] = useState(false);
+
+  // Volume Tier settings
+  const [volumeTiersEnabled, setVolumeTiersEnabled] = useState(true);
+  const [tier1Min, setTier1Min] = useState(3);
+  const [tier1Max, setTier1Max] = useState(4);
+  const [tier1Discount, setTier1Discount] = useState(5);
+  const [tier2Min, setTier2Min] = useState(5);
+  const [tier2Max, setTier2Max] = useState(7);
+  const [tier2Discount, setTier2Discount] = useState(10);
+  const [tier3Min, setTier3Min] = useState(8);
+  const [tier3Discount, setTier3Discount] = useState(15);
+  const [savingVolumeTiers, setSavingVolumeTiers] = useState(false);
 
   useEffect(() => {
     async function loadData() {
@@ -161,6 +182,68 @@ export default function AdminBusinessSettings() {
       ...prev,
       [planId]: { ...(prev[planId] || {}), [field]: value },
     }));
+  };
+
+  // Save Review Gamification settings
+  const handleSaveReviewSettings = async () => {
+    setSavingReviewSettings(true);
+    try {
+      const res = await fetch("/api/admin/site-settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          settings: {
+            review_reward_enabled: reviewRewardEnabled,
+            review_reward_percent: reviewRewardPercent,
+            review_reward_expiry_days: reviewRewardExpiryDays,
+          },
+        }),
+      });
+
+      if (res.ok) {
+        toast.success("Review Gamification settings saved!");
+      } else {
+        toast.error("Failed to save settings");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error("Failed to save settings");
+    }
+    setSavingReviewSettings(false);
+  };
+
+  // Save Volume Tier settings
+  const handleSaveVolumeTiers = async () => {
+    setSavingVolumeTiers(true);
+    try {
+      const res = await fetch("/api/admin/site-settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          settings: {
+            volume_tiers_enabled: volumeTiersEnabled,
+            volume_tier_1_min: tier1Min,
+            volume_tier_1_max: tier1Max,
+            volume_tier_1_discount: tier1Discount,
+            volume_tier_2_min: tier2Min,
+            volume_tier_2_max: tier2Max,
+            volume_tier_2_discount: tier2Discount,
+            volume_tier_3_min: tier3Min,
+            volume_tier_3_discount: tier3Discount,
+          },
+        }),
+      });
+
+      if (res.ok) {
+        toast.success("Volume Tier settings saved!");
+      } else {
+        toast.error("Failed to save settings");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      toast.error("Failed to save settings");
+    }
+    setSavingVolumeTiers(false);
   };
 
   if (loading) {
@@ -482,6 +565,319 @@ export default function AdminBusinessSettings() {
                 </a>{" "}
                 → Products → Price → Copy ID (format: pri_xxxxxxxx).
               </p>
+            </div>
+          </div>
+
+          {/* Review Gamification Settings */}
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-linear-to-br from-yellow-500/10 to-orange-500/10 rounded-lg flex items-center justify-center">
+                <Star className="w-5 h-5 text-yellow-600" />
+              </div>
+              <div>
+                <h2 className="font-heading font-bold text-xl">
+                  Review Gamification
+                </h2>
+                <p className="text-gray-500 text-sm">
+                  Reward customers with discounts for leaving reviews
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div>
+                  <p className="font-medium">Enable Review Rewards</p>
+                  <p className="text-sm text-gray-500">
+                    Give customers a discount code after leaving a review
+                  </p>
+                </div>
+                <Switch
+                  checked={reviewRewardEnabled}
+                  onCheckedChange={setReviewRewardEnabled}
+                />
+              </div>
+
+              {reviewRewardEnabled && (
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Gift className="w-4 h-4 text-yellow-600" />
+                      <Label className="font-medium">
+                        Discount Percent (%)
+                      </Label>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        type="number"
+                        value={reviewRewardPercent}
+                        onChange={(e) =>
+                          setReviewRewardPercent(parseInt(e.target.value) || 0)
+                        }
+                        min={1}
+                        max={100}
+                        className="w-24"
+                      />
+                      <span className="text-gray-500">%</span>
+                    </div>
+                    <p className="text-xs text-gray-400 mt-2">
+                      Discount given after submitting a review
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Clock className="w-4 h-4 text-yellow-600" />
+                      <Label className="font-medium">Expiry (Days)</Label>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Input
+                        type="number"
+                        value={reviewRewardExpiryDays}
+                        onChange={(e) =>
+                          setReviewRewardExpiryDays(
+                            parseInt(e.target.value) || 0
+                          )
+                        }
+                        min={1}
+                        max={365}
+                        className="w-24"
+                      />
+                      <span className="text-gray-500">days</span>
+                    </div>
+                    <p className="text-xs text-gray-400 mt-2">
+                      How long the discount code is valid
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <Button
+                onClick={handleSaveReviewSettings}
+                disabled={savingReviewSettings}
+                className="bg-[#CB0000] hover:bg-[#6900FF]"
+              >
+                {savingReviewSettings ? (
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                ) : (
+                  <Save className="w-4 h-4 mr-2" />
+                )}
+                Save Review Settings
+              </Button>
+            </div>
+          </div>
+
+          {/* Volume Tiering Settings */}
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-linear-to-br from-blue-500/10 to-cyan-500/10 rounded-lg flex items-center justify-center">
+                <Layers className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <h2 className="font-heading font-bold text-xl">
+                  Volume Tiering
+                </h2>
+                <p className="text-gray-500 text-sm">
+                  Automatic discounts based on cart quantity
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div>
+                  <p className="font-medium">Enable Volume Discounts</p>
+                  <p className="text-sm text-gray-500">
+                    Automatically apply discounts when customers buy in bulk
+                  </p>
+                </div>
+                <Switch
+                  checked={volumeTiersEnabled}
+                  onCheckedChange={setVolumeTiersEnabled}
+                />
+              </div>
+
+              {volumeTiersEnabled && (
+                <div className="space-y-4">
+                  {/* Tier 1 */}
+                  <div className="p-4 bg-blue-50/50 rounded-lg border border-blue-100">
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold flex items-center justify-center">
+                        1
+                      </div>
+                      <span className="font-medium">Starter Pack</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Min Items
+                        </Label>
+                        <Input
+                          type="number"
+                          value={tier1Min}
+                          onChange={(e) =>
+                            setTier1Min(parseInt(e.target.value) || 0)
+                          }
+                          min={1}
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Max Items
+                        </Label>
+                        <Input
+                          type="number"
+                          value={tier1Max}
+                          onChange={(e) =>
+                            setTier1Max(parseInt(e.target.value) || 0)
+                          }
+                          min={tier1Min}
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Discount %
+                        </Label>
+                        <Input
+                          type="number"
+                          value={tier1Discount}
+                          onChange={(e) =>
+                            setTier1Discount(parseInt(e.target.value) || 0)
+                          }
+                          min={1}
+                          max={100}
+                          className="mt-1"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tier 2 */}
+                  <div className="p-4 bg-purple-50/50 rounded-lg border border-purple-100">
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-6 h-6 rounded-full bg-purple-500 text-white text-xs font-bold flex items-center justify-center">
+                        2
+                      </div>
+                      <span className="font-medium">Power Pack</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Min Items
+                        </Label>
+                        <Input
+                          type="number"
+                          value={tier2Min}
+                          onChange={(e) =>
+                            setTier2Min(parseInt(e.target.value) || 0)
+                          }
+                          min={tier1Max + 1}
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Max Items
+                        </Label>
+                        <Input
+                          type="number"
+                          value={tier2Max}
+                          onChange={(e) =>
+                            setTier2Max(parseInt(e.target.value) || 0)
+                          }
+                          min={tier2Min}
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Discount %
+                        </Label>
+                        <Input
+                          type="number"
+                          value={tier2Discount}
+                          onChange={(e) =>
+                            setTier2Discount(parseInt(e.target.value) || 0)
+                          }
+                          min={tier1Discount + 1}
+                          max={100}
+                          className="mt-1"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tier 3 */}
+                  <div className="p-4 bg-green-50/50 rounded-lg border border-green-100">
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-6 h-6 rounded-full bg-green-500 text-white text-xs font-bold flex items-center justify-center">
+                        3
+                      </div>
+                      <span className="font-medium">Ultimate Pack</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Min Items
+                        </Label>
+                        <Input
+                          type="number"
+                          value={tier3Min}
+                          onChange={(e) =>
+                            setTier3Min(parseInt(e.target.value) || 0)
+                          }
+                          min={tier2Max + 1}
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Max Items
+                        </Label>
+                        <Input
+                          value="∞"
+                          disabled
+                          className="mt-1 bg-gray-100"
+                        />
+                      </div>
+                      <div>
+                        <Label className="text-xs text-gray-500">
+                          Discount %
+                        </Label>
+                        <Input
+                          type="number"
+                          value={tier3Discount}
+                          onChange={(e) =>
+                            setTier3Discount(parseInt(e.target.value) || 0)
+                          }
+                          min={tier2Discount + 1}
+                          max={100}
+                          className="mt-1"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6 flex justify-end">
+              <Button
+                onClick={handleSaveVolumeTiers}
+                disabled={savingVolumeTiers}
+                className="bg-[#CB0000] hover:bg-[#6900FF]"
+              >
+                {savingVolumeTiers ? (
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                ) : (
+                  <Save className="w-4 h-4 mr-2" />
+                )}
+                Save Volume Tier Settings
+              </Button>
             </div>
           </div>
         </div>

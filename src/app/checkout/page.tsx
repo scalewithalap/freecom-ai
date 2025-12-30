@@ -21,6 +21,8 @@ import {
   ChevronUp,
   Bookmark,
   Mail,
+  Gift,
+  Heart,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -103,6 +105,13 @@ function CheckoutContent() {
   const [savingCart, setSavingCart] = useState(false);
   const [savedCartMessage, setSavedCartMessage] = useState("");
 
+  // Gift purchase state
+  const [isGift, setIsGift] = useState(false);
+  const [giftRecipientEmail, setGiftRecipientEmail] = useState("");
+  const [giftRecipientName, setGiftRecipientName] = useState("");
+  const [giftMessage, setGiftMessage] = useState("");
+  const [giftError, setGiftError] = useState("");
+
   // Fetch subscription status on mount
   useEffect(() => {
     const fetchSubscription = async () => {
@@ -143,7 +152,7 @@ function CheckoutContent() {
       setDiscountCode(discountParam);
       validateAndApplyDiscount(discountParam);
     }
-  }, [searchParams, items.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [searchParams, items.length]);
 
   const validateAndApplyDiscount = async (code: string) => {
     if (!code.trim()) return;
@@ -297,6 +306,21 @@ function CheckoutContent() {
     }
     setGuestEmailError("");
 
+    // Validate gift recipient if gift purchase
+    if (isGift) {
+      if (!giftRecipientEmail) {
+        setGiftError("Please enter recipient's email address");
+        setIsProcessing(false);
+        return;
+      }
+      if (!validateEmail(giftRecipientEmail)) {
+        setGiftError("Please enter a valid recipient email address");
+        setIsProcessing(false);
+        return;
+      }
+      setGiftError("");
+    }
+
     // Open Paddle checkout overlay
     // Order will be created by Paddle webhook ONLY after successful payment
     openCheckout({
@@ -311,11 +335,16 @@ function CheckoutContent() {
         subscriber_discount: subscriberDiscountAmount.toString(),
         affiliate_code: affiliateCode,
         items: JSON.stringify(itemsData),
+        // Gift purchase data
+        is_gift: isGift ? "true" : "false",
+        gift_recipient_email: isGift ? giftRecipientEmail : "",
+        gift_recipient_name: isGift ? giftRecipientName : "",
+        gift_message: isGift ? giftMessage : "",
       },
       settings: {
         displayMode: "overlay",
         theme: "light",
-        successUrl: `${window.location.origin}/success?orderId=${orderId}`,
+        successUrl: `${window.location.origin}/success?orderId=${orderId}${isGift ? "&gift=true" : ""}`,
       },
     });
 
@@ -599,6 +628,101 @@ function CheckoutContent() {
                     </p>
                   </div>
                 )}
+
+                {/* Gift Purchase Option */}
+                <div className="border-b pb-6">
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <div className="relative">
+                      <input
+                        type="checkbox"
+                        checked={isGift}
+                        onChange={(e) => {
+                          setIsGift(e.target.checked);
+                          setGiftError("");
+                        }}
+                        className="sr-only peer"
+                      />
+                      <div className="w-6 h-6 rounded-lg border-2 border-gray-300 peer-checked:border-[#6900FF] peer-checked:bg-[#6900FF] transition-all flex items-center justify-center">
+                        <Gift
+                          className={`w-4 h-4 ${isGift ? "text-white" : "text-gray-300"}`}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <span className="font-medium text-gray-900 group-hover:text-[#6900FF] transition-colors">
+                        Send as a Gift
+                      </span>
+                      <p className="text-xs text-gray-500">
+                        We&apos;ll send a gift code to your recipient
+                      </p>
+                    </div>
+                  </label>
+
+                  {/* Gift Recipient Form */}
+                  {isGift && (
+                    <div className="mt-4 p-4 bg-purple-50/50 rounded-xl border border-purple-100 space-y-4">
+                      <div className="flex items-center gap-2 text-purple-700 mb-2">
+                        <Heart className="w-4 h-4 fill-purple-400" />
+                        <span className="text-sm font-medium">
+                          Gift Details
+                        </span>
+                      </div>
+
+                      <div>
+                        <label className="text-sm text-gray-700 mb-1 block">
+                          Recipient&apos;s Email *
+                        </label>
+                        <Input
+                          type="email"
+                          value={giftRecipientEmail}
+                          onChange={(e) => {
+                            setGiftRecipientEmail(e.target.value);
+                            setGiftError("");
+                          }}
+                          placeholder="recipient@email.com"
+                          className="bg-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-sm text-gray-700 mb-1 block">
+                          Recipient&apos;s Name (optional)
+                        </label>
+                        <Input
+                          type="text"
+                          value={giftRecipientName}
+                          onChange={(e) => setGiftRecipientName(e.target.value)}
+                          placeholder="Their name"
+                          className="bg-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-sm text-gray-700 mb-1 block">
+                          Personal Message (optional)
+                        </label>
+                        <textarea
+                          value={giftMessage}
+                          onChange={(e) => setGiftMessage(e.target.value)}
+                          placeholder="Write a personal message..."
+                          rows={3}
+                          maxLength={500}
+                          className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400"
+                        />
+                        <p className="text-xs text-gray-400 mt-1 text-right">
+                          {giftMessage.length}/500
+                        </p>
+                      </div>
+
+                      {giftError && (
+                        <p className="text-sm text-red-500 flex items-center gap-1">
+                          <AlertCircle className="w-3 h-3" />
+                          {giftError}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
 
                 {/* Paddle Payment UI */}
                 <div className="text-center py-4">

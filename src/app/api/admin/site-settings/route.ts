@@ -108,6 +108,29 @@ export async function PUT(req: NextRequest) {
 
     await Promise.all(updates);
 
+    // If affiliate commission rate was updated, sync it to all affiliates
+    if (settings.affiliate_commission_rate !== undefined) {
+      const newRate = Number(settings.affiliate_commission_rate);
+      if (!isNaN(newRate) && newRate > 0) {
+        const { error: affiliateUpdateError } = await (supabase as any)
+          .from("affiliates")
+          .update({
+            commission_rate: newRate,
+            updated_at: new Date().toISOString(),
+          })
+          .not("status", "eq", ""); // Update all affiliates
+
+        if (affiliateUpdateError) {
+          console.error(
+            "Error updating affiliate commission rates:",
+            affiliateUpdateError
+          );
+        } else {
+          console.log(`Updated all affiliate commission rates to ${newRate}%`);
+        }
+      }
+    }
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Error updating site settings:", error);

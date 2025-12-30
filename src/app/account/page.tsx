@@ -112,10 +112,27 @@ function dbProductToProduct(p: Record<string, unknown>): Product {
   };
 }
 
+// Bundle type for saved items
+interface SavedBundle {
+  id: string;
+  slug: string;
+  name: string;
+  description?: string;
+  short_description?: string;
+  price: number;
+  image_url?: string;
+  products: { id: string; name: string }[];
+  product_count: number;
+  total_value: number;
+  savings: number;
+  savings_percent: number;
+}
+
 // Saved Items Tab Component
 function SavedItemsTab() {
-  const { savedItems, syncWithServer } = useWishlistStore();
+  const { savedItems, syncWithServer, removeItem } = useWishlistStore();
   const [products, setProducts] = useState<Product[]>([]);
+  const [bundles, setBundles] = useState<SavedBundle[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasSynced, setHasSynced] = useState(false);
   const { isSignedIn } = useUser();
@@ -130,18 +147,48 @@ function SavedItemsTab() {
   useEffect(() => {
     let isCancelled = false;
 
-    async function fetchProducts() {
+    async function fetchSavedItems() {
       if (savedItems.length === 0) {
         if (!isCancelled) {
           setProducts([]);
+          setBundles([]);
           setLoading(false);
         }
         return;
       }
 
-      // Fetch product details for saved items
-      const results = await Promise.all(
-        savedItems.map(async (productId) => {
+      // Fetch all bundles once to check if saved items are bundles
+      let allBundles: SavedBundle[] = [];
+      try {
+        const bundlesRes = await fetch("/api/bundles");
+        if (bundlesRes.ok) {
+          const bundlesData = await bundlesRes.json();
+          allBundles = bundlesData.bundles || [];
+        }
+      } catch {
+        // Continue without bundles
+      }
+
+      // Create a map of bundle IDs for faster lookup
+      const bundleMap = new Map<string, SavedBundle>();
+      allBundles.forEach((b) => bundleMap.set(b.id, b));
+
+      // Separate saved items into products and bundles
+      const savedBundles: SavedBundle[] = [];
+      const productIdsToFetch: string[] = [];
+
+      savedItems.forEach((itemId) => {
+        const bundle = bundleMap.get(itemId);
+        if (bundle) {
+          savedBundles.push(bundle);
+        } else {
+          productIdsToFetch.push(itemId);
+        }
+      });
+
+      // Fetch product details for non-bundle saved items
+      const productResults = await Promise.all(
+        productIdsToFetch.map(async (productId) => {
           try {
             const res = await fetch(`/api/products/${productId}`);
             if (res.ok) {
@@ -156,17 +203,20 @@ function SavedItemsTab() {
       );
 
       if (!isCancelled) {
-        setProducts(results.filter((p): p is Product => p !== null));
+        setProducts(productResults.filter((p): p is Product => p !== null));
+        setBundles(savedBundles);
         setLoading(false);
       }
     }
 
-    fetchProducts();
+    fetchSavedItems();
 
     return () => {
       isCancelled = true;
     };
   }, [savedItems]);
+
+  const totalSavedCount = products.length + bundles.length;
 
   if (loading) {
     return (
@@ -185,15 +235,15 @@ function SavedItemsTab() {
         <h2 className="font-heading font-bold text-xl text-[#070707]">
           Saved Items
         </h2>
-        {products.length > 0 && (
+        {totalSavedCount > 0 && (
           <Badge className="bg-pink-100 text-pink-700 border-0 font-semibold px-3 py-1">
             <Heart className="w-3 h-3 mr-1 fill-pink-700" />
-            {products.length} saved
+            {totalSavedCount} saved
           </Badge>
         )}
       </div>
 
-      {products.length === 0 ? (
+      {totalSavedCount === 0 ? (
         <div className="text-center py-12">
           <div className="w-16 h-16 rounded-full bg-linear-to-br from-pink-100 to-pink-50 flex items-center justify-center mx-auto mb-4">
             <Heart className="w-8 h-8 text-pink-300" />
@@ -202,7 +252,7 @@ function SavedItemsTab() {
             No Saved Items
           </h3>
           <p className="text-[#1a1a1a]/60 mb-6">
-            Products you save will appear here for easy access.
+            Products and bundles you save will appear here for easy access.
           </p>
           <Link href="/shop">
             <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-6">
@@ -211,10 +261,110 @@ function SavedItemsTab() {
           </Link>
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="space-y-6">
+          {/* Bundles Section */}
+          {bundles.length > 0 && (
+            <div>
+              <h3 className="font-heading font-semibold text-lg text-[#070707] mb-4 flex items-center gap-2">
+                <Package className="w-5 h-5 text-[#6900FF]" />
+                Saved Bundles ({bundles.length})
+              </h3>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {bundles.map((bundle) => (
+                  <div
+                    key={bundle.id}
+                    className="relative bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-[#6900FF]/30 transition-all group"
+                  >
+                    {/* Remove button */}
+                    <button
+                      onClick={() => removeItem(bundle.id)}
+                      className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-gray-200 flex items-center justify-center hover:bg-red-50 hover:border-red-300 transition-colors"
+                    >
+                      <Heart className="w-4 h-4 text-[#CB0000] fill-[#CB0000]" />
+                    </button>
+
+                    {/* Bundle badge */}
+                    <div className="absolute top-3 left-3 z-10">
+                      <Badge className="bg-[#6900FF] text-white border-0 font-semibold text-xs">
+                        Bundle
+                      </Badge>
+                    </div>
+
+                    {/* Image */}
+                    <Link href={`/bundles/${bundle.slug}`}>
+                      <div className="relative aspect-4/3 bg-gray-100">
+                        {bundle.image_url ? (
+                          <Image
+                            src={bundle.image_url}
+                            alt={bundle.name}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        ) : (
+                          <div className="flex items-center justify-center h-full">
+                            <Package className="w-12 h-12 text-gray-300" />
+                          </div>
+                        )}
+                        {/* Savings overlay */}
+                        {bundle.savings_percent > 0 && (
+                          <div className="absolute bottom-2 right-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">
+                            Save {bundle.savings_percent}%
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+
+                    {/* Content */}
+                    <div className="p-4">
+                      <Link href={`/bundles/${bundle.slug}`}>
+                        <h4 className="font-heading font-bold text-[#070707] group-hover:text-[#6900FF] transition-colors line-clamp-2 mb-2">
+                          {bundle.name}
+                        </h4>
+                      </Link>
+                      <p className="text-sm text-gray-500 mb-3">
+                        {bundle.product_count} products included
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <span className="font-heading font-bold text-lg text-[#CB0000]">
+                            ${bundle.price}
+                          </span>
+                          <span className="text-sm text-gray-400 line-through">
+                            ${bundle.total_value}
+                          </span>
+                        </div>
+                        <Link href={`/bundles/${bundle.slug}`}>
+                          <Button
+                            size="sm"
+                            className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold"
+                          >
+                            View Bundle
+                          </Button>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Products Section */}
+          {products.length > 0 && (
+            <div>
+              {bundles.length > 0 && (
+                <h3 className="font-heading font-semibold text-lg text-[#070707] mb-4 flex items-center gap-2">
+                  <ShoppingBag className="w-5 h-5 text-[#CB0000]" />
+                  Saved Products ({products.length})
+                </h3>
+              )}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

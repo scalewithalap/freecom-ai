@@ -6,7 +6,7 @@
  */
 
 // Site URL from environment or default
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co";
 
 // Remove trailing slash if present
 const normalizedUrl = SITE_URL.replace(/\/$/, "");
@@ -44,6 +44,7 @@ export const siteConfig = {
     facebook: "https://www.facebook.com/zeroheadache.co",
     instagram: "https://www.instagram.com/zeroheadache.co",
     threads: "https://www.threads.com/@zeroheadache.co",
+    x: "https://www.x.com/zeroheadacheco",
   },
 } as const;
 

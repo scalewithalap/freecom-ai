@@ -106,6 +106,18 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // Fetch global commission rate from site settings
+    let globalCommissionRate = 10; // default
+    const { data: commissionSetting } = await (supabase as any)
+      .from("site_settings")
+      .select("value")
+      .eq("key", "affiliate_commission_rate")
+      .single();
+
+    if (commissionSetting?.value?.value) {
+      globalCommissionRate = Number(commissionSetting.value.value) || 10;
+    }
+
     // Create affiliate application
 
     const { data: affiliate, error } = await (supabase as any)
@@ -120,6 +132,7 @@ export async function POST(request: NextRequest) {
         social_links: social_links || {},
         application_note: application_note || null,
         status: "pending",
+        commission_rate: globalCommissionRate,
       })
       .select()
       .single();

@@ -281,7 +281,62 @@ export async function POST(req: NextRequest) {
       throw insertError;
     }
 
-    return NextResponse.json({ review }, { status: 201 });
+    // ========================================================================
+    // REVIEW GAMIFICATION - Generate 10% discount reward for verified review
+    // ========================================================================
+    let rewardCode: string | null = null;
+    let rewardExpiresAt: string | null = null;
+
+    try {
+      // Generate unique discount code
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Exclude confusing chars
+      let code = "REVIEW-";
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+
+      // Calculate expiration (90 days from now)
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + 90);
+
+      // Create the review reward
+      const { data: reward, error: rewardError } = await (supabase as any)
+        .from("review_rewards")
+        .insert({
+          customer_id: customer.id,
+          review_id: review.id,
+          product_id: productId,
+          discount_code: code,
+          discount_percent: 10,
+          expires_at: expiresAt.toISOString(),
+        })
+        .select("discount_code, discount_percent, expires_at")
+        .single();
+
+      if (!rewardError && reward) {
+        rewardCode = reward.discount_code;
+        rewardExpiresAt = reward.expires_at;
+      }
+    } catch (rewardErr) {
+      // Non-critical - log but don't fail the review
+      console.error("Error creating review reward:", rewardErr);
+    }
+
+    return NextResponse.json(
+      {
+        review,
+        reward: rewardCode
+          ? {
+              code: rewardCode,
+              discountPercent: 10,
+              expiresAt: rewardExpiresAt,
+              message:
+                "Thank you for your review! Use this code for 10% off your next purchase.",
+            }
+          : null,
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("Error creating review:", error);
     return NextResponse.json(
