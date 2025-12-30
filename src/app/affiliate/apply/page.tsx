@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   DollarSign,
@@ -289,7 +288,7 @@ export default function AffiliateApplyPage() {
                     }
                   />
                   <Input
-                    placeholder="@twitter"
+                    placeholder="@x"
                     value={formData.twitter}
                     onChange={(e) =>
                       setFormData({ ...formData, twitter: e.target.value })

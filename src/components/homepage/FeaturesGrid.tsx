@@ -67,9 +67,9 @@ const features: Feature[] = [
   },
   {
     icon: Shield,
-    title: "Money-Back Guarantee",
+    title: "Secure Checkout",
     description:
-      "Not satisfied? Get a full refund within 14 days, no questions asked.",
+      "All transactions are encrypted and processed securely. Your data is always protected.",
     gradient: "from-[#4CAF50]/10 to-[#8BC34A]/10",
   },
   {

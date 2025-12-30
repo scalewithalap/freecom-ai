@@ -21,9 +21,9 @@ const faqs: FAQ[] = [
       "After your purchase is confirmed, you'll receive immediate access to download your product. All purchases are available in your account dashboard under 'My Downloads'. You'll also receive a confirmation email with download links.",
   },
   {
-    question: "Can I get a refund if I'm not satisfied?",
+    question: "What is your refund policy?",
     answer:
-      "Absolutely! We offer a 14-day money-back guarantee on all purchases. If you're not completely satisfied with your purchase, contact our support team within 14 days for a full refund, no questions asked.",
+      "Due to the nature of digital products, all sales are final. We encourage you to review product descriptions, previews, and sample content carefully before purchasing. If you experience technical issues accessing your purchase, our support team is here to help resolve them.",
   },
   {
     question: "What's included in the Premium subscription?",

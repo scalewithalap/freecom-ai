@@ -20,9 +20,9 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    if (!status || !["pending", "completed", "refunded"].includes(status)) {
+    if (!status || !["pending", "completed"].includes(status)) {
       return NextResponse.json(
-        { error: "Valid status required (pending, completed, refunded)" },
+        { error: "Valid status required (pending, completed)" },
         { status: 400 }
       );
     }

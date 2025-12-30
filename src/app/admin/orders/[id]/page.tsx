@@ -14,7 +14,6 @@ import {
   Download,
   CheckCircle,
   Clock,
-  XCircle,
   Package,
   RefreshCw,
   Users,
@@ -201,8 +200,6 @@ export default function OrderDetailPage() {
         return <CheckCircle className="w-5 h-5 text-green-500" />;
       case "pending":
         return <Clock className="w-5 h-5 text-yellow-500" />;
-      case "refunded":
-        return <XCircle className="w-5 h-5 text-red-500" />;
       default:
         return <Clock className="w-5 h-5 text-gray-500" />;
     }
@@ -214,8 +211,6 @@ export default function OrderDetailPage() {
         return "bg-green-100 text-green-700";
       case "pending":
         return "bg-yellow-100 text-yellow-700";
-      case "refunded":
-        return "bg-red-100 text-red-700";
       default:
         return "bg-gray-100 text-gray-700";
     }
@@ -440,19 +435,6 @@ export default function OrderDetailPage() {
                       </p>
                       <p className="text-sm text-gray-500">
                         Downloads available
-                      </p>
-                    </div>
-                  </div>
-                )}
-                {order.status === "refunded" && (
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center shrink-0">
-                      <XCircle className="w-4 h-4 text-red-600" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900">Refunded</p>
-                      <p className="text-sm text-gray-500">
-                        Order was refunded
                       </p>
                     </div>
                   </div>

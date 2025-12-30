@@ -163,7 +163,7 @@ export default function PricingPage() {
     {
       question: "Is there a free trial?",
       answer:
-        "We don't offer a free trial, but you can cancel within 14 days for a full refund if the subscription isn't right for you.",
+        "We don't offer a free trial. We encourage you to explore our free products and product previews before subscribing to ensure Premium is right for you.",
     },
     {
       question: "Can I switch between monthly and yearly?",
@@ -556,9 +556,9 @@ export default function PricingPage() {
                 },
                 {
                   icon: Shield,
-                  title: "Risk-Free",
+                  title: "Secure & Flexible",
                   description:
-                    "14-day money-back guarantee. If you're not happy, we'll refund you. No questions asked.",
+                    "Cancel anytime from your account. Your existing purchases are always yours to keep.",
                 },
                 {
                   icon: Crown,

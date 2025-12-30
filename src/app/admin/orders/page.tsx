@@ -214,7 +214,7 @@ export default function AdminOrders() {
         {/* Filters */}
         <div className="flex flex-wrap gap-4 mb-6">
           <div className="flex gap-2">
-            {["", "pending", "completed", "refunded"].map((status) => (
+            {["", "pending", "completed"].map((status) => (
               <Button
                 key={status}
                 variant={statusFilter === status ? "default" : "outline"}
@@ -262,11 +262,6 @@ export default function AdminOrders() {
                       onClick={() => handleBulkStatusUpdate("completed")}
                     >
                       Mark as Completed
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => handleBulkStatusUpdate("refunded")}
-                    >
-                      Mark as Refunded
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -363,9 +358,7 @@ export default function AdminOrders() {
                                 ? "bg-green-100 text-green-700"
                                 : order.status === "pending"
                                   ? "bg-yellow-100 text-yellow-700"
-                                  : order.status === "refunded"
-                                    ? "bg-red-100 text-red-700"
-                                    : "bg-gray-100 text-gray-700"
+                                  : "bg-gray-100 text-gray-700"
                             }`}
                           >
                             {order.status.charAt(0).toUpperCase() +

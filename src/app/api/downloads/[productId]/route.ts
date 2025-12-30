@@ -1,19 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import {
+  checkDownloadRateLimit,
+  recordDownloadAttempt,
+  formatTimeUntilReset,
+} from "@/lib/download-rate-limit";
 
 // ============================================================================
 // CONFIGURATION - Abuse Prevention Settings
 // ============================================================================
 
-// Default download limit per product per user
-const DEFAULT_DOWNLOAD_LIMIT = 50;
+// Default download limit per product per user (lifetime per product)
+const DEFAULT_DOWNLOAD_LIMIT = 100;
 
 // Maximum unique IPs allowed per purchase (prevents link sharing)
 const MAX_UNIQUE_IPS_PER_PURCHASE = 5;
 
-// Rate limiting: max downloads per IP within time window
-const RATE_LIMIT_DOWNLOADS_PER_HOUR = 10;
+// Global user rate limit: 12 downloads per 24 hours (across ALL products)
+const GLOBAL_RATE_LIMIT_PER_24H = 12;
+
+// Legacy IP rate limiting (still used as secondary protection)
+const RATE_LIMIT_DOWNLOADS_PER_HOUR = 20; // Increased since we have global limit
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
 // ============================================================================
@@ -174,6 +182,37 @@ export async function GET(
       );
     }
 
+    // ========================================================================
+    // GLOBAL USER RATE LIMIT CHECK (12 downloads per 24 hours)
+    // ========================================================================
+    const globalRateLimit = await checkDownloadRateLimit(customer.id);
+    if (!globalRateLimit.allowed) {
+      const retryTime = globalRateLimit.resetAt
+        ? formatTimeUntilReset(globalRateLimit.resetAt)
+        : "later";
+      return NextResponse.json(
+        {
+          error: "Download limit reached",
+          message: `You have reached the maximum of ${GLOBAL_RATE_LIMIT_PER_24H} downloads per 24 hours. Your limit resets in ${retryTime}.`,
+          remainingDownloads: 0,
+          totalInWindow: globalRateLimit.totalInWindow,
+          resetAt: globalRateLimit.resetAt?.toISOString(),
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": globalRateLimit.resetAt
+              ? String(
+                  Math.ceil(
+                    (globalRateLimit.resetAt.getTime() - Date.now()) / 1000
+                  )
+                )
+              : "3600",
+          },
+        }
+      );
+    }
+
     // Verify user has purchased this product
     const { data: purchaseData } = await supabase
       .from("purchases")
@@ -230,8 +269,21 @@ export async function GET(
     }
 
     // ========================================================================
-    // GET DOWNLOAD URL
+    // GET DOWNLOAD URL (with version support)
     // ========================================================================
+
+    // Try to get current version first
+    let currentVersionId: string | null = null;
+    const { data: currentVersion } = await (supabase as any)
+      .from("product_versions")
+      .select("id, download_url")
+      .eq("product_id", productId)
+      .eq("is_current", true)
+      .single();
+
+    if (currentVersion) {
+      currentVersionId = currentVersion.id;
+    }
 
     const { data: product } = await supabase
       .from("products")
@@ -265,6 +317,14 @@ export async function GET(
       );
       incrementIpRateLimit(clientIp);
 
+      // Record global download attempt for 24hr rate limiting
+      await recordDownloadAttempt(
+        customer.id,
+        productId,
+        clientIp,
+        request.headers.get("user-agent") || undefined
+      );
+
       return NextResponse.json({
         success: true,
         downloadUrl: orderItem.download_url,
@@ -273,6 +333,10 @@ export async function GET(
         downloadLimit,
         downloadsRemaining:
           downloadLimit !== null ? downloadLimit - (downloadCount + 1) : null,
+        globalRateLimit: {
+          remaining: globalRateLimit.remainingDownloads - 1,
+          resetAt: globalRateLimit.resetAt?.toISOString(),
+        },
       });
     }
 
@@ -302,6 +366,24 @@ export async function GET(
     );
     incrementIpRateLimit(clientIp);
 
+    // Record global download attempt for 24hr rate limiting
+    await recordDownloadAttempt(
+      customer.id,
+      productId,
+      clientIp,
+      request.headers.get("user-agent") || undefined
+    );
+
+    // Track which version the customer downloaded
+    if (currentVersionId) {
+      await updateCustomerProductVersion(
+        supabase,
+        customer.id,
+        productId,
+        currentVersionId
+      );
+    }
+
     return NextResponse.json({
       success: true,
       downloadUrl: finalDownloadUrl,
@@ -314,6 +396,10 @@ export async function GET(
         ? existingIps.length
         : existingIps.length + 1,
       maxIps: MAX_UNIQUE_IPS_PER_PURCHASE,
+      globalRateLimit: {
+        remaining: globalRateLimit.remainingDownloads - 1,
+        resetAt: globalRateLimit.resetAt?.toISOString(),
+      },
     });
   } catch (error) {
     console.error("Error generating download URL:", error);
@@ -348,4 +434,33 @@ async function updateDownloadTracking(
   };
 
   await supabase.from("purchases").update(updateData).eq("id", purchaseId);
+}
+
+// ============================================================================
+// VERSION TRACKING HELPER
+// ============================================================================
+
+async function updateCustomerProductVersion(
+  supabase: ReturnType<typeof createServerSupabaseClient>,
+  customerId: string,
+  productId: string,
+  versionId: string
+): Promise<void> {
+  try {
+    // Upsert the customer's product version (update if exists, insert if not)
+    await (supabase as any).from("customer_product_versions").upsert(
+      {
+        customer_id: customerId,
+        product_id: productId,
+        version_id: versionId,
+        downloaded_at: new Date().toISOString(),
+      },
+      {
+        onConflict: "customer_id,product_id",
+      }
+    );
+  } catch (error) {
+    // Non-critical error - log but don't fail the download
+    console.error("Error tracking customer version:", error);
+  }
 }
