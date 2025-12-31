@@ -9,11 +9,13 @@ import {
   X,
   Loader2,
   Package,
-  ArrowRight,
   Sparkles,
   TrendingUp,
   Clock,
   ChevronRight,
+  FileText,
+  Layers,
+  ArrowRight,
 } from "lucide-react";
 import {
   Sheet,
@@ -23,7 +25,7 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 
-interface SearchResult {
+interface Product {
   id: string;
   slug: string;
   name: string;
@@ -31,7 +33,31 @@ interface SearchResult {
   price: number;
   image_url?: string;
   category?: string;
-  type: "product" | "bundle";
+  category_label?: string;
+}
+
+interface Bundle {
+  id: string;
+  slug: string;
+  name: string;
+  short_description?: string;
+  price: number;
+  image_url?: string;
+}
+
+interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt?: string;
+  featured_image?: string;
+  category?: string;
+}
+
+interface SearchResults {
+  products: Product[];
+  bundles: Bundle[];
+  blogPosts: BlogPost[];
 }
 
 interface SearchDrawerProps {
@@ -42,7 +68,11 @@ interface SearchDrawerProps {
 export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<SearchResults>({
+    products: [],
+    bundles: [],
+    blogPosts: [],
+  });
   const [isLoading, setIsLoading] = useState(false);
   const [recentSearches] = useState<string[]>([
     "Notion",
@@ -52,10 +82,10 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Debounced search
+  // Debounced search (300ms)
   const performSearch = useCallback(async (searchQuery: string) => {
     if (!searchQuery.trim()) {
-      setResults([]);
+      setResults({ products: [], bundles: [], blogPosts: [] });
       return;
     }
 
@@ -66,21 +96,14 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
       );
       const data = await res.json();
 
-      const combined: SearchResult[] = [
-        ...(data.products || []).slice(0, 7).map((p: SearchResult) => ({
-          ...p,
-          type: "product" as const,
-        })),
-        ...(data.bundles || []).slice(0, 3).map((b: SearchResult) => ({
-          ...b,
-          type: "bundle" as const,
-        })),
-      ];
-
-      setResults(combined);
+      setResults({
+        products: data.products || [],
+        bundles: data.bundles || [],
+        blogPosts: data.blogPosts || [],
+      });
     } catch (error) {
       console.error("Search error:", error);
-      setResults([]);
+      setResults({ products: [], bundles: [], blogPosts: [] });
     } finally {
       setIsLoading(false);
     }
@@ -108,27 +131,17 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
   useEffect(() => {
     if (!isOpen) {
       setQuery("");
-      setResults([]);
+      setResults({ products: [], bundles: [], blogPosts: [] });
     }
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (query.trim()) {
-      router.push(`/search?q=${encodeURIComponent(query)}`);
-      onClose();
-    }
-  };
-
-  const handleResultClick = (result: SearchResult) => {
-    const path =
-      result.type === "bundle"
-        ? `/bundles/${result.slug}`
-        : `/product/${result.slug}`;
+  const handleResultClick = (path: string) => {
     router.push(path);
     onClose();
   };
 
+  const totalResults =
+    results.products.length + results.bundles.length + results.blogPosts.length;
   const popularSearches = ["Notion", "Templates", "AI", "Startup", "Marketing"];
 
   return (
@@ -155,7 +168,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
 
         {/* Search Input */}
         <div className="relative px-6 py-4">
-          <form onSubmit={handleSubmit} className="relative group">
+          <form onSubmit={(e) => e.preventDefault()} className="relative group">
             <div className="absolute inset-0 bg-linear-to-r from-[#CB0000]/20 to-[#6900FF]/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-500" />
             <div className="relative bg-white rounded-2xl shadow-lg shadow-black/5 border border-gray-100 overflow-hidden transition-all duration-300 group-focus-within:shadow-xl group-focus-within:shadow-[#CB0000]/10 group-focus-within:border-[#CB0000]/20">
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#CB0000] transition-colors duration-300" />
@@ -164,7 +177,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                 type="text"
                 value={query}
                 onChange={handleInputChange}
-                placeholder="What are you looking for?"
+                placeholder="Search products, bundles, articles..."
                 className="w-full pl-14 pr-14 py-5 bg-transparent text-base font-medium text-[#070707] placeholder:text-gray-400 focus:outline-none"
               />
               {query && (
@@ -172,7 +185,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                   type="button"
                   onClick={() => {
                     setQuery("");
-                    setResults([]);
+                    setResults({ products: [], bundles: [], blogPosts: [] });
                     inputRef.current?.focus();
                   }}
                   className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-all duration-200 hover:scale-110"
@@ -199,61 +212,177 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
               </div>
               <p className="mt-4 text-gray-500 font-medium">Searching...</p>
             </div>
-          ) : results.length > 0 ? (
-            <div className="space-y-3">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
-                {results.length} Results for &ldquo;{query}&rdquo;
+          ) : totalResults > 0 ? (
+            <div className="space-y-6">
+              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                {totalResults} Results for &ldquo;{query}&rdquo;
               </p>
-              {results.map((result, index) => (
-                <button
-                  key={`${result.type}-${result.id}`}
-                  onClick={() => handleResultClick(result)}
-                  className="w-full group relative bg-white rounded-2xl p-4 border border-gray-100 hover:border-[#CB0000]/20 shadow-sm hover:shadow-xl hover:shadow-[#CB0000]/5 transition-all duration-300 text-left hover:-translate-y-0.5"
-                  style={{ animationDelay: `${index * 50}ms` }}
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-linear-to-br from-gray-100 to-gray-50 shrink-0 shadow-inner">
-                      {result.image_url ? (
-                        <Image
-                          src={result.image_url}
-                          alt={result.name}
-                          fill
-                          className="object-cover transition-transform duration-300 group-hover:scale-110"
-                        />
-                      ) : (
-                        <div className="flex items-center justify-center h-full">
-                          <Package className="w-6 h-6 text-gray-300" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-[#070707] truncate group-hover:text-[#CB0000] transition-colors duration-200">
-                        {result.name}
-                      </p>
-                      <div className="flex items-center gap-2 mt-1.5">
-                        <span className="text-lg font-bold text-[#CB0000]">
-                          ${result.price}
-                        </span>
-                        <span
-                          className={`text-xs px-2.5 py-1 rounded-full font-medium ${
-                            result.type === "bundle"
-                              ? "bg-linear-to-r from-purple-100 to-pink-100 text-purple-700"
-                              : "bg-gray-100 text-gray-600"
-                          }`}
-                        >
-                          {result.type === "bundle"
-                            ? "Bundle"
-                            : result.category}
-                        </span>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-[#CB0000] group-hover:translate-x-1 transition-all duration-200" />
-                  </div>
-                </button>
-              ))}
 
+              {/* Products Section */}
+              {results.products.length > 0 && (
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Package className="w-4 h-4 text-[#CB0000]" />
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      Products ({results.products.length})
+                    </span>
+                  </div>
+                  <div className="space-y-2">
+                    {results.products.slice(0, 5).map((product) => (
+                      <button
+                        key={product.id}
+                        onClick={() =>
+                          handleResultClick(`/product/${product.slug}`)
+                        }
+                        className="w-full group relative bg-white rounded-xl p-3 border border-gray-100 hover:border-[#CB0000]/20 shadow-sm hover:shadow-lg transition-all duration-200 text-left"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-gray-100 shrink-0">
+                            {product.image_url ? (
+                              <Image
+                                src={product.image_url}
+                                alt={product.name}
+                                fill
+                                className="object-cover"
+                              />
+                            ) : (
+                              <div className="flex items-center justify-center h-full">
+                                <Package className="w-5 h-5 text-gray-300" />
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-[#070707] truncate group-hover:text-[#CB0000] transition-colors">
+                              {product.name}
+                            </p>
+                            <div className="flex items-center gap-2 mt-0.5">
+                              <span className="text-sm font-bold text-[#CB0000]">
+                                ${product.price}
+                              </span>
+                              {product.category_label && (
+                                <span className="text-xs text-gray-400">
+                                  {product.category_label}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#CB0000] transition-colors" />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Bundles Section */}
+              {results.bundles.length > 0 && (
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Layers className="w-4 h-4 text-purple-500" />
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      Bundles ({results.bundles.length})
+                    </span>
+                  </div>
+                  <div className="space-y-2">
+                    {results.bundles.slice(0, 3).map((bundle) => (
+                      <button
+                        key={bundle.id}
+                        onClick={() =>
+                          handleResultClick(`/bundles/${bundle.slug}`)
+                        }
+                        className="w-full group relative bg-linear-to-r from-purple-50 to-pink-50 rounded-xl p-3 border border-purple-100 hover:border-purple-200 shadow-sm hover:shadow-lg transition-all duration-200 text-left"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-purple-100 shrink-0">
+                            {bundle.image_url ? (
+                              <Image
+                                src={bundle.image_url}
+                                alt={bundle.name}
+                                fill
+                                className="object-cover"
+                              />
+                            ) : (
+                              <div className="flex items-center justify-center h-full">
+                                <Layers className="w-5 h-5 text-purple-300" />
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-[#070707] truncate group-hover:text-purple-600 transition-colors">
+                              {bundle.name}
+                            </p>
+                            <div className="flex items-center gap-2 mt-0.5">
+                              <span className="text-sm font-bold text-purple-600">
+                                ${bundle.price}
+                              </span>
+                              <span className="text-xs px-2 py-0.5 bg-purple-200 text-purple-700 rounded-full font-medium">
+                                Bundle
+                              </span>
+                            </div>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-purple-300 group-hover:text-purple-600 transition-colors" />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Blog Posts Section */}
+              {results.blogPosts.length > 0 && (
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <FileText className="w-4 h-4 text-blue-500" />
+                    <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                      Articles ({results.blogPosts.length})
+                    </span>
+                  </div>
+                  <div className="space-y-2">
+                    {results.blogPosts.slice(0, 3).map((post) => (
+                      <button
+                        key={post.id}
+                        onClick={() => handleResultClick(`/blog/${post.slug}`)}
+                        className="w-full group relative bg-linear-to-r from-blue-50 to-cyan-50 rounded-xl p-3 border border-blue-100 hover:border-blue-200 shadow-sm hover:shadow-lg transition-all duration-200 text-left"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-blue-100 shrink-0">
+                            {post.featured_image ? (
+                              <Image
+                                src={post.featured_image}
+                                alt={post.title}
+                                fill
+                                className="object-cover"
+                              />
+                            ) : (
+                              <div className="flex items-center justify-center h-full">
+                                <FileText className="w-5 h-5 text-blue-300" />
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-[#070707] truncate group-hover:text-blue-600 transition-colors">
+                              {post.title}
+                            </p>
+                            {post.category && (
+                              <span className="text-xs text-blue-500 mt-0.5">
+                                {post.category}
+                              </span>
+                            )}
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-blue-300 group-hover:text-blue-600 transition-colors" />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* View All Results Button */}
               <Button
-                onClick={handleSubmit}
+                onClick={() => {
+                  router.push(`/search?q=${encodeURIComponent(query)}`);
+                  onClose();
+                }}
                 className="w-full mt-6 bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-[#6900FF] hover:to-[#9B4DFF] text-white font-semibold py-6 rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-[#6900FF]/20 transition-all duration-300 hover:-translate-y-0.5"
               >
                 View all results
@@ -347,7 +476,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                   {[
                     { label: "View all products", href: "/shop" },
                     { label: "Browse bundles", href: "/bundles" },
-                    { label: "See what's new", href: "/shop?sort=newest" },
+                    { label: "Read our blog", href: "/blog" },
                   ].map((link) => (
                     <Link
                       key={link.label}

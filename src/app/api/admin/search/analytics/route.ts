@@ -1,7 +1,62 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { getPopularSearches, getZeroResultSearches } from "@/lib/search";
+
+// Helper: Get popular searches from database
+async function getPopularSearches(days: number, limit: number) {
+  const supabase = createServerSupabaseClient();
+  const cutoff = new Date(
+    Date.now() - days * 24 * 60 * 60 * 1000
+  ).toISOString();
+
+  const { data } = await (supabase as any)
+    .from("search_queries")
+    .select("query")
+    .gte("created_at", cutoff)
+    .not("is_zero_result", "eq", true);
+
+  if (!data) return [];
+
+  // Count occurrences
+  const counts: Record<string, number> = {};
+  data.forEach((item: { query: string }) => {
+    const q = item.query.toLowerCase().trim();
+    counts[q] = (counts[q] || 0) + 1;
+  });
+
+  return Object.entries(counts)
+    .map(([query, count]) => ({ query, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
+}
+
+// Helper: Get zero-result searches from database
+async function getZeroResultSearches(days: number, limit: number) {
+  const supabase = createServerSupabaseClient();
+  const cutoff = new Date(
+    Date.now() - days * 24 * 60 * 60 * 1000
+  ).toISOString();
+
+  const { data } = await (supabase as any)
+    .from("search_queries")
+    .select("query")
+    .gte("created_at", cutoff)
+    .eq("is_zero_result", true);
+
+  if (!data) return [];
+
+  // Count occurrences
+  const counts: Record<string, number> = {};
+  data.forEach((item: { query: string }) => {
+    const q = item.query.toLowerCase().trim();
+    counts[q] = (counts[q] || 0) + 1;
+  });
+
+  return Object.entries(counts)
+    .map(([query, count]) => ({ query, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
+}
 
 // GET /api/admin/search/analytics - Get search analytics for admin
 export async function GET(req: NextRequest) {
@@ -26,7 +81,6 @@ export async function GET(req: NextRequest) {
     const zeroResultSearches = await getZeroResultSearches(days, 20);
 
     // Get search volume over time
-
     const { data: volumeData } = await (supabase as any)
       .from("search_queries")
       .select("created_at")
@@ -44,7 +98,6 @@ export async function GET(req: NextRequest) {
     });
 
     // Get total stats
-
     const { count: totalSearches } = await (supabase as any)
       .from("search_queries")
       .select("*", { count: "exact", head: true })
