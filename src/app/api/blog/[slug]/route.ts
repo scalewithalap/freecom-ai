@@ -122,5 +122,5 @@ async function getRelatedPosts(supabase: any, currentPost: BlogPost) {
   return scoredPosts
     .sort((a: { score: number }, b: { score: number }) => b.score - a.score)
     .slice(0, 3)
-    .map(({ score: _score, ...post }: { score: number } & BlogPost) => post);
+    .map(({ ...post }: { score: number } & BlogPost) => post);
 }

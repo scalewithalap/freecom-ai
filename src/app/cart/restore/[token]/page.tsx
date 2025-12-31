@@ -29,7 +29,7 @@ export default function CartRestorePage() {
   const router = useRouter();
   const token = params.token as string;
   const [loading, setLoading] = useState(true);
-  const [restored, setRestored] = useState(false);
+  // Cart restoration status tracked via cartItems length
   const [error, setError] = useState("");
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const { addItem } = useCartStore();
@@ -87,8 +87,7 @@ export default function CartRestorePage() {
             console.warn(`Could not fetch full product data for ${item.id}`);
           }
         }
-
-        setRestored(true);
+        // Cart successfully restored - items are now in cartItems state
       } catch {
         setError("An error occurred while restoring your cart");
       } finally {

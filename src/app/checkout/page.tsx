@@ -76,10 +76,11 @@ function CheckoutLoading() {
 function CheckoutContent() {
   const searchParams = useSearchParams();
   const { user } = useUser();
-  const { items, getTotal, getSavings } = useCartStore();
+  const { items, getTotal, getSavings, getVolumeDiscount } = useCartStore();
   const { openCheckout } = usePaddle();
   const total = getTotal();
   const savings = getSavings();
+  const volumeDiscount = getVolumeDiscount();
 
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -112,7 +113,7 @@ function CheckoutContent() {
   const [giftMessage, setGiftMessage] = useState("");
   const [giftError, setGiftError] = useState("");
 
-  // Fetch subscription status on mount
+  // Fetch subscription status and volume tier settings on mount
   useEffect(() => {
     const fetchSubscription = async () => {
       try {
@@ -132,6 +133,11 @@ function CheckoutContent() {
       }
     };
     fetchSubscription();
+
+    // Also fetch volume tier settings
+    import("@/lib/store/volume-tier-store").then(({ useVolumeTierStore }) => {
+      useVolumeTierStore.getState().fetchTiers();
+    });
   }, []);
 
   const subtotal = total + savings;
@@ -142,7 +148,9 @@ function CheckoutContent() {
     : 0;
 
   const couponDiscountAmount = appliedDiscount?.amount || 0;
-  const totalDiscounts = subscriberDiscountAmount + couponDiscountAmount;
+  const volumeDiscountAmount = volumeDiscount.discountAmount || 0;
+  const totalDiscounts =
+    subscriberDiscountAmount + couponDiscountAmount + volumeDiscountAmount;
   const finalTotal = Math.max(0, total - totalDiscounts);
 
   // Auto-apply discount from URL param
@@ -541,6 +549,15 @@ function CheckoutContent() {
                       <div className="flex justify-between text-sm text-green-600">
                         <span>Product Discount</span>
                         <span>-${savings.toFixed(2)}</span>
+                      </div>
+                    )}
+                    {volumeDiscountAmount > 0 && (
+                      <div className="flex justify-between text-sm text-blue-600">
+                        <span className="flex items-center gap-1">
+                          📦 {volumeDiscount.tier?.label || "Volume Discount"} (
+                          {volumeDiscount.discountPercent}%)
+                        </span>
+                        <span>-${volumeDiscountAmount.toFixed(2)}</span>
                       </div>
                     )}
                     {subscriberDiscount?.isSubscriber &&

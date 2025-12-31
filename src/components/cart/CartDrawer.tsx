@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -23,6 +24,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { useCartStore } from "@/lib/store/cart-store";
+import { useVolumeTierStore } from "@/lib/store/volume-tier-store";
 
 export function CartDrawer() {
   const {
@@ -36,11 +38,17 @@ export function CartDrawer() {
     getNextTierInfo,
     getFinalTotal,
   } = useCartStore();
+  const { fetchTiers } = useVolumeTierStore();
   const total = getTotal();
   const savings = getSavings();
   const volumeDiscount = getVolumeDiscount();
   const nextTierInfo = getNextTierInfo();
   const finalTotal = getFinalTotal();
+
+  // Fetch dynamic volume tier settings on mount
+  useEffect(() => {
+    fetchTiers();
+  }, [fetchTiers]);
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && closeCart()}>

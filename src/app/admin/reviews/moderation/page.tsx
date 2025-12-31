@@ -89,7 +89,7 @@ export default function ReviewModerationPage() {
           setReviews((prev) => prev.filter((r) => r.id !== reviewId));
         }
       }
-    } catch (_error) {
+    } catch {
       toast.error("Failed to approve review!");
     } finally {
       setProcessingIds((prev) => {
@@ -111,7 +111,7 @@ export default function ReviewModerationPage() {
         toast.success("Review rejected and deleted");
         setReviews((prev) => prev.filter((r) => r.id !== reviewId));
       }
-    } catch (_error) {
+    } catch {
       toast.error("Failed to reject review!");
     } finally {
       setProcessingIds((prev) => {
@@ -159,7 +159,7 @@ export default function ReviewModerationPage() {
         setRespondingTo(null);
         setResponseText("");
       }
-    } catch (_error) {
+    } catch {
       toast.error("Failed to add response!");
     } finally {
       setSubmittingResponse(false);

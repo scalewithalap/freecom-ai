@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useState, useEffect } from "react";
@@ -7,8 +6,6 @@ import { X, Cookie, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const CONSENT_KEY = "cookie-consent";
-
-type ConsentType = "all" | "essential" | null;
 
 interface CookiePreferences {
   essential: boolean;

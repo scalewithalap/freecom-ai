@@ -73,11 +73,14 @@ export default function AdminBusinessSettings() {
   const [tier1Min, setTier1Min] = useState(3);
   const [tier1Max, setTier1Max] = useState(4);
   const [tier1Discount, setTier1Discount] = useState(5);
+  const [tier1Label, setTier1Label] = useState("Starter Pack");
   const [tier2Min, setTier2Min] = useState(5);
   const [tier2Max, setTier2Max] = useState(7);
   const [tier2Discount, setTier2Discount] = useState(10);
+  const [tier2Label, setTier2Label] = useState("Power Pack");
   const [tier3Min, setTier3Min] = useState(8);
   const [tier3Discount, setTier3Discount] = useState(15);
+  const [tier3Label, setTier3Label] = useState("Ultimate Pack");
   const [savingVolumeTiers, setSavingVolumeTiers] = useState(false);
 
   useEffect(() => {
@@ -94,11 +97,70 @@ export default function AdminBusinessSettings() {
 
         setIsAdmin(true);
 
-        // Load affiliate settings
+        // Load all site settings (affiliate, review gamification, volume tiers)
         const settingsRes = await fetch("/api/admin/site-settings");
         if (settingsRes.ok) {
           const data = await settingsRes.json();
           setAffiliateSettings(data.affiliate);
+
+          // Load Review Gamification settings from data.settings
+          const settings = data.settings || {};
+          if (settings.review_reward_enabled !== undefined) {
+            setReviewRewardEnabled(
+              settings.review_reward_enabled?.value ?? true
+            );
+          }
+          if (settings.review_reward_percent !== undefined) {
+            setReviewRewardPercent(settings.review_reward_percent?.value ?? 10);
+          }
+          if (settings.review_reward_expiry_days !== undefined) {
+            setReviewRewardExpiryDays(
+              settings.review_reward_expiry_days?.value ?? 90
+            );
+          }
+
+          // Load Volume Tier settings from data.settings
+          if (settings.volume_tiers_enabled !== undefined) {
+            setVolumeTiersEnabled(settings.volume_tiers_enabled?.value ?? true);
+          }
+          if (settings.volume_tier_1_min !== undefined) {
+            setTier1Min(settings.volume_tier_1_min?.value ?? 3);
+          }
+          if (settings.volume_tier_1_max !== undefined) {
+            setTier1Max(settings.volume_tier_1_max?.value ?? 4);
+          }
+          if (settings.volume_tier_1_discount !== undefined) {
+            setTier1Discount(settings.volume_tier_1_discount?.value ?? 5);
+          }
+          if (settings.volume_tier_2_min !== undefined) {
+            setTier2Min(settings.volume_tier_2_min?.value ?? 5);
+          }
+          if (settings.volume_tier_2_max !== undefined) {
+            setTier2Max(settings.volume_tier_2_max?.value ?? 7);
+          }
+          if (settings.volume_tier_2_discount !== undefined) {
+            setTier2Discount(settings.volume_tier_2_discount?.value ?? 10);
+          }
+          if (settings.volume_tier_3_min !== undefined) {
+            setTier3Min(settings.volume_tier_3_min?.value ?? 8);
+          }
+          if (settings.volume_tier_3_discount !== undefined) {
+            setTier3Discount(settings.volume_tier_3_discount?.value ?? 15);
+          }
+          // Load tier labels
+          if (settings.volume_tier_1_label !== undefined) {
+            setTier1Label(
+              settings.volume_tier_1_label?.value ?? "Starter Pack"
+            );
+          }
+          if (settings.volume_tier_2_label !== undefined) {
+            setTier2Label(settings.volume_tier_2_label?.value ?? "Power Pack");
+          }
+          if (settings.volume_tier_3_label !== undefined) {
+            setTier3Label(
+              settings.volume_tier_3_label?.value ?? "Ultimate Pack"
+            );
+          }
         }
 
         // Load subscription plans
@@ -225,11 +287,14 @@ export default function AdminBusinessSettings() {
             volume_tier_1_min: tier1Min,
             volume_tier_1_max: tier1Max,
             volume_tier_1_discount: tier1Discount,
+            volume_tier_1_label: tier1Label,
             volume_tier_2_min: tier2Min,
             volume_tier_2_max: tier2Max,
             volume_tier_2_discount: tier2Discount,
+            volume_tier_2_label: tier2Label,
             volume_tier_3_min: tier3Min,
             volume_tier_3_discount: tier3Discount,
+            volume_tier_3_label: tier3Label,
           },
         }),
       });
@@ -707,7 +772,13 @@ export default function AdminBusinessSettings() {
                       <div className="w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-bold flex items-center justify-center">
                         1
                       </div>
-                      <span className="font-medium">Starter Pack</span>
+                      <Input
+                        type="text"
+                        value={tier1Label}
+                        onChange={(e) => setTier1Label(e.target.value)}
+                        className="font-medium max-w-[200px] h-8"
+                        placeholder="Tier 1 Name"
+                      />
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <div>
@@ -762,7 +833,13 @@ export default function AdminBusinessSettings() {
                       <div className="w-6 h-6 rounded-full bg-purple-500 text-white text-xs font-bold flex items-center justify-center">
                         2
                       </div>
-                      <span className="font-medium">Power Pack</span>
+                      <Input
+                        type="text"
+                        value={tier2Label}
+                        onChange={(e) => setTier2Label(e.target.value)}
+                        className="font-medium max-w-[200px] h-8"
+                        placeholder="Tier 2 Name"
+                      />
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <div>
@@ -817,7 +894,13 @@ export default function AdminBusinessSettings() {
                       <div className="w-6 h-6 rounded-full bg-green-500 text-white text-xs font-bold flex items-center justify-center">
                         3
                       </div>
-                      <span className="font-medium">Ultimate Pack</span>
+                      <Input
+                        type="text"
+                        value={tier3Label}
+                        onChange={(e) => setTier3Label(e.target.value)}
+                        className="font-medium max-w-[200px] h-8"
+                        placeholder="Tier 3 Name"
+                      />
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <div>

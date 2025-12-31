@@ -91,8 +91,8 @@ export async function PUT(req: NextRequest) {
 
     // Upsert each setting
     const updates = Object.entries(settings).map(async ([key, value]) => {
-      // Validate key format (alphanumeric and underscores only)
-      if (!/^[a-z_]+$/.test(key)) {
+      // Validate key format (lowercase letters, numbers, and underscores only)
+      if (!/^[a-z0-9_]+$/.test(key)) {
         throw new Error(`Invalid setting key: ${key}`);
       }
 

@@ -14,7 +14,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/badge";
 import { TagCloud } from "@/components/blog/TagCloud";
-import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
+import { HeroOrbs } from "@/components/shared/PageAnimations";
 
 interface BlogPost {
   id: string;

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -78,7 +77,6 @@ export function NotificationBell() {
       const interval = setInterval(fetchNotifications, 60000);
       return () => clearInterval(interval);
     }
-
   }, [isLoaded, user]);
 
   // Close dropdown when clicking outside

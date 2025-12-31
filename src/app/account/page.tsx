@@ -424,9 +424,88 @@ export default function AccountPage() {
       if (response.ok) {
         const data = await response.json();
         if (data.downloadUrl) {
-          window.open(data.downloadUrl, "_blank");
-          setDownloadingId(null);
-          return;
+          // Use the product name from the API response (from Supabase) or fallback to passed name
+          const fileName = data.productName || productName;
+
+          try {
+            // Fetch the actual file
+            const fileResponse = await fetch(data.downloadUrl);
+            if (fileResponse.ok) {
+              const blob = await fileResponse.blob();
+
+              // Get the file extension from the original URL or Content-Type
+              const contentType =
+                fileResponse.headers.get("content-type") || "";
+              let extension = "";
+
+              // Try to extract extension from URL
+              const urlPath = new URL(data.downloadUrl).pathname;
+              const urlExt = urlPath.split(".").pop();
+              if (urlExt && urlExt.length <= 5 && urlExt !== urlPath) {
+                extension = `.${urlExt}`;
+              } else if (contentType.includes("zip")) {
+                extension = ".zip";
+              } else if (contentType.includes("pdf")) {
+                extension = ".pdf";
+              } else if (contentType.includes("rar")) {
+                extension = ".rar";
+              } else if (contentType.includes("epub")) {
+                extension = ".epub";
+              } else if (contentType.includes("docx")) {
+                extension = ".docx";
+              } else if (contentType.includes("xlsx")) {
+                extension = ".xlsx";
+              } else if (contentType.includes("pptx")) {
+                extension = ".pptx";
+              } else if (contentType.includes("m4a")) {
+                extension = ".m4a";
+              } else if (contentType.includes("mp3")) {
+                extension = ".mp3";
+              } else if (contentType.includes("mp4")) {
+                extension = ".mp4";
+              } else if (contentType.includes("mkv")) {
+                extension = ".mkv";
+              } else if (contentType.includes("mov")) {
+                extension = ".mov";
+              } else if (contentType.includes("wav")) {
+                extension = ".wav";
+              } else if (
+                contentType.includes("figma") ||
+                contentType.includes("application/octet-stream")
+              ) {
+                extension = ".fig";
+              }
+
+              // Create sanitized filename
+              const sanitizedName = fileName
+                .replace(/[^a-zA-Z0-9\s-]/g, "")
+                .replace(/\s+/g, "-")
+                .toLowerCase();
+              const finalFileName = `${sanitizedName}${extension}`;
+
+              // Create download link
+              const url = window.URL.createObjectURL(blob);
+              const link = document.createElement("a");
+              link.href = url;
+              link.download = finalFileName;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              window.URL.revokeObjectURL(url);
+
+              setDownloadingId(null);
+              return;
+            }
+          } catch (blobError) {
+            console.warn(
+              "Blob download failed, falling back to window.open:",
+              blobError
+            );
+            // Fallback to window.open if blob approach fails
+            window.open(data.downloadUrl, "_blank");
+            setDownloadingId(null);
+            return;
+          }
         }
       }
     } catch (error) {

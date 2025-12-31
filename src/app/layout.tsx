@@ -14,6 +14,11 @@ import {
   OrganizationSchema,
   WebSiteSchema,
 } from "@/components/seo/StructuredData";
+import {
+  ServiceWorkerRegistration,
+  PWAInstallPrompt,
+  PushNotificationPrompt,
+} from "@/components/pwa";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -96,6 +101,10 @@ export default function RootLayout({
           <SalesTickerWidget />
           <ChatWidget />
           <CookieConsent />
+          {/* PWA Components */}
+          <ServiceWorkerRegistration />
+          <PWAInstallPrompt />
+          <PushNotificationPrompt />
           <Toaster
             position="bottom-right"
             richColors

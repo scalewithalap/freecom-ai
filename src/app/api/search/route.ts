@@ -131,11 +131,117 @@ export async function GET(req: NextRequest) {
 
       const productList = fallbackProducts || [];
 
+      // Fetch bundles for fallback path with comprehensive filtering
+      let fallbackBundles: unknown[] = [];
+      if (includeBundle) {
+        // Fetch bundles with their products for filtering
+        let bundleQuery = (supabase as any)
+          .from("bundles")
+          .select(
+            `
+            id, slug, name, short_description, price, image_url, featured,
+            bundle_products(
+              products(id, format, category, average_rating)
+            )
+          `
+          )
+          .eq("is_active", true);
+
+        if (query) {
+          bundleQuery = bundleQuery.or(
+            `name.ilike.%${query}%,description.ilike.%${query}%`
+          );
+        }
+
+        // Apply price filter directly on bundle price
+        if (minPrice) {
+          bundleQuery = bundleQuery.gte("price", minPrice);
+        }
+        if (maxPrice) {
+          bundleQuery = bundleQuery.lte("price", maxPrice);
+        }
+
+        const { data: bundleData, error: bundleErr } = await bundleQuery
+          .order("featured", { ascending: false })
+          .limit(20);
+
+        if (!bundleErr && bundleData) {
+          // Filter bundles based on product attributes (format, category, rating)
+          const minRating = searchParams.get("minRating")
+            ? parseFloat(searchParams.get("minRating")!)
+            : null;
+
+          fallbackBundles = bundleData
+            .filter((bundle: any) => {
+              const bundleProducts =
+                bundle.bundle_products
+                  ?.map((bp: any) => bp.products)
+                  .filter(Boolean) || [];
+
+              // If no products, show bundle only when no format/category/rating filters
+              if (bundleProducts.length === 0) {
+                return !format && !category && !minRating;
+              }
+
+              // Check if bundle has at least one product matching format filter
+              if (format) {
+                const hasMatchingFormat = bundleProducts.some(
+                  (p: any) => p.format === format
+                );
+                if (!hasMatchingFormat) return false;
+              }
+
+              // Check if bundle has at least one product matching category filter
+              if (category) {
+                const hasMatchingCategory = bundleProducts.some(
+                  (p: any) => p.category === category
+                );
+                if (!hasMatchingCategory) return false;
+              }
+
+              // Check if bundle's average rating meets minimum rating filter
+              if (minRating) {
+                const avgRatings = bundleProducts
+                  .filter((p: any) => p.average_rating != null)
+                  .map((p: any) => p.average_rating);
+                if (avgRatings.length === 0) return false;
+                const bundleAvgRating =
+                  avgRatings.reduce((sum: number, r: number) => sum + r, 0) /
+                  avgRatings.length;
+                if (bundleAvgRating < minRating) return false;
+              }
+
+              return true;
+            })
+            .map((bundle: any) => ({
+              id: bundle.id,
+              slug: bundle.slug,
+              name: bundle.name,
+              short_description: bundle.short_description,
+              price: bundle.price,
+              image_url: bundle.image_url,
+              featured: bundle.featured,
+            }));
+        }
+      }
+
+      // Get facets even in fallback mode
+      let fallbackFacets = null;
+      if (includeFacets) {
+        fallbackFacets = await getSearchFacets({
+          query: query || undefined,
+          category: category || undefined,
+          format: format || undefined,
+          minPrice: minPrice || undefined,
+          maxPrice: maxPrice || undefined,
+        });
+      }
+
       // Track search query
       if (query) {
         trackSearchQuery({
           query,
-          resultsCount: productList.length,
+          resultsCount: productList.length + fallbackBundles.length,
           userId: userId || undefined,
           filters: { category, format, minPrice, maxPrice },
           source,
@@ -149,10 +255,11 @@ export async function GET(req: NextRequest) {
 
       return NextResponse.json({
         products: productList,
-        bundles: [],
+        bundles: fallbackBundles,
         query,
         totalProducts: productList.length,
-        totalBundles: 0,
+        totalBundles: fallbackBundles.length,
+        facets: fallbackFacets,
       });
     }
 
@@ -162,21 +269,100 @@ export async function GET(req: NextRequest) {
       false;
     const fuzzyProducts = products || [];
 
-    // Search bundles if query provided and bundles included
+    // Search bundles with comprehensive filtering
     let bundles: unknown[] = [];
-    if (query && includeBundle) {
-      const { data: bundleData, error: bundlesError } = await (supabase as any)
+    if (includeBundle) {
+      // Fetch bundles with their products for filtering
+      let bundleQuery = (supabase as any)
         .from("bundles")
-        .select("id, slug, name, short_description, price, image_url, featured")
-        .eq("is_active", true)
-        .or(`name.ilike.%${query}%,description.ilike.%${query}%`)
+        .select(
+          `
+          id, slug, name, short_description, price, image_url, featured,
+          bundle_products(
+            products(id, format, category, average_rating)
+          )
+        `
+        )
+        .eq("is_active", true);
+
+      // Apply search filter if query exists
+      if (query) {
+        bundleQuery = bundleQuery.or(
+          `name.ilike.%${query}%,description.ilike.%${query}%`
+        );
+      }
+
+      // Apply price filter directly on bundle price
+      if (minPrice) {
+        bundleQuery = bundleQuery.gte("price", minPrice);
+      }
+      if (maxPrice) {
+        bundleQuery = bundleQuery.lte("price", maxPrice);
+      }
+
+      const { data: bundleData, error: bundlesError } = await bundleQuery
         .order("featured", { ascending: false })
-        .limit(5);
+        .limit(20);
 
       if (bundlesError) {
         console.error("Bundles search error:", bundlesError);
-      } else {
-        bundles = bundleData || [];
+      } else if (bundleData) {
+        // Filter bundles based on product attributes (format, category, rating)
+        const minRating = searchParams.get("minRating")
+          ? parseFloat(searchParams.get("minRating")!)
+          : null;
+
+        bundles = bundleData
+          .filter((bundle: any) => {
+            const bundleProducts =
+              bundle.bundle_products
+                ?.map((bp: any) => bp.products)
+                .filter(Boolean) || [];
+
+            // If no products, show bundle only when no format/category/rating filters
+            if (bundleProducts.length === 0) {
+              return !format && !category && !minRating;
+            }
+
+            // Check if bundle has at least one product matching format filter
+            if (format) {
+              const hasMatchingFormat = bundleProducts.some(
+                (p: any) => p.format === format
+              );
+              if (!hasMatchingFormat) return false;
+            }
+
+            // Check if bundle has at least one product matching category filter
+            if (category) {
+              const hasMatchingCategory = bundleProducts.some(
+                (p: any) => p.category === category
+              );
+              if (!hasMatchingCategory) return false;
+            }
+
+            // Check if bundle's average rating meets minimum rating filter
+            if (minRating) {
+              const avgRatings = bundleProducts
+                .filter((p: any) => p.average_rating != null)
+                .map((p: any) => p.average_rating);
+              if (avgRatings.length === 0) return false;
+              const bundleAvgRating =
+                avgRatings.reduce((sum: number, r: number) => sum + r, 0) /
+                avgRatings.length;
+              if (bundleAvgRating < minRating) return false;
+            }
+
+            return true;
+          })
+          .map((bundle: any) => ({
+            id: bundle.id,
+            slug: bundle.slug,
+            name: bundle.name,
+            short_description: bundle.short_description,
+            price: bundle.price,
+            image_url: bundle.image_url,
+            featured: bundle.featured,
+          }));
       }
     }
 

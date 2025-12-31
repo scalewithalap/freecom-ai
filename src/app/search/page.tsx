@@ -13,6 +13,10 @@ import {
   SlidersHorizontal,
   Clock,
   TrendingUp,
+  Grid3X3,
+  List,
+  ChevronDown,
+  ArrowUpDown,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -94,6 +98,12 @@ function SearchContent() {
   const [selectedReleasePeriod, setSelectedReleasePeriod] = useState(
     searchParams.get("release") || ""
   );
+
+  // Pagination and display state
+  const [displayCount, setDisplayCount] = useState(12);
+  const [perPage, setPerPage] = useState(12);
+  const [sortBy, setSortBy] = useState<string>("featured");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
   // Fetch suggestions on mount
   useEffect(() => {
@@ -263,6 +273,29 @@ function SearchContent() {
     maxPrice ||
     selectedRating ||
     selectedReleasePeriod;
+
+  // Sort products based on selected sort option
+  const sortedProducts = [...products].sort((a, b) => {
+    switch (sortBy) {
+      case "price-low":
+        return a.price - b.price;
+      case "price-high":
+        return b.price - a.price;
+      case "newest":
+        return 0; // Already sorted by created_at from API
+      case "featured":
+      default:
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+    }
+  });
+
+  // Paginated products for display
+  const displayedProducts = sortedProducts.slice(0, displayCount);
+  const hasMoreProducts = sortedProducts.length > displayCount;
+
+  const handleLoadMore = () => {
+    setDisplayCount((prev) => prev + perPage);
+  };
 
   // Filter suggestions based on input
   useEffect(() => {
@@ -546,6 +579,141 @@ function SearchContent() {
                 </div>
               ) : (
                 <>
+                  {/* Results Toolbar */}
+                  <div className="bg-white/80 backdrop-blur-sm rounded-xl border border-gray-100 p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 text-sm text-gray-600">
+                      <span className="font-medium">
+                        Showing{" "}
+                        <span className="text-[#070707] font-bold">
+                          {Math.min(
+                            displayCount,
+                            products.length + bundles.length
+                          )}
+                        </span>{" "}
+                        of{" "}
+                        <span className="text-[#070707] font-bold">
+                          {totalResults}
+                        </span>{" "}
+                        results
+                      </span>
+                      {bundles.length > 0 && (
+                        <span className="text-gray-400">
+                          ({bundles.length} bundles, {products.length} products)
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      {/* Sort Dropdown */}
+                      <div className="relative">
+                        <select
+                          value={sortBy}
+                          onChange={(e) => setSortBy(e.target.value)}
+                          className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 pr-8 text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20"
+                        >
+                          <option value="featured">Featured</option>
+                          <option value="price-low">Price: Low to High</option>
+                          <option value="price-high">Price: High to Low</option>
+                          <option value="newest">Newest</option>
+                        </select>
+                        <ArrowUpDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                      </div>
+
+                      {/* Per Page Dropdown */}
+                      <div className="relative hidden sm:block">
+                        <select
+                          value={perPage}
+                          onChange={(e) => {
+                            setPerPage(Number(e.target.value));
+                            setDisplayCount(Number(e.target.value));
+                          }}
+                          className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 pr-8 text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20"
+                        >
+                          <option value={12}>12 per page</option>
+                          <option value={24}>24 per page</option>
+                          <option value={48}>48 per page</option>
+                        </select>
+                        <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                      </div>
+
+                      {/* View Toggle */}
+                      <div className="flex items-center bg-gray-50 border border-gray-200 rounded-lg p-1">
+                        <button
+                          onClick={() => setViewMode("grid")}
+                          className={`p-1.5 rounded-md transition-colors ${
+                            viewMode === "grid"
+                              ? "bg-white shadow-sm text-[#CB0000]"
+                              : "text-gray-400 hover:text-gray-600"
+                          }`}
+                        >
+                          <Grid3X3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => setViewMode("list")}
+                          className={`p-1.5 rounded-md transition-colors ${
+                            viewMode === "list"
+                              ? "bg-white shadow-sm text-[#CB0000]"
+                              : "text-gray-400 hover:text-gray-600"
+                          }`}
+                        >
+                          <List className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Active Filters */}
+                  {hasFilters && (
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {selectedCategory && (
+                        <button
+                          onClick={() => handleCategoryChange("")}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#CB0000]/10 text-[#CB0000] rounded-full text-sm font-medium hover:bg-[#CB0000]/20 transition-colors"
+                        >
+                          {facets?.categories.find(
+                            (c) => c.value === selectedCategory
+                          )?.label || selectedCategory}
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                      {selectedFormat && (
+                        <button
+                          onClick={() => handleFormatChange("")}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-purple-500/10 text-purple-600 rounded-full text-sm font-medium hover:bg-purple-500/20 transition-colors"
+                        >
+                          {facets?.formats.find(
+                            (f) => f.value === selectedFormat
+                          )?.label || selectedFormat}
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                      {(minPrice || maxPrice) && (
+                        <button
+                          onClick={() => handlePriceChange(null, null)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-green-500/10 text-green-600 rounded-full text-sm font-medium hover:bg-green-500/20 transition-colors"
+                        >
+                          ${minPrice || 0} - ${maxPrice || "∞"}
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                      {selectedRating && (
+                        <button
+                          onClick={() => handleRatingChange(null)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-yellow-500/10 text-yellow-600 rounded-full text-sm font-medium hover:bg-yellow-500/20 transition-colors"
+                        >
+                          {selectedRating}+ Stars
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                      <button
+                        onClick={clearFilters}
+                        className="text-sm text-gray-500 hover:text-[#CB0000] underline"
+                      >
+                        Clear all
+                      </button>
+                    </div>
+                  )}
+
                   {/* Bundles Section */}
                   {bundles.length > 0 && (
                     <div className="mb-10">
@@ -553,14 +721,24 @@ function SearchContent() {
                         <span className="w-1 h-6 bg-purple-500 rounded-full"></span>
                         Bundles ({bundles.length})
                       </h2>
-                      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                      <div
+                        className={
+                          viewMode === "grid"
+                            ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+                            : "space-y-4"
+                        }
+                      >
                         {bundles.map((bundle) => (
                           <Link
                             key={bundle.id}
                             href={`/bundles/${bundle.slug}`}
-                            className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all"
+                            className={`group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all ${
+                              viewMode === "list" ? "flex" : ""
+                            }`}
                           >
-                            <div className="relative aspect-video bg-gray-100">
+                            <div
+                              className={`relative ${viewMode === "list" ? "w-40 h-28 shrink-0" : "aspect-video"} bg-gray-100`}
+                            >
                               {bundle.image_url ? (
                                 <Image
                                   src={bundle.image_url}
@@ -577,7 +755,7 @@ function SearchContent() {
                                 Bundle
                               </span>
                             </div>
-                            <div className="p-4">
+                            <div className="p-4 flex-1">
                               <h3 className="font-heading font-bold text-[#070707] group-hover:text-[#6900FF] transition-colors">
                                 {bundle.name}
                               </h3>
@@ -595,21 +773,31 @@ function SearchContent() {
                   )}
 
                   {/* Products Section */}
-                  {products.length > 0 && (
+                  {displayedProducts.length > 0 && (
                     <div>
                       <h2 className="font-heading text-lg font-bold text-[#070707] mb-4 flex items-center gap-2">
                         <span className="w-1 h-6 bg-[#CB0000] rounded-full"></span>
                         Products ({products.length})
                       </h2>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                        {products.map((product, idx) => (
+                      <div
+                        className={
+                          viewMode === "grid"
+                            ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
+                            : "space-y-4"
+                        }
+                      >
+                        {displayedProducts.map((product, idx) => (
                           <Link
                             key={product.id}
                             href={`/product/${product.slug}`}
                             onClick={() => handleProductClick(product, idx)}
-                            className="group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all"
+                            className={`group bg-white rounded-xl overflow-hidden border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all ${
+                              viewMode === "list" ? "flex" : ""
+                            }`}
                           >
-                            <div className="relative aspect-4/3 bg-gray-100">
+                            <div
+                              className={`relative ${viewMode === "list" ? "w-40 h-28 shrink-0" : "aspect-4/3"} bg-gray-100`}
+                            >
                               {product.image_url ? (
                                 <Image
                                   src={product.image_url}
@@ -623,27 +811,35 @@ function SearchContent() {
                                 </div>
                               )}
                               {product.featured && (
-                                <span className="absolute top-3 left-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                                <span className="absolute top-3 left-3 bg-[#CB0000] text-white text-xs font-bold px-2 py-1 rounded-full">
                                   Featured
                                 </span>
                               )}
                             </div>
-                            <div className="p-4">
-                              <div className="flex items-center gap-2 mb-2">
-                                {product.category_label && (
-                                  <span className="text-xs text-[#6900FF] font-medium">
-                                    {product.category_label}
-                                  </span>
-                                )}
-                                {product.format_label && (
-                                  <span className="text-xs bg-gray-100 px-2 py-0.5 rounded text-gray-600">
-                                    {product.format_label}
-                                  </span>
-                                )}
-                              </div>
-                              <h3 className="font-heading font-bold text-[#070707] group-hover:text-[#CB0000] transition-colors line-clamp-2">
+                            <div className="p-4 flex-1">
+                              {(product.category_label ||
+                                product.format_label) && (
+                                <div className="flex flex-wrap gap-2 mb-2">
+                                  {product.category_label && (
+                                    <span className="text-xs text-[#6900FF] font-medium">
+                                      {product.category_label}
+                                    </span>
+                                  )}
+                                  {product.format_label && (
+                                    <span className="text-xs text-gray-500">
+                                      {product.format_label}
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+                              <h3 className="font-heading font-bold text-[#070707] group-hover:text-[#CB0000] transition-colors">
                                 {product.name}
                               </h3>
+                              {product.short_description && (
+                                <p className="text-sm text-gray-600 line-clamp-2 mt-1">
+                                  {product.short_description}
+                                </p>
+                              )}
                               <div className="flex items-center gap-2 mt-2">
                                 <span className="font-heading font-bold text-[#CB0000]">
                                   ${product.price}
@@ -659,6 +855,22 @@ function SearchContent() {
                           </Link>
                         ))}
                       </div>
+
+                      {/* Load More Button */}
+                      {hasMoreProducts && (
+                        <div className="mt-10 text-center">
+                          <Button
+                            onClick={handleLoadMore}
+                            variant="outline"
+                            className="rounded-full px-8 py-6 text-base font-bold border-2 border-[#CB0000] text-[#CB0000] hover:bg-[#CB0000] hover:text-white transition-colors"
+                          >
+                            Load More Products
+                            <span className="ml-2 text-sm opacity-70">
+                              ({sortedProducts.length - displayCount} remaining)
+                            </span>
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   )}
                 </>

@@ -156,11 +156,6 @@ export function calculateCLV(
   const lifespanYears = CLV_CONFIG.averageLifespanMonths / 12;
   const baseCLV = avgOrderValue * purchaseFrequencyPerYear * lifespanYears;
 
-  // Apply RFM-based adjustment
-  const rfmAverage =
-    (rfmScores.recency + rfmScores.frequency + rfmScores.monetary) / 3;
-  const rfmMultiplier = rfmAverage / 5; // 0-1 scale
-
   // Weight the CLV by RFM scores
   const weightedCLV =
     baseCLV *

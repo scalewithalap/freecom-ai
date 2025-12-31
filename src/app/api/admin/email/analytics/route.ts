@@ -2,12 +2,6 @@ import { NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-interface EventCount {
-  event_type: string;
-  email_type: string;
-  count: number;
-}
-
 // GET /api/admin/email/analytics - Get email analytics
 export async function GET() {
   const adminContext = await verifyAdmin();

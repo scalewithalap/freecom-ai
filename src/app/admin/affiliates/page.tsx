@@ -122,7 +122,6 @@ export default function AdminAffiliatesPage() {
 
   useEffect(() => {
     fetchData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statusFilter]);
 
   const handleStatusChange = async (affiliateId: string, newStatus: string) => {

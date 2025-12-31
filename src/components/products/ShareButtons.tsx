@@ -7,10 +7,7 @@ import {
   Link as LinkIcon,
   Check,
   Share2,
-  MessageCircle,
-  Send,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,

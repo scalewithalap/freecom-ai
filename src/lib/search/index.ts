@@ -246,6 +246,7 @@ export async function getSearchFacets(params: {
   try {
     const supabase = createServerSupabaseClient();
 
+    // First try RPC function
     const { data, error } = await (supabase as any).rpc("get_search_facets", {
       search_query: params.query || null,
       category_filter: params.category || null,
@@ -254,12 +255,84 @@ export async function getSearchFacets(params: {
       max_price: params.maxPrice || null,
     });
 
-    if (error) {
-      console.error("Error getting search facets:", error);
+    if (!error && data) {
+      return data as SearchFacets;
+    }
+
+    // Fallback: Query database directly for facets
+    console.log("[getSearchFacets] RPC failed, using fallback query");
+
+    // Get all active products
+    const { data: products, error: productsError } = await (supabase as any)
+      .from("products")
+      .select("category, category_label, format, format_label, price")
+      .eq("is_active", true);
+
+    if (productsError || !products) {
+      console.error("Error fetching products for facets:", productsError);
       return null;
     }
 
-    return data as SearchFacets;
+    // Build category facets
+    const categoryMap = new Map<string, { label: string; count: number }>();
+    const formatMap = new Map<string, { label: string; count: number }>();
+    const prices: number[] = [];
+
+    for (const product of products) {
+      // Categories
+      if (product.category) {
+        const existing = categoryMap.get(product.category);
+        if (existing) {
+          existing.count++;
+        } else {
+          categoryMap.set(product.category, {
+            label: product.category_label || product.category,
+            count: 1,
+          });
+        }
+      }
+
+      // Formats
+      if (product.format) {
+        const existing = formatMap.get(product.format);
+        if (existing) {
+          existing.count++;
+        } else {
+          formatMap.set(product.format, {
+            label: product.format_label || product.format,
+            count: 1,
+          });
+        }
+      }
+
+      // Prices
+      if (product.price) {
+        prices.push(product.price);
+      }
+    }
+
+    // Convert maps to arrays
+    const categories = Array.from(categoryMap.entries()).map(
+      ([value, { label, count }]) => ({ value, label, count })
+    );
+
+    const formats = Array.from(formatMap.entries()).map(
+      ([value, { label, count }]) => ({ value, label, count })
+    );
+
+    // Calculate price stats
+    prices.sort((a, b) => a - b);
+    const priceStats = {
+      min: prices.length > 0 ? prices[0] : 0,
+      max: prices.length > 0 ? prices[prices.length - 1] : 100,
+      median: prices.length > 0 ? prices[Math.floor(prices.length / 2)] : 50,
+    };
+
+    return {
+      categories,
+      formats,
+      price: priceStats,
+    };
   } catch (error) {
     console.error("Error getting search facets:", error);
     return null;

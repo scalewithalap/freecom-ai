@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, File, Image, Loader2 } from "lucide-react";
+import { Download, File, ImageIcon, Loader2 } from "lucide-react";
 
 interface Attachment {
   id: string;
@@ -61,7 +61,7 @@ export function ChatMessage({
   };
 
   const getFileIcon = (fileType: string) => {
-    if (fileType.startsWith("image/")) return <Image className="w-4 h-4" />;
+    if (fileType.startsWith("image/")) return <ImageIcon className="w-4 h-4" />;
     return <File className="w-4 h-4" />;
   };
 
@@ -70,7 +70,7 @@ export function ChatMessage({
       <div
         className={`max-w-[80%] rounded-2xl px-4 py-2 ${
           isOwn
-            ? "bg-gradient-to-r from-[#CB0000] to-[#6900FF] text-white"
+            ? "bg-linear-to-r from-[#CB0000] to-[#6900FF] text-white"
             : "bg-gray-100 text-gray-900"
         }`}
       >
@@ -79,7 +79,7 @@ export function ChatMessage({
             {message.sender_name}
           </p>
         )}
-        <p className="text-sm whitespace-pre-wrap break-words">
+        <p className="text-sm whitespace-pre-wrap wrap-break-word">
           {message.content}
         </p>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useUser, SignInButton } from "@clerk/nextjs";
 import { motion } from "motion/react";
 import {
@@ -41,8 +41,8 @@ interface RedemptionResult {
 
 function GiftRedeemContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const { user, isLoaded, isSignedIn } = useUser();
+
+  const { isLoaded, isSignedIn } = useUser();
 
   const [giftCode, setGiftCode] = useState(searchParams.get("code") || "");
   const [loading, setLoading] = useState(false);
@@ -77,7 +77,8 @@ function GiftRedeemContent() {
         setError(data.error || "Invalid gift code");
       }
     } catch (err) {
-      setError("Failed to check gift code");
+      setError("Failed to check gift code!");
+      console.error(err);
     } finally {
       setChecking(false);
     }
@@ -111,7 +112,8 @@ function GiftRedeemContent() {
         setError(data.error || "Failed to redeem gift");
       }
     } catch (err) {
-      setError("Failed to redeem gift");
+      setError("Failed to redeem gift!");
+      console.error(err);
     } finally {
       setLoading(false);
     }

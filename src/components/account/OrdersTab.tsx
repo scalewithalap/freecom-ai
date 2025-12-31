@@ -107,12 +107,15 @@ export function OrdersTab({
     setCurrentPage(1);
   };
 
-  // Bulk download all products
+  // Bulk download all products with proper filenames
   const handleBulkDownload = async () => {
     setDownloadingAll(true);
     try {
       // Get all product IDs from purchases
       const productIds = [...new Set(purchases.map((p) => p.productId))];
+      const productNameMap = new Map(
+        purchases.map((p) => [p.productId, p.productName])
+      );
 
       const response = await fetch("/api/downloads/bulk", {
         method: "POST",
@@ -122,11 +125,84 @@ export function OrdersTab({
 
       if (response.ok) {
         const data = await response.json();
-        // Open each download URL
+        // Download each file with proper filename
         if (data.downloads && Array.isArray(data.downloads)) {
           for (const download of data.downloads) {
             if (download.downloadUrl) {
-              window.open(download.downloadUrl, "_blank");
+              const productName =
+                download.productName ||
+                productNameMap.get(download.productId) ||
+                "download";
+
+              try {
+                // Fetch the actual file
+                const fileResponse = await fetch(download.downloadUrl);
+                if (fileResponse.ok) {
+                  const blob = await fileResponse.blob();
+
+                  // Get the file extension from URL or Content-Type
+                  const contentType =
+                    fileResponse.headers.get("content-type") || "";
+                  let extension = "";
+
+                  try {
+                    const urlPath = new URL(download.downloadUrl).pathname;
+                    const urlExt = urlPath.split(".").pop();
+                    if (urlExt && urlExt.length <= 5 && urlExt !== urlPath) {
+                      extension = `.${urlExt}`;
+                    }
+                  } catch {
+                    /* URL parsing failed */
+                  }
+
+                  if (!extension) {
+                    if (contentType.includes("zip")) extension = ".zip";
+                    else if (contentType.includes("pdf")) extension = ".pdf";
+                    else if (contentType.includes("rar")) extension = ".rar";
+                    else if (contentType.includes("epub")) extension = ".epub";
+                    else if (contentType.includes("docx")) extension = ".docx";
+                    else if (contentType.includes("xlsx")) extension = ".xlsx";
+                    else if (contentType.includes("pptx")) extension = ".pptx";
+                    else if (contentType.includes("m4a")) extension = ".m4a";
+                    else if (contentType.includes("mp3")) extension = ".mp3";
+                    else if (contentType.includes("mp4")) extension = ".mp4";
+                    else if (contentType.includes("mkv")) extension = ".mkv";
+                    else if (contentType.includes("mov")) extension = ".mov";
+                    else if (contentType.includes("wav")) extension = ".wav";
+                    else if (
+                      contentType.includes("figma") ||
+                      contentType.includes("application/octet-stream")
+                    )
+                      extension = ".fig";
+                  }
+
+                  // Create sanitized filename
+                  const sanitizedName = productName
+                    .replace(/[^a-zA-Z0-9\s-]/g, "")
+                    .replace(/\s+/g, "-")
+                    .toLowerCase();
+                  const finalFileName = `${sanitizedName}${extension}`;
+
+                  // Create download link
+                  const url = window.URL.createObjectURL(blob);
+                  const link = document.createElement("a");
+                  link.href = url;
+                  link.download = finalFileName;
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                  window.URL.revokeObjectURL(url);
+
+                  // Small delay between downloads to prevent overwhelming browser
+                  await new Promise((resolve) => setTimeout(resolve, 500));
+                } else {
+                  // Fallback to window.open if blob fails
+                  window.open(download.downloadUrl, "_blank");
+                }
+              } catch {
+                // Fallback
+                window.open(download.downloadUrl, "_blank");
+              }
             }
           }
         }

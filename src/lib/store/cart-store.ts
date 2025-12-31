@@ -8,6 +8,7 @@ import {
   getNextTierProgress,
   VolumeTier,
 } from "@/lib/volume-tiers";
+import { useVolumeTierStore } from "@/lib/store/volume-tier-store";
 
 export interface CartItem {
   product: Product;
@@ -210,6 +211,13 @@ export const useCartStore = create<CartStore>()(
       getVolumeDiscount: () => {
         const itemCount = get().getItemCount();
         const subtotal = get().getTotal();
+
+        // Try to use dynamic tiers from store, fall back to hardcoded
+        const volumeTierStore = useVolumeTierStore.getState();
+        if (volumeTierStore.isLoaded) {
+          return volumeTierStore.calculateDiscount(itemCount, subtotal);
+        }
+        // Fallback to hardcoded tiers if store not loaded yet
         return calculateVolumeDiscount(itemCount, subtotal);
       },
 

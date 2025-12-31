@@ -59,8 +59,9 @@ export async function GET() {
       hideOnProductPage: false,
     };
 
-    // If ticker is disabled, return empty
-    if (settings && !settings.enabled) {
+    // If ticker is disabled, return empty immediately
+    if (settings && settings.enabled === false) {
+      console.log("[PublicSalesTicker] Ticker is disabled, returning empty");
       return NextResponse.json(defaultResponse);
     }
 
@@ -215,9 +216,10 @@ export async function GET() {
     // Shuffle notifications for variety
     const shuffled = notifications.sort(() => Math.random() - 0.5);
 
-    // If no notifications, provide demo fallback data
+    // If no notifications, provide demo fallback data (only if enabled)
     let finalNotifications = shuffled.slice(0, 15);
-    if (finalNotifications.length === 0 && settings?.enabled !== false) {
+    const isEnabled = settings?.enabled !== false;
+    if (finalNotifications.length === 0 && isEnabled) {
       // Demo notifications when database is empty
       const demoProducts = [
         "AI Profit Mastery",
@@ -264,7 +266,7 @@ export async function GET() {
     }
 
     return NextResponse.json({
-      enabled: settings?.enabled !== false, // Default to true only if settings exist and enabled isn't false
+      enabled: isEnabled,
       notifications: finalNotifications,
       intervalSeconds: settings?.interval_seconds || 6,
       displayDurationSeconds: settings?.display_duration_seconds || 4,

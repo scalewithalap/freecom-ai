@@ -44,6 +44,21 @@ export default function SearchAnalyticsPage() {
   >([]);
   const [timeRange, setTimeRange] = useState(30);
 
+  // Define fetchAnalytics first so it can be used in useEffects
+  async function fetchAnalytics() {
+    try {
+      const res = await fetch(`/api/admin/search/analytics?days=${timeRange}`);
+      if (res.ok) {
+        const data = await res.json();
+        setStats(data.stats);
+        setPopularSearches(data.popularSearches || []);
+        setZeroResultSearches(data.zeroResultSearches || []);
+      }
+    } catch (error) {
+      console.error("Error fetching analytics:", error);
+    }
+  }
+
   useEffect(() => {
     async function checkAdminAndFetch() {
       try {
@@ -60,28 +75,12 @@ export default function SearchAnalyticsPage() {
       setLoading(false);
     }
     checkAdminAndFetch();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  async function fetchAnalytics() {
-    try {
-      const res = await fetch(`/api/admin/search/analytics?days=${timeRange}`);
-      if (res.ok) {
-        const data = await res.json();
-        setStats(data.stats);
-        setPopularSearches(data.popularSearches || []);
-        setZeroResultSearches(data.zeroResultSearches || []);
-      }
-    } catch (error) {
-      console.error("Error fetching analytics:", error);
-    }
-  }
 
   useEffect(() => {
     if (isAdmin) {
       fetchAnalytics();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeRange, isAdmin]);
 
   if (loading) {

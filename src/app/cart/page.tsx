@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
@@ -16,6 +16,7 @@ import {
   Loader2,
   X,
   Check,
+  Gift,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -23,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/lib/store/cart-store";
+import { useVolumeTierStore } from "@/lib/store/volume-tier-store";
 import { CrossSellWidget } from "@/components/recommendations/CrossSellWidget";
 import { HeroOrbs } from "@/components/shared/PageAnimations";
 
@@ -34,9 +36,23 @@ interface AppliedDiscount {
 }
 
 export default function CartPage() {
-  const { items, removeItem, getTotal, getSavings, clearCart } = useCartStore();
+  const {
+    items,
+    removeItem,
+    getTotal,
+    getSavings,
+    clearCart,
+    getVolumeDiscount,
+  } = useCartStore();
+  const { fetchTiers } = useVolumeTierStore();
   const total = getTotal();
   const savings = getSavings();
+  const volumeDiscount = getVolumeDiscount();
+
+  // Fetch volume tier settings on mount
+  useEffect(() => {
+    fetchTiers();
+  }, [fetchTiers]);
 
   // Discount code state
   const [discountCode, setDiscountCode] = useState("");
@@ -47,7 +63,8 @@ export default function CartPage() {
 
   const subtotal = total + savings;
   const discountAmount = appliedDiscount?.amount || 0;
-  const finalTotal = Math.max(0, total - discountAmount);
+  const volumeDiscountAmount = volumeDiscount.discountAmount || 0;
+  const finalTotal = Math.max(0, total - discountAmount - volumeDiscountAmount);
 
   const applyDiscount = async () => {
     if (!discountCode.trim()) return;
@@ -302,6 +319,18 @@ export default function CartPage() {
                         </span>
                       </div>
                     )}
+                    {volumeDiscountAmount > 0 && (
+                      <div className="flex justify-between text-blue-600">
+                        <span className="flex items-center gap-1">
+                          <Gift className="w-4 h-4" />
+                          {volumeDiscount.tier?.label || "Volume Discount"} (
+                          {volumeDiscount.discountPercent}%)
+                        </span>
+                        <span className="font-medium">
+                          -${volumeDiscountAmount.toFixed(2)}
+                        </span>
+                      </div>
+                    )}
                     <Separator />
                     <div className="flex justify-between">
                       <span className="font-heading font-bold">Total</span>
@@ -312,12 +341,19 @@ export default function CartPage() {
                   </div>
 
                   {/* Savings Badge */}
-                  {(savings > 0 || discountAmount > 0) && (
+                  {(savings > 0 ||
+                    discountAmount > 0 ||
+                    volumeDiscountAmount > 0) && (
                     <div className="flex items-center gap-2 p-3 bg-green-50 rounded-lg mb-6">
                       <Zap className="w-5 h-5 text-green-600" />
                       <span className="text-sm font-medium text-green-800">
                         You&apos;re saving $
-                        {(savings + discountAmount).toFixed(2)}!
+                        {(
+                          savings +
+                          discountAmount +
+                          volumeDiscountAmount
+                        ).toFixed(2)}
+                        !
                       </span>
                     </div>
                   )}

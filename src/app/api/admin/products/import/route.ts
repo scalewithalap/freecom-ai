@@ -119,8 +119,8 @@ export async function POST(req: NextRequest) {
           paddle_price_id: row.paddle_price_id || "",
           download_url: row.download_url || "",
         });
-      } catch (rowError) {
-        errors.push(`Row ${i + 1}: Parse error`);
+      } catch {
+        errors.push(`Row ${i + 1}: Parse error.`);
       }
     }
 
