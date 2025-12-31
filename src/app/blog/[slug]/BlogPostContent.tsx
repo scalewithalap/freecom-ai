@@ -8,6 +8,7 @@ import {
   addHeadingIds,
 } from "@/components/blog/BlogPostClient";
 import Link from "next/link";
+import { sanitizeRichContent } from "@/lib/sanitize";
 
 interface BlogPostContentProps {
   content: string;
@@ -77,7 +78,9 @@ export function BlogPostContent({
         className={`
     prose wrap-break-word max-w-full w-full
   `}
-        dangerouslySetInnerHTML={{ __html: processedContent }}
+        dangerouslySetInnerHTML={{
+          __html: sanitizeRichContent(processedContent),
+        }}
       />
 
       {/* Bottom Category & Share */}

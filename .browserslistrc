@@ -1,0 +1,21 @@
+# Target modern browsers to reduce polyfill bundle size
+# These browser versions support ES2020+ features natively
+
+# Production: Only modern browsers (last 2 versions, no IE)
+[production]
+>0.3%
+not dead
+not op_mini all
+not ie 11
+
+# Specifically target browsers with good ES module support
+chrome >= 89
+firefox >= 89
+safari >= 15
+edge >= 89
+
+# Development: Same as production for consistency
+[development]
+last 1 chrome version
+last 1 firefox version
+last 1 safari version

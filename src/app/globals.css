@@ -927,3 +927,254 @@
     transform: none;
   }
 }
+
+/* ============================================
+   MOBILE UX OPTIMIZATION UTILITIES
+   Touch targets, skeleton loaders, safe areas
+   ============================================ */
+
+/* Touch-Friendly Target Size (WCAG 2.5.5 - min 44x44px) */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px;
+}
+
+/* Larger touch targets for critical actions */
+.touch-target-lg {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 14px;
+}
+
+/* Touch-friendly buttons - ensures adequate size on mobile */
+@media (max-width: 768px) {
+  button,
+  [role="button"],
+  a.btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    min-height: 44px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  /* Larger form inputs on mobile */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="number"],
+  textarea,
+  select {
+    min-height: 48px;
+    font-size: 16px; /* Prevents iOS zoom on focus */
+    padding: 12px 16px;
+  }
+
+  /* Ensure checkbox/radio are tappable */
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 24px;
+    min-height: 24px;
+    margin-right: 12px;
+  }
+}
+
+/* ============================================
+   SKELETON LOADERS
+   Animated placeholders for loading states
+   ============================================ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 20%,
+    #f0f0f0 40%,
+    #f0f0f0 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Skeleton shapes */
+.skeleton-text {
+  height: 1em;
+  margin-bottom: 0.5em;
+  border-radius: 4px;
+}
+
+.skeleton-text-sm {
+  height: 0.75em;
+  width: 60%;
+}
+
+.skeleton-text-lg {
+  height: 1.5em;
+  width: 80%;
+}
+
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.skeleton-avatar-lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+.skeleton-image {
+  aspect-ratio: 16/10;
+  border-radius: 12px;
+}
+
+.skeleton-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: #f8f8f8;
+}
+
+.skeleton-button {
+  height: 44px;
+  width: 120px;
+  border-radius: 8px;
+}
+
+/* Product card skeleton */
+.skeleton-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-product-image {
+  aspect-ratio: 1;
+  border-radius: 12px;
+}
+
+.skeleton-product-title {
+  height: 1.25em;
+  width: 80%;
+}
+
+.skeleton-product-price {
+  height: 1.5em;
+  width: 40%;
+}
+
+/* ============================================
+   SAFE AREA SUPPORT (iPhone notch, etc.)
+   ============================================ */
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-area-left {
+  padding-left: env(safe-area-inset-left, 0);
+}
+
+.safe-area-right {
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+.safe-area-all {
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* ============================================
+   MOBILE STICKY BARS
+   Fixed bottom bars with safe-area support
+   ============================================ */
+
+.mobile-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: white;
+  border-top: 1px solid #e5e5e5;
+  padding: 12px 16px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0));
+}
+
+/* ============================================
+   HAPTIC FEEDBACK VISUAL CUES
+   Visual feedback for touch interactions
+   ============================================ */
+
+.touch-active {
+  transition:
+    transform 0.1s ease,
+    opacity 0.1s ease;
+}
+
+.touch-active:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* ============================================
+   MOBILE-FIRST SPACING UTILITIES
+   ============================================ */
+
+@media (max-width: 768px) {
+  .mobile-px {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .mobile-py {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .mobile-gap {
+    gap: 12px;
+  }
+
+  .mobile-text-center {
+    text-align: center;
+  }
+
+  .mobile-stack {
+    flex-direction: column;
+  }
+
+  .mobile-full-width {
+    width: 100%;
+  }
+}
+
+/* Reduced motion support for skeleton animations */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeleton-shimmer {
+    animation: none;
+    background: #f0f0f0;
+  }
+}
