@@ -20,7 +20,6 @@ import {
   ChevronDown,
   ChevronUp,
   Bookmark,
-  Mail,
   Gift,
   Heart,
 } from "lucide-react";
@@ -94,10 +93,6 @@ function CheckoutContent() {
   // Subscriber discount state
   const [subscriberDiscount, setSubscriberDiscount] =
     useState<SubscriberDiscount | null>(null);
-
-  // Guest checkout state
-  const [guestEmail, setGuestEmail] = useState("");
-  const [guestEmailError, setGuestEmailError] = useState("");
 
   // Order summary collapse state (mobile)
   const [orderSummaryOpen, setOrderSummaryOpen] = useState(false);
@@ -213,14 +208,9 @@ function CheckoutContent() {
   };
 
   const handleSaveCart = async () => {
-    const emailToUse = user?.emailAddresses[0]?.emailAddress || guestEmail;
+    const emailToUse = user?.emailAddresses[0]?.emailAddress;
     if (!emailToUse) {
-      setGuestEmailError("Please enter your email to save your cart");
-      return;
-    }
-    if (!validateEmail(emailToUse)) {
-      setGuestEmailError("Please enter a valid email address");
-      return;
+      return; // User must be logged in
     }
 
     setSavingCart(true);
@@ -298,21 +288,12 @@ function CheckoutContent() {
       // Ignore errors
     }
 
-    // Get email - use user email or guest email
-    const checkoutEmail = user?.emailAddresses[0]?.emailAddress || guestEmail;
-
-    // Validate guest email if not logged in
-    if (!user && !checkoutEmail) {
-      setGuestEmailError("Please enter your email address");
+    // Require user to be logged in
+    if (!user) {
       setIsProcessing(false);
       return;
     }
-    if (!user && !validateEmail(checkoutEmail)) {
-      setGuestEmailError("Please enter a valid email address");
-      setIsProcessing(false);
-      return;
-    }
-    setGuestEmailError("");
+    const checkoutEmail = user.emailAddresses[0]?.emailAddress;
 
     // Validate gift recipient if gift purchase
     if (isGift) {
@@ -335,8 +316,7 @@ function CheckoutContent() {
       items: paddleItems,
       customer: checkoutEmail ? { email: checkoutEmail } : undefined,
       customData: {
-        clerk_id: user?.id || "",
-        guest_email: !user ? checkoutEmail : "",
+        clerk_id: user.id,
         order_id: orderId,
         discount_code: appliedDiscount?.code || "",
         discount_amount: couponDiscountAmount.toString(),
@@ -616,33 +596,24 @@ function CheckoutContent() {
               </div>
 
               <div className="glass-content-card p-6 space-y-6">
-                {/* Guest Email Input - only show if not logged in */}
+                {/* Login Required Message - only show if not logged in */}
                 {!user && (
                   <div className="border-b pb-6">
-                    <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                      <Mail className="w-4 h-4" />
-                      Email Address
-                    </label>
-                    <Input
-                      type="email"
-                      value={guestEmail}
-                      onChange={(e) => {
-                        setGuestEmail(e.target.value);
-                        setGuestEmailError("");
-                      }}
-                      placeholder="your@email.com"
-                      className="bg-gray-50"
-                    />
-                    {guestEmailError && (
-                      <p className="text-sm text-red-500 mt-1 flex items-center gap-1">
-                        <AlertCircle className="w-3 h-3" />
-                        {guestEmailError}
+                    <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                      <div className="flex items-center gap-2 text-amber-800 mb-2">
+                        <AlertCircle className="w-5 h-5" />
+                        <span className="font-medium">Sign in Required</span>
+                      </div>
+                      <p className="text-sm text-amber-700 mb-3">
+                        Please sign in to complete your purchase and access your
+                        downloads.
                       </p>
-                    )}
-                    <p className="text-xs text-gray-500 mt-2">
-                      Your order confirmation and download links will be sent to
-                      this email.
-                    </p>
+                      <Link href="/sign-in?redirect_url=/checkout">
+                        <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                          Sign In to Continue
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
                 )}
 

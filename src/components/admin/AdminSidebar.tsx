@@ -15,7 +15,6 @@ import {
   Tag,
   PenSquare,
   Star,
-  MessageSquare,
   MessageCircle,
   BarChart3,
   Megaphone,
@@ -32,6 +31,8 @@ import {
   ExternalLink,
   ShoppingBasket,
   ClipboardList,
+  Search,
+  MessageSquareCode,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 
@@ -41,8 +42,7 @@ const navGroups = [
     label: "Menu",
     items: [
       { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
-      { name: "Orders", href: "/admin/orders", icon: ShoppingCart },
-      { name: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+      { name: "All Orders", href: "/admin/orders", icon: ShoppingCart },
     ],
   },
   {
@@ -55,30 +55,42 @@ const navGroups = [
     ],
   },
   {
-    label: "Users",
+    label: "Analytics",
     items: [
-      { name: "Customers", href: "/admin/customers", icon: Users },
-      { name: "Segments", href: "/admin/segments", icon: UserCog },
-      { name: "Affiliates", href: "/admin/affiliates", icon: Users2 },
-      { name: "Support Chat", href: "/admin/chat", icon: MessageCircle },
-    ],
-  },
-  {
-    label: "Marketing",
-    items: [
-      { name: "Reviews", href: "/admin/reviews", icon: Star },
-      {
-        name: "Testimonials",
-        href: "/admin/testimonials",
-        icon: MessageSquare,
-      },
-      { name: "Discounts", href: "/admin/discounts", icon: Ticket },
-      { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
+      { name: "Search Analytics", href: "/admin/search", icon: Search },
       {
         name: "Abandoned Carts",
         href: "/admin/abandoned-carts",
         icon: ShoppingBasket,
       },
+      {
+        name: "Performance Analytics",
+        href: "/admin/analytics",
+        icon: BarChart3,
+      },
+    ],
+  },
+  {
+    label: "Users",
+    items: [
+      { name: "Customers", href: "/admin/customers", icon: Users },
+      { name: "Affiliates", href: "/admin/affiliates", icon: Users2 },
+      { name: "Support Chat", href: "/admin/chat", icon: MessageCircle },
+      { name: "Customer Segments", href: "/admin/segments", icon: UserCog },
+    ],
+  },
+  {
+    label: "Marketing",
+    items: [
+      { name: "Customer Reviews", href: "/admin/reviews", icon: Star },
+      {
+        name: "Mock Testimonials",
+        href: "/admin/testimonials",
+        icon: MessageSquareCode,
+      },
+      { name: "Discounts", href: "/admin/discounts", icon: Ticket },
+      { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
+
       { name: "Email Marketing", href: "/admin/email", icon: Mail },
       { name: "Email Campaigns", href: "/admin/campaigns", icon: Send },
       { name: "Email Workflows", href: "/admin/workflows", icon: Zap },
@@ -134,7 +146,7 @@ export function AdminSidebar() {
         <div className={`mb-6 ${isCollapsed ? "px-1 mt-2" : ""}`}>
           <div className="flex items-center justify-between">
             {!isCollapsed ? (
-              <Link href="/">
+              <Link href="/admin/">
                 <Image
                   src="/Logo.png"
                   alt="Zero Headache"
@@ -161,33 +173,33 @@ export function AdminSidebar() {
         </div>
 
         {/* Navigation Groups */}
-        <nav className="flex-1 space-y-6">
+        <nav className="flex-1 space-y-6 pb-2">
           {navGroups.map((group) => (
             <div key={group.label}>
               {/* Group Label */}
               {!isCollapsed && (
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 mb-2">
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-4 mb-2">
                   {group.label}
                 </p>
               )}
 
               {/* Group Items */}
-              <div className="space-y-1">
+              <div>
                 {group.items.map((item) => (
                   <Link key={item.href} href={item.href}>
                     <div
-                      className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 relative group ${
+                      className={`flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md transition-all duration-200 relative group ${
                         isActive(item.href)
-                          ? "bg-[#CB0000] text-white shadow-sm"
-                          : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                      } ${isCollapsed ? "justify-center px-3" : ""}`}
+                          ? "bg-[#CB0000] text-white shadow-sm font-bold"
+                          : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 font-semibold"
+                      } ${isCollapsed ? "justify-center px-2" : ""}`}
                       title={isCollapsed ? item.name : undefined}
                     >
                       <item.icon
-                        className={`w-5 h-5 shrink-0 ${isActive(item.href) ? "" : "text-gray-500"}`}
+                        className={`w-5 h-5 shrink-0 ${isActive(item.href) ? "" : "text-gray-600"}`}
                       />
                       {!isCollapsed && (
-                        <span className="text-sm font-medium truncate">
+                        <span className="text-[15px] truncate">
                           {item.name}
                         </span>
                       )}
@@ -207,18 +219,18 @@ export function AdminSidebar() {
         </nav>
 
         {/* Bottom Actions */}
-        <div className="pt-4 border-t border-gray-100 space-y-2">
+        <div className="pt-2 border-t border-gray-100 space-y-2">
           {/* View Store */}
           <Link href="/" target="_blank">
             <div
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors ${
-                isCollapsed ? "justify-center px-3" : ""
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors ${
+                isCollapsed ? "justify-center px-2" : ""
               }`}
               title={isCollapsed ? "View Store" : undefined}
             >
-              <ExternalLink className="w-5 h-5 shrink-0 text-gray-500" />
+              <ExternalLink className="w-5 h-5 shrink-0 text-gray-600" />
               {!isCollapsed && (
-                <span className="text-sm font-medium">View Store</span>
+                <span className="text-[15px] font-semibold">View Store</span>
               )}
             </div>
           </Link>
@@ -226,14 +238,14 @@ export function AdminSidebar() {
           {/* Log Out */}
           <button
             onClick={handleLogout}
-            className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-red-500 hover:bg-red-50 transition-colors ${
-              isCollapsed ? "justify-center px-3" : ""
+            className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-50 transition-colors ${
+              isCollapsed ? "justify-center px-2" : ""
             }`}
             title={isCollapsed ? "Log out" : undefined}
           >
             <LogOut className="w-5 h-5 shrink-0" />
             {!isCollapsed && (
-              <span className="text-sm font-medium">Log out</span>
+              <span className="text-[15px] font-semibold">Log out</span>
             )}
           </button>
         </div>

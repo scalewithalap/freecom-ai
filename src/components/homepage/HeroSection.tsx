@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Sparkles, Play } from "lucide-react";
+import { ArrowRight, Sparkles, BoxesIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   fadeInUp,
@@ -106,20 +106,20 @@ export function HeroSection() {
             <Link href="/shop">
               <Button
                 size="lg"
-                className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold text-lg px-8 py-6 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                className="bg-[#CB0000] hover:bg-[#6900FF] border-2 border-[#CB0000] hover:border-[#6900FF] text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 Explore Products
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
-            <Link href="/pricing">
+            <Link href="/bundles">
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-[#070707] text-[#070707] hover:bg-[#070707] hover:text-white font-bold text-lg px-8 py-6 rounded-full transition-all duration-300"
+                className="border-2 border-[#070707] text-[#070707] hover:bg-[#070707] hover:text-white font-semibold text-lg px-8 py-3 rounded-full transition-all duration-300"
               >
-                <Play className="w-5 h-5 mr-2" />
-                View Pricing
+                Explore Bundles
+                <BoxesIcon className="w-5 h-5" />
               </Button>
             </Link>
           </motion.div>
