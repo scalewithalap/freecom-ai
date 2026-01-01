@@ -96,6 +96,22 @@ export async function GET(request: NextRequest) {
 
     const { data: recentOrders } = await recentOrdersQuery;
 
+    // Enrich orders with customer email
+    const ordersWithCustomers = await Promise.all(
+      (recentOrders || []).map(async (order) => {
+        let customerEmail: string | null | undefined = order.buyer_email;
+        if (order.customer_id && !customerEmail) {
+          const { data: customer } = await supabase
+            .from("customers")
+            .select("email")
+            .eq("id", order.customer_id)
+            .single();
+          customerEmail = customer?.email;
+        }
+        return { ...order, customer_email: customerEmail };
+      })
+    );
+
     // Get pending orders (with date filter if provided)
     let pendingQuery = supabase
       .from("orders")
@@ -182,7 +198,7 @@ export async function GET(request: NextRequest) {
         lastMonthOrders: lastPeriodOrders,
         lastMonthCustomers: lastPeriodCustomers,
       },
-      recentOrders: recentOrders || [],
+      recentOrders: ordersWithCustomers || [],
     });
   } catch (error) {
     console.error("Error fetching stats:", error);

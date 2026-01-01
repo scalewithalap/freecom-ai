@@ -323,7 +323,7 @@ export default function OrderDetailPage() {
                         <div className="flex items-start justify-between gap-4">
                           <div>
                             <p className="font-semibold text-gray-900 flex items-center gap-1">
-                              {item.product_name}
+                              {item.product?.name || item.product_name}
                               <span className="ml-1">
                                 {item.product?.slug && (
                                   <Link
@@ -340,7 +340,7 @@ export default function OrderDetailPage() {
                                 {item.product.short_description}
                               </p>
                             )}
-                            <div className="flex items-center gap-2 mt-2">
+                            <div className="flex items-center gap-2 mt-2 capitalize">
                               {item.product?.category && (
                                 <Badge className="bg-purple-100 text-purple-700 border-0 text-xs">
                                   {item.product.category}
@@ -409,34 +409,34 @@ export default function OrderDetailPage() {
               </div>
             </div>
 
-            {/* Order Timeline */}
+            {/* Payment Details */}
             <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h3 className="font-heading font-bold mb-4">Order Timeline</h3>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                    <CheckCircle className="w-4 h-4 text-green-600" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-900">Order Placed</p>
-                    <p className="text-sm text-gray-500">
-                      {formatDate(order.created_at)}
-                    </p>
-                  </div>
+              <h3 className="font-heading font-bold mb-4">Payment Details</h3>
+              <div className="space-y-3 text-sm">
+                <div className="flex justify-between capitalize">
+                  <span className="text-gray-500">Status</span>
+                  <Badge className={getStatusColor(order.status)}>
+                    {order.status}
+                  </Badge>
                 </div>
-                {order.status === "completed" && (
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                      <Download className="w-4 h-4 text-green-600" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-gray-900">
-                        Payment Completed
-                      </p>
-                      <p className="text-sm text-gray-500">
-                        Downloads available
-                      </p>
-                    </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-500">Amount</span>
+                  <span className="font-semibold">${total.toFixed(2)}</span>
+                </div>
+                {order.paddle_transaction_id && (
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Paddle Transaction ID</span>
+                    <span className="font-mono text-xs">
+                      {order.paddle_transaction_id}
+                    </span>
+                  </div>
+                )}
+                {order.discount_code && (
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Coupon Used</span>
+                    <Badge className="bg-[#6900FF]/10 text-[#6900FF] border-0">
+                      {order.discount_code}
+                    </Badge>
                   </div>
                 )}
               </div>
@@ -656,39 +656,6 @@ export default function OrderDetailPage() {
                       </>
                     )}
                   </Button>
-                )}
-              </div>
-            </div>
-
-            {/* Payment Details */}
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h3 className="font-heading font-bold mb-4">Payment Details</h3>
-              <div className="space-y-3 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Status</span>
-                  <Badge className={getStatusColor(order.status)}>
-                    {order.status}
-                  </Badge>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Amount</span>
-                  <span className="font-semibold">${total.toFixed(2)}</span>
-                </div>
-                {order.paddle_transaction_id && (
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Transaction ID</span>
-                    <span className="font-mono text-xs">
-                      {order.paddle_transaction_id.slice(0, 12)}...
-                    </span>
-                  </div>
-                )}
-                {order.discount_code && (
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Coupon</span>
-                    <Badge className="bg-[#6900FF]/10 text-[#6900FF] border-0">
-                      {order.discount_code}
-                    </Badge>
-                  </div>
                 )}
               </div>
             </div>

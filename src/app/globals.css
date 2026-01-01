@@ -70,6 +70,13 @@
   --glass-blur: 16px;
   --glass-blur-lg: 24px;
 
+  /* Premium Tooltip Tokens */
+  --tooltip-bg: rgba(255, 255, 255, 0.95);
+  --tooltip-border: rgba(255, 255, 255, 0.8);
+  --tooltip-shadow: 0 4px 24px rgba(31, 38, 135, 0.08);
+  --tooltip-blur: 16px;
+  --tooltip-radius: 12px;
+
   /* Gradient Orb Sizes */
   --orb-size-sm: 200px;
   --orb-size-md: 400px;

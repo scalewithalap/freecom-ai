@@ -35,6 +35,7 @@ import {
   MessageSquareCode,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
+import { PremiumTooltip } from "@/components/ui/tooltip";
 
 // Navigation structure with groups
 const navGroups = [
@@ -185,69 +186,97 @@ export function AdminSidebar() {
 
               {/* Group Items */}
               <div>
-                {group.items.map((item) => (
-                  <Link key={item.href} href={item.href}>
-                    <div
-                      className={`flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md transition-all duration-200 relative group ${
-                        isActive(item.href)
-                          ? "bg-[#CB0000] text-white shadow-sm font-bold"
-                          : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 font-semibold"
-                      } ${isCollapsed ? "justify-center px-2" : ""}`}
-                      title={isCollapsed ? item.name : undefined}
-                    >
-                      <item.icon
-                        className={`w-5 h-5 shrink-0 ${isActive(item.href) ? "" : "text-gray-600"}`}
-                      />
-                      {!isCollapsed && (
-                        <span className="text-[15px] truncate">
-                          {item.name}
-                        </span>
-                      )}
+                {group.items.map((item) => {
+                  const NavLink = (
+                    <Link key={item.href} href={item.href}>
+                      <div
+                        className={`flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md transition-all duration-200 relative group ${
+                          isActive(item.href)
+                            ? "bg-[#CB0000] text-white shadow-sm font-bold"
+                            : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 font-semibold"
+                        } ${isCollapsed ? "justify-center px-2" : ""}`}
+                      >
+                        <item.icon
+                          className={`w-5 h-5 shrink-0 ${isActive(item.href) ? "" : "text-gray-600"}`}
+                        />
+                        {!isCollapsed && (
+                          <span className="text-[15px] truncate">
+                            {item.name}
+                          </span>
+                        )}
+                      </div>
+                    </Link>
+                  );
 
-                      {/* Tooltip for collapsed state */}
-                      {isCollapsed && (
-                        <div className="absolute left-full ml-3 px-3 py-1.5 bg-gray-900 text-white text-sm rounded-lg whitespace-nowrap opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none shadow-lg">
-                          {item.name}
-                        </div>
-                      )}
-                    </div>
-                  </Link>
-                ))}
+                  return isCollapsed ? (
+                    <PremiumTooltip
+                      key={item.href}
+                      description={item.name}
+                      side="right"
+                      size="lg"
+                      asChild={false}
+                    >
+                      {NavLink}
+                    </PremiumTooltip>
+                  ) : (
+                    NavLink
+                  );
+                })}
               </div>
             </div>
           ))}
         </nav>
 
         {/* Bottom Actions */}
-        <div className="pt-2 border-t border-gray-100 space-y-2">
+        <div className="pt-2 border-t border-gray-100">
           {/* View Store */}
-          <Link href="/" target="_blank">
-            <div
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors ${
-                isCollapsed ? "justify-center px-2" : ""
-              }`}
-              title={isCollapsed ? "View Store" : undefined}
-            >
-              <ExternalLink className="w-5 h-5 shrink-0 text-gray-600" />
-              {!isCollapsed && (
+          {isCollapsed && (
+            <PremiumTooltip description="View Store" side="right" size="lg">
+              <Link href="/" target="_blank">
+                <div
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors
+                   justify-center"
+                >
+                  <ExternalLink className="w-5 h-5 shrink-0 text-gray-600" />
+                </div>
+              </Link>
+            </PremiumTooltip>
+          )}
+
+          {!isCollapsed && (
+            <Link href="/" target="_blank">
+              <div
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors justify-center`}
+              >
+                <ExternalLink className="w-5 h-5 shrink-0 text-gray-600" />
+
                 <span className="text-[15px] font-semibold">View Store</span>
-              )}
-            </div>
-          </Link>
+              </div>
+            </Link>
+          )}
 
           {/* Log Out */}
-          <button
-            onClick={handleLogout}
-            className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-50 transition-colors ${
-              isCollapsed ? "justify-center px-2" : ""
-            }`}
-            title={isCollapsed ? "Log out" : undefined}
-          >
-            <LogOut className="w-5 h-5 shrink-0" />
-            {!isCollapsed && (
+
+          {isCollapsed && (
+            <PremiumTooltip description="Log out" side="right" size="lg">
+              <button
+                onClick={handleLogout}
+                className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors justify-center`}
+              >
+                <LogOut className="w-5 h-5 shrink-0" />
+              </button>
+            </PremiumTooltip>
+          )}
+
+          {!isCollapsed && (
+            <button
+              onClick={handleLogout}
+              className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors justify-center`}
+            >
+              <LogOut className="w-5 h-5 shrink-0" />
               <span className="text-[15px] font-semibold">Log out</span>
-            )}
-          </button>
+            </button>
+          )}
         </div>
       </aside>
 

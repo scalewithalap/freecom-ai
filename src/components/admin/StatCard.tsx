@@ -1,7 +1,8 @@
 "use client";
 
-import { LucideIcon } from "lucide-react";
+import { LucideIcon, HelpCircle } from "lucide-react";
 import { TrendingUp, TrendingDown } from "lucide-react";
+import { PremiumTooltip } from "@/components/ui/tooltip";
 
 interface StatCardProps {
   title: string;
@@ -17,6 +18,10 @@ interface StatCardProps {
     label: string;
     value: string | number;
   };
+  tooltip?: {
+    title: string;
+    description: string;
+  };
 }
 
 export function StatCard({
@@ -27,12 +32,31 @@ export function StatCard({
   iconColor = "text-[#CB0000]",
   trend,
   comparison,
+  tooltip,
 }: StatCardProps) {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="text-gray-500 text-sm mb-2">{title}</p>
+          <div className="flex items-center gap-1.5 mb-2">
+            <p className="text-gray-500 text-sm">{title}</p>
+            {tooltip && (
+              <PremiumTooltip
+                title={tooltip.title}
+                description={tooltip.description}
+                side="top"
+                size="md"
+              >
+                <button
+                  type="button"
+                  className="text-gray-400 hover:text-gray-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CB0000]/30 focus-visible:ring-offset-1 rounded-full"
+                  aria-label={`More info about ${title}`}
+                >
+                  <HelpCircle className="w-3.5 h-3.5" />
+                </button>
+              </PremiumTooltip>
+            )}
+          </div>
           <div className="flex items-baseline gap-3">
             <p className="font-heading text-3xl font-bold text-[#070707]">
               {value}
