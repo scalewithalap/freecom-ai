@@ -300,3 +300,97 @@ export function isValidEmail(email: string): boolean {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
 }
+
+/**
+ * Send an alert email to all admins
+ * Used for critical issues like bundle fulfillment failures
+ */
+export async function sendAdminAlert({
+  subject,
+  message,
+  details,
+  alertType = "warning",
+}: {
+  subject: string;
+  message: string;
+  details?: Record<string, unknown>;
+  alertType?: "warning" | "critical" | "info";
+}): Promise<{ success: boolean; error?: string }> {
+  try {
+    // Get admin emails from database
+    const { data: adminEmails } = await (supabase as any)
+      .from("admin_emails")
+      .select("email");
+
+    // Also get from environment variable
+    const envAdmins =
+      process.env.NEXT_PUBLIC_ADMIN_EMAILS?.split(",")
+        .map((email) => email.trim().toLowerCase())
+        .filter(Boolean) || [];
+
+    // Combine and deduplicate
+    const allAdmins = new Set<string>([
+      ...envAdmins,
+      ...(adminEmails || []).map((a: { email: string }) => a.email),
+    ]);
+
+    if (allAdmins.size === 0) {
+      console.warn("No admin emails configured for alerts");
+      return { success: false, error: "No admin emails configured" };
+    }
+
+    // Color based on alert type
+    const colors = {
+      critical: { bg: "#fee2e2", border: "#dc2626", text: "#991b1b" },
+      warning: { bg: "#fef3c7", border: "#f59e0b", text: "#92400e" },
+      info: { bg: "#dbeafe", border: "#3b82f6", text: "#1e40af" },
+    };
+    const color = colors[alertType];
+
+    // Build HTML email
+    const detailsHtml = details
+      ? `<pre style="background: #f3f4f6; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 12px;">${JSON.stringify(details, null, 2)}</pre>`
+      : "";
+
+    const html = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="background: ${color.bg}; border-left: 4px solid ${color.border}; padding: 20px; border-radius: 8px;">
+          <h2 style="margin: 0 0 12px; color: ${color.text};">${alertType.toUpperCase()}: ${subject}</h2>
+          <p style="margin: 0; color: #374151;">${message}</p>
+        </div>
+        ${detailsHtml ? `<div style="margin-top: 20px;">${detailsHtml}</div>` : ""}
+        <p style="color: #9ca3af; font-size: 12px; margin-top: 20px;">
+          This is an automated alert from Zero Headache Admin System.
+        </p>
+      </div>
+    `;
+
+    // Send to all admins
+    const command = new SendEmailCommand({
+      Source: EMAIL_CONFIG.from,
+      Destination: {
+        ToAddresses: Array.from(allAdmins),
+      },
+      Message: {
+        Subject: {
+          Charset: "UTF-8",
+          Data: `[${alertType.toUpperCase()}] ${subject}`,
+        },
+        Body: {
+          Html: {
+            Charset: "UTF-8",
+            Data: html,
+          },
+        },
+      },
+    });
+
+    await sesClient.send(command);
+    console.log(`Admin alert sent to ${allAdmins.size} admins: ${subject}`);
+
+    return { success: true };
+  } catch (error) {
+    console.error("Failed to send admin alert:", error);
+    return { success: false, error: String(error) };
+  }
+}

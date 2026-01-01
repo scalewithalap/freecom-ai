@@ -37,6 +37,7 @@ interface PurchaseWithDownloadTracking {
   created_at: string;
   download_count?: number;
   download_limit?: number | null;
+  download_expires_at?: string | null; // Expiry timestamp for download access
   last_download_ip?: string | null;
   download_ips?: string[] | null; // Array of unique IPs that have downloaded
   download_timestamps?: string[] | null; // Array of download timestamps for rate limiting
@@ -232,6 +233,23 @@ export async function GET(
 
     if (!purchase.order_id) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
+
+    // ========================================================================
+    // DOWNLOAD EXPIRY CHECK
+    // ========================================================================
+    if (purchase.download_expires_at) {
+      const expiryDate = new Date(purchase.download_expires_at);
+      if (expiryDate < new Date()) {
+        return NextResponse.json(
+          {
+            error: "Download access expired",
+            message: `Your download access for this product expired on ${expiryDate.toLocaleDateString()}. Please contact support if you need to renew access.`,
+            expiredAt: purchase.download_expires_at,
+          },
+          { status: 403 }
+        );
+      }
     }
 
     // ========================================================================

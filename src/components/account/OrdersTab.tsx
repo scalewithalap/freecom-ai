@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Archive,
+  Eye,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -344,13 +345,25 @@ export function OrdersTab({
                       </p>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <Badge className="bg-green-100 text-green-700 border-0 font-semibold">
-                      Completed
-                    </Badge>
-                    <p className="text-sm font-semibold text-[#070707] mt-1">
-                      ${total.toFixed(2)}
-                    </p>
+                  <div className="text-right flex items-center gap-3">
+                    <div>
+                      <Badge className="bg-green-100 text-green-700 border-0 font-semibold">
+                        Completed
+                      </Badge>
+                      <p className="text-sm font-semibold text-[#070707] mt-1">
+                        ${total.toFixed(2)}
+                      </p>
+                    </div>
+                    <Link href={`/account/orders/${orderId}`}>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="flex items-center gap-1"
+                      >
+                        <Eye className="w-4 h-4" />
+                        Details
+                      </Button>
+                    </Link>
                   </div>
                 </div>
                 {/* Order Items */}

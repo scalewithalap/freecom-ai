@@ -13,7 +13,6 @@ import {
   ShoppingBag,
   Clock,
   CheckCircle,
-  XCircle,
   TrendingUp,
   Mail,
 } from "lucide-react";
@@ -151,8 +150,6 @@ export default function CustomerDetailPage() {
         return "bg-green-100 text-green-700";
       case "pending":
         return "bg-yellow-100 text-yellow-700";
-      case "refunded":
-        return "bg-red-100 text-red-700";
       default:
         return "bg-gray-100 text-gray-700";
     }
@@ -343,8 +340,6 @@ export default function CustomerDetailPage() {
                         >
                           {order.status === "completed" ? (
                             <CheckCircle className="w-3 h-3" />
-                          ) : order.status === "refunded" ? (
-                            <XCircle className="w-3 h-3" />
                           ) : (
                             <Clock className="w-3 h-3" />
                           )}

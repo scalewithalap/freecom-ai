@@ -1,7 +1,7 @@
 -- ============================================================================
--- ZEROHEADACHE E-COMMERCE DATABASE - COMPLETE SCHEMA
+-- ZERO HEADACHE E-COMMERCE DATABASE - COMPLETE SCHEMA
 -- ============================================================================
--- Version: 2.0 (Production-Ready with Security & Performance Optimizations)
+-- Version: 1.0 (Production-Ready with Security & Performance Optimizations)
 -- Generated: 2026-01-02
 -- 
 -- INSTRUCTIONS:
@@ -95,6 +95,34 @@ CREATE TABLE IF NOT EXISTS admin_emails (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- Admin audit logs (tracks all admin actions for compliance)
+CREATE TABLE IF NOT EXISTS admin_audit_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  admin_email TEXT NOT NULL,
+  admin_id TEXT, -- Clerk user ID
+  action TEXT NOT NULL, -- e.g., 'update_order', 'create_discount', 'update_product_price'
+  target_type TEXT NOT NULL, -- e.g., 'order', 'discount_code', 'product', 'affiliate'
+  target_id TEXT, -- UUID or ID of the affected record
+  old_value JSONB, -- Previous state (for updates)
+  new_value JSONB, -- New state (for creates/updates)
+  ip_address TEXT,
+  user_agent TEXT,
+  metadata JSONB DEFAULT '{}',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Indexes for audit log queries
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_admin ON admin_audit_logs(admin_email);
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_action ON admin_audit_logs(action);
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_target ON admin_audit_logs(target_type, target_id);
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_created ON admin_audit_logs(created_at DESC);
+
+-- RLS for admin_audit_logs (service role only)
+ALTER TABLE admin_audit_logs ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Service role only for admin_audit_logs" ON admin_audit_logs
+  FOR ALL USING ((select auth.role()) = 'service_role');
+
 -- Orders table
 CREATE TABLE IF NOT EXISTS orders (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -105,9 +133,33 @@ CREATE TABLE IF NOT EXISTS orders (
   subtotal DECIMAL(10, 2),
   discount_amount DECIMAL(10, 2) DEFAULT 0,
   discount_code TEXT,
-  status TEXT DEFAULT 'pending' CHECK (status IN ('pending', 'completed', 'refunded')),
+  status TEXT DEFAULT 'pending' CHECK (status IN ('pending', 'completed')),
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Webhook events table (for idempotency - prevents duplicate processing)
+CREATE TABLE IF NOT EXISTS webhook_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  event_id TEXT UNIQUE NOT NULL,
+  event_type TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT 'paddle',
+  payload JSONB,
+  processed_at TIMESTAMPTZ DEFAULT NOW(),
+  status TEXT DEFAULT 'processed' CHECK (status IN ('processed', 'failed', 'skipped')),
+  error_message TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Index for fast event lookup
+CREATE INDEX IF NOT EXISTS idx_webhook_events_event_id ON webhook_events(event_id);
+CREATE INDEX IF NOT EXISTS idx_webhook_events_source ON webhook_events(source);
+
+-- RLS for webhook_events (service role only - no public access)
+ALTER TABLE webhook_events ENABLE ROW LEVEL SECURITY;
+
+-- Only service role can access webhook_events (used by server-side webhook handlers)
+CREATE POLICY "Service role only for webhook_events" ON webhook_events
+  FOR ALL USING ((select auth.role()) = 'service_role');
 
 -- Order items table
 CREATE TABLE IF NOT EXISTS order_items (
@@ -127,6 +179,7 @@ CREATE TABLE IF NOT EXISTS purchases (
   order_id UUID REFERENCES orders(id) ON DELETE CASCADE,
   downloaded_at TIMESTAMPTZ,
   download_count INTEGER DEFAULT 0,
+  download_expires_at TIMESTAMPTZ DEFAULT (NOW() + INTERVAL '1 year'),
   created_at TIMESTAMPTZ DEFAULT NOW(),
   UNIQUE(customer_id, product_id)
 );
@@ -1555,6 +1608,20 @@ INSERT INTO cms_content (key, content_type, value) VALUES
   ('hero_cta_text', 'text', '{"text": "Explore Products"}'::jsonb)
 ON CONFLICT (key) DO NOTHING;
 
+-- Download settings
+CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value JSONB NOT NULL,
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+INSERT INTO site_settings (key, value) VALUES
+  ('download_expiry_days', '{"value": 365}'::jsonb),
+  ('affiliate_commission_rate', '{"value": 10}'::jsonb),
+  ('affiliate_cookie_duration_days', '{"value": 30}'::jsonb),
+  ('affiliate_min_payout_threshold', '{"value": 50}'::jsonb)
+ON CONFLICT (key) DO NOTHING;
+
 -- ============================================================================
 -- STORAGE BUCKETS
 -- ============================================================================
@@ -1569,14 +1636,4 @@ ON CONFLICT DO NOTHING;
 
 -- ============================================================================
 -- SCHEMA COMPLETE!
--- ============================================================================
--- 
--- Total: 60+ tables, 100+ indexes, 60+ RLS policies, 10+ views
--- 
--- NEXT STEPS:
--- 1. Update admin_emails with your admin email addresses
--- 2. Update subscription_plans with your Paddle price IDs
--- 3. Configure your Clerk authentication
--- 4. Set up environment variables in your app
--- 
 -- ============================================================================

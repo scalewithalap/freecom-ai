@@ -30,6 +30,8 @@ import {
   LogOut,
   Ticket,
   ExternalLink,
+  ShoppingBasket,
+  ClipboardList,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 
@@ -72,6 +74,11 @@ const navGroups = [
       },
       { name: "Discounts", href: "/admin/discounts", icon: Ticket },
       { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
+      {
+        name: "Abandoned Carts",
+        href: "/admin/abandoned-carts",
+        icon: ShoppingBasket,
+      },
       { name: "Email Marketing", href: "/admin/email", icon: Mail },
       { name: "Email Campaigns", href: "/admin/campaigns", icon: Send },
       { name: "Email Workflows", href: "/admin/workflows", icon: Zap },
@@ -90,7 +97,8 @@ const navGroups = [
         href: "/admin/business-settings",
         icon: Briefcase,
       },
-      { name: "General Settings", href: "/admin/settings", icon: Settings },
+      { name: "Site Settings", href: "/admin/settings", icon: Settings },
+      { name: "Audit Logs", href: "/admin/audit-logs", icon: ClipboardList },
     ],
   },
 ];

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import crypto from "crypto";
-import { sendEmail } from "@/lib/email";
+import { sendEmail, sendAdminAlert } from "@/lib/email";
 import { OrderConfirmationEmail } from "@/lib/email/templates/order-confirmation";
 
 // Paddle webhook secret for signature verification
@@ -133,6 +133,49 @@ export async function POST(request: NextRequest) {
 
     const payload: PaddleWebhookPayload = JSON.parse(rawBody);
     console.log("Paddle webhook received:", payload.event_type);
+
+    // ========================================================================
+    // IDEMPOTENCY CHECK - Prevent duplicate processing
+    // ========================================================================
+    const eventId = `${payload.event_type}_${payload.data?.id || payload.data?.transaction_id || Date.now()}`;
+    const supabaseForIdempotency = createServerSupabaseClient();
+
+    // Check if this event was already processed
+    const { data: existingEvent } = await (supabaseForIdempotency as any)
+      .from("webhook_events")
+      .select("id, status")
+      .eq("event_id", eventId)
+      .single();
+
+    if (existingEvent) {
+      console.log(`Webhook event ${eventId} already processed, skipping`);
+      return NextResponse.json({
+        received: true,
+        skipped: true,
+        reason: "Event already processed",
+      });
+    }
+
+    // Log the webhook event for idempotency tracking
+    try {
+      await (supabaseForIdempotency as any).from("webhook_events").insert({
+        event_id: eventId,
+        event_type: payload.event_type,
+        source: "paddle",
+        payload: payload,
+        status: "processed",
+      });
+    } catch {
+      // Race condition - another instance already inserted this event
+      console.log(
+        `Webhook event ${eventId} inserted by another instance, skipping`
+      );
+      return NextResponse.json({
+        received: true,
+        skipped: true,
+        reason: "Event processed by another instance",
+      });
+    }
 
     // Handle transaction completed event
     if (payload.event_type === "transaction.completed") {
@@ -354,6 +397,57 @@ export async function POST(request: NextRequest) {
             console.error("Error creating purchases:", purchasesError);
           } else {
             console.log(`Created ${purchasesToInsert.length} purchase records`);
+          }
+
+          // ============================================
+          // BUNDLE PURCHASE VERIFICATION
+          // ============================================
+          // Verify all items were properly provisioned
+          const { data: createdPurchases } = await (supabase as any)
+            .from("purchases")
+            .select("product_id")
+            .eq("order_id", createdOrder.id)
+            .eq("customer_id", customerId);
+
+          const createdProductIds = new Set(
+            (createdPurchases || []).map(
+              (p: { product_id: string }) => p.product_id
+            )
+          );
+          const missingProducts = orderItems.filter(
+            (item) => !createdProductIds.has(item.id)
+          );
+
+          if (missingProducts.length > 0) {
+            console.error("CRITICAL: Bundle purchase verification failed!", {
+              orderId,
+              customerId,
+              missingProducts: missingProducts.map((p) => p.id),
+              expectedCount: orderItems.length,
+              actualCount: createdPurchases?.length || 0,
+            });
+            // Send admin alert for incomplete fulfillment
+            await sendAdminAlert({
+              subject: "Bundle Fulfillment Failure",
+              message: `Order ${orderId} has incomplete product provisioning. ${missingProducts.length} of ${orderItems.length} products were not created.`,
+              details: {
+                orderId,
+                customerId,
+                customerEmail: customerEmail || "unknown",
+                missingProducts: missingProducts.map((p) => ({
+                  id: p.id,
+                  name: p.name,
+                })),
+                expectedCount: orderItems.length,
+                actualCount: createdPurchases?.length || 0,
+                timestamp: new Date().toISOString(),
+              },
+              alertType: "critical",
+            });
+          } else if (orderItems.length > 1) {
+            console.log(
+              `Bundle verification passed: ${orderItems.length} products provisioned`
+            );
           }
         }
 
@@ -726,130 +820,9 @@ export async function POST(request: NextRequest) {
       console.log(`Order ${orderId} created and completed successfully`);
     }
 
-    // Handle transaction refunded event
-    if (payload.event_type === "transaction.refunded") {
-      const { data } = payload;
-      const transactionId = data.id || data.transaction_id;
-
-      if (transactionId) {
-        const supabase = createServerSupabaseClient();
-
-        // Fetch the order first to get details for email
-
-        const { data: order } = await (supabase as any)
-          .from("orders")
-          .select(
-            `
-            *,
-            order_items (*)
-          `
-          )
-          .eq("paddle_transaction_id", transactionId)
-          .single();
-
-        const { error: updateError } = await (supabase as any)
-          .from("orders")
-          .update({ status: "refunded" })
-          .eq("paddle_transaction_id", transactionId);
-
-        if (updateError) {
-          console.error("Error updating refunded order:", updateError);
-        }
-
-        // Send refund notification email
-        if (order) {
-          const customerEmail = order.buyer_email;
-          if (customerEmail) {
-            try {
-              const { OrderStatusEmail } =
-                await import("@/lib/email/templates/order-status");
-              const orderItems = (order.order_items || []).map(
-                (item: { product_name: string; price: string }) => ({
-                  name: item.product_name,
-                  price: parseFloat(item.price),
-                })
-              );
-
-              await sendEmail({
-                to: customerEmail,
-                subject: `Refund Processed - Order #${order.order_id}`,
-                react: OrderStatusEmail({
-                  orderId: order.order_id,
-                  customerName: "Customer",
-                  status: "refunded",
-                  items: orderItems,
-                  total: parseFloat(order.total),
-                  refundAmount: parseFloat(order.total),
-                }),
-                emailType: "order_status",
-                metadata: { orderId: order.order_id, transactionId },
-              });
-              console.log("Refund notification email sent to:", customerEmail);
-            } catch (emailError) {
-              console.error("Failed to send refund email:", emailError);
-            }
-          }
-
-          // Reverse any affiliate commissions for this order
-
-          const { data: commission } = await (supabase as any)
-            .from("affiliate_commissions")
-            .select("id, affiliate_id, commission_amount, status")
-            .eq("order_id", order.id)
-            .single();
-
-          if (commission && commission.status !== "reversed") {
-            console.log("Reversing affiliate commission:", commission.id);
-
-            // Update commission status
-
-            await (supabase as any)
-              .from("affiliate_commissions")
-              .update({
-                status: "reversed",
-                reversed_at: new Date().toISOString(),
-                reversal_reason: "Order refunded",
-              })
-              .eq("id", commission.id);
-
-            // Update affiliate balances
-
-            const { data: affiliate } = await (supabase as any)
-              .from("affiliates")
-              .select("total_earnings, pending_balance, total_conversions")
-              .eq("id", commission.affiliate_id)
-              .single();
-
-            if (affiliate) {
-              const amount = parseFloat(commission.commission_amount || 0);
-
-              await (supabase as any)
-                .from("affiliates")
-                .update({
-                  total_earnings: Math.max(
-                    0,
-                    parseFloat(affiliate.total_earnings || 0) - amount
-                  ),
-                  pending_balance:
-                    commission.status === "approved"
-                      ? Math.max(
-                          0,
-                          parseFloat(affiliate.pending_balance || 0) - amount
-                        )
-                      : affiliate.pending_balance,
-                  total_conversions: Math.max(
-                    0,
-                    (affiliate.total_conversions || 0) - 1
-                  ),
-                })
-                .eq("id", commission.affiliate_id);
-
-              console.log("Affiliate commission reversed and balances updated");
-            }
-          }
-        }
-      }
-    }
+    // NOTE: transaction.refunded event is intentionally NOT handled.
+    // All sales are final for digital products. Paddle handles refund
+    // communication with customers directly.
 
     // ============================================
     // SUBSCRIPTION WEBHOOK HANDLERS

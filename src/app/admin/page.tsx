@@ -173,8 +173,6 @@ export default function AdminDashboard() {
         return "bg-amber-50 text-amber-700 border-amber-200";
       case "processing":
         return "bg-blue-50 text-blue-700 border-blue-200";
-      case "refunded":
-        return "bg-red-50 text-red-700 border-red-200";
       default:
         return "bg-gray-50 text-gray-700 border-gray-200";
     }
