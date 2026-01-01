@@ -1,14 +1,21 @@
 /**
- * Email Service - Resend Integration
+ * Email Service - AWS SES Integration
  *
  * Centralized email sending logic with error handling, tracking, and templates.
  */
 
-import { Resend } from "resend";
+import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
+import { render } from "@react-email/render";
 import { createClient } from "@supabase/supabase-js";
 
-// Initialize Resend client
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Initialize AWS SES client
+const sesClient = new SESClient({
+  region: process.env.AWS_REGION || "us-east-1",
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID || "",
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || "",
+  },
+});
 
 // Supabase client for event tracking
 const supabase = createClient(
@@ -51,7 +58,7 @@ export type EmailEventType =
 export type SubscriberSource = "popup" | "footer" | "checkout" | "signup";
 
 /**
- * Send an email via Resend
+ * Send an email via AWS SES
  */
 export async function sendEmail({
   to,
@@ -69,29 +76,47 @@ export async function sendEmail({
   metadata?: Record<string, unknown>;
 }): Promise<{ success: boolean; messageId?: string; error?: string }> {
   try {
-    const { data, error } = await resend.emails.send({
-      from: EMAIL_CONFIG.from,
-      to: Array.isArray(to) ? to : [to],
-      subject,
-      html,
-      react,
-      headers: {
-        "X-Email-Type": emailType,
-      },
-    });
-
-    if (error) {
-      console.error("Resend error:", error);
-      return { success: false, error: error.message };
+    // Render React template to HTML if provided
+    let htmlContent = html;
+    if (react && !html) {
+      htmlContent = await render(react);
     }
 
+    if (!htmlContent) {
+      return { success: false, error: "No email content provided" };
+    }
+
+    const recipients = Array.isArray(to) ? to : [to];
+
+    const command = new SendEmailCommand({
+      Source: EMAIL_CONFIG.from,
+      Destination: {
+        ToAddresses: recipients,
+      },
+      Message: {
+        Subject: {
+          Charset: "UTF-8",
+          Data: subject,
+        },
+        Body: {
+          Html: {
+            Charset: "UTF-8",
+            Data: htmlContent,
+          },
+        },
+      },
+      ReplyToAddresses: [EMAIL_CONFIG.replyTo],
+    });
+
+    const response = await sesClient.send(command);
+
     // Track the sent event
-    await trackEmailEvent(Array.isArray(to) ? to[0] : to, "sent", emailType, {
-      messageId: data?.id,
+    await trackEmailEvent(recipients[0], "sent", emailType, {
+      messageId: response.MessageId,
       ...metadata,
     });
 
-    return { success: true, messageId: data?.id };
+    return { success: true, messageId: response.MessageId };
   } catch (error) {
     console.error("Email send error:", error);
     return { success: false, error: String(error) };
