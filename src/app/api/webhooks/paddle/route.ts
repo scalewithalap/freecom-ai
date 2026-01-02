@@ -619,6 +619,27 @@ export async function POST(request: NextRequest) {
             } else {
               console.log("Discount times_used incremented");
             }
+          } else if (discountCode.toUpperCase().startsWith("ZHR-")) {
+            // Handle review reward codes
+            console.log("Marking review reward code as used:", discountCode);
+
+            const { error: reviewRewardError } = await (supabase as any)
+              .from("review_rewards")
+              .update({
+                is_used: true,
+                used_at: new Date().toISOString(),
+                used_order_id: createdOrder.id,
+              })
+              .eq("discount_code", discountCode.toUpperCase());
+
+            if (reviewRewardError) {
+              console.error(
+                "Error marking review reward as used:",
+                reviewRewardError
+              );
+            } else {
+              console.log("Review reward marked as used successfully");
+            }
           } else {
             console.warn("Discount code not found in database:", discountCode);
           }

@@ -370,6 +370,12 @@
       rgba(200, 162, 200, 0.1) 100%
     );
   }
+
+  /* Admin sidebar margin - uses CSS variable set by AdminSidebar component */
+  .admin-main-content {
+    margin-left: var(--admin-sidebar-width, 265px);
+    transition: margin-left 0.3s ease-in-out;
+  }
 }
 
 @layer utilities {

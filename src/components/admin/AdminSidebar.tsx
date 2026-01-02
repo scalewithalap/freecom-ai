@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -33,6 +33,7 @@ import {
   ClipboardList,
   Search,
   MessageSquareCode,
+  MessageSquareText,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
@@ -91,6 +92,7 @@ const navGroups = [
       },
       { name: "Discounts", href: "/admin/discounts", icon: Ticket },
       { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
+      { name: "Popups", href: "/admin/popups", icon: MessageSquareText },
 
       { name: "Email Marketing", href: "/admin/email", icon: Mail },
       { name: "Email Campaigns", href: "/admin/campaigns", icon: Send },
@@ -118,7 +120,14 @@ const navGroups = [
 
 export function AdminSidebar() {
   const pathname = usePathname();
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(() => {
+    // Initialize from localStorage if available (client-side only)
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("admin_sidebar_collapsed");
+      return saved === "true";
+    }
+    return false;
+  });
   const { signOut } = useClerk();
 
   const isActive = (href: string) => {
@@ -131,6 +140,19 @@ export function AdminSidebar() {
   const handleLogout = () => {
     signOut({ redirectUrl: "/" });
   };
+
+  // Persist collapsed state to localStorage
+  useEffect(() => {
+    localStorage.setItem("admin_sidebar_collapsed", String(isCollapsed));
+  }, [isCollapsed]);
+
+  // Dynamically update CSS variable for main content margin
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      "--admin-sidebar-width",
+      isCollapsed ? "80px" : "265px"
+    );
+  }, [isCollapsed]);
 
   return (
     <>
@@ -242,12 +264,9 @@ export function AdminSidebar() {
               </Link>
             </PremiumTooltip>
           )}
-
           {!isCollapsed && (
             <Link href="/" target="_blank">
-              <div
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors justify-center`}
-              >
+              <div className="flex items-center gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors">
                 <ExternalLink className="w-5 h-5 shrink-0 text-gray-600" />
 
                 <span className="text-[15px] font-semibold">View Store</span>
@@ -256,22 +275,20 @@ export function AdminSidebar() {
           )}
 
           {/* Log Out */}
-
           {isCollapsed && (
             <PremiumTooltip description="Log out" side="right" size="lg">
               <button
                 onClick={handleLogout}
-                className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors justify-center`}
+                className="w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors justify-center"
               >
                 <LogOut className="w-5 h-5 shrink-0" />
               </button>
             </PremiumTooltip>
           )}
-
           {!isCollapsed && (
             <button
               onClick={handleLogout}
-              className={`w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors justify-center`}
+              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors"
             >
               <LogOut className="w-5 h-5 shrink-0" />
               <span className="text-[15px] font-semibold">Log out</span>
@@ -279,14 +296,6 @@ export function AdminSidebar() {
           )}
         </div>
       </aside>
-
-      {/* Dynamic margin style for main content */}
-      <style jsx global>{`
-        .admin-main-content {
-          margin-left: ${isCollapsed ? "80px" : "265px"};
-          transition: margin-left 0.3s ease-in-out;
-        }
-      `}</style>
     </>
   );
 }

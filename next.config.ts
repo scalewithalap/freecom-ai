@@ -73,11 +73,7 @@ const nextConfig: NextConfig = {
   // Experimental performance features
   experimental: {
     // Optimize package imports
-    optimizePackageImports: [
-      "lucide-react",
-      "framer-motion",
-      "@radix-ui/react-icons",
-    ],
+    optimizePackageImports: ["lucide-react", "motion", "@radix-ui/react-icons"],
   },
 
   // Security headers

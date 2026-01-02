@@ -59,7 +59,7 @@ export function FooterNewsletterForm() {
           placeholder="Enter your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="flex-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white text-sm placeholder:text-gray-500 focus:outline-none focus:border-[#CB0000] transition-colors"
+          className="flex-1 px-4 py-2 bg-transparent border border-gray-800 rounded-lg text-gray-900 text-sm placeholder:text-gray-700 focus:outline-none focus:border-[#CB0000] transition-colors"
           disabled={isLoading}
           required
         />

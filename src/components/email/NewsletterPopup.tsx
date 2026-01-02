@@ -16,6 +16,17 @@ interface PopupState {
   hasOrdered: boolean;
 }
 
+interface PopupSettings {
+  enabled: boolean;
+  delay_seconds: number;
+  title: string;
+  description: string;
+  button_text: string;
+  success_title: string;
+  success_message: string;
+  footer_text: string;
+}
+
 interface NewsletterPopupProps {
   delay?: number; // Delay in ms before showing (default: 10000 = 10s)
 }
@@ -29,6 +40,35 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState("");
   const [hasCheckedStatus, setHasCheckedStatus] = useState(false);
+  const [settings, setSettings] = useState<PopupSettings | null>(null);
+
+  // Fetch popup settings from API
+  useEffect(() => {
+    async function fetchSettings() {
+      try {
+        const res = await fetch("/api/popups/settings");
+        if (res.ok) {
+          const data = await res.json();
+          setSettings(data);
+        }
+      } catch {
+        // Use defaults if fetch fails
+        setSettings({
+          enabled: true,
+          delay_seconds: 10,
+          title: "Get 10% Off Your First Order",
+          description:
+            "Join our newsletter and get exclusive tips, early access to new products, and a special discount on your first purchase.",
+          button_text: "Get My 10% Off",
+          success_title: "You're In! 🎉",
+          success_message:
+            "Thanks for subscribing! Check your inbox for your welcome email and exclusive discount code.",
+          footer_text: "No spam, ever. Unsubscribe anytime.",
+        });
+      }
+    }
+    fetchSettings();
+  }, []);
 
   // Get popup state from localStorage
   const getPopupState = useCallback((): PopupState => {
@@ -111,6 +151,8 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
   // Show popup after delay (only if conditions are met)
   useEffect(() => {
     if (!hasCheckedStatus) return; // Wait for order check
+    if (!settings) return; // Wait for settings to load
+    if (!settings.enabled) return; // Popup is disabled by admin
 
     const state = getPopupState();
 
@@ -121,6 +163,11 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
     if (state.subscribed || state.hasOrdered || isCooldownActive()) {
       return;
     }
+
+    // Use configured delay from admin, or fallback to prop
+    const popupDelay = settings.delay_seconds
+      ? settings.delay_seconds * 1000
+      : delay;
 
     // Show popup after delay for first-time visitors
     const timer = setTimeout(() => {
@@ -133,10 +180,10 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
       ) {
         setIsOpen(true);
       }
-    }, delay);
+    }, popupDelay);
 
     return () => clearTimeout(timer);
-  }, [delay, getPopupState, isCooldownActive, hasCheckedStatus]);
+  }, [delay, getPopupState, isCooldownActive, hasCheckedStatus, settings]);
 
   const handleClose = () => {
     setIsOpen(false);
@@ -206,7 +253,9 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
             )}
           </div>
           <h2 className="font-heading text-2xl font-bold text-white">
-            {isSuccess ? "You're In! 🎉" : "Get 10% Off Your First Order"}
+            {isSuccess
+              ? settings?.success_title || "You're In! 🎉"
+              : settings?.title || "Get 10% Off Your First Order"}
           </h2>
         </div>
 
@@ -215,8 +264,8 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
           {isSuccess ? (
             <div className="text-center">
               <p className="text-gray-600 mb-4">
-                Thanks for subscribing! Check your inbox for your welcome email
-                and exclusive discount code.
+                {settings?.success_message ||
+                  "Thanks for subscribing! Check your inbox for your welcome email and exclusive discount code."}
               </p>
               <p className="text-sm text-gray-500">
                 This popup will close automatically...
@@ -225,8 +274,8 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
           ) : (
             <>
               <p className="text-gray-600 text-center mb-6">
-                Join our newsletter and get exclusive tips, early access to new
-                products, and a special discount on your first purchase.
+                {settings?.description ||
+                  "Join our newsletter and get exclusive tips, early access to new products, and a special discount on your first purchase."}
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -259,12 +308,14 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
                   disabled={isLoading}
                   className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold py-3 rounded-full transition-all duration-300"
                 >
-                  {isLoading ? "Subscribing..." : "Get My 10% Off"}
+                  {isLoading
+                    ? "Subscribing..."
+                    : settings?.button_text || "Get My 10% Off"}
                 </Button>
               </form>
 
               <p className="text-xs text-gray-400 text-center mt-4">
-                No spam, ever. Unsubscribe anytime.
+                {settings?.footer_text || "No spam, ever. Unsubscribe anytime."}
               </p>
             </>
           )}

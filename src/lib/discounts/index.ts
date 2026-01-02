@@ -85,6 +85,39 @@ export async function validateDiscountCode(
     .eq("is_active", true)
     .single();
 
+  // If not found in discount_codes, check review_rewards for ZHR- codes
+  if ((error || !discountCode) && upperCode.startsWith("ZHR-")) {
+    const { data: reviewReward, error: rewardError } = await (supabase as any)
+      .from("review_rewards")
+      .select("*")
+      .eq("discount_code", upperCode)
+      .eq("is_used", false)
+      .single();
+
+    if (!rewardError && reviewReward) {
+      const now = new Date();
+
+      // Check if reward has expired
+      if (reviewReward.expires_at && new Date(reviewReward.expires_at) < now) {
+        return { valid: false, error: "This discount code has expired" };
+      }
+
+      // Calculate discount amount (percentage based)
+      const discountPercent = reviewReward.discount_percent || 10;
+      const discountAmount = (subtotal * discountPercent) / 100;
+
+      return {
+        valid: true,
+        discount: {
+          type: "percentage" as const,
+          value: discountPercent,
+          amount: discountAmount,
+          code: upperCode,
+        },
+      };
+    }
+  }
+
   if (error || !discountCode) {
     return { valid: false, error: "Invalid discount code" };
   }
@@ -374,4 +407,27 @@ export async function recordSegmentDiscountUsage(
       })
       .eq("id", segmentDiscountId);
   }
+}
+
+/**
+ * Mark a review reward as used
+ */
+export async function recordReviewRewardUsage(
+  discountCode: string,
+  orderId: string
+): Promise<void> {
+  const supabase = createServerSupabaseClient();
+  const upperCode = discountCode.toUpperCase().trim();
+
+  // Only process ZHR- codes
+  if (!upperCode.startsWith("ZHR-")) return;
+
+  await (supabase as any)
+    .from("review_rewards")
+    .update({
+      is_used: true,
+      used_at: new Date().toISOString(),
+      used_order_id: orderId,
+    })
+    .eq("discount_code", upperCode);
 }

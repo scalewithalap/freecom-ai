@@ -1635,5 +1635,94 @@ INSERT INTO storage.buckets (id, name, public) VALUES ('chat-attachments', 'chat
 ON CONFLICT DO NOTHING;
 
 -- ============================================================================
+-- SECTION: MARKETING POPUPS
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS marketing_popups (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  slug TEXT UNIQUE NOT NULL,
+  is_active BOOLEAN DEFAULT true,
+  
+  -- Targeting
+  target_audience TEXT DEFAULT 'first_time', -- 'all', 'guests', 'logged_in', 'first_time'
+  show_on_pages TEXT[] DEFAULT ARRAY['*']::TEXT[], -- URL patterns (* = all pages)
+  
+  -- Triggers
+  trigger_type TEXT DEFAULT 'time_delay', -- 'time_delay', 'exit_intent', 'scroll_depth'
+  trigger_delay_seconds INTEGER DEFAULT 10,
+  trigger_scroll_percent INTEGER DEFAULT 50,
+  
+  -- Frequency
+  frequency TEXT DEFAULT 'once_per_user', -- 'once_per_user', 'once_per_session', 'every_visit'
+  cooldown_hours INTEGER DEFAULT 24,
+  
+  -- Positioning
+  position TEXT DEFAULT 'center', -- 'center', 'bottom_right', 'bottom_left', 'top_bar'
+  animation TEXT DEFAULT 'fade', -- 'fade', 'slide_up', 'slide_in'
+  
+  -- Content
+  title TEXT NOT NULL,
+  description TEXT,
+  button_text TEXT DEFAULT 'Submit',
+  button_url TEXT,
+  image_url TEXT,
+  success_title TEXT DEFAULT 'Success!',
+  success_message TEXT DEFAULT 'Thank you for subscribing!',
+  footer_text TEXT DEFAULT 'No spam, ever. Unsubscribe anytime.',
+  
+  -- Form Settings
+  show_email_field BOOLEAN DEFAULT true,
+  show_name_field BOOLEAN DEFAULT false,
+  email_required BOOLEAN DEFAULT true,
+  
+  -- Metadata
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Indexes for marketing_popups
+CREATE INDEX IF NOT EXISTS idx_marketing_popups_active ON marketing_popups(is_active) WHERE is_active = true;
+CREATE INDEX IF NOT EXISTS idx_marketing_popups_slug ON marketing_popups(slug);
+
+-- Enable Row Level Security
+ALTER TABLE marketing_popups ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies for marketing_popups
+CREATE POLICY "Allow public read active popups"
+  ON marketing_popups FOR SELECT
+  USING (is_active = true);
+
+CREATE POLICY "Allow authenticated read all popups"
+  ON marketing_popups FOR SELECT
+  TO authenticated USING (true);
+
+CREATE POLICY "Allow authenticated insert popups"
+  ON marketing_popups FOR INSERT
+  TO authenticated WITH CHECK (true);
+
+CREATE POLICY "Allow authenticated update popups"
+  ON marketing_popups FOR UPDATE
+  TO authenticated USING (true) WITH CHECK (true);
+
+CREATE POLICY "Allow authenticated delete popups"
+  ON marketing_popups FOR DELETE
+  TO authenticated USING (true);
+
+-- Default First Order popup
+INSERT INTO marketing_popups (
+  name, slug, is_active, target_audience, trigger_type, trigger_delay_seconds,
+  frequency, cooldown_hours, position, animation, title, description,
+  button_text, success_title, success_message, footer_text, show_email_field, show_name_field
+) VALUES (
+  'First Order Discount', 'first-order-discount', true, 'first_time', 'time_delay', 10,
+  'once_per_user', 6, 'center', 'fade', 'Get 10% Off Your First Order',
+  'Join our newsletter and get exclusive tips, early access to new products, and a special discount on your first purchase.',
+  'Get My 10% Off', 'You''re In! 🎉',
+  'Thanks for subscribing! Check your inbox for your welcome email and exclusive discount code.',
+  'No spam, ever. Unsubscribe anytime.', true, true
+) ON CONFLICT (slug) DO NOTHING;
+
+-- ============================================================================
 -- SCHEMA COMPLETE!
 -- ============================================================================
