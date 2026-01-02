@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
@@ -83,8 +83,24 @@ function CheckoutContent() {
 
   const [isProcessing, setIsProcessing] = useState(false);
 
-  // Discount code state
-  const [discountCode, setDiscountCode] = useState("");
+  // Track if we've already restored the discount
+  const hasRestoredDiscount = useRef(false);
+
+  // Discount code state - initialize from sessionStorage if available
+  const [discountCode, setDiscountCode] = useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = sessionStorage.getItem("checkout_applied_discount");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          return parsed.code || "";
+        } catch {
+          return "";
+        }
+      }
+    }
+    return "";
+  });
   const [appliedDiscount, setAppliedDiscount] =
     useState<AppliedDiscount | null>(null);
   const [discountLoading, setDiscountLoading] = useState(false);
@@ -148,15 +164,7 @@ function CheckoutContent() {
     subscriberDiscountAmount + couponDiscountAmount + volumeDiscountAmount;
   const finalTotal = Math.max(0, total - totalDiscounts);
 
-  // Auto-apply discount from URL param
-  useEffect(() => {
-    const discountParam = searchParams.get("discount");
-    if (discountParam && !appliedDiscount && items.length > 0) {
-      setDiscountCode(discountParam);
-      validateAndApplyDiscount(discountParam);
-    }
-  }, [searchParams, items.length]);
-
+  // Validate and apply discount - defined before useEffects that use it
   const validateAndApplyDiscount = async (code: string) => {
     if (!code.trim()) return;
 
@@ -183,9 +191,16 @@ function CheckoutContent() {
       if (!data.valid) {
         setDiscountError(data.error || "Invalid discount code");
         setAppliedDiscount(null);
+        sessionStorage.removeItem("checkout_applied_discount");
       } else {
         setAppliedDiscount(data.discount);
+        setDiscountCode(data.discount.code);
         setDiscountError("");
+        // Save to sessionStorage immediately on successful validation
+        sessionStorage.setItem(
+          "checkout_applied_discount",
+          JSON.stringify(data.discount)
+        );
       }
     } catch {
       setDiscountError("Failed to validate discount code");
@@ -194,12 +209,44 @@ function CheckoutContent() {
     }
   };
 
+  // Restore applied discount from sessionStorage on mount
+  useEffect(() => {
+    // Only run once items are loaded and we haven't restored yet
+    if (items.length === 0) return;
+    if (hasRestoredDiscount.current) return;
+
+    hasRestoredDiscount.current = true;
+
+    // Check URL param first
+    const discountParam = searchParams.get("discount");
+    if (discountParam) {
+      setDiscountCode(discountParam);
+      validateAndApplyDiscount(discountParam);
+      return;
+    }
+
+    // Otherwise, restore from sessionStorage
+    const savedDiscount = sessionStorage.getItem("checkout_applied_discount");
+    if (savedDiscount) {
+      try {
+        const parsed = JSON.parse(savedDiscount);
+        if (parsed.code) {
+          // discountCode is already set from useState initializer
+          validateAndApplyDiscount(parsed.code);
+        }
+      } catch {
+        sessionStorage.removeItem("checkout_applied_discount");
+      }
+    }
+  }, [items.length, searchParams]);
+
   const applyDiscount = () => validateAndApplyDiscount(discountCode);
 
   const removeDiscount = () => {
     setAppliedDiscount(null);
     setDiscountCode("");
     setDiscountError("");
+    sessionStorage.removeItem("checkout_applied_discount");
   };
 
   const validateEmail = (email: string) => {

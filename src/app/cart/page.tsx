@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
@@ -54,8 +54,24 @@ export default function CartPage() {
     fetchTiers();
   }, [fetchTiers]);
 
-  // Discount code state
-  const [discountCode, setDiscountCode] = useState("");
+  // Track if we've already restored the discount
+  const hasRestoredDiscount = useRef(false);
+
+  // Discount code state - initialize from sessionStorage if available
+  const [discountCode, setDiscountCode] = useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = sessionStorage.getItem("checkout_applied_discount");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          return parsed.code || "";
+        } catch {
+          return "";
+        }
+      }
+    }
+    return "";
+  });
   const [appliedDiscount, setAppliedDiscount] =
     useState<AppliedDiscount | null>(null);
   const [discountLoading, setDiscountLoading] = useState(false);
@@ -66,8 +82,8 @@ export default function CartPage() {
   const volumeDiscountAmount = volumeDiscount.discountAmount || 0;
   const finalTotal = Math.max(0, total - discountAmount - volumeDiscountAmount);
 
-  const applyDiscount = async () => {
-    if (!discountCode.trim()) return;
+  const validateAndApplyDiscount = async (code: string) => {
+    if (!code.trim()) return;
 
     setDiscountLoading(true);
     setDiscountError("");
@@ -77,7 +93,7 @@ export default function CartPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          code: discountCode,
+          code,
           subtotal: total,
           cartItems: items.map((item) => ({
             id: item.product.id,
@@ -92,9 +108,16 @@ export default function CartPage() {
       if (!data.valid) {
         setDiscountError(data.error || "Invalid discount code");
         setAppliedDiscount(null);
+        sessionStorage.removeItem("checkout_applied_discount");
       } else {
         setAppliedDiscount(data.discount);
+        setDiscountCode(data.discount.code);
         setDiscountError("");
+        // Save to sessionStorage immediately on successful validation
+        sessionStorage.setItem(
+          "checkout_applied_discount",
+          JSON.stringify(data.discount)
+        );
       }
     } catch {
       setDiscountError("Failed to validate discount code");
@@ -103,10 +126,33 @@ export default function CartPage() {
     }
   };
 
+  // Restore applied discount from sessionStorage on mount
+  useEffect(() => {
+    if (items.length === 0) return;
+    if (hasRestoredDiscount.current) return;
+
+    hasRestoredDiscount.current = true;
+
+    const savedDiscount = sessionStorage.getItem("checkout_applied_discount");
+    if (savedDiscount) {
+      try {
+        const parsed = JSON.parse(savedDiscount);
+        if (parsed.code) {
+          validateAndApplyDiscount(parsed.code);
+        }
+      } catch {
+        sessionStorage.removeItem("checkout_applied_discount");
+      }
+    }
+  }, [items.length]);
+
+  const applyDiscount = () => validateAndApplyDiscount(discountCode);
+
   const removeDiscount = () => {
     setAppliedDiscount(null);
     setDiscountCode("");
     setDiscountError("");
+    sessionStorage.removeItem("checkout_applied_discount");
   };
 
   const prefersReducedMotion = useReducedMotion();

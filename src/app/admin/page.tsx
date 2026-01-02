@@ -229,7 +229,7 @@ export default function AdminDashboard() {
       <main className="admin-main-content p-8 transition-all duration-300">
         {/* Header */}
         <AdminHeader
-          title="Sales Overview"
+          title="Dashboard"
           subtitle="Welcome back! Here's what's happening with your store."
           showSearch
           searchPlaceholder="Search orders..."
