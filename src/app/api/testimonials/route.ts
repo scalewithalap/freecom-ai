@@ -6,7 +6,7 @@ export async function GET() {
   try {
     const supabase = createServerSupabaseClient();
 
-    // Fetch approved, featured reviews for homepage testimonials
+    // Fetch approved 5-star reviews for homepage testimonials
     const { data: reviews, error } = await (supabase as any)
       .from("product_reviews")
       .select(
@@ -27,7 +27,7 @@ export async function GET() {
       )
       .eq("is_approved", true)
       .eq("is_featured", true)
-      .gte("rating", 4) // Only show positive reviews
+      .eq("rating", 5) // Only show 5-star reviews
       .order("created_at", { ascending: false })
       .limit(12);
 
