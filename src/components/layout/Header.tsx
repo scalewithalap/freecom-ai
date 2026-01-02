@@ -278,66 +278,77 @@ export function Header() {
                 </Link>
               </SignedOut>
 
-              {/* Mobile Menu */}
-              <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-                <SheetTrigger asChild className="md:hidden">
-                  <button
-                    className="p-2 text-[#1A1A1A]"
-                    aria-label="Toggle menu"
-                  >
-                    {mobileMenuOpen ? (
-                      <X className="w-6 h-6" />
-                    ) : (
-                      <Menu className="w-6 h-6" />
-                    )}
-                  </button>
-                </SheetTrigger>
-                <SheetContent side="right" className="w-80 p-6">
-                  <div className="flex flex-col gap-6 mt-8">
-                    {navLinks.map((link) => (
-                      <Link
-                        key={link.name}
-                        href={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                      >
-                        {link.name}
-                      </Link>
-                    ))}
-
-                    <div className="border-t pt-6 mt-4 space-y-4">
-                      <SignedIn>
+              {/* Mobile Menu - Only render after mount to prevent hydration mismatch */}
+              {mounted && (
+                <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                  <SheetTrigger asChild className="md:hidden">
+                    <button
+                      className="p-2 text-[#1A1A1A]"
+                      aria-label="Toggle menu"
+                    >
+                      {mobileMenuOpen ? (
+                        <X className="w-6 h-6" />
+                      ) : (
+                        <Menu className="w-6 h-6" />
+                      )}
+                    </button>
+                  </SheetTrigger>
+                  <SheetContent side="right" className="w-80 p-6">
+                    <div className="flex flex-col gap-6 mt-8">
+                      {navLinks.map((link) => (
                         <Link
-                          href="/account"
+                          key={link.name}
+                          href={link.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                          className="text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
                         >
-                          My Account
+                          {link.name}
                         </Link>
-                      </SignedIn>
+                      ))}
 
-                      <SignedOut>
+                      <div className="border-t pt-6 mt-4 space-y-4">
+                        <SignedIn>
+                          <Link
+                            href="/account"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                          >
+                            My Account
+                          </Link>
+                        </SignedIn>
+
+                        <SignedOut>
+                          <Link
+                            href="/login"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                          >
+                            Sign In
+                          </Link>
+                        </SignedOut>
+
                         <Link
-                          href="/login"
+                          href="/pricing"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
                         >
-                          Sign In
+                          <Button className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold rounded-full transition-colors duration-300">
+                            GET PREMIUM
+                          </Button>
                         </Link>
-                      </SignedOut>
-
-                      <Link
-                        href="/pricing"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        <Button className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold rounded-full transition-colors duration-300">
-                          GET PREMIUM
-                        </Button>
-                      </Link>
+                      </div>
                     </div>
-                  </div>
-                </SheetContent>
-              </Sheet>
+                  </SheetContent>
+                </Sheet>
+              )}
+              {/* Fallback mobile menu button before mount */}
+              {!mounted && (
+                <button
+                  className="md:hidden p-2 text-[#1A1A1A]"
+                  aria-label="Toggle Menu"
+                >
+                  <Menu className="w-6 h-6" />
+                </button>
+              )}
             </div>
           </div>
         </nav>

@@ -18,7 +18,6 @@ import {
   TrendingDown,
   Flame,
   TrendingUp,
-  Eye,
   Search,
   DollarSign,
   CheckCircle,
@@ -39,8 +38,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useCartStore } from "@/lib/store/cart-store";
-import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
-import { BundleQuickViewModal } from "@/components/products/BundleQuickViewModal";
+import { BundleCard } from "@/components/products/BundleCard";
 import { Pagination, PageSizeSelector } from "@/components/ui/pagination";
 import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 import { Input } from "@/components/ui/input";
@@ -93,7 +91,6 @@ export default function BundlesPage() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 500]);
   const [sortBy, setSortBy] = useState<SortOption>("default");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [quickViewBundle, setQuickViewBundle] = useState<Bundle | null>(null);
   const { addItem, isInCart } = useCartStore();
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(9);
@@ -380,11 +377,11 @@ export default function BundlesPage() {
                 <Package className="w-10 h-10 text-[#1a1a1a]/30" />
               </div>
               <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
-                Bundles Coming Soon
+                Bundles Coming Soon!
               </h1>
               <p className="text-[#1a1a1a]/60 mb-8">
-                We&apos;re crafting exclusive bundle deals. Check back soon for
-                massive savings!
+                We're crafting exclusive bundles. Check back soon for massive
+                savings!
               </p>
               <Link href="/shop">
                 <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8 py-6 text-lg group">
@@ -436,7 +433,8 @@ export default function BundlesPage() {
                       </div>
                     </div>
                     <p className="text-gray-600 mt-1">
-                      Get more value with our curated product bundles. Save big!
+                      Get more value with our curated product bundles while
+                      saving big.
                     </p>
                   </div>
 
@@ -569,186 +567,16 @@ export default function BundlesPage() {
 
               {filteredBundles.length > 0 ? (
                 viewMode === "grid" ? (
-                  /* Grid View */
-                  <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                    {paginatedBundles.map((bundle) => {
-                      const inCart = isInCart(bundle.id);
-
-                      return (
-                        <Link
-                          href={`/bundles/${bundle.slug}`}
-                          key={bundle.id}
-                          className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                        >
-                          {/* Image Container */}
-                          <div className="relative aspect-16/10 bg-linear-to-br from-gray-100 to-gray-50 overflow-hidden">
-                            {/* Featured Badge */}
-                            {bundle.featured && (
-                              <div className="absolute top-4 left-4 z-10">
-                                <Badge className="bg-[#F5A623] text-white border-0 font-bold shadow-sm">
-                                  <Star className="w-3 h-3 mr-1 fill-current" />
-                                  Featured
-                                </Badge>
-                              </div>
-                            )}
-
-                            {/* Premium Badge */}
-                            {bundle.is_subscriber_exclusive && (
-                              <div
-                                className={`absolute ${bundle.featured ? "top-12" : "top-4"} left-4 z-10`}
-                              >
-                                <Badge className="bg-purple-600 text-white border-0 font-bold shadow-sm">
-                                  <Crown className="w-3 h-3 mr-1 fill-current" />
-                                  Premium
-                                </Badge>
-                              </div>
-                            )}
-
-                            {/* Savings Badge */}
-                            <div className="absolute top-4 right-4 z-10">
-                              <Badge className="bg-green-500 text-white border-0 font-bold">
-                                Save {bundle.savings_percent}%
-                              </Badge>
-                            </div>
-
-                            {/* Bundle Image */}
-                            {bundle.image_url ? (
-                              <Image
-                                src={bundle.image_url}
-                                alt={bundle.name}
-                                fill
-                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                className="object-cover group-hover:scale-105 transition-transform duration-500"
-                              />
-                            ) : (
-                              <div className="absolute inset-0 flex items-center justify-center">
-                                <Package className="w-16 h-16 text-gray-300" />
-                              </div>
-                            )}
-
-                            {/* Hover Overlay */}
-                            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                            {/* Quick View Button */}
-                            <button
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                setQuickViewBundle(bundle);
-                              }}
-                              className="absolute top-4 left-4 z-20 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300 shadow-lg"
-                              title="Quick View"
-                            >
-                              <Eye className="w-5 h-5 text-[#070707]" />
-                            </button>
-
-                            {/* Quick Add Button */}
-                            {bundle.is_subscriber_exclusive && !isSubscriber ? (
-                              <Button
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  e.stopPropagation();
-                                }}
-                                className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 bg-purple-600 hover:bg-purple-700 text-white font-semibold cursor-not-allowed"
-                                disabled
-                              >
-                                <Lock className="w-4 h-4 mr-2" />
-                                Premium Only
-                              </Button>
-                            ) : (
-                              <Button
-                                onClick={(e) => handleAddToCart(e, bundle)}
-                                className={`absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 ${
-                                  inCart
-                                    ? "bg-green-600 hover:bg-green-700"
-                                    : "bg-[#CB0000] hover:bg-[#6900FF]"
-                                } text-white font-semibold`}
-                              >
-                                <ShoppingCart className="w-4 h-4 mr-2" />
-                                {inCart ? "Added to Cart" : "Add to Cart"}
-                              </Button>
-                            )}
-                          </div>
-
-                          {/* Content */}
-                          <div className="p-5">
-                            {/* Title */}
-                            <h3 className="font-heading font-bold text-lg text-[#070707] mb-2 line-clamp-2 group-hover:text-[#CB0000] transition-colors">
-                              {bundle.name}
-                            </h3>
-
-                            {/* Description */}
-                            <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                              {bundle.short_description || bundle.description}
-                            </p>
-
-                            {/* Products Preview */}
-                            <div className="flex items-center gap-2 mb-4">
-                              <div className="flex -space-x-2">
-                                {bundle.products
-                                  .slice(0, 3)
-                                  .map((product, idx) => (
-                                    <div
-                                      key={product.id}
-                                      className="w-8 h-8 rounded-full border-2 border-white bg-gray-100 overflow-hidden"
-                                      style={{ zIndex: 3 - idx }}
-                                    >
-                                      {product.image_url ? (
-                                        <Image
-                                          src={product.image_url}
-                                          alt={product.name}
-                                          width={32}
-                                          height={32}
-                                          className="object-cover w-full h-full"
-                                        />
-                                      ) : (
-                                        <div className="w-full h-full flex items-center justify-center">
-                                          <Package className="w-4 h-4 text-gray-400" />
-                                        </div>
-                                      )}
-                                    </div>
-                                  ))}
-                                {bundle.products.length > 3 && (
-                                  <div className="w-8 h-8 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-600">
-                                    +{bundle.products.length - 3}
-                                  </div>
-                                )}
-                              </div>
-                              <span className="text-sm text-gray-500">
-                                {bundle.product_count} products
-                              </span>
-                            </div>
-
-                            {/* Stats Row */}
-                            <div className="flex items-center justify-between text-sm border-t pt-4">
-                              <div>
-                                <span className="text-gray-500">Products</span>
-                                <p className="font-medium text-[#070707]">
-                                  {bundle.product_count}
-                                </p>
-                              </div>
-                              <div>
-                                <span className="text-gray-500">Price</span>
-                                <p className="font-bold text-[#070707]">
-                                  ${bundle.price}
-                                  <span className="text-gray-400 line-through ml-1 font-normal text-xs">
-                                    ${bundle.total_value}
-                                  </span>
-                                </p>
-                              </div>
-                              <div>
-                                <span className="text-gray-500">Savings</span>
-                                <p>
-                                  <Badge className="bg-green-100 text-green-700 border-0 text-xs">
-                                    ${bundle.savings} off
-                                  </Badge>
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </Link>
-                      );
-                    })}
+                  /* Grid View - Using BundleCard Component */
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {paginatedBundles.map((bundle) => (
+                      <BundleCard
+                        key={bundle.id}
+                        bundle={bundle}
+                        variant="default"
+                        isSubscriber={isSubscriber}
+                      />
+                    ))}
                   </div>
                 ) : (
                   /* List View */
@@ -925,21 +753,26 @@ export default function BundlesPage() {
           </div>
         </div>
 
-        {/* Recently Viewed Bundles */}
-        <RecentlyViewedSection type="bundles" title="Recently Viewed Bundles" />
-
         {/* Individual Products CTA */}
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-linear-to-r from-[#070707] to-[#1a1a1a] rounded-2xl p-8 md:p-12">
+        <motion.div
+          className="relative z-10 px-6 py-2 mt-1"
+          initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
+          whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="shadow-sm max-w-[1440px] mx-auto w-[95%] glass-cta-section rounded-3xl p-8 md:p-12 border border-gray-200/60">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div>
-                <h3 className="font-heading text-2xl md:text-3xl font-bold text-white mb-2">
-                  Looking for Individual Products?
+              <div className="max-w-[80%]">
+                <h3 className="font-heading text-2xl md:text-3xl font-bold text-[#070707] mb-2">
+                  Looking for{" "}
+                  <span className="gradient-text">Individual Products?</span>
                 </h3>
-                <p className="text-white/70 max-w-lg">
+                <p className="text-[#1a1a1a]/70 text-lg font-medium mb-1">
                   Browse our complete collection of standalone digital products.
                 </p>
               </div>
+
               <Link href="/shop">
                 <Button
                   size="lg"
@@ -951,15 +784,8 @@ export default function BundlesPage() {
               </Link>
             </div>
           </div>
-        </div>
+        </motion.div>
       </main>
-
-      {/* Bundle Quick View Modal */}
-      <BundleQuickViewModal
-        bundle={quickViewBundle}
-        isOpen={!!quickViewBundle}
-        onClose={() => setQuickViewBundle(null)}
-      />
 
       <Footer />
     </>

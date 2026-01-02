@@ -10,16 +10,12 @@ import {
   LayoutGrid,
   List,
   ShoppingCart,
-  Star,
   Package,
   ArrowRight,
   SlidersHorizontal,
   X,
   Plus,
   TrendingUp,
-  Eye,
-  Crown,
-  Lock,
   Sparkles,
   Flame,
 } from "lucide-react";
@@ -38,8 +34,7 @@ import {
 } from "@/components/ui/sheet";
 import { Product } from "@/lib/data/products";
 import { useCartStore } from "@/lib/store/cart-store";
-import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
-import { QuickViewModal } from "@/components/products/QuickViewModal";
+import { ProductCard } from "@/components/products/ProductCard";
 import { Pagination, PageSizeSelector } from "@/components/ui/pagination";
 import { HeroOrbs } from "@/components/shared/PageAnimations";
 
@@ -97,9 +92,6 @@ export default function ShopPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(
-    null
-  );
   const { addItem, isInCart } = useCartStore();
   const [productRatings, setProductRatings] = useState<
     Record<string, { rating: number; count: number }>
@@ -621,183 +613,18 @@ export default function ShopPage() {
                 </div>
               ) : filteredProducts.length > 0 ? (
                 viewMode === "grid" ? (
-                  /* Grid View */
-                  <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                    {paginatedProducts.map((product) => {
-                      const inCart = isInCart(product.id);
-                      const discount = product.originalPrice
-                        ? Math.round(
-                            (1 - product.price / product.originalPrice) * 100
-                          )
-                        : 0;
-
-                      return (
-                        <Link
-                          href={`/product/${product.slug}`}
-                          key={product.id}
-                          className="group block"
-                        >
-                          <div className="bg-white rounded-2xl overflow-hidden border border-gray-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                            {/* Image Container */}
-                            <div className="relative aspect-16/10 bg-linear-to-br from-gray-100 to-gray-50 overflow-hidden">
-                              {/* Category Badge */}
-                              <div className="absolute top-4 left-4 z-10 gap-1.5 flex flex-wrap">
-                                <Badge className="bg-white/90 text-sm backdrop-blur-sm text-[#070707] border-0 font-semibold shadow-sm px-2.5 py-0.5">
-                                  {product.formatLabel}
-                                </Badge>
-                                {product.isSubscriberExclusive && (
-                                  <Badge className="bg-linear-to-r from-[#6900FF] to-[#9B4DFF] text-white text-sm border-0 font-semibold shadow-sm px-2.5 py-0.5 flex items-center gap-1">
-                                    <Crown className="w-3 h-3" />
-                                    Premium
-                                  </Badge>
-                                )}
-                                {product.featured &&
-                                !product.isSubscriberExclusive ? (
-                                  <Badge className="bg-[#6900FF] text-white text-sm border-0 font-semibold shadow-sm px-2.5 py-0.5">
-                                    Featured
-                                  </Badge>
-                                ) : null}
-                              </div>
-
-                              {/* Discount Badge */}
-                              {discount > 0 && (
-                                <div className="absolute top-4 right-4 z-10">
-                                  <Badge className="bg-[#CB0000] text-white text-sm border-0 font-bold px-2.5 py-0.5">
-                                    -{discount}%
-                                  </Badge>
-                                </div>
-                              )}
-
-                              {/* Product Image */}
-                              {product.image &&
-                              product.image !== "/products/default.png" ? (
-                                <Image
-                                  src={product.image}
-                                  alt={product.name}
-                                  fill
-                                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                />
-                              ) : (
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                  <Package className="w-16 h-16 text-gray-300" />
-                                </div>
-                              )}
-
-                              {/* Hover Overlay */}
-                              <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                              {/* Quick View Button */}
-                              <button
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  e.stopPropagation();
-                                  setQuickViewProduct(product);
-                                }}
-                                className="absolute top-4 right-4 z-20 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all duration-300 shadow-lg"
-                                title="Quick View"
-                              >
-                                <Eye className="w-5 h-5 text-[#070707]" />
-                              </button>
-
-                              {/* Quick Add Button */}
-                              {product.isSubscriberExclusive &&
-                              !isSubscriber ? (
-                                <Button
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                  }}
-                                  variant="default"
-                                  className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 bg-gray-500 hover:bg-gray-600 text-white backdrop-blur-lg font-bold text-[16px] cursor-not-allowed"
-                                >
-                                  <Lock className="w-5 h-5 mr-2" />
-                                  Subscribe to Unlock
-                                </Button>
-                              ) : (
-                                <Button
-                                  onClick={(e) => handleAddToCart(e, product)}
-                                  variant="default"
-                                  className={`absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 ${
-                                    inCart
-                                      ? "text-white bg-[#6900FF] hover:text-white hover:bg-[#CB0000]"
-                                      : "text-white hover:text-white bg-[#CB0000] hover:bg-[#6900FF]"
-                                  } backdrop-blur-lg font-bold text-[16px]`}
-                                >
-                                  {inCart ? (
-                                    <span className="flex items-center gap-2">
-                                      <ShoppingCart className="w-6 h-6" />{" "}
-                                      Already in Cart
-                                    </span>
-                                  ) : (
-                                    <span className="flex items-center gap-1.5">
-                                      <Plus className="w-6 h-6" /> Add to Cart
-                                    </span>
-                                  )}
-                                </Button>
-                              )}
-                            </div>
-
-                            {/* Content */}
-                            <div className="px-5 py-2.5">
-                              {/* Title */}
-                              <h3 className="font-heading font-bold text-lg text-[#070707] mb-0.5 line-clamp-2 group-hover:text-[#CB0000] transition-colors">
-                                {product.name}
-                              </h3>
-
-                              {/* Rating */}
-                              {productRatings[product.id] &&
-                                productRatings[product.id].count > 0 && (
-                                  <div className="flex items-center gap-1 mb-1">
-                                    <div className="flex items-center">
-                                      {[1, 2, 3, 4, 5].map((star) => (
-                                        <Star
-                                          key={star}
-                                          className={`w-3.5 h-3.5 ${
-                                            star <=
-                                            Math.round(
-                                              productRatings[product.id].rating
-                                            )
-                                              ? "text-yellow-400 fill-yellow-400"
-                                              : "text-gray-200 fill-gray-200"
-                                          }`}
-                                        />
-                                      ))}
-                                    </div>
-                                    <span className="text-xs text-gray-500">
-                                      ({productRatings[product.id].count})
-                                    </span>
-                                  </div>
-                                )}
-
-                              <p className="mb-3 text-base text-gray-600 line-clamp-2">
-                                {product.shortDescription}
-                              </p>
-
-                              {/* Stats Row */}
-                              <div className="flex items-center justify-between text-sm border-t pt-2.5 pb-1">
-                                <div>
-                                  <span className="text-gray-700">
-                                    Category
-                                  </span>
-                                  <p className="font-semibold text-[#070707]">
-                                    {product.categoryLabel}
-                                  </p>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <span className="font-bold text-2xl text-[#CB0000]">
-                                    ${product.price}
-                                  </span>
-                                  <span className="text-gray-700 line-through text-lg">
-                                    ${product.originalPrice}
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </Link>
-                      );
-                    })}
+                  /* Grid View - Using ProductCard Component */
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {paginatedProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        variant="default"
+                        isSubscriber={isSubscriber}
+                        rating={productRatings[product.id]?.rating}
+                        reviewCount={productRatings[product.id]?.count}
+                      />
+                    ))}
                   </div>
                 ) : (
                   /* List View */
@@ -951,27 +778,24 @@ export default function ShopPage() {
           </div>
         </div>
 
-        {/* Recently Viewed Products */}
-        <RecentlyViewedSection type="products" title="Recently Viewed" />
-
         {/* Featured Bundle CTA */}
         <motion.div
-          className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 mt-1"
+          className="relative z-10 px-6 py-2 mt-1"
           initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
           whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="glass-cta-section rounded-3xl p-8 md:p-12 border border-gray-200/60">
+          <div className="shadow-sm max-w-[1440px] mx-auto w-[95%] glass-cta-section rounded-3xl p-8 md:p-12 border border-gray-200/60">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div>
+              <div className="max-w-[80%]">
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#F5A623]/20 to-[#CB0000]/10 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-[#F5A623]" />
+                  <div className="bg-[#CB0000]/2.5 border border-[#CB0000]/10 rounded-lg px-4 py-2">
+                    <div className="flex items-center gap-2 font-bold text-xl">
+                      <TrendingUp className="w-5 h-5 text-[#CB0000] mr-1" />
+                      <span className="text-[#CB0000] ">Save up to 85%</span>
+                    </div>
                   </div>
-                  <span className="text-[#CB0000] font-bold text-xl">
-                    Save up to 85%
-                  </span>
                 </div>
                 <div className="max-w-[80%]">
                   <h3 className="font-heading text-2xl md:text-3xl font-bold text-[#070707] mb-2">
@@ -985,8 +809,12 @@ export default function ShopPage() {
                   </p>
                 </div>
               </div>
+
               <Link href="/bundles">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button
+                  size="lg"
+                  className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 group"
+                >
                   Explore Bundles
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -995,13 +823,6 @@ export default function ShopPage() {
           </div>
         </motion.div>
       </main>
-
-      {/* Quick View Modal */}
-      <QuickViewModal
-        product={quickViewProduct}
-        isOpen={!!quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-      />
 
       <Footer />
     </>

@@ -39,7 +39,8 @@ import { Review } from "@/components/reviews/ReviewCard";
 import { ShareButtons } from "@/components/products/ShareButtons";
 import { ImageGallery } from "@/components/products/ImageGallery";
 import { StickyAddToCart } from "@/components/products/StickyAddToCart";
-import { RelatedProducts } from "@/components/recommendations/RelatedProducts";
+import { YouMightAlsoLikeSection } from "@/components/products/YouMightAlsoLikeSection";
+import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
 import { sanitizeRichContent } from "@/lib/sanitize";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
 import {
@@ -753,11 +754,18 @@ export default function ProductPage({
             </div>
           )}
 
-          {/* Related Products */}
-          <RelatedProducts
-            productId={product.id}
-            title="You Might Also Like"
-            type="related"
+          {/* You Might Also Like Section */}
+          <YouMightAlsoLikeSection
+            currentProductId={product.id}
+            category={product.category}
+            maxItems={3}
+          />
+
+          {/* Recently Viewed Products */}
+          <RecentlyViewedSection
+            type="products"
+            title="Recently Viewed Products"
+            maxItems={3}
           />
         </div>
       </main>

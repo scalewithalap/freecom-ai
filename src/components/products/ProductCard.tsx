@@ -3,7 +3,14 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingCart, Star, TrendingUp, Lock, Crown } from "lucide-react";
+import {
+  ShoppingCart,
+  Star,
+  TrendingUp,
+  Lock,
+  Crown,
+  Flame,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -84,10 +91,16 @@ export function ProductCard({
                 Premium Only
               </Badge>
             )}
-            {product.bestseller && !isExclusive && (
+            {product.bestseller && (
+              <Badge className="bg-[#F5A623] text-white border-0 flex items-center gap-1">
+                <Flame className="w-3 h-3 fill-current" />
+                Bestseller
+              </Badge>
+            )}
+            {product.featured && (
               <Badge className="bg-[#F5A623] text-white border-0 flex items-center gap-1">
                 <Star className="w-3 h-3 fill-current" />
-                Bestseller
+                Featured
               </Badge>
             )}
             {discount > 0 && (
@@ -100,40 +113,6 @@ export function ProductCard({
           {/* Save Button */}
           <div className="absolute top-3 right-3 z-10">
             <SaveButton productId={product.id} size="sm" />
-          </div>
-
-          {/* Quick Add Button (appears on hover) */}
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300 flex items-center justify-center">
-            {isLocked ? (
-              <Button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-                className="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0
-                  transition-all duration-300 bg-gray-500 hover:bg-gray-600 text-white font-semibold shadow-lg cursor-not-allowed"
-              >
-                <Lock className="w-4 h-4 mr-2" />
-                Subscribe to Unlock
-              </Button>
-            ) : (
-              <Button
-                onClick={handleAddToCart}
-                className={`
-                  opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0
-                  transition-all duration-300 
-                  ${
-                    inCart
-                      ? "bg-green-600 hover:bg-green-700"
-                      : "bg-[#CB0000] hover:bg-[#6900FF]"
-                  } 
-                  text-white font-semibold shadow-lg
-                `}
-              >
-                <ShoppingCart className="w-4 h-4 mr-2" />
-                {inCart ? "In Cart" : "Add to Cart"}
-              </Button>
-            )}
           </div>
 
           {/* Product Image */}
@@ -170,44 +149,45 @@ export function ProductCard({
           </div>
 
           {/* Title */}
-          <h3 className="font-heading font-bold text-[#070707] text-lg mb-1 group-hover:text-[#CB0000] transition-colors line-clamp-1">
+          <h3 className="font-heading font-bold text-[#070707] text-[22px] group-hover:text-[#CB0000] transition-colors line-clamp-1">
             {product.name}
           </h3>
 
+          {/* Description */}
+          <p className="text-md text-gray-600 mt-0.5 mb-2.5 line-clamp-2">
+            {product.shortDescription}
+          </p>
+
           {/* Rating */}
           {rating !== null && reviewCount !== null && reviewCount > 0 && (
-            <div className="flex items-center gap-1 mb-2">
-              <div className="flex items-center">
+            <div className="flex items-center gap-1.5 mb-2.5">
+              <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
-                    className={`w-3.5 h-3.5 ${
+                    className={`w-4 h-4 ${
                       star <= Math.round(rating)
                         ? "text-yellow-400 fill-yellow-400"
-                        : "text-gray-200 fill-gray-200"
+                        : "text-yellow-400"
                     }`}
                   />
                 ))}
               </div>
-              <span className="text-xs text-gray-500 ml-1">
-                ({reviewCount})
+              <span className="font-semibold text-gray-700">
+                {rating.toFixed(1)}
               </span>
+              <span className="text-gray-500">({reviewCount} reviews)</span>
             </div>
           )}
-
-          {/* Description */}
-          <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-            {product.shortDescription}
-          </p>
 
           {/* Price */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="font-heading font-bold text-xl text-[#070707]">
+              <span className="font-heading font-bold text-2xl text-[#CB0000]">
                 ${product.price}
               </span>
               {product.originalPrice && (
-                <span className="text-sm text-gray-400 line-through">
+                <span className="text-md text-gray-500 line-through">
                   ${product.originalPrice}
                 </span>
               )}
@@ -218,6 +198,34 @@ export function ProductCard({
                 <TrendingUp className="w-4 h-4" />
                 Save ${product.originalPrice! - product.price}
               </div>
+            )}
+          </div>
+
+          {/* Add to Cart Button - Always Visible */}
+          <div className="mt-4">
+            {isLocked ? (
+              <Button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+                className="w-full bg-gray-500 hover:bg-gray-600 text-white font-semibold cursor-not-allowed"
+              >
+                <Lock className="w-4 h-4 mr-2" />
+                Subscribe to Unlock
+              </Button>
+            ) : (
+              <Button
+                onClick={handleAddToCart}
+                className={`w-full ${
+                  inCart
+                    ? "bg-green-600 hover:bg-green-700"
+                    : "bg-[#CB0000] hover:bg-[#6900FF]"
+                } text-white font-semibold transition-colors`}
+              >
+                <ShoppingCart className="w-4 h-4 mr-2" />
+                {inCart ? "In Cart" : "Add to Cart"}
+              </Button>
             )}
           </div>
         </div>

@@ -56,6 +56,7 @@ export async function GET() {
         image_url: bundle.image_url,
         paddle_price_id: bundle.paddle_price_id,
         featured: bundle.featured,
+        bestseller: bundle.bestseller || false,
         is_subscriber_exclusive: bundle.is_subscriber_exclusive || false,
         bonus_content: bundle.bonus_content,
         faq: bundle.faq || [],

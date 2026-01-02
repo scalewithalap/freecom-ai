@@ -2,15 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { ShoppingCart, ArrowRight, Star, Loader2, Flame } from "lucide-react";
+import { ArrowRight, Loader2, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { useCartStore } from "@/lib/store/cart-store";
+import { ProductCard } from "@/components/products/ProductCard";
+import { Product } from "@/lib/data/products";
 import { staggerContainer, cardReveal } from "./AnimationVariants";
 
-interface Product {
+interface DBProduct {
   id: string;
   slug: string;
   name: string;
@@ -25,6 +24,7 @@ interface Product {
   format_label?: string;
   featured?: boolean;
   bestseller?: boolean;
+  is_subscriber_exclusive?: boolean;
   paddle_price_id?: string | null;
   specs?: Array<{ label: string; value: string; icon?: string }>;
   features?: string[];
@@ -33,24 +33,57 @@ interface Product {
   download_url?: string;
 }
 
+// Convert DB product to Product type
+function dbProductToProduct(p: DBProduct): Product {
+  return {
+    id: p.id,
+    slug: p.slug,
+    name: p.name,
+    description: p.description,
+    shortDescription: p.short_description || "",
+    price: p.price,
+    originalPrice: p.original_price || undefined,
+    paddlePriceId: p.paddle_price_id || "",
+    category: p.category as Product["category"],
+    categoryLabel: p.category_label || p.category,
+    format: p.format as Product["format"],
+    formatLabel: p.format_label || p.format,
+    image: p.image_url || "/products/default.png",
+    featured: p.featured || false,
+    bestseller: p.bestseller || false,
+    isSubscriberExclusive: p.is_subscriber_exclusive || false,
+    specs: (p.specs || []).map((s) => ({
+      icon: s.icon || "FileText",
+      label: s.label,
+      value: s.value,
+    })),
+    features: p.features || [],
+    whatYouGet: p.what_you_get || [],
+    faq: p.faq || [],
+    downloadUrl: p.download_url || "",
+  };
+}
+
 export function FeaturedProducts() {
   const prefersReducedMotion = useReducedMotion();
   const [isMounted, setIsMounted] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const { addItem, isInCart } = useCartStore();
+  const [isSubscriber, setIsSubscriber] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
     fetchProducts();
+    fetchSubscription();
   }, []);
 
   const fetchProducts = async () => {
     try {
-      const res = await fetch("/api/products?featured=true&limit=6");
+      const res = await fetch("/api/products?featured=true&limit=8");
       if (res.ok) {
         const data = await res.json();
-        setProducts(data.products || []);
+        const dbProducts: DBProduct[] = data.products || [];
+        setProducts(dbProducts.map(dbProductToProduct));
       }
     } catch (error) {
       console.error("Error fetching products:", error);
@@ -59,46 +92,16 @@ export function FeaturedProducts() {
     }
   };
 
-  const handleAddToCart = (e: React.MouseEvent, product: Product) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addItem({
-      id: product.id,
-      slug: product.slug,
-      name: product.name,
-      description: product.description,
-      shortDescription: product.short_description || "",
-      price: product.price,
-      originalPrice: product.original_price || undefined,
-      paddlePriceId: product.paddle_price_id || "",
-      category: (product.category || "business") as
-        | "business"
-        | "mindset"
-        | "ai"
-        | "productivity"
-        | "bundle",
-      categoryLabel: product.category_label || "Product",
-      format: (product.format || "templates") as
-        | "ebook"
-        | "notion"
-        | "prompt-pack"
-        | "course"
-        | "templates"
-        | "bundle",
-      formatLabel: product.format_label || "Digital",
-      image: product.image_url || "/products/default.png",
-      featured: product.featured || false,
-      bestseller: product.bestseller || false,
-      specs: (product.specs || []).map((s) => ({
-        label: s.label,
-        value: s.value,
-        icon: s.icon || "",
-      })),
-      features: product.features || [],
-      whatYouGet: product.what_you_get || [],
-      faq: product.faq || [],
-      downloadUrl: product.download_url || "",
-    });
+  const fetchSubscription = async () => {
+    try {
+      const res = await fetch("/api/subscription");
+      if (res.ok) {
+        const data = await res.json();
+        setIsSubscriber(data.isSubscriber || false);
+      }
+    } catch {
+      // Ignore subscription fetch errors
+    }
   };
 
   const shouldAnimate = isMounted && !prefersReducedMotion;
@@ -132,122 +135,28 @@ export function FeaturedProducts() {
           </p>
         </motion.div>
 
-        {/* Products Grid */}
+        {/* Products Grid - 4 columns on desktop */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
             <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin" />
           </div>
         ) : (
           <motion.div
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
             initial={shouldAnimate ? "hidden" : undefined}
             whileInView={shouldAnimate ? "visible" : undefined}
             viewport={{ once: true, amount: 0.1 }}
             variants={staggerContainer}
           >
-            {products.map((product) => {
-              const inCart = isInCart(product.id);
-
-              return (
-                <motion.div key={product.id} variants={cardReveal}>
-                  <Link
-                    href={`/product/${product.slug}`}
-                    className="group block glass-card rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                  >
-                    {/* Image */}
-                    <div className="relative aspect-4/3 bg-linear-to-br from-gray-100 to-gray-50 overflow-hidden">
-                      {/* Badges */}
-                      <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
-                        {product.bestseller && (
-                          <Badge className="bg-[#F5A623] text-white border-0 font-bold shadow-sm">
-                            <Star className="w-3 h-3 mr-1 fill-current" />
-                            Bestseller
-                          </Badge>
-                        )}
-                        {product.featured && !product.bestseller && (
-                          <Badge className="bg-[#6900FF] text-white border-0 font-bold shadow-sm">
-                            Featured
-                          </Badge>
-                        )}
-                      </div>
-
-                      {/* Format Badge */}
-                      <Badge className="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm text-gray-700 border-0 text-xs">
-                        {product.format_label}
-                      </Badge>
-
-                      {product.image_url ? (
-                        <Image
-                          src={product.image_url}
-                          alt={product.name}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-[#CB0000]/5 to-[#6900FF]/5">
-                          <span className="text-4xl font-heading font-bold text-gray-200">
-                            {product.name.charAt(0)}
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Hover Overlay */}
-                      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                      {/* Quick Add Button */}
-                      <Button
-                        onClick={(e) => handleAddToCart(e, product)}
-                        className={`absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 ${
-                          inCart
-                            ? "bg-green-600 hover:bg-green-700"
-                            : "bg-[#CB0000] hover:bg-[#6900FF]"
-                        } text-white font-semibold`}
-                      >
-                        <ShoppingCart className="w-4 h-4 mr-2" />
-                        {inCart ? "Added to Cart" : "Add to Cart"}
-                      </Button>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-5">
-                      {/* Category */}
-                      <p className="text-xs font-medium text-[#6900FF] uppercase tracking-wide mb-2">
-                        {product.category_label}
-                      </p>
-
-                      {/* Title */}
-                      <h3 className="font-heading text-lg font-bold text-[#070707] mb-2 group-hover:text-[#CB0000] transition-colors line-clamp-2">
-                        {product.name}
-                      </h3>
-
-                      {/* Description */}
-                      <p className="text-sm text-[#1a1a1a]/60 mb-4 line-clamp-2">
-                        {product.short_description || product.description}
-                      </p>
-
-                      {/* Price */}
-                      <div className="flex items-center justify-between pt-4 border-t">
-                        <div className="flex items-baseline gap-2">
-                          <span className="font-heading text-xl font-bold text-[#070707]">
-                            ${product.price}
-                          </span>
-                          {product.original_price && (
-                            <span className="text-gray-400 line-through text-sm">
-                              ${product.original_price}
-                            </span>
-                          )}
-                        </div>
-                        <span className="text-sm text-[#CB0000] font-medium group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                          View Details
-                          <ArrowRight className="w-4 h-4" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
+            {products.map((product) => (
+              <motion.div key={product.id} variants={cardReveal}>
+                <ProductCard
+                  product={product}
+                  variant="featured"
+                  isSubscriber={isSubscriber}
+                />
+              </motion.div>
+            ))}
           </motion.div>
         )}
 

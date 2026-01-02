@@ -23,6 +23,7 @@ import {
   Sparkles,
   Crown,
   Lock,
+  ArrowRight,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -41,6 +42,8 @@ import { TestimonialsSection } from "@/components/reviews/TestimonialsSection";
 import { Review } from "@/components/reviews/ReviewCard";
 import { ShareButtons } from "@/components/products/ShareButtons";
 import { ImageGallery } from "@/components/products/ImageGallery";
+import { BundleCard } from "@/components/products/BundleCard";
+import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSection";
 import { sanitizeRichContent } from "@/lib/sanitize";
 import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 import { useSubscriptionOptional } from "@/lib/subscription/subscription-context";
@@ -69,6 +72,7 @@ interface Bundle {
   video_url?: string;
   paddle_price_id: string;
   featured: boolean;
+  bestseller?: boolean;
   is_subscriber_exclusive: boolean;
   bonus_content?: string[] | string;
   products: BundleProduct[];
@@ -847,75 +851,70 @@ export default function BundleDetailPage({
 
           {/* You Might Also Like Section */}
           {relatedBundles.length > 0 && (
-            <div className="mt-10">
-              <h2 className="font-heading text-2xl font-bold text-[#070707] mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-[#6900FF] rounded-full" />
-                You Might Also Like
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <section className="mt-10 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+              {/* Header */}
+              <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-[#6900FF]/10 rounded-lg flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-[#6900FF]" />
+                  </div>
+                  <div>
+                    <h2 className="font-heading text-xl md:text-2xl font-bold text-[#070707]">
+                      You Might Also Like
+                    </h2>
+                    <p className="text-sm text-gray-500">
+                      Similar bundles from Zero Headache you'll love.
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/bundles"
+                  className="text-[#CB0000] font-semibold hover:text-[#6900FF] transition-colors flex items-center gap-1"
+                >
+                  View All <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              {/* Bundle Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {relatedBundles.map((relatedBundle) => (
-                  <Link
+                  <BundleCard
                     key={relatedBundle.id}
-                    href={`/bundles/${relatedBundle.slug}`}
-                    className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                  >
-                    {/* Image */}
-                    <div className="relative aspect-16/10 bg-gray-100 overflow-hidden">
-                      {relatedBundle.featured && (
-                        <div className="absolute top-3 left-3 z-10">
-                          <span className="bg-[#F5A623] text-white text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
-                            <Star className="w-3 h-3 fill-current" />
-                            Featured
-                          </span>
-                        </div>
-                      )}
-                      <div className="absolute top-3 right-3 z-10">
-                        <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">
-                          Save {relatedBundle.savings_percent}%
-                        </span>
-                      </div>
-                      {relatedBundle.image_url ? (
-                        <Image
-                          src={relatedBundle.image_url}
-                          alt={relatedBundle.name}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 25vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <Package className="w-12 h-12 text-gray-300" />
-                        </div>
-                      )}
-                    </div>
-                    {/* Content */}
-                    <div className="p-4">
-                      <h3 className="font-heading font-bold text-[#070707] mb-1 line-clamp-1 group-hover:text-[#CB0000] transition-colors">
-                        {relatedBundle.name}
-                      </h3>
-                      <p className="text-sm text-gray-500 mb-3 line-clamp-2">
-                        {relatedBundle.short_description ||
-                          relatedBundle.description}
-                      </p>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-lg text-[#CB0000]">
-                            ${relatedBundle.price}
-                          </span>
-                          <span className="text-sm text-gray-400 line-through">
-                            ${relatedBundle.total_value}
-                          </span>
-                        </div>
-                        <span className="text-xs text-gray-500">
-                          {relatedBundle.product_count} products
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
+                    bundle={{
+                      id: relatedBundle.id,
+                      slug: relatedBundle.slug,
+                      name: relatedBundle.name,
+                      description: relatedBundle.description || "",
+                      short_description: relatedBundle.short_description || "",
+                      price: relatedBundle.price,
+                      image_url: relatedBundle.image_url || null,
+                      paddle_price_id: relatedBundle.paddle_price_id || null,
+                      featured: relatedBundle.featured,
+                      bestseller: relatedBundle.bestseller,
+                      is_subscriber_exclusive:
+                        relatedBundle.is_subscriber_exclusive,
+                      products: relatedBundle.products.map((p) => ({
+                        id: p.id,
+                        name: p.name,
+                        image_url: p.image_url || null,
+                      })),
+                      product_count: relatedBundle.product_count,
+                      total_value: relatedBundle.total_value,
+                      savings: relatedBundle.savings,
+                      savings_percent: relatedBundle.savings_percent,
+                    }}
+                  />
                 ))}
               </div>
-            </div>
+            </section>
           )}
+
+          {/* Recently Viewed Bundles */}
+          <RecentlyViewedSection
+            type="bundles"
+            title="Recently Viewed Bundles"
+            maxItems={3}
+          />
         </div>
       </main>
 
