@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { sendEmail, trackEmailEvent } from "@/lib/email";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 interface Params {
   params: Promise<{ id: string }>;
@@ -184,6 +185,16 @@ export async function POST(req: NextRequest, { params }: Params) {
         sent_count: sentCount,
       })
       .eq("id", id);
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "send_campaign",
+      targetType: "campaign",
+      targetId: id,
+      newValue: { sent: sentCount, total: subscribers.length },
+    });
 
     return NextResponse.json({
       success: true,

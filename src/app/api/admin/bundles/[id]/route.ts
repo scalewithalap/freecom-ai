@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/bundles/[id] - Get single bundle with products
 export async function GET(
@@ -135,6 +136,16 @@ export async function PUT(
       }
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_bundle",
+      targetType: "bundle",
+      targetId: id,
+      newValue: { name: bundle.name, price: bundle.price },
+    });
+
     return NextResponse.json({ bundle });
   } catch (error) {
     console.error("Error updating bundle:", error);
@@ -170,6 +181,15 @@ export async function DELETE(
       .eq("id", id);
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_bundle",
+      targetType: "bundle",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

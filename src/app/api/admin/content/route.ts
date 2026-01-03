@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { CacheInvalidation } from "@/lib/cache";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/content - Get all CMS content
 export async function GET() {
@@ -92,6 +93,16 @@ export async function PUT(req: NextRequest) {
     // Invalidate CMS cache so changes are reflected immediately
     CacheInvalidation.cms();
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_cms_content",
+      targetType: "cms_content",
+      targetId: data.id,
+      newValue: { key, content_type },
+    });
+
     return NextResponse.json({ content: data });
   } catch (error) {
     console.error("Error updating content:", error);
@@ -132,6 +143,16 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_cms_content",
+      targetType: "cms_content",
+      targetId: data.id,
+      newValue: { key, content_type },
+    });
 
     return NextResponse.json({ content: data }, { status: 201 });
   } catch (error) {

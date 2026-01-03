@@ -9,9 +9,12 @@ import {
   Twitter,
   Rss,
   ArrowRight,
+  CrownIcon,
 } from "lucide-react";
 import { FooterNewsletterForm } from "@/components/email/FooterNewsletterForm";
 import { MinimalOrbs } from "../shared/PageAnimations";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 // Footer Navigation Data
 const productLinks = [
@@ -125,7 +128,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden w-full" role="contentinfo">
       {/* ===== TOP SECTION: Decision Gate ===== */}
-      <section className="relative z-10 border-b border-white/10 section-pastel-gradient">
+      <section className="relative z-10 border-t border-black/10 section-pastel-gradient">
         <MinimalOrbs />
         <div className="w-[95%] mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-16 md:py-20">
           <motion.div
@@ -136,31 +139,43 @@ export function Footer() {
             transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
             {/* Headline */}
-            <h2 className="font-heading gradient-text text-3xl sm:text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-              READY TO KILL THE CHAOS?
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-3 tracking-tight">
+              Ready to <span className="gradient-text">Kill</span> the{" "}
+              <span className="gradient-text">Chaos?</span>
             </h2>
 
             {/* Sub-headline */}
-            <p className="text-base sm:text-lg text-black/60 mb-8 max-w-xl mx-auto leading-relaxed">
+            <p className="text-[22px] text-black/60 max-w-4xl mx-auto mb-6">
               Stop browsing and start executing. Download the system, install
               the blueprint, and get back to work.
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/pricing" className="btn-footer-primary">
-                GET PREMIUM
-                <ArrowRight className="w-4 h-4" />
+              <Link href="/pricing">
+                <Button
+                  size="lg"
+                  className="bg-[#CB0000] hover:bg-[#6900FF] border-2 border-[#CB0000] hover:border-[#6900FF] text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                >
+                  Get Premium
+                  <CrownIcon className="w-5 h-5" />
+                </Button>
               </Link>
-              <Link href="/shop" className="btn-footer-outline">
-                BROWSE PRODUCTS
+              <Link href="/shop">
+                <Button
+                  size="lg"
+                  className="bg-transparent hover:bg-transparent border-2 border-[#CB0000] hover:border-[#6900FF] text-[#CB0000] hover:text-[#6900FF] font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                >
+                  Explore Products
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
       <div className="footer-dark relative overflow-hidden">
-        {/* ===== NEWSLETTER SECTION: Exclusive Offer ===== */}
+        {/* ===== NEWSLETTER SECTION ===== */}
         <section className="relative z-10 py-20 md:py-28 border-b border-white/10 overflow-hidden">
           {/* Decorative Gradient Orbs */}
           <div className="absolute inset-0 pointer-events-none">
@@ -177,28 +192,33 @@ export function Footer() {
               transition={{ duration: 0.5 }}
             >
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-white/90 text-sm font-medium mb-6">
-                <span className="text-[#F5A623]">📧</span>
+              <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-sm text-white/90 text-md font-medium mb-6">
+                <Image
+                  src="/images/subscribers.png"
+                  alt="Subscribers"
+                  width={100}
+                  height={0}
+                />
                 Join 5,000+ Entrepreneurs
               </div>
 
               {/* Headline */}
-              <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
-                Stay Ahead of{" "}
-                <span className="bg-linear-to-r from-[#CB0000] to-[#FF6B6B] bg-clip-text text-transparent">
-                  The Competition
+              <h2 className="flex items-center justify-center gap-3 font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+                <span>Stay Ahead of</span>
+                <span className="bg-linear-to-r text-[#f5a623] bg-clip-text">
+                  Your Competition.
                 </span>
               </h2>
 
               {/* Subheadline */}
-              <p className="text-lg text-white/70 max-w-xl mx-auto mb-10">
+              <p className="text-[22px] text-white max-w-4xl mx-auto mb-6">
                 Get weekly insights, proven strategies, and actionable resources
                 delivered straight to your inbox. No fluff—just what works.
               </p>
 
               {/* Newsletter Form */}
-              <div className="max-w-lg mx-auto">
-                <FooterNewsletterForm variant="dark" />
+              <div className="max-w-[50%] mx-auto">
+                <FooterNewsletterForm />
               </div>
             </motion.div>
           </div>

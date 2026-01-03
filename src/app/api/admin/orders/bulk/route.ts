@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@clerk/nextjs/server";
+import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // PUT /api/admin/orders/bulk - Bulk update order statuses
 export async function PUT(req: NextRequest) {
-  try {
-    const { userId } = await auth();
-    if (!userId) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext?.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  try {
     const body = await req.json();
     const { orderIds, status } = body;
 
@@ -44,6 +45,15 @@ export async function PUT(req: NextRequest) {
     if (error) {
       throw error;
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "bulk_update_orders",
+      targetType: "order",
+      newValue: { orderIds, status, count: data?.length || 0 },
+    });
 
     return NextResponse.json({
       success: true,

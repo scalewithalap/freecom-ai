@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/affiliates/[id] - Get single affiliate with details
 export async function GET(
@@ -116,6 +117,16 @@ export async function PATCH(
       );
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_affiliate",
+      targetType: "affiliate",
+      targetId: id,
+      newValue: updateData,
+    });
+
     return NextResponse.json({ affiliate });
   } catch (error) {
     console.error("Error:", error);
@@ -148,6 +159,15 @@ export async function DELETE(
       { status: 500 }
     );
   }
+
+  // Log audit action
+  await logAdminAction({
+    adminEmail: adminContext.email,
+    adminId: adminContext.userId,
+    action: "delete_affiliate",
+    targetType: "affiliate",
+    targetId: id,
+  });
 
   return NextResponse.json({ success: true });
 }

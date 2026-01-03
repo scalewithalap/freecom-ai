@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 interface Params {
   params: Promise<{ id: string }>;
@@ -232,6 +233,16 @@ export async function PUT(req: NextRequest, { params }: Params) {
       .select("*")
       .eq("campaign_id", id);
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_campaign",
+      targetType: "campaign",
+      targetId: id,
+      newValue: campaignUpdates,
+    });
+
     return NextResponse.json({
       campaign: {
         ...campaign,
@@ -294,6 +305,15 @@ export async function DELETE(req: NextRequest, { params }: Params) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_campaign",
+      targetType: "campaign",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

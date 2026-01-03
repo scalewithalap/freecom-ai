@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // Popup interface for type safety
 interface MarketingPopup {
@@ -117,6 +118,16 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_popup",
+      targetType: "popup",
+      targetId: popup.id,
+      newValue: { name: popup.name, slug: popup.slug },
+    });
 
     return NextResponse.json({ popup }, { status: 201 });
   } catch (error) {

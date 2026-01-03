@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/affiliates - List all affiliates
 export async function GET(request: NextRequest) {
@@ -124,6 +125,20 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_affiliate",
+      targetType: "affiliate",
+      targetId: affiliate.id,
+      newValue: {
+        email: affiliate.email,
+        name: affiliate.name,
+        status: affiliate.status,
+      },
+    });
 
     return NextResponse.json({ affiliate }, { status: 201 });
   } catch (error) {

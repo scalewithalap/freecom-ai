@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/sales-ticker - Get all ticker entries and settings
 export async function GET() {
@@ -101,6 +102,16 @@ export async function POST(request: NextRequest) {
     if (error) {
       throw error;
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_ticker_entry",
+      targetType: "sales_ticker",
+      targetId: entry.id,
+      newValue: { location, product_name },
+    });
 
     return NextResponse.json({ entry });
   } catch (error) {
@@ -213,6 +224,16 @@ export async function PUT(request: NextRequest) {
           "[SalesTicker] Cleaned up duplicates and inserted:",
           insertData
         );
+
+        // Log audit action
+        await logAdminAction({
+          adminEmail: adminContext.email,
+          adminId: adminContext.userId,
+          action: "update_sales_ticker_settings",
+          targetType: "sales_ticker_settings",
+          newValue: body.settings,
+        });
+
         return NextResponse.json({ success: true, savedSettings: insertData });
       }
 
@@ -245,6 +266,16 @@ export async function PUT(request: NextRequest) {
         }
 
         console.log("[SalesTicker] Updated settings:", updateData);
+
+        // Log audit action
+        await logAdminAction({
+          adminEmail: adminContext.email,
+          adminId: adminContext.userId,
+          action: "update_sales_ticker_settings",
+          targetType: "sales_ticker_settings",
+          newValue: body.settings,
+        });
+
         return NextResponse.json({ success: true, savedSettings: updateData });
       }
 
@@ -273,6 +304,16 @@ export async function PUT(request: NextRequest) {
       }
 
       console.log("[SalesTicker] Inserted new settings:", insertData);
+
+      // Log audit action
+      await logAdminAction({
+        adminEmail: adminContext.email,
+        adminId: adminContext.userId,
+        action: "update_sales_ticker_settings",
+        targetType: "sales_ticker_settings",
+        newValue: body.settings,
+      });
+
       return NextResponse.json({ success: true, savedSettings: insertData });
     }
 
@@ -323,6 +364,15 @@ export async function DELETE(request: NextRequest) {
       .eq("id", entryId);
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_ticker_entry",
+      targetType: "sales_ticker",
+      targetId: entryId,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

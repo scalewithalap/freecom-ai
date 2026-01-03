@@ -13,6 +13,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminCard } from "@/components/admin/AdminCard";
@@ -269,20 +274,28 @@ export default function AuditLogsPage() {
                       </td>
                       <td className="py-4 px-6 text-sm text-gray-600 max-w-xs">
                         {log.new_value ? (
-                          <span
-                            className="truncate block"
-                            title={JSON.stringify(log.new_value)}
-                          >
-                            {Object.entries(log.new_value)
-                              .slice(0, 2)
-                              .map(([k, v]) => (
-                                <span key={k} className="mr-2">
-                                  <span className="text-gray-400">{k}:</span>{" "}
-                                  {String(v).substring(0, 20)}
-                                </span>
-                              ))}
-                            {Object.keys(log.new_value).length > 2 && "..."}
-                          </span>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <span className="truncate block cursor-help">
+                                {Object.entries(log.new_value)
+                                  .slice(0, 2)
+                                  .map(([k, v]) => (
+                                    <span key={k} className="mr-2">
+                                      <span className="text-gray-400">
+                                        {k}:
+                                      </span>{" "}
+                                      {String(v).substring(0, 20)}
+                                    </span>
+                                  ))}
+                                {Object.keys(log.new_value).length > 2 && "..."}
+                              </span>
+                            </TooltipTrigger>
+                            <TooltipContent side="bottom" className="max-w-md">
+                              <pre className="text-xs whitespace-pre-wrap break-all">
+                                {JSON.stringify(log.new_value, null, 2)}
+                              </pre>
+                            </TooltipContent>
+                          </Tooltip>
                         ) : (
                           <span className="text-gray-400">—</span>
                         )}

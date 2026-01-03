@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // Types
 interface Campaign {
@@ -229,6 +230,16 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_campaign",
+      targetType: "campaign",
+      targetId: campaign.id,
+      newValue: { name: campaign.name, campaign_type: campaign.campaign_type },
+    });
+
     return NextResponse.json({ campaign });
   } catch (error) {
     console.error("Error:", error);
@@ -289,6 +300,16 @@ export async function PUT(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_campaign",
+      targetType: "campaign",
+      targetId: id,
+      newValue: updates,
+    });
 
     return NextResponse.json({ campaign });
   } catch (error) {
@@ -352,6 +373,15 @@ export async function DELETE(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_campaign",
+      targetType: "campaign",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

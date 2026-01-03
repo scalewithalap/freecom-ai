@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/affiliates/coupons - List all affiliate-linked coupons
 export async function GET() {
@@ -94,6 +95,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "link_affiliate_coupon",
+      targetType: "affiliate_coupon",
+      targetId: affiliateCoupon.id,
+      newValue: { affiliate_id, discount_code_id },
+    });
+
     return NextResponse.json({ affiliateCoupon }, { status: 201 });
   } catch (error) {
     console.error("Error:", error);
@@ -139,6 +150,15 @@ export async function DELETE(request: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "unlink_affiliate_coupon",
+      targetType: "affiliate_coupon",
+      targetId: id || discount_code_id || "",
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

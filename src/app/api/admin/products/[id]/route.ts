@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { CacheInvalidation } from "@/lib/cache";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/products/[id] - Get single product
 export async function GET(
@@ -95,6 +96,16 @@ export async function PUT(
     // Invalidate products cache so changes are reflected immediately
     CacheInvalidation.products();
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_product",
+      targetType: "product",
+      targetId: id,
+      newValue: { name: product.name, price: product.price },
+    });
+
     return NextResponse.json({ product });
   } catch (error) {
     console.error("Error updating product:", error);
@@ -131,6 +142,15 @@ export async function DELETE(
 
     // Invalidate products cache so deletion is reflected immediately
     CacheInvalidation.products();
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_product",
+      targetType: "product",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 interface SubscriptionPlanUpdate {
   id: string;
@@ -94,6 +95,16 @@ export async function PUT(req: NextRequest) {
       .single();
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_subscription_plan",
+      targetType: "subscription_plan",
+      targetId: id,
+      newValue: sanitizedUpdates,
+    });
 
     return NextResponse.json({ plan });
   } catch (error) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // Types
 interface Trigger {
@@ -178,6 +179,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_workflow",
+      targetType: "workflow",
+      targetId: workflow.id,
+      newValue: { name: workflow.name, trigger_type: workflow.trigger_type },
+    });
+
     return NextResponse.json({ workflow });
   } catch (error) {
     console.error("Error:", error);
@@ -223,6 +234,16 @@ export async function PUT(req: NextRequest) {
       );
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_workflow",
+      targetType: "workflow",
+      targetId: id,
+      newValue: updates,
+    });
+
     return NextResponse.json({ workflow });
   } catch (error) {
     console.error("Error:", error);
@@ -265,6 +286,15 @@ export async function DELETE(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_workflow",
+      targetType: "workflow",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

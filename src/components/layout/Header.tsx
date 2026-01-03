@@ -164,7 +164,7 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      const scrollThreshold = 10; // Minimum scroll amount to trigger hide/show
+      const scrollThreshold = 20; // Minimum scroll amount to trigger hide/show
 
       // Don't hide if mobile menu is open
       if (mobileMenuOpen) {

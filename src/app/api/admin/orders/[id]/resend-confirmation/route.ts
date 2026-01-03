@@ -3,6 +3,7 @@ import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { sendEmail } from "@/lib/email";
 import { OrderConfirmationEmail } from "@/lib/email/templates/order-confirmation";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // POST /api/admin/orders/[id]/resend-confirmation - Resend order confirmation email
 export async function POST(
@@ -91,6 +92,16 @@ export async function POST(
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "resend_order_confirmation",
+      targetType: "order",
+      targetId: id,
+      newValue: { email: customerEmail, orderId: order.order_id },
+    });
 
     return NextResponse.json({
       success: true,

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/products/[id]/versions - List all versions for a product
 export async function GET(
@@ -139,6 +140,16 @@ export async function POST(
         })
         .eq("id", productId);
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_product_version",
+      targetType: "product_version",
+      targetId: newVersion.id,
+      newValue: { product_id: productId, version_number },
+    });
 
     return NextResponse.json({
       success: true,

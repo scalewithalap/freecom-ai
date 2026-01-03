@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/categories - List all categories
 export async function GET() {
@@ -73,6 +74,16 @@ export async function POST(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_category",
+      targetType: "category",
+      targetId: category.id,
+      newValue: { name: category.name, slug: category.slug },
+    });
 
     return NextResponse.json({ category }, { status: 201 });
   } catch (error) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/popups/[id] - Get single popup
 export async function GET(
@@ -105,6 +106,16 @@ export async function PUT(
 
     if (error) throw error;
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_popup",
+      targetType: "popup",
+      targetId: id,
+      newValue: updateData,
+    });
+
     return NextResponse.json({ popup });
   } catch (error) {
     console.error("Error updating popup:", error);
@@ -138,6 +149,15 @@ export async function DELETE(
       .eq("id", id);
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_popup",
+      targetType: "popup",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

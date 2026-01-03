@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 interface PageParams {
   params: Promise<{ id: string }>;
@@ -141,6 +142,16 @@ export async function PUT(req: Request, { params }: PageParams) {
 
     if (error) throw error;
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_discount",
+      targetType: "discount_code",
+      targetId: id,
+      newValue: updateData,
+    });
+
     return NextResponse.json({ discount });
   } catch (error) {
     console.error("Error updating discount:", error);
@@ -172,6 +183,15 @@ export async function DELETE(req: Request, { params }: PageParams) {
       .eq("id", id);
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_discount",
+      targetType: "discount_code",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

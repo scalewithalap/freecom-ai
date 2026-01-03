@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/customers/segments/discounts - List segment discounts
 export async function GET() {
@@ -117,6 +118,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_segment_discount",
+      targetType: "segment_discount",
+      targetId: discount.id,
+      newValue: { name, segment_tier, discount_type, discount_value },
+    });
+
     return NextResponse.json({ discount });
   } catch (error) {
     console.error("Error:", error);
@@ -165,6 +176,16 @@ export async function PUT(req: NextRequest) {
       );
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_segment_discount",
+      targetType: "segment_discount",
+      targetId: id,
+      newValue: updateData,
+    });
+
     return NextResponse.json({ discount });
   } catch (error) {
     console.error("Error:", error);
@@ -207,6 +228,15 @@ export async function DELETE(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_segment_discount",
+      targetType: "segment_discount",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { auth } from "@clerk/nextjs/server";
+import { verifyAdmin } from "@/lib/admin/auth";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // POST /api/admin/testimonials - Add a new testimonial
 export async function POST(req: NextRequest) {
-  try {
-    const { userId } = await auth();
-    if (!userId) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext?.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  try {
     const body = await req.json();
     const {
       product_id,
@@ -52,6 +53,16 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_testimonial",
+      targetType: "testimonial",
+      targetId: review.id,
+      newValue: { user_name, title, rating },
+    });
 
     return NextResponse.json({ success: true, review });
   } catch (error) {

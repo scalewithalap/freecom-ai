@@ -1,30 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth, currentUser } from "@clerk/nextjs/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { verifyAdmin } from "@/lib/admin/auth";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // POST /api/admin/reviews/[id]/respond - Add admin response to a review
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const adminContext = await verifyAdmin();
+  if (!adminContext?.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
-    const { userId } = await auth();
-    if (!userId) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    // Get user info for admin check
-    const user = await currentUser();
-    const userEmail = user?.emailAddresses[0]?.emailAddress;
-    const ADMIN_EMAILS = ["scalewithalap@gmail.com"];
-
-    if (!userEmail || !ADMIN_EMAILS.includes(userEmail)) {
-      return NextResponse.json(
-        { error: "Admin access required" },
-        { status: 403 }
-      );
-    }
-
     const { id: reviewId } = await params;
     const body = await req.json();
     const { response } = body;
@@ -44,7 +33,7 @@ export async function POST(
       .update({
         admin_response: response.trim(),
         admin_response_date: new Date().toISOString(),
-        admin_response_by: userId,
+        admin_response_by: adminContext.userId,
       })
       .eq("id", reviewId)
       .select()
@@ -59,6 +48,16 @@ export async function POST(
       title: "Response to Your Review",
       message: `Zero Headache team responded to your review: "${response.slice(0, 100)}${response.length > 100 ? "..." : ""}"`,
       link: `/products/${review.product_id}#reviews`,
+    });
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "respond_to_review",
+      targetType: "review",
+      targetId: reviewId,
+      newValue: { response: response.slice(0, 100) },
     });
 
     return NextResponse.json({ review });
@@ -76,23 +75,12 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const adminContext = await verifyAdmin();
+  if (!adminContext?.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
-    const { userId } = await auth();
-    if (!userId) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const user = await currentUser();
-    const userEmail = user?.emailAddresses[0]?.emailAddress;
-    const ADMIN_EMAILS = ["scalewithalap@gmail.com"];
-
-    if (!userEmail || !ADMIN_EMAILS.includes(userEmail)) {
-      return NextResponse.json(
-        { error: "Admin access required" },
-        { status: 403 }
-      );
-    }
-
     const { id: reviewId } = await params;
     const supabase = createServerSupabaseClient();
 
@@ -106,6 +94,15 @@ export async function DELETE(
       .eq("id", reviewId);
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_review_response",
+      targetType: "review",
+      targetId: reviewId,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

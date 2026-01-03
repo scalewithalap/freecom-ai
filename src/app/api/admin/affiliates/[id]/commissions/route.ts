@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/affiliates/[id]/commissions - List commissions for affiliate
 export async function GET(
@@ -133,6 +134,16 @@ export async function PATCH(
         }
       }
 
+      // Log audit action
+      await logAdminAction({
+        adminEmail: adminContext.email,
+        adminId: adminContext.userId,
+        action: "approve_affiliate_commissions",
+        targetType: "affiliate_commission",
+        targetId: id,
+        newValue: { commission_ids, count: commission_ids.length },
+      });
+
       return NextResponse.json({ success: true, action: "approved" });
     }
 
@@ -196,6 +207,16 @@ export async function PATCH(
           }
         }
       }
+
+      // Log audit action
+      await logAdminAction({
+        adminEmail: adminContext.email,
+        adminId: adminContext.userId,
+        action: "reverse_affiliate_commissions",
+        targetType: "affiliate_commission",
+        targetId: id,
+        newValue: { commission_ids, reason },
+      });
 
       return NextResponse.json({ success: true, action: "reversed" });
     }

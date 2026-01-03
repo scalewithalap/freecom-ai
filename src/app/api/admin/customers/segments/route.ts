@@ -11,6 +11,7 @@ import {
   TAG_FILTER_OPTIONS,
 } from "@/lib/segmentation/constants";
 import { clerkClient } from "@clerk/nextjs/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/customers/segments - List customers with enhanced segment data
 export async function GET(req: NextRequest) {
@@ -240,6 +241,16 @@ export async function PUT(req: NextRequest) {
       );
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_customer_segment",
+      targetType: "customer_segment",
+      targetId: customerId,
+      newValue: { tags: newTags, action },
+    });
+
     return NextResponse.json({ customer: data });
   } catch (error) {
     console.error("Error:", error);
@@ -264,6 +275,15 @@ export async function POST(req: NextRequest) {
     // Bulk recalculation using new segmentation library
     if (action === "recalculate_all" || !action) {
       const result = await bulkRecalculateSegments();
+
+      // Log audit action
+      await logAdminAction({
+        adminEmail: adminContext.email,
+        adminId: adminContext.userId,
+        action: "bulk_recalculate_segments",
+        targetType: "customer_segment",
+        newValue: { processed: result.processed, errors: result.errors },
+      });
 
       return NextResponse.json({
         message: "Bulk recalculation complete",

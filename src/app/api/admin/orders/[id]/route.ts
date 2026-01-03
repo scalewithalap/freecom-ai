@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { clerkClient } from "@clerk/nextjs/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/orders/[id] - Get single order with items
 export async function GET(
@@ -199,6 +200,16 @@ export async function PUT(
       .single();
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_order",
+      targetType: "order",
+      targetId: id,
+      newValue: updateData,
+    });
 
     return NextResponse.json({ order });
   } catch (error) {

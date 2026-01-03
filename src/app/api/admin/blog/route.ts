@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/blog - List all blog posts (admin view)
 export async function GET(req: NextRequest) {
@@ -125,6 +126,20 @@ export async function POST(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_blog_post",
+      targetType: "blog_post",
+      targetId: post.id,
+      newValue: {
+        title: post.title,
+        slug: post.slug,
+        is_published: post.is_published,
+      },
+    });
 
     return NextResponse.json({ post }, { status: 201 });
   } catch (error) {

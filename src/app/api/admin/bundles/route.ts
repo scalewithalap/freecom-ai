@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/bundles - List all bundles
 export async function GET() {
@@ -126,6 +127,16 @@ export async function POST(req: NextRequest) {
 
       if (productsError) throw productsError;
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_bundle",
+      targetType: "bundle",
+      targetId: bundle.id,
+      newValue: { name: bundle.name, slug: bundle.slug, price: bundle.price },
+    });
 
     return NextResponse.json({ bundle }, { status: 201 });
   } catch (error) {

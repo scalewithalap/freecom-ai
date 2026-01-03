@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/formats/[id] - Get single format
 export async function GET(
@@ -80,6 +81,16 @@ export async function PUT(
       );
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_format",
+      targetType: "format",
+      targetId: id,
+      newValue: updates,
+    });
+
     return NextResponse.json({ format });
   } catch (error) {
     console.error("Error updating format:", error);
@@ -120,6 +131,15 @@ export async function DELETE(
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_format",
+      targetType: "format",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

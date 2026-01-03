@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/affiliates/[id]/payouts - List payouts for affiliate
 export async function GET(
@@ -174,6 +175,16 @@ export async function POST(
       }
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_affiliate_payout",
+      targetType: "affiliate_payout",
+      targetId: payout.id,
+      newValue: { affiliate_id: id, amount: payoutAmount, method },
+    });
+
     return NextResponse.json({ payout }, { status: 201 });
   } catch (error) {
     console.error("Error:", error);
@@ -233,6 +244,16 @@ export async function PATCH(
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_affiliate_payout",
+      targetType: "affiliate_payout",
+      targetId: payout_id,
+      newValue: { status, reference },
+    });
 
     return NextResponse.json({ payout });
   } catch (error) {

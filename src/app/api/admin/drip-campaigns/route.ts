@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // Types
 interface DripCampaign {
@@ -232,6 +233,16 @@ export async function POST(req: NextRequest) {
       createdSteps = stepsData || [];
     }
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_drip_campaign",
+      targetType: "drip_campaign",
+      targetId: campaign.id,
+      newValue: { name: campaign.name, trigger_type: campaign.trigger_type },
+    });
+
     return NextResponse.json({
       campaign: {
         ...campaign,
@@ -338,6 +349,16 @@ export async function PUT(req: NextRequest) {
       .eq("drip_campaign_id", id)
       .order("step_order");
 
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_drip_campaign",
+      targetType: "drip_campaign",
+      targetId: id,
+      newValue: updates,
+    });
+
     return NextResponse.json({
       campaign: {
         ...campaign,
@@ -406,6 +427,15 @@ export async function DELETE(req: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "delete_drip_campaign",
+      targetType: "drip_campaign",
+      targetId: id,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {
