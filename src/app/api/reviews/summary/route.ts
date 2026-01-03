@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 interface ReviewForSummary {
   rating: number;
@@ -72,13 +72,15 @@ export async function GET(req: NextRequest) {
     // Generate summary using Gemini
     if (!GEMINI_API_KEY) {
       return NextResponse.json(
-        { error: "AI service not configured" },
+        { error: "AI service not configured!" },
         { status: 500 }
       );
     }
 
     const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({
+      model: "gemini-2.5-flash-lite-preview-09-2025",
+    });
 
     // Prepare reviews for AI
     const reviewsText = reviews
