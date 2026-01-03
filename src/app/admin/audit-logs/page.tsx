@@ -231,6 +231,9 @@ export default function AuditLogsPage() {
                     Action
                   </th>
                   <th className="text-left py-4 px-6 text-sm font-semibold text-gray-600">
+                    Details
+                  </th>
+                  <th className="text-left py-4 px-6 text-sm font-semibold text-gray-600">
                     Target
                   </th>
                   <th className="text-left py-4 px-6 text-sm font-semibold text-gray-600">
@@ -241,7 +244,7 @@ export default function AuditLogsPage() {
               <tbody className="divide-y divide-gray-100">
                 {filteredLogs.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-12 text-center text-gray-500">
+                    <td colSpan={6} className="py-12 text-center text-gray-500">
                       <ClipboardList className="w-12 h-12 text-gray-300 mx-auto mb-3" />
                       <p>No audit logs found</p>
                     </td>
@@ -263,6 +266,26 @@ export default function AuditLogsPage() {
                         >
                           {log.action.replace(/_/g, " ")}
                         </Badge>
+                      </td>
+                      <td className="py-4 px-6 text-sm text-gray-600 max-w-xs">
+                        {log.new_value ? (
+                          <span
+                            className="truncate block"
+                            title={JSON.stringify(log.new_value)}
+                          >
+                            {Object.entries(log.new_value)
+                              .slice(0, 2)
+                              .map(([k, v]) => (
+                                <span key={k} className="mr-2">
+                                  <span className="text-gray-400">{k}:</span>{" "}
+                                  {String(v).substring(0, 20)}
+                                </span>
+                              ))}
+                            {Object.keys(log.new_value).length > 2 && "..."}
+                          </span>
+                        ) : (
+                          <span className="text-gray-400">—</span>
+                        )}
                       </td>
                       <td className="py-4 px-6">
                         <div className="text-sm">

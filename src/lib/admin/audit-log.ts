@@ -45,8 +45,8 @@ export type TargetType =
 export interface AuditLogParams {
   adminEmail: string;
   adminId?: string;
-  action: AuditAction;
-  targetType: TargetType;
+  action: AuditAction | string;
+  targetType: TargetType | string;
   targetId?: string;
   oldValue?: Record<string, unknown>;
   newValue?: Record<string, unknown>;

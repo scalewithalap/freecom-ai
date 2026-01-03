@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/discounts - Get all discount codes
 export async function GET() {
@@ -143,6 +144,16 @@ export async function POST(req: Request) {
       .single();
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_discount",
+      targetType: "discount_code",
+      targetId: discount.id,
+      newValue: { code: discount.code, discount_type, discount_value },
+    });
 
     return NextResponse.json({ discount }, { status: 201 });
   } catch (error) {

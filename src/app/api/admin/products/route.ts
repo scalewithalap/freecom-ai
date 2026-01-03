@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // GET /api/admin/products - List all products
 export async function GET(req: NextRequest) {
@@ -101,6 +102,20 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (error) throw error;
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "create_product",
+      targetType: "product",
+      targetId: product.id,
+      newValue: {
+        name: product.name,
+        slug: product.slug,
+        price: product.price,
+      },
+    });
 
     return NextResponse.json({ product }, { status: 201 });
   } catch (error) {

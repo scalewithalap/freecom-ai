@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/admin/audit-log";
 
 // Default affiliate settings
 const DEFAULT_AFFILIATE_SETTINGS = {
@@ -130,6 +131,15 @@ export async function PUT(req: NextRequest) {
         }
       }
     }
+
+    // Log audit action
+    await logAdminAction({
+      adminEmail: adminContext.email,
+      adminId: adminContext.userId,
+      action: "update_site_settings",
+      targetType: "site_settings",
+      newValue: settings,
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {
