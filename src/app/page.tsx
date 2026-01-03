@@ -14,7 +14,6 @@ import {
   LazyCompetitorComparison,
   LazyFAQSection,
   LazyTrustIndicators,
-  LazyNewsletterCapture,
 } from "@/components/homepage";
 
 export default function HomePage() {
@@ -58,9 +57,6 @@ export default function HomePage() {
 
         {/* Trust Indicators - Social proof stats and badges */}
         <LazyTrustIndicators />
-
-        {/* Newsletter Capture - Email signup with incentive */}
-        <LazyNewsletterCapture />
       </main>
       <Footer />
     </>

@@ -87,7 +87,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-manrope), "Manrope", sans-serif;
-  --font-heading: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-heading: var(--font-unbounded), "Unbounded", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -170,7 +170,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+    font-family: var(--font-unbounded), sans-serif;
     color: var(--zh-headline);
     font-weight: 700;
   }
@@ -1191,3 +1191,316 @@
     background: #f0f0f0;
   }
 }
+
+/* ============================================
+   DARK FOOTER DESIGN SYSTEM
+   Sanity-style dark theme with gradient effects
+   ============================================ */
+
+/* Dark Footer Section */
+.footer-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 11, 11, 0.97) 0%,
+    rgba(40, 0, 0, 0.95) 25%,
+    rgba(11, 11, 11, 0.98) 50%,
+    rgba(25, 0, 50, 0.95) 75%,
+    rgba(11, 11, 11, 0.97) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: rgba(255, 255, 255, 0.75);
+  position: relative;
+}
+
+/* Footer Glassmorphism Overlay */
+.footer-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 40% at 50% 0%,
+    rgba(203, 0, 0, 0.15) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.footer-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 50% at 100% 100%,
+    rgba(105, 0, 255, 0.1) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+.footer-dark h1,
+.footer-dark h2,
+.footer-dark h3,
+.footer-dark h4,
+.footer-dark h5,
+.footer-dark h6 {
+  color: #ffffff;
+}
+
+.footer-dark p {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Footer Link Styles */
+.footer-link {
+  color: rgba(255, 255, 255, 0.6);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+}
+
+.footer-link-arrow {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.footer-link:hover .footer-link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Footer Column Headers */
+.footer-column-header {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 1.25rem;
+}
+
+/* Footer Primary Button - Red Gradient */
+.btn-footer-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #cb0000 0%, #e53935 100%);
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(203, 0, 0, 0.35);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-footer-primary:hover {
+  background: linear-gradient(135deg, #e53935 0%, #ff5252 100%);
+  box-shadow: 0 6px 28px rgba(203, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Footer Outline Button */
+.btn-footer-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-footer-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.status-badge:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Status Dot Pulse Animation */
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-dot-green {
+  background-color: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+}
+
+.status-dot-yellow {
+  background-color: #f5a623;
+  box-shadow: 0 0 8px rgba(245, 166, 35, 0.6);
+}
+
+/* Large Brand Text Animation */
+@keyframes footerBrandShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.footer-brand-text {
+  font-family: var(--font-heading);
+  font-size: clamp(4.05rem, 15vw, 9.05rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  background: linear-gradient(
+    145deg,
+    #6900ff 0%,
+    #f5a623 25%,
+    #f5a623 50%,
+    #6900ff 75%,
+    #f5a623 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: footerBrandShift 10s ease-in-out infinite;
+  opacity: 0.85;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Footer Social Icon */
+.footer-social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.footer-social-icon:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Footer Divider */
+.footer-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(255, 255, 255, 0.1) 80%,
+    transparent 100%
+  );
+}
+
+/* Theme Toggle Group */
+.theme-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover,
+.theme-toggle-btn.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Reduced motion support for footer animations
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+
+  .footer-brand-text {
+    animation: none;
+  }
+
+  .footer-link:hover,
+  .btn-footer-primary:hover,
+  .btn-footer-outline:hover,
+  .footer-social-icon:hover {
+    transform: none;
+  }
+}
+*/

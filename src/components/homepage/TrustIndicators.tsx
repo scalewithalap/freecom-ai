@@ -9,6 +9,7 @@ import {
   Star,
   CreditCard,
   Clock,
+  Lock,
 } from "lucide-react";
 import { staggerContainer, fadeInUp } from "./AnimationVariants";
 
@@ -59,7 +60,7 @@ export function TrustIndicators() {
 
   return (
     <section
-      className="py-16 md:py-20 section-pastel-gradient"
+      className="py-15 md:py-20 section-pastel-gradient"
       aria-label="Trust indicators"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -108,12 +109,9 @@ export function TrustIndicators() {
 
           {/* Payment Icons */}
           <div className="flex items-center gap-2">
-            <div className="bg-gray-100 rounded px-2 py-1 text-xs font-semibold text-gray-700">
-              stripe
-            </div>
-            <div className="bg-gray-100 rounded px-2 py-1 text-xs font-bold">
-              <span className="text-blue-600">Pay</span>
-              <span className="text-blue-400">Pal</span>
+            <div className=" px-2 py-1 text-xs font-semibold flex items-center gap-2 text-[#1a1a1a]/60">
+              <Lock className="w-4 h-4" />
+              <span className="text-sm font-medium">Secure Payments with</span>
             </div>
             <div className="bg-gray-100 rounded px-2 py-1 text-xs font-bold text-blue-600">
               VISA

@@ -63,9 +63,9 @@ export function HeroSection() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+      <div className="relative z-10 w-[95%] max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
         <motion.div
-          className="max-w-4xl mx-auto text-center"
+          className="text-center"
           initial={shouldAnimate ? "hidden" : undefined}
           animate={shouldAnimate ? "visible" : undefined}
           variants={staggerContainer}
@@ -81,17 +81,22 @@ export function HeroSection() {
           {/* Main Headline */}
           <motion.h1
             variants={fadeInUp}
-            className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#070707] leading-[1.1] mb-6"
+            className="font-heading font-bold text-[#070707] leading-[1.1] mb-6"
           >
-            Eliminate Complexity.
-            <br />
-            <span className="gradient-text">Accelerate Growth.</span>
+            <div className="flex flex-col items-center gap-2.5">
+              <span className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
+                Eliminate Complexity.
+              </span>
+              <span className="gradient-text text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+                Accelerate Growth.
+              </span>
+            </div>
           </motion.h1>
 
           {/* Subheadline */}
           <motion.p
             variants={fadeInUp}
-            className="text-lg sm:text-xl md:text-2xl text-[#1a1a1a]/70 max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-lg sm:text-xl md:text-2xl text-[#1a1a1a]/70 max-w-5xl mx-auto mb-10 leading-relaxed"
           >
             Digital products and battle-tested systems that transform
             overwhelmed entrepreneurs into systematic operators who execute

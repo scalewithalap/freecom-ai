@@ -70,12 +70,6 @@ const nextConfig: NextConfig = {
         : false,
   },
 
-  // Experimental performance features
-  experimental: {
-    // Optimize package imports
-    optimizePackageImports: ["lucide-react", "motion", "@radix-ui/react-icons"],
-  },
-
   // Security headers
   async headers() {
     return [
