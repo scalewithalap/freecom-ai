@@ -216,16 +216,16 @@ export function Header() {
   return (
     <>
       <header
-        className={`mx-auto fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[75%] max-w-[1440px] transition-all duration-300 ease-in-out ${
+        className={`mx-auto fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[85%] max-w-[1440px] transition-all duration-300 ease-in-out ${
           isVisible
             ? "translate-y-0 opacity-100"
             : "-translate-y-[calc(100%+2rem)] opacity-0"
         }`}
       >
-        <nav className="bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-gray-100 px-6 py-4">
+        <nav className="bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-gray-100 px-8 py-4 section-light-gradient">
           <div className="flex items-center justify-between relative">
             {/* Logo */}
-            <Link href="/" className="shrink-0 z-10">
+            <Link href="/" className="shrink-0 z-10 flex items-center gap-2">
               <Image
                 src="/Logo.png"
                 alt="Zero Headache"
@@ -234,6 +234,9 @@ export function Header() {
                 className="h-8 sm:h-10 w-auto"
                 priority
               />
+              <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-[#CB0000] to-[#6900FF] text-white rounded-full">
+                Beta
+              </span>
             </Link>
 
             {/* Desktop Navigation - Centered */}
