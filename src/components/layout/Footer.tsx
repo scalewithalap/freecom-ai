@@ -164,7 +164,7 @@ export function Footer() {
               <Link href="/shop">
                 <Button
                   size="lg"
-                  className="bg-transparent hover:bg-transparent border-2 border-[#CB0000] hover:border-[#6900FF] text-[#CB0000] hover:text-[#6900FF] font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="bg-transparent hover:bg-transparent border-2 hover:border-[#CB0000] border-[#6900FF] hover:text-[#CB0000] text-[#6900FF] font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
                 >
                   Explore Products
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

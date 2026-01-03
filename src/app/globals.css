@@ -357,7 +357,7 @@
     background-clip: text;
   }
 
-  /* Homepage Section Backgrounds */
+  /* Homepage Section */
   .section-light-gradient {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
   }
@@ -369,6 +369,14 @@
       rgba(135, 206, 250, 0.1) 50%,
       rgba(200, 162, 200, 0.1) 100%
     );
+  }
+
+  .span-gradient {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border-radius: 9999px;
+    background: linear-gradient(to right, #cb0000, #6900ff);
+    color: white;
   }
 
   /* Admin sidebar margin - uses CSS variable set by AdminSidebar component */

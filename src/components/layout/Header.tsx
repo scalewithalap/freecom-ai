@@ -151,7 +151,6 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const { getItemCount, openCart } = useCartStore();
   const itemCount = getItemCount();
 
@@ -160,40 +159,59 @@ export function Header() {
     setMounted(true);
   }, []);
 
-  // Smart sticky header - hide on scroll down, show on scroll up
+  // Robust sticky header - hide on scroll down, show on scroll up
   useEffect(() => {
-    const handleScroll = () => {
+    const threshold = 15;
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    const updateHeader = () => {
       const currentScrollY = window.scrollY;
-      const scrollThreshold = 20; // Minimum scroll amount to trigger hide/show
 
       // Don't hide if mobile menu is open
       if (mobileMenuOpen) {
         setIsVisible(true);
+        lastScrollY = currentScrollY;
+        ticking = false;
         return;
       }
 
-      // At top of page - always show
+      // Always show at top of page
       if (currentScrollY < 50) {
         setIsVisible(true);
-        setLastScrollY(currentScrollY);
+        lastScrollY = currentScrollY;
+        ticking = false;
         return;
       }
 
-      // Scrolling down - hide header
-      if (currentScrollY > lastScrollY + scrollThreshold) {
-        setIsVisible(false);
-        setLastScrollY(currentScrollY);
+      const diff = Math.abs(currentScrollY - lastScrollY);
+
+      // Only act if scrolled more than threshold
+      if (diff > threshold) {
+        if (currentScrollY > lastScrollY) {
+          // Scrolling down
+          setIsVisible(false);
+        } else {
+          // Scrolling up
+          setIsVisible(true);
+        }
+        // Update lastScrollY only when we've exceeded threshold and acted
+        lastScrollY = currentScrollY;
       }
-      // Scrolling up - show header
-      else if (currentScrollY < lastScrollY - scrollThreshold) {
-        setIsVisible(true);
-        setLastScrollY(currentScrollY);
+
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeader);
+        ticking = true;
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY, mobileMenuOpen]);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobileMenuOpen]);
 
   return (
     <>

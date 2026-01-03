@@ -1581,7 +1581,7 @@ ON CONFLICT (key) DO NOTHING;
 INSERT INTO subscription_plans (name, slug, description, price, billing_interval, discount_percent, is_popular, features) VALUES
   ('Monthly Premium', 'monthly', 'Access exclusive products and get 10% off all purchases', 9.99, 'month', 10.00, FALSE,
    '["Access to subscriber-exclusive products", "10% discount on all purchases", "Priority support", "Early access to new releases"]'::jsonb),
-  ('Yearly Premium', 'yearly', 'Best value - Save 33% with annual billing', 79.99, 'year', 10.00, TRUE,
+  ('Yearly Premium', 'yearly', 'Best value - Save 20% with annual billing', 149.99, 'year', 10.00, TRUE,
    '["Access to subscriber-exclusive products", "10% discount on all purchases", "Priority support", "Early access to new releases", "Save 33% vs monthly"]'::jsonb)
 ON CONFLICT (slug) DO NOTHING;
 
