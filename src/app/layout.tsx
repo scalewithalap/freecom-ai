@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Manrope, Unbounded } from "next/font/google";
+import { Manrope, Host_Grotesk } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "sonner";
 import { PaddleProvider } from "@/components/providers/paddle-provider";
@@ -28,10 +28,10 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const unbounded = Unbounded({
+const host_grotesk = Host_Grotesk({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-unbounded",
+  variable: "--font-host-grotesk",
   display: "swap",
 });
 
@@ -70,7 +70,10 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en" className={`${manrope.variable} ${unbounded.variable}`}>
+      <html
+        lang="en"
+        className={`${manrope.variable} ${host_grotesk.variable}`}
+      >
         <head>
           {/* PWA Meta Tags */}
           <meta name="theme-color" content="#CB0000" />
