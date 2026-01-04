@@ -157,7 +157,7 @@ export default function AdminBundles() {
             You do not have permission to access this page.
           </p>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -180,7 +180,7 @@ export default function AdminBundles() {
           onSearch={setSearchQuery}
           actions={
             <Link href="/admin/bundles/new">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Bundle
               </Button>
@@ -203,7 +203,7 @@ export default function AdminBundles() {
               </p>
               {!searchQuery && (
                 <Link href="/admin/bundles/new">
-                  <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                  <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                     <Plus className="w-4 h-4 mr-2" />
                     Create Bundle
                   </Button>

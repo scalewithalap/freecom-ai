@@ -51,11 +51,47 @@ const TIER_COLORS: Record<
   elite: { bg: "bg-amber-50", text: "text-amber-700", icon: CreditCard },
 };
 
+interface AIFeature {
+  id: string;
+  feature_key: string;
+  name: string;
+  description: string | null;
+  credits_per_use: number;
+  min_tier: string;
+  is_active: boolean;
+}
+
 export default function SubscriptionPlansPage() {
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
+  const [aiFeatures, setAiFeatures] = useState<AIFeature[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [editingPlan, setEditingPlan] = useState<SubscriptionPlan | null>(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
+
+  // Scroll lock when modal is open
+  useEffect(() => {
+    if (editingPlan || showCreateModal) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [editingPlan, showCreateModal]);
+
+  // Fetch AI features (using public endpoint)
+  const fetchAiFeatures = useCallback(async () => {
+    try {
+      const response = await fetch("/api/ai/features");
+      if (response.ok) {
+        const data = await response.json();
+        setAiFeatures(data.features || []);
+      }
+    } catch (error) {
+      console.error("Error fetching AI features:", error);
+    }
+  }, []);
 
   const fetchPlans = useCallback(async () => {
     try {
@@ -73,7 +109,8 @@ export default function SubscriptionPlansPage() {
 
   useEffect(() => {
     fetchPlans();
-  }, [fetchPlans]);
+    fetchAiFeatures();
+  }, [fetchPlans, fetchAiFeatures]);
 
   const handleSavePlan = async (plan: Partial<SubscriptionPlan>) => {
     try {
@@ -349,6 +386,7 @@ export default function SubscriptionPlansPage() {
         {(editingPlan || showCreateModal) && (
           <PlanEditModal
             plan={editingPlan}
+            aiFeatures={aiFeatures}
             onSave={handleSavePlan}
             onClose={() => {
               setEditingPlan(null);
@@ -364,10 +402,12 @@ export default function SubscriptionPlansPage() {
 // Plan Edit Modal Component
 function PlanEditModal({
   plan,
+  aiFeatures,
   onSave,
   onClose,
 }: {
   plan: SubscriptionPlan | null;
+  aiFeatures: AIFeature[];
   onSave: (plan: Partial<SubscriptionPlan>) => void;
   onClose: () => void;
 }) {
@@ -395,19 +435,60 @@ function PlanEditModal({
       paddle_price_id: "",
     }
   );
-  const [featuresText, setFeaturesText] = useState(
-    (plan?.features || []).join("\n")
+
+  // Extract AI feature keys from existing features array
+  const getInitialSelectedFeatures = () => {
+    const features = plan?.features || [];
+    const featureKeys: string[] = [];
+    aiFeatures.forEach((af) => {
+      if (features.some((f) => f.includes(af.name))) {
+        featureKeys.push(af.feature_key);
+      }
+    });
+    return featureKeys;
+  };
+
+  const [selectedAiFeatures, setSelectedAiFeatures] = useState<string[]>(
+    getInitialSelectedFeatures
   );
   const [isSaving, setIsSaving] = useState(false);
+
+  // Toggle AI feature selection
+  const toggleAiFeature = (featureKey: string) => {
+    setSelectedAiFeatures((prev) =>
+      prev.includes(featureKey)
+        ? prev.filter((k) => k !== featureKey)
+        : [...prev, featureKey]
+    );
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
 
-    const features = featuresText
-      .split("\n")
-      .map((f) => f.trim())
-      .filter((f) => f);
+    // Build features array from selected AI features + plan benefits
+    const features: string[] = [];
+
+    // Add credits feature
+    if (formData.monthly_credits && formData.monthly_credits > 0) {
+      features.push(`${formData.monthly_credits} AI credits/month`);
+    }
+
+    // Add selected AI features by name
+    selectedAiFeatures.forEach((key) => {
+      const feature = aiFeatures.find((f) => f.feature_key === key);
+      if (feature) {
+        features.push(feature.name);
+      }
+    });
+
+    // Add store discount
+    if (
+      formData.store_discount_percent &&
+      formData.store_discount_percent > 0
+    ) {
+      features.push(`${formData.store_discount_percent}% store discount`);
+    }
 
     await onSave({
       ...formData,
@@ -583,17 +664,47 @@ function PlanEditModal({
             />
           </div>
 
+          {/* AI Features Checkboxes */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Features (one per line)
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Included AI Features
             </label>
-            <textarea
-              value={featuresText}
-              onChange={(e) => setFeaturesText(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
-              rows={5}
-              placeholder="100 AI credits/month&#10;AI Content Studio&#10;10% store discount"
-            />
+            <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+              {aiFeatures.length === 0 ? (
+                <p className="text-sm text-gray-500 italic">
+                  No AI features configured. Add features in AI Feature Credits.
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  {aiFeatures
+                    .filter((f) => f.is_active)
+                    .map((feature) => (
+                      <label
+                        key={feature.id}
+                        className="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-100 cursor-pointer hover:border-[#CB0000]/30 transition-colors"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedAiFeatures.includes(
+                            feature.feature_key
+                          )}
+                          onChange={() => toggleAiFeature(feature.feature_key)}
+                          className="w-4 h-4 mt-0.5 text-[#CB0000] rounded focus:ring-[#CB0000]"
+                        />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium text-gray-900">
+                            {feature.name}
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            {feature.credits_per_use} credit
+                            {feature.credits_per_use !== 1 ? "s" : ""}/use
+                          </p>
+                        </div>
+                      </label>
+                    ))}
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-4">
@@ -609,7 +720,7 @@ function PlanEditModal({
                 }
                 className="w-4 h-4 text-[#CB0000] rounded focus:ring-[#CB0000]"
               />
-              <span className="text-sm text-gray-700">Exclusive Access</span>
+              <span className="text-sm text-gray-700">AI Tools Access</span>
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
               <input

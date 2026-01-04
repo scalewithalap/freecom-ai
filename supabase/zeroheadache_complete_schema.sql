@@ -1867,7 +1867,7 @@ CREATE TABLE IF NOT EXISTS ai_generations (
   input_tokens INTEGER,
   output_tokens INTEGER,
   total_tokens INTEGER,
-  model_used TEXT DEFAULT 'gemini-1.5-flash',
+  model_used TEXT DEFAULT 'gemini-2.5-flash-lite-preview-09-2025',
   
   -- Credit charged
   credits_charged INTEGER DEFAULT 1,

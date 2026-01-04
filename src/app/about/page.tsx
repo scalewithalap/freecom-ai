@@ -30,7 +30,7 @@ export default function AboutPage() {
       title: "Systems Over Motivation",
       description:
         "Motivation fades. Systems compound. Our products are built around sustainable frameworks that work even when you don't feel like it.",
-      gradient: "from-[#6900FF]/10 to-[#9B4DFF]/10",
+      gradient: "from-purple-600/10 to-[#9B4DFF]/10",
     },
     {
       icon: Shield,
@@ -179,7 +179,7 @@ export default function AboutPage() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
                 <Shield className="w-8 h-8 text-[#CB0000]" />
               </div>
               <h2 className="font-heading text-3xl font-bold text-[#070707] mb-6">
@@ -205,7 +205,7 @@ export default function AboutPage() {
                 ))}
               </ul>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold text-lg px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold text-lg px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
                   See Our Products
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>

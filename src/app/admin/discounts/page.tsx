@@ -239,7 +239,7 @@ export default function AdminDiscountsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -300,7 +300,7 @@ export default function AdminDiscountsPage() {
           actions={
             <Button
               onClick={openCreateModal}
-              className="bg-[#CB0000] hover:bg-[#6900FF]"
+              className="bg-[#CB0000] hover:bg-purple-600"
             >
               <Plus className="w-4 h-4 mr-2" />
               Create Discount
@@ -772,7 +772,7 @@ export default function AdminDiscountsPage() {
                 <Button
                   type="submit"
                   disabled={formLoading}
-                  className="bg-[#CB0000] hover:bg-[#6900FF]"
+                  className="bg-[#CB0000] hover:bg-purple-600"
                 >
                   {formLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />

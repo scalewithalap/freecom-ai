@@ -136,7 +136,7 @@ export default function CartRestorePage() {
                 {error}. The cart may have expired or already been used.
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   Browse Products
                 </Button>
               </Link>
@@ -215,7 +215,7 @@ export default function CartRestorePage() {
               </Button>
               <Button
                 onClick={() => router.push("/checkout")}
-                className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold flex items-center gap-2 rounded-full"
+                className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold flex items-center gap-2 rounded-full"
               >
                 Proceed to Checkout
                 <ArrowRight className="w-4 h-4" />

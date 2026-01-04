@@ -308,7 +308,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <Link
                 key={cat.slug}
                 href={`/blog?category=${cat.slug}`}
-                className="px-4 py-1.5 rounded-full border border-[#cb0000] text-[18px] font-bold text-[#cb0000] hover:border-[#6900FF] hover:text-[#6900FF] transition-colors leading-relaxed"
+                className="px-4 py-1.5 rounded-full border border-[#cb0000] text-[18px] font-bold text-[#cb0000] hover:border-purple-600 hover:text-purple-600 transition-colors leading-relaxed"
               >
                 <span className="flex items-center gap-1">
                   <Package className="mr-1 w-5 h-5" />
@@ -341,7 +341,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <Link
                     key={tag}
                     href={`/blog/tag/${encodeURIComponent(tag)}`}
-                    className="text-[17px] font-semibold px-3 capitalize py-1.5 rounded-full border border-[#070707]/30 text-[#070707]/70 hover:border-[#6900FF] hover:text-[#6900FF] transition-colors"
+                    className="text-[17px] font-semibold px-3 capitalize py-1.5 rounded-full border border-[#070707]/30 text-[#070707]/70 hover:border-purple-600 hover:text-purple-600 transition-colors"
                   >
                     #{tag}
                   </Link>
@@ -420,7 +420,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <aside className="hidden lg:block lg:w-fit shrink-0 self-start sticky top-10 z-10">
               <div className="bg-white border border-[#e5e5e5]/60 rounded-2xl p-6 shadow-sm max-h-[calc(100vh-120px)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-1 h-5 bg-linear-to-b from-[#CB0000] to-[#6900FF] rounded-full" />
+                  <div className="w-1 h-5 bg-linear-to-b from-[#CB0000] to-purple-600 rounded-full" />
                   <h3 className="font-heading font-bold text-lg text-[#070707]">
                     Table of Contents
                   </h3>

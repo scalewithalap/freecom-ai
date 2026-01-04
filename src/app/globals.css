@@ -7,7 +7,7 @@
 :root {
   /* Brand Colors */
   --zh-primary: #cb0000;
-  --zh-primary-hover: #6900ff;
+  --zh-primary-hover: #9810fa;
   --zh-accent: #f5a623;
   --zh-headline: #070707;
   --zh-body: #1a1a1a;
@@ -37,7 +37,7 @@
 
   /* Charts */
   --chart-1: #cb0000;
-  --chart-2: #6900ff;
+  --chart-2: purple-600;
   --chart-3: #f5a623;
   --chart-4: #070707;
   --chart-5: #1a1a1a;
@@ -375,7 +375,7 @@
     display: inline-block;
     padding: 0.35rem 1rem;
     border-radius: 9999px;
-    background: linear-gradient(to right, #cb0000, #6900ff);
+    background: linear-gradient(to right, #cb0000, purple-600);
     color: white;
   }
 
@@ -1370,10 +1370,10 @@
   text-transform: uppercase;
   background: linear-gradient(
     145deg,
-    #6900ff 0%,
+    purple-600 0%,
     #f5a623 25%,
     #f5a623 50%,
-    #6900ff 75%,
+    purple-600 75%,
     #f5a623 100%
   );
   background-size: 300% 300%;

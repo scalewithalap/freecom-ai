@@ -1,27 +1,17 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { currentUser } from "@clerk/nextjs/server";
+import { verifyAdmin } from "@/lib/admin/auth";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || "")
-  .split(",")
-  .map((e) => e.trim().toLowerCase());
-
-async function isAdmin() {
-  const user = await currentUser();
-  if (!user) return false;
-  const email = user.emailAddresses[0]?.emailAddress?.toLowerCase();
-  return email ? ADMIN_EMAILS.includes(email) : false;
-}
-
 // GET - Fetch prompts (with optional filters)
 export async function GET(request: Request) {
-  try {
-    if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext || !adminContext.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  try {
     const supabase = createServerSupabaseClient();
     const { searchParams } = new URL(request.url);
     const category = searchParams.get("category");
@@ -55,11 +45,12 @@ export async function GET(request: Request) {
 
 // POST - Create new prompt
 export async function POST(request: Request) {
-  try {
-    if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext || !adminContext.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  try {
     const supabase = createServerSupabaseClient();
     const body = await request.json();
 
@@ -93,11 +84,12 @@ export async function POST(request: Request) {
 
 // PUT - Update prompt
 export async function PUT(request: Request) {
-  try {
-    if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext || !adminContext.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  try {
     const supabase = createServerSupabaseClient();
     const body = await request.json();
     const { id, ...updateData } = body;
@@ -133,11 +125,12 @@ export async function PUT(request: Request) {
 
 // DELETE - Delete prompt
 export async function DELETE(request: Request) {
-  try {
-    if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext || !adminContext.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
+  try {
     const supabase = createServerSupabaseClient();
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");

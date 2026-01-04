@@ -7,10 +7,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import {
-  consumeCredit,
-  canUseFeature,
-} from "@/lib/credits";
+import { consumeCredit, canUseFeature } from "@/lib/credits";
 
 // Initialize Gemini
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
@@ -133,7 +130,9 @@ ${additionalContext ? `Additional Context: ${additionalContext}` : ""}
 Please generate the content now.`;
 
     // Generate with Gemini
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({
+      model: "gemini-2.5-flash-lite-preview-09-2025",
+    });
 
     const result = await model.generateContent({
       contents: [
@@ -157,7 +156,7 @@ Please generate the content now.`;
       input_prompt: userPrompt,
       input_context: { topic, contentType, tone, additionalContext },
       output_content: generatedContent,
-      model_used: "gemini-1.5-flash",
+      model_used: "gemini-2.5-flash-lite-preview-09-2025",
       credits_charged: 1,
       latency_ms: latencyMs,
     });

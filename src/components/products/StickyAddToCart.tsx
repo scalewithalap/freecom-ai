@@ -108,7 +108,7 @@ export function StickyAddToCart({
                 className={`px-6 font-bold ${
                   inCart
                     ? "bg-green-600 hover:bg-green-700 text-white"
-                    : "bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                    : "bg-[#CB0000] hover:bg-purple-600 text-white"
                 }`}
               >
                 <ShoppingCart className="w-4 h-4 mr-2" />

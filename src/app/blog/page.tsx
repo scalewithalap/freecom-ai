@@ -132,7 +132,7 @@ export default function BlogPage() {
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                         <BookOpen className="w-5 h-5 text-[#CB0000]" />
                       </div>
                       <h1 className="gradient-text font-heading text-3xl md:text-4xl font-bold text-[#070707]">
@@ -212,7 +212,7 @@ export default function BlogPage() {
                 animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
                 transition={{ duration: 0.4 }}
               >
-                <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+                <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
                   <BookOpen className="w-8 h-8 text-[#1a1a1a]/30" />
                 </div>
                 <p className="text-[#1a1a1a]/60 text-lg">
@@ -257,7 +257,7 @@ export default function BlogPage() {
                                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
                               ) : null}
-                              <Badge className="absolute top-4 left-4 bg-[#6900FF] text-white border-0 text-sm py-1 px-3">
+                              <Badge className="absolute top-4 left-4 bg-purple-600 text-white border-0 text-sm py-1 px-3">
                                 Featured
                               </Badge>
                             </div>
@@ -272,7 +272,7 @@ export default function BlogPage() {
                                 ] || post.category}
                               </Badge>
 
-                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-[#6900FF] transition-colors">
+                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-purple-600 transition-colors">
                                 {post.title}
                               </h3>
                               <p className="text-[#1a1a1a]/70 line-clamp-2">
@@ -333,7 +333,7 @@ export default function BlogPage() {
                             </div>
                             <div className="p-5 flex-1">
                               <div className="flex justify-start items-center gap-2 mb-2">
-                                <Badge className="bg-[#6900FF] text-white border-0 text-sm py-1 px-3">
+                                <Badge className="bg-purple-600 text-white border-0 text-sm py-1 px-3">
                                   Featured
                                 </Badge>
                                 <Badge
@@ -346,7 +346,7 @@ export default function BlogPage() {
                                   ] || post.category}
                                 </Badge>
                               </div>
-                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-[#6900FF] transition-colors">
+                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-purple-600 transition-colors">
                                 {post.title}
                               </h3>
                               <p className="text-[#1a1a1a]/70 text-sm line-clamp-2 mb-3">
@@ -375,7 +375,7 @@ export default function BlogPage() {
                                 </span>
                               </div>
                             </div>
-                            <div className="flex items-center mr-6 hover:font-semibold text-[#cb0000] hover:text-[#6900ff]/80 transition-colors">
+                            <div className="flex items-center mr-6 hover:font-semibold text-[#cb0000] hover:text-purple-600/80 transition-colors">
                               <Link
                                 href={`/blog/${post.slug}`}
                                 className="flex items-center group"
@@ -444,7 +444,7 @@ export default function BlogPage() {
                                 ] || post.category}
                               </Badge>
 
-                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-[#6900ff] transition-colors">
+                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-purple-600 transition-colors">
                                 {post.title}
                               </h3>
                               <p className="text-[#1a1a1a]/70 line-clamp-2">
@@ -513,7 +513,7 @@ export default function BlogPage() {
                                   post.category || "General Category"
                                 ] || post.category}
                               </Badge>
-                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-[#6900ff] transition-colors">
+                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-purple-600 transition-colors">
                                 {post.title}
                               </h3>
                               <p className="text-[#1a1a1a]/70 text-sm line-clamp-2 mb-3">
@@ -542,7 +542,7 @@ export default function BlogPage() {
                                 </span>
                               </div>
                             </div>
-                            <div className="flex items-center mr-6 hover:font-semibold text-[#cb0000] hover:text-[#6900ff]/80 transition-colors">
+                            <div className="flex items-center mr-6 hover:font-semibold text-[#cb0000] hover:text-purple-600/80 transition-colors">
                               <Link
                                 href={`/blog/${post.slug}`}
                                 className="flex items-center group"

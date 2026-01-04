@@ -594,14 +594,14 @@ export async function POST(request: NextRequest) {
                   const giftEmailHtml = `
                     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
                       <div style="text-align: center; padding: 30px 0;">
-                        <h1 style="color: #6900FF; margin: 0;">🎁 You've Received a Gift!</h1>
+                        <h1 style="color: purple-600; margin: 0;">🎁 You've Received a Gift!</h1>
                       </div>
                       <div style="background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%); padding: 30px; border-radius: 16px; margin-bottom: 20px;">
                         <p style="font-size: 18px; color: #333; margin: 0 0 10px;">Hey${giftRecipientName ? ` ${giftRecipientName}` : ""},</p>
                         <p style="color: #666;"><strong>${customerEmail?.split("@")[0] || "Someone special"}</strong> sent you a gift!</p>
                         ${
                           giftMessage
-                            ? `<div style="background: white; padding: 20px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #6900FF;">
+                            ? `<div style="background: white; padding: 20px; border-radius: 12px; margin: 20px 0; border-left: 4px solid purple-600;">
                           <p style="margin: 0; font-style: italic; color: #555;">&quot;${giftMessage}&quot;</p>
                         </div>`
                             : ""
@@ -613,7 +613,7 @@ export async function POST(request: NextRequest) {
                       </div>
                       <div style="text-align: center; padding: 20px; background: #f9fafb; border-radius: 12px;">
                         <p style="margin: 0 0 15px; color: #666;">Use this code to redeem your gift:</p>
-                        <div style="font-family: monospace; font-size: 28px; font-weight: bold; color: #6900FF; background: white; padding: 15px 30px; border-radius: 8px; display: inline-block; letter-spacing: 2px;">
+                        <div style="font-family: monospace; font-size: 28px; font-weight: bold; color: purple-600; background: white; padding: 15px 30px; border-radius: 8px; display: inline-block; letter-spacing: 2px;">
                           ${giftCode}
                         </div>
                         <div style="margin-top: 20px;">

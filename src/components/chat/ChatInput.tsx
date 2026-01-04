@@ -147,7 +147,7 @@ export function ChatInput({ onSend, onUpload, disabled }: ChatInputProps) {
             (!message.trim() && attachments.length === 0) ||
             attachments.some((a) => a.uploading)
           }
-          className="p-2 bg-[#CB0000] hover:bg-[#6900FF] rounded-full w-10 h-10"
+          className="p-2 bg-[#CB0000] hover:bg-purple-600 rounded-full w-10 h-10"
         >
           {sending ? (
             <Loader2 className="w-4 h-4 animate-spin" />

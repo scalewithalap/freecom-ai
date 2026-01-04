@@ -185,7 +185,7 @@ export default function AdminPopupEditPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -611,7 +611,7 @@ export default function AdminPopupEditPage() {
             <Button
               type="submit"
               disabled={saving}
-              className="bg-[#CB0000] hover:bg-[#6900FF]"
+              className="bg-[#CB0000] hover:bg-purple-600"
             >
               {saving ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />

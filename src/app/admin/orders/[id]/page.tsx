@@ -390,7 +390,7 @@ export default function OrderDetailPage() {
                       <Tag className="w-4 h-4" />
                       Discount
                       {order.discount_code && (
-                        <Badge className="bg-[#6900FF]/10 text-[#6900FF] border-0 text-xs ml-1">
+                        <Badge className="bg-purple-600/10 text-purple-600 border-0 text-xs ml-1">
                           {order.discount_code}
                         </Badge>
                       )}
@@ -434,7 +434,7 @@ export default function OrderDetailPage() {
                 {order.discount_code && (
                   <div className="flex justify-between">
                     <span className="text-gray-500">Coupon Used</span>
-                    <Badge className="bg-[#6900FF]/10 text-[#6900FF] border-0">
+                    <Badge className="bg-purple-600/10 text-purple-600 border-0">
                       {order.discount_code}
                     </Badge>
                   </div>
@@ -460,7 +460,7 @@ export default function OrderDetailPage() {
                         className="w-12 h-12 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="w-12 h-12 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-linear-to-br from-[#CB0000] to-purple-600 rounded-full flex items-center justify-center">
                         <span className="text-white font-bold text-lg">
                           {(
                             order.customer.first_name?.[0] ||

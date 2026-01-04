@@ -57,7 +57,7 @@ export function ReviewSummary({
         className={`bg-linear-to-r from-purple-50 to-indigo-50 rounded-xl p-6 ${className}`}
       >
         <div className="flex items-center gap-3">
-          <Loader2 className="w-5 h-5 animate-spin text-[#6900FF]" />
+          <Loader2 className="w-5 h-5 animate-spin text-purple-600" />
           <span className="text-gray-600">Generating AI summary...</span>
         </div>
       </div>
@@ -74,7 +74,7 @@ export function ReviewSummary({
     >
       {/* Header */}
       <div className="flex items-center gap-2 mb-4">
-        <div className="w-8 h-8 rounded-lg bg-linear-to-br from-[#6900FF] to-[#9B4DFF] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-lg bg-linear-to-br from-purple-600 to-[#9B4DFF] flex items-center justify-center">
           <Sparkles className="w-4 h-4 text-white" />
         </div>
         <div>

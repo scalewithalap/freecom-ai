@@ -202,7 +202,9 @@ ${documentText.slice(0, 15000)}
 Provide your analysis in the specified JSON format.`;
 
     // Generate with Gemini
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({
+      model: "gemini-2.5-flash-lite-preview-09-2025",
+    });
 
     const result = await model.generateContent({
       contents: [{ role: "user", parts: [{ text: fullPrompt }] }],
@@ -271,7 +273,7 @@ Provide your analysis in the specified JSON format.`;
         textLength: documentText.length,
       },
       output_content: JSON.stringify(analysis),
-      model_used: "gemini-1.5-flash",
+      model_used: "gemini-2.5-flash-lite-preview-09-2025",
       credits_charged: 1,
       latency_ms: latencyMs,
     });

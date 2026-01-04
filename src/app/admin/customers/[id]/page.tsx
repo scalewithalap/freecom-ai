@@ -188,7 +188,7 @@ export default function CustomerDetailPage() {
                 />
               </div>
             ) : (
-              <div className="w-20 h-20 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center">
+              <div className="w-20 h-20 bg-linear-to-br from-[#CB0000] to-purple-600 rounded-full flex items-center justify-center">
                 <span className="text-white text-2xl font-bold">
                   {(
                     customer.first_name?.[0] || customer.email[0]

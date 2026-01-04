@@ -32,7 +32,7 @@ export default function PrivacyPage() {
                 Back to Home
               </Link>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                   <Shield className="w-6 h-6 text-[#CB0000]" />
                 </div>
                 <div>

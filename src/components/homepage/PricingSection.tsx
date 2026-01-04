@@ -119,7 +119,7 @@ export function PricingSection() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6900FF]/10 text-[#6900FF] text-sm font-semibold mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-600/10 text-purple-600 text-sm font-semibold mb-4">
             <Crown className="w-4 h-4" />
             Simple Pricing
           </span>
@@ -240,16 +240,16 @@ export function PricingSection() {
             {currentPlan ? (
               <motion.div
                 variants={cardReveal}
-                className="glass-card-strong rounded-3xl overflow-hidden relative border-2 border-[#6900FF] shadow-xl"
+                className="glass-card-strong rounded-3xl overflow-hidden relative border-2 border-purple-600 shadow-xl"
               >
                 {/* Popular Badge */}
-                <div className="absolute top-0 right-0 bg-[#6900FF] text-white text-sm font-bold px-6 py-2 rounded-bl-2xl">
+                <div className="absolute top-0 right-0 bg-purple-600 text-white text-sm font-bold px-6 py-2 rounded-bl-2xl">
                   BEST VALUE
                 </div>
 
                 <div className="p-8 pt-12">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-linear-to-br from-[#6900FF] to-[#9B4DFF] rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-linear-to-br from-purple-600 to-[#9B4DFF] rounded-xl flex items-center justify-center">
                       <Crown className="w-6 h-6 text-white" />
                     </div>
                     <div>
@@ -287,7 +287,7 @@ export function PricingSection() {
                   <Button
                     onClick={() => handleSubscribe(currentPlan)}
                     disabled={subscribing}
-                    className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold text-lg py-6 rounded-xl mb-6"
+                    className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold text-lg py-6 rounded-xl mb-6"
                   >
                     {subscribing ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
@@ -313,7 +313,7 @@ export function PricingSection() {
                       <li key={i} className="flex items-center gap-3">
                         <div
                           className={`w-5 h-5 ${
-                            feature.highlight ? "bg-[#6900FF]" : "bg-green-100"
+                            feature.highlight ? "bg-purple-600" : "bg-green-100"
                           } rounded-full flex items-center justify-center shrink-0`}
                         >
                           <Check
@@ -327,7 +327,7 @@ export function PricingSection() {
                         <span
                           className={
                             feature.highlight
-                              ? "font-semibold text-[#6900FF]"
+                              ? "font-semibold text-purple-600"
                               : "text-gray-700"
                           }
                         >
@@ -356,7 +356,7 @@ export function PricingSection() {
         >
           <Link
             href="/pricing"
-            className="text-[#6900FF] hover:text-[#CB0000] font-semibold inline-flex items-center gap-2 transition-colors"
+            className="text-purple-600 hover:text-[#CB0000] font-semibold inline-flex items-center gap-2 transition-colors"
           >
             View full pricing details
             <ArrowRight className="w-4 h-4" />

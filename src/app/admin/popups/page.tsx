@@ -171,7 +171,7 @@ export default function AdminPopupsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -196,7 +196,7 @@ export default function AdminPopupsPage() {
             {popups.length} popup{popups.length !== 1 ? "s" : ""} configured
           </p>
           <Link href="/admin/popups/new">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF]">
+            <Button className="bg-[#CB0000] hover:bg-purple-600">
               <Plus className="w-4 h-4 mr-2" />
               Create Popup
             </Button>
@@ -215,7 +215,7 @@ export default function AdminPopupsPage() {
                 Create your first popup to engage visitors
               </p>
               <Link href="/admin/popups/new">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF]">
+                <Button className="bg-[#CB0000] hover:bg-purple-600">
                   <Plus className="w-4 h-4 mr-2" />
                   Create Popup
                 </Button>

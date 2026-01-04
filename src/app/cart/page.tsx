@@ -176,7 +176,7 @@ export default function CartPage() {
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                         <ShoppingBag className="w-5 h-5 text-[#CB0000]" />
                       </div>
                       <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
@@ -211,7 +211,7 @@ export default function CartPage() {
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
                 <ShoppingBag className="w-10 h-10 text-[#1a1a1a]/30" />
               </div>
               <h2 className="font-heading text-2xl font-bold text-[#070707] mb-2">
@@ -222,7 +222,7 @@ export default function CartPage() {
                 growth.
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Browse Products
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -483,7 +483,7 @@ export default function CartPage() {
                   <Link
                     href={`/checkout${appliedDiscount ? `?discount=${appliedDiscount.code}` : ""}`}
                   >
-                    <Button className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold py-4 text-lg transition-all duration-300">
+                    <Button className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold py-4 text-lg transition-all duration-300">
                       Proceed to Checkout
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>

@@ -232,7 +232,7 @@ export default function AdminProducts() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -305,7 +305,7 @@ export default function AdminProducts() {
               </label>
 
               <Link href="/admin/products/new">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                   <Plus className="w-4 h-4 mr-2" />
                   Add Product
                 </Button>
@@ -329,7 +329,7 @@ export default function AdminProducts() {
               </p>
               {!searchQuery && (
                 <Link href="/admin/products/new">
-                  <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                  <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                     <Plus className="w-4 h-4 mr-2" />
                     Add Product
                   </Button>

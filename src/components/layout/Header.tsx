@@ -63,6 +63,12 @@ const navLinks = [
         icon: BookOpen,
         description: "Curated AI prompts",
       },
+      {
+        name: "Idea Auditor",
+        href: "/idea-auditor",
+        icon: Sparkles,
+        description: "Audit your startup ideas",
+      },
     ],
   },
   { name: "Products", href: "/shop", icon: Store },
@@ -115,7 +121,7 @@ function UserDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#CB0000] hover:border-[#6900FF] transition-colors"
+        className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#CB0000] hover:border-purple-600 transition-colors"
       >
         {userAvatar ? (
           <Image
@@ -125,7 +131,7 @@ function UserDropdown() {
             className="object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-2xl">
+          <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center text-white font-bold text-2xl">
             {userName.charAt(0).toUpperCase()}
           </div>
         )}
@@ -135,7 +141,7 @@ function UserDropdown() {
         <div className="absolute right-0 mt-2 w-fit bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
           {/* User Info */}
           <div className="flex items-center gap-2.5 px-4 py-3 border-b border-gray-100">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#CB0000] hover:border-[#6900FF] transition-colors">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#CB0000] hover:border-purple-600 transition-colors">
               {userAvatar ? (
                 <Image
                   src={userAvatar}
@@ -144,7 +150,7 @@ function UserDropdown() {
                   className="object-cover"
                 />
               ) : (
-                <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-2xl">
+                <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center text-white font-bold text-2xl">
                   {userName.charAt(0).toUpperCase()}
                 </div>
               )}
@@ -183,7 +189,7 @@ function UserDropdown() {
               <Link
                 href="/admin"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-2.5 text-[#6900FF] hover:bg-purple-50 transition-colors"
+                className="flex items-center gap-3 px-4 py-2.5 text-purple-600 hover:bg-purple-50 transition-colors"
               >
                 <Shield className="w-4 h-4" />
                 Admin Panel
@@ -295,7 +301,7 @@ export function Header() {
                 className="h-8 sm:h-10 w-auto"
                 priority
               />
-              <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-[#CB0000] to-[#6900FF] text-white rounded-full">
+              <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-[#CB0000] to-purple-600 text-white rounded-full">
                 Beta
               </span>
             </Link>
@@ -319,9 +325,9 @@ export function Header() {
                             <Link
                               key={subLink.href}
                               href={subLink.href}
-                              className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-[#6900FF]/5 transition-colors border-t border-gray-100"
+                              className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-purple-600/5 transition-colors border-t border-gray-100"
                             >
-                              <Icon className="w-5 h-5 text-[#6900FF] mt-0.5" />
+                              <Icon className="w-5 h-5 text-purple-600 mt-0.5" />
                               <div>
                                 <p className="font-semibold text-gray-900 text-sm">
                                   {subLink.name}
@@ -389,7 +395,7 @@ export function Header() {
 
                 {/* GET PREMIUM CTA (Desktop only) */}
                 <Link href="/pricing" className="hidden md:block">
-                  <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold rounded-full px-6 transition-colors duration-300">
+                  <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-full px-6 transition-colors duration-300">
                     GET PREMIUM
                   </Button>
                 </Link>
@@ -475,7 +481,7 @@ export function Header() {
                           href="/pricing"
                           onClick={() => setMobileMenuOpen(false)}
                         >
-                          <Button className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold rounded-full transition-colors duration-300">
+                          <Button className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-full transition-colors duration-300">
                             GET PREMIUM
                           </Button>
                         </Link>

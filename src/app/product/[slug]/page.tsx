@@ -255,7 +255,7 @@ export default function ProductPage({
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
                 <Package className="w-8 h-8 text-[#1a1a1a]/30" />
               </div>
               <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
@@ -265,7 +265,7 @@ export default function ProductPage({
                 The product you're looking for doesn't exist.
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   Browse All Products
                 </Button>
               </Link>
@@ -407,7 +407,7 @@ export default function ProductPage({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Badge className="px-4 py-2 bg-[#6900FF]/10 text-[#6900FF] border-0 text-sm font-semibold cursor-pointer hover:bg-[#6900FF]/20 transition-colors">
+                  <Badge className="px-4 py-2 bg-purple-600/10 text-purple-600 border-0 text-sm font-semibold cursor-pointer hover:bg-purple-600/20 transition-colors">
                     {product.categoryLabel}
                   </Badge>
                 </Link>
@@ -416,7 +416,7 @@ export default function ProductPage({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Badge className="px-4 py-2 bg-[#6900FF]/10 text-black border-0 text-sm font-semibold cursor-pointer hover:bg-[#6900FF]/20 transition-colors">
+                  <Badge className="px-4 py-2 bg-purple-600/10 text-black border-0 text-sm font-semibold cursor-pointer hover:bg-purple-600/20 transition-colors">
                     {product.formatLabel}
                   </Badge>
                 </Link>
@@ -426,7 +426,7 @@ export default function ProductPage({
                   </Badge>
                 )}
                 {isExclusive && (
-                  <Badge className="px-4 py-2 bg-linear-to-r from-[#6900FF] to-[#9B4DFF] text-white border-0 text-sm font-semibold flex items-center gap-1">
+                  <Badge className="px-4 py-2 bg-linear-to-r from-purple-600 to-[#9B4DFF] text-white border-0 text-sm font-semibold flex items-center gap-1">
                     <Crown className="w-3.5 h-3.5" />
                     Premium Only
                   </Badge>
@@ -466,7 +466,7 @@ export default function ProductPage({
                       subscribers.
                     </p>
                     <Link href="/pricing">
-                      <Button className="w-full bg-[#6900FF] hover:bg-[#CB0000] text-white font-bold py-4 text-lg">
+                      <Button className="w-full bg-purple-600 hover:bg-[#CB0000] text-white font-bold py-4 text-lg">
                         <Crown className="w-5 h-5 mr-2" />
                         Subscribe to Unlock
                       </Button>
@@ -621,7 +621,7 @@ export default function ProductPage({
           <div className="mt-10">
             <div className="glass-content-card p-8 overflow-hidden">
               <h2 className="font-heading text-2xl font-bold text-[#070707] mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-[#6900FF] rounded-full" />
+                <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-purple-600 rounded-full" />
                 Product Overview
               </h2>
               <div
@@ -633,9 +633,9 @@ export default function ProductPage({
                   [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4
                   [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4
                   [&_li]:mb-2
-                  [&_a]:text-[#6900FF] [&_a]:underline [&_a]:hover:text-[#CB0000] [&_a]:break-all
+                  [&_a]:text-purple-600 [&_a]:underline [&_a]:hover:text-[#CB0000] [&_a]:break-all
                   [&_strong]:font-bold [&_strong]:text-[#070707]
-                  [&_blockquote]:border-l-4 [&_blockquote]:border-[#6900FF] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-600
+                  [&_blockquote]:border-l-4 [&_blockquote]:border-purple-600 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-600
                   [&_code]:bg-gray-100 [&_code]:px-2 [&_code]:py-1 [&_code]:rounded [&_code]:font-mono [&_code]:text-sm [&_code]:break-all
                   [&_pre]:bg-gray-900 [&_pre]:text-gray-100 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto
                   [&_img]:max-w-full [&_img]:h-auto"
@@ -650,7 +650,7 @@ export default function ProductPage({
           <div className="grid lg:grid-cols-2 gap-12 mt-10">
             <div className="bg-linear-to-br from-white via-white to-purple-50/30 rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
               <h2 className="font-heading text-2xl font-bold text-[#070707] mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-linear-to-b from-[#CB0000] to-[#6900FF] rounded-full" />
+                <span className="w-2 h-8 bg-linear-to-b from-[#CB0000] to-purple-600 rounded-full" />
                 What You'll Get?
               </h2>
               <div className="space-y-3">
@@ -684,7 +684,7 @@ export default function ProductPage({
             <div className="space-y-6">
               <div className="bg-linear-to-br from-white via-white to-indigo-50/30 rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
                 <h2 className="font-heading text-2xl font-bold text-[#070707] mb-6 flex items-center gap-3">
-                  <span className="w-2 h-8 bg-linear-to-b from-[#6900FF] to-[#9D4EDD] rounded-full" />
+                  <span className="w-2 h-8 bg-linear-to-b from-purple-600 to-[#9D4EDD] rounded-full" />
                   Product Features
                 </h2>
                 <div className="space-y-3">
@@ -693,7 +693,7 @@ export default function ProductPage({
                       key={index}
                       className="group flex items-center gap-4 p-3 rounded-xl bg-linear-to-r from-transparent to-transparent hover:from-purple-50 hover:to-transparent transition-all duration-300"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-linear-to-br from-[#6900FF] to-[#9D4EDD] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                      <div className="w-8 h-8 rounded-lg bg-linear-to-br from-purple-600 to-[#9D4EDD] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                         <svg
                           className="w-4 h-4 text-white"
                           fill="none"
@@ -727,7 +727,7 @@ export default function ProductPage({
           {product.faq.length > 0 && (
             <div className="mt-10 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
               <h2 className="font-heading text-2xl font-bold text-[#070707] mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-[#6900FF] rounded-full" />
+                <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-purple-600 rounded-full" />
                 Frequently Asked Questions
               </h2>
               <Accordion
@@ -742,7 +742,7 @@ export default function ProductPage({
                     value={`item-${index}`}
                     className="bg-gray-50 rounded-xl border-0 px-6"
                   >
-                    <AccordionTrigger className="text-left text-xl font-semibold hover:text-[#6900FF] text-[#CB0000] hover:no-underline py-5">
+                    <AccordionTrigger className="text-left text-xl font-semibold hover:text-purple-600 text-[#CB0000] hover:no-underline py-5">
                       {item.question}
                     </AccordionTrigger>
                     <AccordionContent className="text-gray-800 font-medium text-lg pb-5">
@@ -796,7 +796,7 @@ export default function ProductPage({
               className={`flex-1 py-3 font-bold ${
                 inCart
                   ? "bg-green-600 hover:bg-green-700"
-                  : "bg-[#CB0000] hover:bg-[#6900FF]"
+                  : "bg-[#CB0000] hover:bg-purple-600"
               }`}
             >
               <ShoppingCart className="w-4 h-4 mr-2" />

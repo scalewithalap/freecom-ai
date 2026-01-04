@@ -107,7 +107,7 @@ export function PWAInstallPrompt() {
           >
             <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-200/60 p-5 relative overflow-hidden">
               {/* Gradient accent */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-[#CB0000] to-[#6900FF]" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-[#CB0000] to-purple-600" />
 
               <button
                 onClick={handleDismiss}
@@ -117,8 +117,8 @@ export function PWAInstallPrompt() {
               </button>
 
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center shrink-0">
-                  <div className="w-10 h-10 rounded-lg bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center">
+                <div className="w-14 h-14 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center">
                     <Download className="w-5 h-5 text-white" />
                   </div>
                 </div>
@@ -128,7 +128,7 @@ export function PWAInstallPrompt() {
                     <h3 className="font-heading font-bold text-[#070707]">
                       Install App
                     </h3>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-linear-to-r from-[#CB0000]/10 to-[#6900FF]/10 rounded-full text-xs font-medium text-[#CB0000]">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-linear-to-r from-[#CB0000]/10 to-purple-600/10 rounded-full text-xs font-medium text-[#CB0000]">
                       <Sparkles className="w-3 h-3" />
                       Free
                     </span>
@@ -141,7 +141,7 @@ export function PWAInstallPrompt() {
                   {isIOS ? (
                     <Button
                       onClick={handleShowIOSInstructions}
-                      className="w-full bg-linear-to-r from-[#CB0000] to-[#6900FF] hover:opacity-90 text-white font-bold rounded-xl"
+                      className="w-full bg-linear-to-r from-[#CB0000] to-purple-600 hover:opacity-90 text-white font-bold rounded-xl"
                     >
                       <Smartphone className="w-4 h-4 mr-2" />
                       Add to Home Screen
@@ -149,7 +149,7 @@ export function PWAInstallPrompt() {
                   ) : (
                     <Button
                       onClick={handleInstall}
-                      className="w-full bg-linear-to-r from-[#CB0000] to-[#6900FF] hover:opacity-90 text-white font-bold rounded-xl"
+                      className="w-full bg-linear-to-r from-[#CB0000] to-purple-600 hover:opacity-90 text-white font-bold rounded-xl"
                     >
                       <Download className="w-4 h-4 mr-2" />
                       Install Now
@@ -196,7 +196,7 @@ export function PWAInstallPrompt() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
                   <Smartphone className="w-8 h-8 text-[#CB0000]" />
                 </div>
                 <h3 className="font-heading font-bold text-xl text-[#070707] mb-2">
@@ -236,7 +236,7 @@ export function PWAInstallPrompt() {
 
               <Button
                 onClick={() => setShowIOSInstructions(false)}
-                className="w-full bg-linear-to-r from-[#CB0000] to-[#6900FF] text-white font-bold rounded-xl"
+                className="w-full bg-linear-to-r from-[#CB0000] to-purple-600 text-white font-bold rounded-xl"
               >
                 Got it!
               </Button>

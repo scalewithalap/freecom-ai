@@ -177,7 +177,7 @@ export function ReviewCard({
     return (
       <div className="bg-linear-to-br from-white to-purple-50/30 rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
         <div className="flex items-start gap-4">
-          <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 bg-linear-to-br from-[#CB0000] to-[#6900FF]">
+          <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 bg-linear-to-br from-[#CB0000] to-purple-600">
             {review.user_avatar ? (
               <Image
                 src={review.user_avatar}
@@ -203,7 +203,7 @@ export function ReviewCard({
                 </span>
               )}
               {review.is_featured && (
-                <span className="inline-flex items-center gap-1 text-xs text-[#6900FF] bg-[#6900FF]/10 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-xs text-purple-600 bg-purple-600/10 px-2 py-0.5 rounded-full">
                   <Award className="w-3 h-3" />
                   Featured
                 </span>
@@ -237,7 +237,7 @@ export function ReviewCard({
   return (
     <div className="border-b border-gray-100 pb-6 last:border-0">
       <div className="flex items-start gap-4">
-        <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-linear-to-br from-[#CB0000] to-[#6900FF]">
+        <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-linear-to-br from-[#CB0000] to-purple-600">
           {review.user_avatar ? (
             <Image
               src={review.user_avatar}
@@ -264,7 +264,7 @@ export function ReviewCard({
                 </span>
               )}
               {review.is_featured && (
-                <span className="inline-flex items-center gap-1 text-xs text-[#6900FF] bg-[#6900FF]/10 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-xs text-purple-600 bg-purple-600/10 px-2 py-0.5 rounded-full">
                   <Award className="w-3 h-3" />
                   Featured
                 </span>

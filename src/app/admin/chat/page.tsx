@@ -471,7 +471,7 @@ export default function AdminChatPage() {
                       <Button
                         onClick={handleSendReply}
                         disabled={!replyText.trim() || sending}
-                        className="bg-[#CB0000] hover:bg-[#6900FF] rounded-full px-6"
+                        className="bg-[#CB0000] hover:bg-purple-600 rounded-full px-6"
                       >
                         {sending ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

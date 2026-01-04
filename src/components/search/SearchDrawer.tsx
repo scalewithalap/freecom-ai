@@ -151,8 +151,8 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
         className="w-full sm:max-w-[480px] p-0 border-l border-white/10 bg-linear-to-b from-white via-white to-gray-50/80 backdrop-blur-xl flex flex-col overflow-hidden"
       >
         {/* Decorative gradient orbs */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-[#CB0000]/5 to-[#6900FF]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-[#6900FF]/5 to-[#CB0000]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-[#CB0000]/5 to-purple-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-purple-600/5 to-[#CB0000]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
         {/* Header */}
         <SheetHeader className="relative px-6 pt-6 pb-4">
@@ -169,7 +169,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
         {/* Search Input */}
         <div className="relative px-6 py-4">
           <form onSubmit={(e) => e.preventDefault()} className="relative group">
-            <div className="absolute inset-0 bg-linear-to-r from-[#CB0000]/20 to-[#6900FF]/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-linear-to-r from-[#CB0000]/20 to-purple-600/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-500" />
             <div className="relative bg-white rounded-2xl shadow-lg shadow-black/5 border border-gray-100 overflow-hidden transition-all duration-300 group-focus-within:shadow-xl group-focus-within:shadow-[#CB0000]/10 group-focus-within:border-[#CB0000]/20">
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#CB0000] transition-colors duration-300" />
               <input
@@ -203,7 +203,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
             <div className="flex flex-col items-center justify-center py-16">
               <div className="relative">
                 <div
-                  className="w-16 h-16 rounded-full bg-linear-to-r from-[#CB0000] to-[#6900FF] animate-spin"
+                  className="w-16 h-16 rounded-full bg-linear-to-r from-[#CB0000] to-purple-600 animate-spin"
                   style={{ animationDuration: "1.5s" }}
                 >
                   <div className="absolute inset-1 bg-white rounded-full" />
@@ -383,7 +383,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                   router.push(`/search?q=${encodeURIComponent(query)}`);
                   onClose();
                 }}
-                className="w-full mt-6 bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-[#6900FF] hover:to-[#9B4DFF] text-white font-semibold py-6 rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-[#6900FF]/20 transition-all duration-300 hover:-translate-y-0.5"
+                className="w-full mt-6 bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-semibold py-6 rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5"
               >
                 View all results
                 <ArrowRight className="w-5 h-5 ml-2" />
@@ -455,7 +455,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                         setQuery(term);
                         performSearch(term);
                       }}
-                      className="group px-4 py-2.5 bg-linear-to-r from-gray-50 to-white border border-gray-100 hover:from-[#CB0000]/5 hover:to-[#6900FF]/5 hover:border-[#CB0000]/20 rounded-xl text-sm font-medium text-gray-600 hover:text-[#CB0000] shadow-sm hover:shadow-md transition-all duration-200"
+                      className="group px-4 py-2.5 bg-linear-to-r from-gray-50 to-white border border-gray-100 hover:from-[#CB0000]/5 hover:to-purple-600/5 hover:border-[#CB0000]/20 rounded-xl text-sm font-medium text-gray-600 hover:text-[#CB0000] shadow-sm hover:shadow-md transition-all duration-200"
                     >
                       <span className="flex items-center gap-2">
                         <Sparkles className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />

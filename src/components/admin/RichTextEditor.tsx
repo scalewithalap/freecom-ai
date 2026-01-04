@@ -50,7 +50,7 @@ export function RichTextEditor({
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: "text-[#6900FF] underline",
+          class: "text-purple-600 underline",
         },
       }),
       Image.configure({
@@ -464,7 +464,7 @@ export function RichTextEditor({
           text-underline-offset: 2px;
         }
         .rich-text-editor .ProseMirror a:hover {
-          color: #6900ff;
+          color: purple-600;
         }
 
         /* Placeholder */

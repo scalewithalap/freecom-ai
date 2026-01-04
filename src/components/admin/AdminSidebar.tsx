@@ -112,6 +112,11 @@ const navGroups = [
     label: "AI & Subscriptions",
     items: [
       {
+        name: "Credits for AI Features",
+        href: "/admin/ai-features",
+        icon: Sparkles,
+      },
+      {
         name: "AI Prompt Library",
         href: "/admin/ai-prompts",
         icon: BookOpen,

@@ -255,7 +255,7 @@ function SavedItemsTab() {
             Products and bundles you save will appear here for easy access.
           </p>
           <Link href="/shop">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-6">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-6">
               Browse Products
             </Button>
           </Link>
@@ -266,14 +266,14 @@ function SavedItemsTab() {
           {bundles.length > 0 && (
             <div>
               <h3 className="font-heading font-semibold text-lg text-[#070707] mb-4 flex items-center gap-2">
-                <Package className="w-5 h-5 text-[#6900FF]" />
+                <Package className="w-5 h-5 text-purple-600" />
                 Saved Bundles ({bundles.length})
               </h3>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {bundles.map((bundle) => (
                   <div
                     key={bundle.id}
-                    className="relative bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-[#6900FF]/30 transition-all group"
+                    className="relative bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-purple-600/30 transition-all group"
                   >
                     {/* Remove button */}
                     <button
@@ -285,7 +285,7 @@ function SavedItemsTab() {
 
                     {/* Bundle badge */}
                     <div className="absolute top-3 left-3 z-10">
-                      <Badge className="bg-[#6900FF] text-white border-0 font-semibold text-xs">
+                      <Badge className="bg-purple-600 text-white border-0 font-semibold text-xs">
                         Bundle
                       </Badge>
                     </div>
@@ -317,7 +317,7 @@ function SavedItemsTab() {
                     {/* Content */}
                     <div className="p-4">
                       <Link href={`/bundles/${bundle.slug}`}>
-                        <h4 className="font-heading font-bold text-[#070707] group-hover:text-[#6900FF] transition-colors line-clamp-2 mb-2">
+                        <h4 className="font-heading font-bold text-[#070707] group-hover:text-purple-600 transition-colors line-clamp-2 mb-2">
                           {bundle.name}
                         </h4>
                       </Link>
@@ -336,7 +336,7 @@ function SavedItemsTab() {
                         <Link href={`/bundles/${bundle.slug}`}>
                           <Button
                             size="sm"
-                            className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold"
+                            className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold"
                           >
                             View Bundle
                           </Button>
@@ -695,7 +695,7 @@ export default function AccountPage() {
 
                     {purchases.length === 0 ? (
                       <div className="text-center py-12">
-                        <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+                        <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
                           <Package className="w-8 h-8 text-[#1a1a1a]/30" />
                         </div>
                         <h3 className="font-heading font-bold text-xl text-[#070707] mb-2">
@@ -706,7 +706,7 @@ export default function AccountPage() {
                           access.
                         </p>
                         <Link href="/shop">
-                          <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-6">
+                          <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-6">
                             Browse Products
                           </Button>
                         </Link>
@@ -720,7 +720,7 @@ export default function AccountPage() {
                           >
                             <div className="flex items-center gap-4 flex-1 min-w-0">
                               {/* Product Image */}
-                              <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 shrink-0">
+                              <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 shrink-0">
                                 {purchase.productImage ? (
                                   <Image
                                     src={purchase.productImage}
@@ -767,7 +767,7 @@ export default function AccountPage() {
                                   )
                                 }
                                 disabled={downloadingId === purchase.productId}
-                                className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold"
+                                className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold"
                               >
                                 {downloadingId === purchase.productId ? (
                                   <Loader2 className="w-4 h-4 mr-0.5 animate-spin" />
@@ -785,7 +785,7 @@ export default function AccountPage() {
                                     })
                                   }
                                   variant="outline"
-                                  className="border-[#6900FF] text-[#6900FF] hover:bg-[#6900FF] hover:text-white"
+                                  className="border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white"
                                 >
                                   <Star className="w-4 h-4 mr-0.5" />
                                   Review
@@ -834,7 +834,7 @@ export default function AccountPage() {
 
                 <div className="space-y-6">
                   <div className="flex items-center gap-4 p-4 glass-feature-card">
-                    <div className="relative w-16 h-16 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="relative w-16 h-16 bg-linear-to-br from-[#CB0000] to-purple-600 rounded-full flex items-center justify-center overflow-hidden shrink-0">
                       {user?.imageUrl ? (
                         <Image
                           src={user.imageUrl}

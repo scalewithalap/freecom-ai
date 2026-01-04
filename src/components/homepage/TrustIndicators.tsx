@@ -78,7 +78,7 @@ export function TrustIndicators() {
               variants={fadeInUp}
               className="glass-card rounded-2xl p-6 text-center hover:shadow-lg transition-shadow duration-300"
             >
-              <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                 <stat.icon className="w-6 h-6 text-[#CB0000]" />
               </div>
               <p className="font-heading text-2xl md:text-3xl font-bold text-[#070707]">

@@ -274,7 +274,7 @@ export default function AffiliateDashboard() {
             >
               <div className="relative w-16 h-16 mx-auto mb-4">
                 <Loader2 className="w-16 h-16 text-[#CB0000] animate-spin" />
-                <div className="absolute inset-0 rounded-full bg-linear-to-r from-[#CB0000]/20 to-[#6900FF]/20 blur-xl" />
+                <div className="absolute inset-0 rounded-full bg-linear-to-r from-[#CB0000]/20 to-purple-600/20 blur-xl" />
               </div>
               <p className="text-[#1a1a1a]/60 font-medium">
                 Loading your dashboard...
@@ -300,7 +300,7 @@ export default function AffiliateDashboard() {
               animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
               className="glass-content-card p-12"
             >
-              <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
                 <AlertCircle className="w-10 h-10 text-[#CB0000]" />
               </div>
               <h1 className="font-heading text-2xl font-bold text-[#070707] mb-3">
@@ -310,7 +310,7 @@ export default function AffiliateDashboard() {
                 Please sign in to access your affiliate dashboard.
               </p>
               <Link href="/login">
-                <Button className="bg-linear-to-r from-[#CB0000] to-[#6900FF] hover:opacity-90 text-white font-bold rounded-full px-8 shadow-lg">
+                <Button className="bg-linear-to-r from-[#CB0000] to-purple-600 hover:opacity-90 text-white font-bold rounded-full px-8 shadow-lg">
                   Sign In <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </Link>
@@ -336,13 +336,13 @@ export default function AffiliateDashboard() {
               transition={{ duration: 0.6 }}
               className="text-center mb-12"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-linear-to-r from-[#CB0000]/10 to-[#6900FF]/10 rounded-full text-sm font-medium text-[#CB0000] mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-linear-to-r from-[#CB0000]/10 to-purple-600/10 rounded-full text-sm font-medium text-[#CB0000] mb-6">
                 <Sparkles className="w-4 h-4" />
                 Start Earning Today
               </div>
               <h1 className="font-heading text-4xl md:text-5xl font-bold text-[#070707] mb-4">
                 Join Our{" "}
-                <span className="bg-linear-to-r from-[#CB0000] to-[#6900FF] bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-[#CB0000] to-purple-600 bg-clip-text text-transparent">
                   Affiliate Program
                 </span>
               </h1>
@@ -418,7 +418,7 @@ export default function AffiliateDashboard() {
               <Link href="/affiliate/apply">
                 <Button
                   size="lg"
-                  className="bg-linear-to-r from-[#CB0000] to-[#6900FF] hover:opacity-90 text-white font-bold rounded-full px-10 py-6 text-lg shadow-2xl shadow-[#CB0000]/25"
+                  className="bg-linear-to-r from-[#CB0000] to-purple-600 hover:opacity-90 text-white font-bold rounded-full px-10 py-6 text-lg shadow-2xl shadow-[#CB0000]/25"
                 >
                   Apply Now <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
@@ -519,7 +519,7 @@ export default function AffiliateDashboard() {
                 <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
                   Affiliate Dashboard
                 </h1>
-                <Badge className="bg-linear-to-r from-[#CB0000]/10 to-[#6900FF]/10 text-[#CB0000] border-[#CB0000]/30">
+                <Badge className="bg-linear-to-r from-[#CB0000]/10 to-purple-600/10 text-[#CB0000] border-[#CB0000]/30">
                   <Sparkles className="w-3 h-3 mr-1" />
                   Active
                 </Badge>
@@ -641,7 +641,7 @@ export default function AffiliateDashboard() {
                 className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 border border-gray-200/60 shadow-sm"
               >
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                     <Share2 className="w-5 h-5 text-[#CB0000]" />
                   </div>
                   <div>
@@ -672,7 +672,7 @@ export default function AffiliateDashboard() {
                     )}
                   </Button>
                 </div>
-                <div className="p-3 bg-linear-to-r from-[#CB0000]/5 to-[#6900FF]/5 rounded-xl border border-[#CB0000]/10">
+                <div className="p-3 bg-linear-to-r from-[#CB0000]/5 to-purple-600/5 rounded-xl border border-[#CB0000]/10">
                   <p className="text-sm text-gray-600">
                     Your code:{" "}
                     <span className="font-mono font-bold text-[#CB0000]">
@@ -734,7 +734,7 @@ export default function AffiliateDashboard() {
                     <Button
                       className={`w-full font-bold rounded-xl ${
                         canRequestPayout
-                          ? "bg-linear-to-r from-[#CB0000] to-[#6900FF] hover:opacity-90 shadow-lg"
+                          ? "bg-linear-to-r from-[#CB0000] to-purple-600 hover:opacity-90 shadow-lg"
                           : "bg-gray-100 text-gray-400"
                       }`}
                       disabled={!canRequestPayout}
@@ -774,7 +774,7 @@ export default function AffiliateDashboard() {
                         Cancel
                       </Button>
                       <Button
-                        className="bg-linear-to-r from-[#CB0000] to-[#6900FF]"
+                        className="bg-linear-to-r from-[#CB0000] to-purple-600"
                         onClick={handleRequestPayout}
                         disabled={payoutLoading}
                       >
@@ -847,7 +847,7 @@ export default function AffiliateDashboard() {
             >
               <div className="p-6 border-b border-gray-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                     <TrendingUp className="w-5 h-5 text-[#CB0000]" />
                   </div>
                   <div>

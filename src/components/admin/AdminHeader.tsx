@@ -209,7 +209,7 @@ export function AdminHeader({
                 className="object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-sm">
+              <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center text-white font-bold text-sm">
                 {userName.charAt(0).toUpperCase()}
               </div>
             )}

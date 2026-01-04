@@ -136,8 +136,8 @@ export function VersionHistory({
           className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50/50 transition-colors"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#6900FF]/10 flex items-center justify-center">
-              <History className="w-5 h-5 text-[#6900FF]" />
+            <div className="w-10 h-10 rounded-xl bg-purple-600/10 flex items-center justify-center">
+              <History className="w-5 h-5 text-purple-600" />
             </div>
             <div className="text-left">
               <h3 className="font-bold text-[#070707]">Version History</h3>
@@ -178,7 +178,7 @@ export function VersionHistory({
                     <div
                       className={`absolute left-0 -translate-x-1/2 w-4 h-4 rounded-full border-2 ${
                         version.is_current
-                          ? "bg-[#6900FF] border-[#6900FF]"
+                          ? "bg-purple-600 border-purple-600"
                           : version.is_major_update
                             ? "bg-[#CB0000] border-[#CB0000]"
                             : "bg-white border-gray-300"
@@ -196,7 +196,7 @@ export function VersionHistory({
                           </span>
                         )}
                         {version.is_current && (
-                          <Badge className="bg-[#6900FF] text-white border-0 text-xs">
+                          <Badge className="bg-purple-600 text-white border-0 text-xs">
                             Current
                           </Badge>
                         )}

@@ -171,7 +171,7 @@ export function FeaturedProducts() {
           <Link href="/shop">
             <Button
               size="lg"
-              className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6 rounded-full group"
+              className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full group"
             >
               Browse All Products
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

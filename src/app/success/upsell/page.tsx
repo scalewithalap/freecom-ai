@@ -226,7 +226,7 @@ function UpsellContent() {
                     30-day money-back guarantee
                   </div>
                   <div className="flex items-center gap-2 text-sm text-[#1a1a1a]/60">
-                    <Gift className="w-4 h-4 text-[#6900FF]" />
+                    <Gift className="w-4 h-4 text-purple-600" />
                     Exclusive one-time offer
                   </div>
                 </div>

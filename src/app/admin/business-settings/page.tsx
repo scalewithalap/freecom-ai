@@ -262,7 +262,7 @@ export default function AdminBusinessSettings() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -386,7 +386,7 @@ export default function AdminBusinessSettings() {
               <Button
                 onClick={handleSaveAffiliateSettings}
                 disabled={saving}
-                className="bg-[#CB0000] hover:bg-[#6900FF]"
+                className="bg-[#CB0000] hover:bg-purple-600"
               >
                 {saving ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -487,7 +487,7 @@ export default function AdminBusinessSettings() {
               <Button
                 onClick={handleSaveReviewSettings}
                 disabled={savingReviewSettings}
-                className="bg-[#CB0000] hover:bg-[#6900FF]"
+                className="bg-[#CB0000] hover:bg-purple-600"
               >
                 {savingReviewSettings ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -717,7 +717,7 @@ export default function AdminBusinessSettings() {
               <Button
                 onClick={handleSaveVolumeTiers}
                 disabled={savingVolumeTiers}
-                className="bg-[#CB0000] hover:bg-[#6900FF]"
+                className="bg-[#CB0000] hover:bg-purple-600"
               >
                 {savingVolumeTiers ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />

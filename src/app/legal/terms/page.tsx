@@ -32,8 +32,8 @@ export default function TermsPage() {
                 Back to Home
               </Link>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-linear-to-br from-[#6900FF]/10 to-[#CB0000]/10 flex items-center justify-center">
-                  <FileText className="w-6 h-6 text-[#6900FF]" />
+                <div className="w-12 h-12 rounded-full bg-linear-to-br from-purple-600/10 to-[#CB0000]/10 flex items-center justify-center">
+                  <FileText className="w-6 h-6 text-purple-600" />
                 </div>
                 <div>
                   <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">

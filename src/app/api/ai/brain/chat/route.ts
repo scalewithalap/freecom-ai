@@ -134,7 +134,9 @@ Use this context to provide more relevant and personalized advice.`;
     }
 
     // Generate with Gemini
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({
+      model: "gemini-2.5-flash-lite-preview-09-2025",
+    });
 
     const chat = model.startChat({
       history: [
@@ -168,7 +170,7 @@ Use this context to provide more relevant and personalized advice.`;
       input_prompt: message,
       input_context: { conversationId, historyLength: history.length },
       output_content: generatedResponse,
-      model_used: "gemini-1.5-flash",
+      model_used: "gemini-2.5-flash-lite-preview-09-2025",
       credits_charged: 1,
       latency_ms: latencyMs,
     });

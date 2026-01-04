@@ -168,8 +168,8 @@ export function SettingsTab() {
       {/* Security / 2FA */}
       <div className="bg-white rounded-xl p-6 border-gray-300 border">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-[#6900FF]/10 rounded-lg flex items-center justify-center">
-            <Shield className="w-5 h-5 text-[#6900FF]" />
+          <div className="w-10 h-10 bg-purple-600/10 rounded-lg flex items-center justify-center">
+            <Shield className="w-5 h-5 text-purple-600" />
           </div>
           <div>
             <h2 className="font-heading font-bold text-xl">Security</h2>

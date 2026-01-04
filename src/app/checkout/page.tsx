@@ -403,7 +403,7 @@ function CheckoutContent() {
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
                 <ShoppingBag className="w-8 h-8 text-[#1a1a1a]/30" />
               </div>
               <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
@@ -413,7 +413,7 @@ function CheckoutContent() {
                 Add some products to your cart before checking out.
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Browse Products
                   <Zap className="w-5 h-5 ml-2" />
                 </Button>
@@ -634,7 +634,7 @@ function CheckoutContent() {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                   <CreditCard className="w-5 h-5 text-[#CB0000]" />
                 </div>
                 <h1 className="font-heading text-3xl font-bold text-[#070707]">
@@ -656,7 +656,7 @@ function CheckoutContent() {
                         downloads.
                       </p>
                       <Link href="/sign-in?redirect_url=/checkout">
-                        <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+                        <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                           Sign In to Continue
                         </Button>
                       </Link>
@@ -677,14 +677,14 @@ function CheckoutContent() {
                         }}
                         className="sr-only peer"
                       />
-                      <div className="w-6 h-6 rounded-lg border-2 border-gray-300 peer-checked:border-[#6900FF] peer-checked:bg-[#6900FF] transition-all flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-lg border-2 border-gray-300 peer-checked:border-purple-600 peer-checked:bg-purple-600 transition-all flex items-center justify-center">
                         <Gift
                           className={`w-4 h-4 ${isGift ? "text-white" : "text-gray-300"}`}
                         />
                       </div>
                     </div>
                     <div>
-                      <span className="font-medium text-gray-900 group-hover:text-[#6900FF] transition-colors">
+                      <span className="font-medium text-gray-900 group-hover:text-purple-600 transition-colors">
                         Send as a Gift
                       </span>
                       <p className="text-xs text-gray-500">
@@ -785,7 +785,7 @@ function CheckoutContent() {
                   <Button
                     onClick={handlePaddleCheckout}
                     disabled={isProcessing}
-                    className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold py-4 text-lg disabled:opacity-50 transition-all duration-300"
+                    className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold py-4 text-lg disabled:opacity-50 transition-all duration-300"
                   >
                     {isProcessing ? (
                       <span className="flex items-center gap-2">

@@ -58,7 +58,8 @@ export type FeatureType =
   | "business_brain"
   | "prompt_library"
   | "document_review"
-  | "support_chat";
+  | "support_chat"
+  | "idea_audit";
 
 export interface CreditTransaction {
   id: string;

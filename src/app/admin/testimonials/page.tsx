@@ -232,7 +232,7 @@ export default function AdminTestimonialsPage() {
                   }
                   setShowForm(!showForm);
                 }}
-                className="bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                className="bg-[#CB0000] hover:bg-purple-600 text-white"
               >
                 {showForm ? (
                   <>
@@ -417,7 +417,7 @@ export default function AdminTestimonialsPage() {
                           isFeatured: e.target.checked,
                         }))
                       }
-                      className="w-4 h-4 text-[#6900FF] rounded"
+                      className="w-4 h-4 text-purple-600 rounded"
                     />
                     <Label htmlFor="isFeatured" className="cursor-pointer">
                       Mark as Featured
@@ -435,7 +435,7 @@ export default function AdminTestimonialsPage() {
                     !formData.title ||
                     !formData.content
                   }
-                  className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                  className="w-full bg-[#CB0000] hover:bg-purple-600 text-white"
                 >
                   {submitting ? (
                     <>
@@ -482,7 +482,7 @@ export default function AdminTestimonialsPage() {
                   >
                     <div className="flex items-start gap-4">
                       {/* Avatar */}
-                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center shrink-0">
+                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center shrink-0">
                         {testimonial.user_avatar ? (
                           <Image
                             src={testimonial.user_avatar}
@@ -510,7 +510,7 @@ export default function AdminTestimonialsPage() {
                             </Badge>
                           )}
                           {testimonial.is_featured && (
-                            <Badge className="bg-[#6900FF]/10 text-[#6900FF] border-0 text-xs">
+                            <Badge className="bg-purple-600/10 text-purple-600 border-0 text-xs">
                               <Award className="w-3 h-3 mr-1" />
                               Featured
                             </Badge>
@@ -554,7 +554,7 @@ export default function AdminTestimonialsPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => editTestimonial(testimonial)}
-                          className="border-[#6900FF] text-[#6900FF] hover:bg-[#6900FF]/10"
+                          className="border-purple-600 text-purple-600 hover:bg-purple-600/10"
                         >
                           <Pencil className="w-4 h-4" />
                         </Button>

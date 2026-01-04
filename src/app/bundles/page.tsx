@@ -373,7 +373,7 @@ export default function BundlesPage() {
           <MinimalOrbs />
           <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
             <div className="glass-content-card p-12 max-w-md mx-auto">
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
                 <Package className="w-10 h-10 text-[#1a1a1a]/30" />
               </div>
               <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
@@ -384,7 +384,7 @@ export default function BundlesPage() {
                 savings!
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8 py-6 text-lg group">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8 py-6 text-lg group">
                   Browse Products
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -416,7 +416,7 @@ export default function BundlesPage() {
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                         <Boxes className="w-5 h-5 text-[#CB0000]" />
                       </div>
                       <h1 className="font-heading gradient-text text-3xl md:text-4xl font-bold text-[#070707]">
@@ -701,7 +701,7 @@ export default function BundlesPage() {
                                   className={`${
                                     inCart
                                       ? "bg-green-600 hover:bg-green-700"
-                                      : "bg-[#CB0000] hover:bg-[#6900FF]"
+                                      : "bg-[#CB0000] hover:bg-purple-600"
                                   } text-white`}
                                 >
                                   <ShoppingCart className="w-4 h-4 mr-2" />
@@ -729,7 +729,7 @@ export default function BundlesPage() {
                   </p>
                   <Button
                     onClick={clearFilters}
-                    className="bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                    className="bg-[#CB0000] hover:bg-purple-600 text-white"
                   >
                     Clear Filters
                   </Button>
@@ -776,7 +776,7 @@ export default function BundlesPage() {
               <Link href="/shop">
                 <Button
                   size="lg"
-                  className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 group"
+                  className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 group"
                 >
                   Browse Products
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

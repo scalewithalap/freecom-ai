@@ -189,7 +189,7 @@ export function CrossSellWidget({
                     className={`p-2 rounded-lg transition-colors ${
                       inCart
                         ? "bg-green-100 text-green-600"
-                        : "bg-[#CB0000] text-white hover:bg-[#6900FF]"
+                        : "bg-[#CB0000] text-white hover:bg-purple-600"
                     }`}
                   >
                     {inCart ? (
@@ -287,7 +287,7 @@ export function CrossSellWidget({
                   className={`shrink-0 ${
                     inCart
                       ? "bg-green-600 hover:bg-green-700"
-                      : "bg-[#CB0000] hover:bg-[#6900FF]"
+                      : "bg-[#CB0000] hover:bg-purple-600"
                   }`}
                 >
                   {inCart ? (

@@ -273,7 +273,7 @@ export default function EditBlogPost({
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -569,7 +569,7 @@ export default function EditBlogPost({
                   <Button
                     onClick={() => handleSave(true)}
                     disabled={saving}
-                    className="flex-1 bg-[#CB0000] hover:bg-[#6900FF]"
+                    className="flex-1 bg-[#CB0000] hover:bg-purple-600"
                   >
                     {saving ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -586,7 +586,7 @@ export default function EditBlogPost({
                   <Link
                     href={`/blog/${formData.slug}`}
                     target="_blank"
-                    className="block text-center text-sm text-[#6900FF] hover:underline"
+                    className="block text-center text-sm text-purple-600 hover:underline"
                   >
                     View published post →
                   </Link>

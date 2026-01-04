@@ -173,7 +173,7 @@ export function ReferralsTab() {
         {referralCode ? (
           <>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#6900FF] to-[#9B4DFF] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-linear-to-br from-purple-600 to-[#9B4DFF] flex items-center justify-center">
                 <Gift className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -206,7 +206,7 @@ export function ReferralsTab() {
               </Button>
               <Button
                 onClick={shareLink}
-                className="bg-[#6900FF] hover:bg-[#5800DD] shrink-0"
+                className="bg-purple-600 hover:bg-[#5800DD] shrink-0"
               >
                 <Share2 className="w-4 h-4 mr-2" />
                 Share
@@ -220,7 +220,7 @@ export function ReferralsTab() {
           </>
         ) : (
           <div className="text-center py-4">
-            <Gift className="w-12 h-12 text-[#6900FF] mx-auto mb-3" />
+            <Gift className="w-12 h-12 text-purple-600 mx-auto mb-3" />
             <h3 className="font-semibold text-[#070707] mb-2">
               Start Earning Today!
             </h3>
@@ -231,7 +231,7 @@ export function ReferralsTab() {
             <Button
               onClick={createReferralCode}
               disabled={creating}
-              className="bg-[#6900FF] hover:bg-[#5800DD]"
+              className="bg-purple-600 hover:bg-[#5800DD]"
             >
               {creating ? (
                 <Loader2 className="w-4 h-4 animate-spin mr-2" />
@@ -279,7 +279,7 @@ export function ReferralsTab() {
               <DollarSign className="w-4 h-4" />
               Total Earned
             </div>
-            <p className="text-2xl font-bold text-[#6900FF]">
+            <p className="text-2xl font-bold text-purple-600">
               ${stats.totalEarnings.toFixed(2)}
             </p>
           </div>

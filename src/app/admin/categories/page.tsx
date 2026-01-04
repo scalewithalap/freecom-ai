@@ -270,7 +270,7 @@ export default function AdminCategories() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -296,7 +296,7 @@ export default function AdminCategories() {
           actions={
             <Button
               onClick={openCreateDialog}
-              className="bg-[#CB0000] hover:bg-[#6900FF] text-white"
+              className="bg-[#CB0000] hover:bg-purple-600 text-white"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add {itemLabel}
@@ -369,7 +369,7 @@ export default function AdminCategories() {
                   <tr key={item.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 rounded-lg flex items-center justify-center">
+                        <div className="w-10 h-10 bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 rounded-lg flex items-center justify-center">
                           <ItemIcon className="w-5 h-5 text-[#CB0000]" />
                         </div>
                         <span className="font-medium text-gray-900">
@@ -485,7 +485,7 @@ export default function AdminCategories() {
             <Button
               onClick={handleSave}
               disabled={isSaving || !formData.name || !formData.slug}
-              className="bg-[#CB0000] hover:bg-[#6900FF]"
+              className="bg-[#CB0000] hover:bg-purple-600"
             >
               {isSaving ? (
                 <>

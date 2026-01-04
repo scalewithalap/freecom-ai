@@ -148,7 +148,7 @@ const logo = {
 };
 
 const banner = {
-  backgroundColor: "#6900FF",
+  backgroundColor: "purple-600",
   borderRadius: "8px 8px 0 0",
   padding: "12px",
   textAlign: "center" as const,

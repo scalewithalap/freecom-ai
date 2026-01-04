@@ -27,6 +27,15 @@ export interface SubscriptionPlan {
   features: string[];
   isActive: boolean;
   isPopular: boolean;
+  // Additional fields for pricing page
+  tierSlug: string;
+  monthlyCredits: number;
+  storeDiscountPercent: number;
+  hasPrioritySupport: boolean;
+  hasEarlyAccess: boolean;
+  hasPremiumProducts: boolean;
+  hasExclusiveAccess: boolean;
+  includesAiFeatures: boolean;
 }
 
 export interface Subscription {
@@ -127,6 +136,15 @@ export function dbRowToSubscriptionPlan(
     features: Array.isArray(row.features) ? row.features : [],
     isActive: Boolean(row.is_active),
     isPopular: Boolean(row.is_popular),
+    // Additional fields
+    tierSlug: String(row.tier_slug || "starter"),
+    monthlyCredits: Number(row.monthly_credits || 0),
+    storeDiscountPercent: Number(row.store_discount_percent || 0),
+    hasPrioritySupport: Boolean(row.has_priority_support),
+    hasEarlyAccess: Boolean(row.has_early_access),
+    hasPremiumProducts: Boolean(row.has_premium_products_access),
+    hasExclusiveAccess: Boolean(row.has_exclusive_access),
+    includesAiFeatures: Boolean(row.includes_ai_features),
   };
 }
 

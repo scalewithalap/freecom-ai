@@ -296,7 +296,7 @@ export function OrdersTab({
             Your order history will appear here after your first purchase.
           </p>
           <Link href="/shop">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Start Shopping
             </Button>
           </Link>
@@ -397,7 +397,7 @@ export function OrdersTab({
                           )
                         }
                         disabled={downloadingId === item.productId}
-                        className="text-[#CB0000] hover:text-[#6900FF] hover:bg-transparent"
+                        className="text-[#CB0000] hover:text-purple-600 hover:bg-transparent"
                       >
                         {downloadingId === item.productId ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

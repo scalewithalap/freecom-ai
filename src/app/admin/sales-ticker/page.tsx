@@ -530,7 +530,7 @@ export default function SalesTickerAdmin() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -556,7 +556,7 @@ export default function SalesTickerAdmin() {
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 rounded-lg flex items-center justify-center">
                     <ShoppingBag className="w-5 h-5 text-[#CB0000]" />
                   </div>
                   <div>
@@ -628,7 +628,7 @@ export default function SalesTickerAdmin() {
             {/* Timing Settings */}
             <div className="bg-white rounded-xl p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-6">
-                <Clock className="w-5 h-5 text-[#6900FF]" />
+                <Clock className="w-5 h-5 text-purple-600" />
                 <h2 className="font-heading font-bold text-lg">
                   Timing & Display
                 </h2>
@@ -723,7 +723,7 @@ export default function SalesTickerAdmin() {
             {/* Position & Animation */}
             <div className="bg-white rounded-xl p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-6">
-                <Sparkles className="w-5 h-5 text-[#6900FF]" />
+                <Sparkles className="w-5 h-5 text-purple-600" />
                 <h2 className="font-heading font-bold text-lg">
                   Position & Animation
                 </h2>
@@ -772,7 +772,7 @@ export default function SalesTickerAdmin() {
                         }
                         className={`flex-1 p-3 rounded-lg border-2 text-sm font-medium transition-all ${
                           tickerSettings.animation_style === anim.value
-                            ? "border-[#6900FF] bg-[#6900FF]/5 text-[#6900FF]"
+                            ? "border-purple-600 bg-purple-600/5 text-purple-600"
                             : "border-gray-200 hover:border-gray-300 text-gray-600"
                         }`}
                       >
@@ -787,7 +787,7 @@ export default function SalesTickerAdmin() {
             {/* Advanced Options */}
             <div className="bg-white rounded-xl p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-6">
-                <Settings className="w-5 h-5 text-[#6900FF]" />
+                <Settings className="w-5 h-5 text-purple-600" />
                 <h2 className="font-heading font-bold text-lg">
                   Advanced Options
                 </h2>
@@ -843,7 +843,7 @@ export default function SalesTickerAdmin() {
                 <Button
                   onClick={handleSaveSettings}
                   disabled={savingSettings}
-                  className="w-full bg-[#CB0000] hover:bg-[#6900FF]"
+                  className="w-full bg-[#CB0000] hover:bg-purple-600"
                 >
                   {savingSettings ? (
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -862,7 +862,7 @@ export default function SalesTickerAdmin() {
             <div className="bg-white rounded-xl p-6 shadow-sm top-4">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 rounded-lg flex items-center justify-center">
+                  <div className="w-8 h-8 bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 rounded-lg flex items-center justify-center">
                     <Eye className="w-4 h-4 text-[#CB0000]" />
                   </div>
                   <div>
@@ -950,7 +950,7 @@ export default function SalesTickerAdmin() {
                         >
                           <div className="bg-white rounded-lg shadow-xl border border-gray-100 p-3 text-xs">
                             <div className="flex items-start gap-2">
-                              <div className="w-8 h-8 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded flex items-center justify-center shrink-0">
+                              <div className="w-8 h-8 bg-linear-to-br from-[#CB0000] to-purple-600 rounded flex items-center justify-center shrink-0">
                                 <ShoppingBag className="w-4 h-4 text-white" />
                               </div>
                               <div className="min-w-0 flex-1">
@@ -975,7 +975,7 @@ export default function SalesTickerAdmin() {
                             {/* Mini progress bar */}
                             <div className="h-0.5 bg-gray-100 mt-2 rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-linear-to-r from-[#CB0000] to-[#6900FF] transition-all ease-linear"
+                                className="h-full bg-linear-to-r from-[#CB0000] to-purple-600 transition-all ease-linear"
                                 style={{
                                   width: isPreviewAnimating ? "0%" : "100%",
                                   transitionDuration: isPreviewAnimating
@@ -1121,7 +1121,7 @@ export default function SalesTickerAdmin() {
                                 }}
                                 className="w-full px-3 py-2.5 text-left hover:bg-gray-50 flex items-center gap-2 transition-colors"
                               >
-                                <Boxes className="w-4 h-4 text-[#6900FF]" />
+                                <Boxes className="w-4 h-4 text-purple-600" />
                                 <span className="text-gray-700">{b.name}</span>
                               </button>
                             ))}
@@ -1143,7 +1143,7 @@ export default function SalesTickerAdmin() {
                   disabled={
                     addingEntry || !newLocation.trim() || !newProductName.trim()
                   }
-                  className="w-full bg-[#CB0000] hover:bg-[#6900FF]"
+                  className="w-full bg-[#CB0000] hover:bg-purple-600"
                 >
                   {addingEntry ? (
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -1158,7 +1158,7 @@ export default function SalesTickerAdmin() {
             {/* Bulk Add */}
             <div className="bg-white rounded-xl p-6 shadow-sm">
               <div className="flex items-center gap-2 mb-4">
-                <Copy className="w-5 h-5 text-[#6900FF]" />
+                <Copy className="w-5 h-5 text-purple-600" />
                 <h3 className="font-heading font-bold text-lg">
                   Bulk Add Notifications
                 </h3>
@@ -1175,7 +1175,7 @@ export default function SalesTickerAdmin() {
                     <button
                       type="button"
                       onClick={() => setIsBulkDropdownOpen(!isBulkDropdownOpen)}
-                      className="w-full flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-lg bg-white hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#6900FF]/20 focus:border-[#6900FF] transition-colors text-left"
+                      className="w-full flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-lg bg-white hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-600/20 focus:border-purple-600 transition-colors text-left"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         {bulkProductName ? (
@@ -1247,7 +1247,7 @@ export default function SalesTickerAdmin() {
                                 }}
                                 className="w-full px-3 py-2.5 text-left hover:bg-gray-50 flex items-center gap-2 transition-colors"
                               >
-                                <Boxes className="w-4 h-4 text-[#6900FF]" />
+                                <Boxes className="w-4 h-4 text-purple-600" />
                                 <span className="text-gray-700">{b.name}</span>
                               </button>
                             ))}

@@ -169,7 +169,7 @@ export function RevenueChart({ data, period }: RevenueChartProps) {
             type="monotone"
             dataKey="orders"
             name="Orders"
-            stroke="#6900FF"
+            stroke="purple-600"
             strokeWidth={2}
             dot={false}
             yAxisId={0}
@@ -202,7 +202,7 @@ export function ProductsChart({ data }: ProductsChartProps) {
   const COLORS = [
     "#CB0000",
     "#E02020",
-    "#6900FF",
+    "purple-600",
     "#8833FF",
     "#FF6B6B",
     "#845EC2",
@@ -278,7 +278,7 @@ interface FunnelChartProps {
 }
 
 export function FunnelChart({ data }: FunnelChartProps) {
-  const FUNNEL_COLORS = ["#CB0000", "#E02020", "#6900FF", "#8833FF"];
+  const FUNNEL_COLORS = ["#CB0000", "#E02020", "purple-600", "#8833FF"];
 
   return (
     <div className="w-full space-y-4">

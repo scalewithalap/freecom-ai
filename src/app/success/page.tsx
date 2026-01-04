@@ -277,7 +277,7 @@ function SuccessContent() {
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
                 <Package className="w-8 h-8 text-[#1a1a1a]/30" />
               </div>
               <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
@@ -289,7 +289,7 @@ function SuccessContent() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/account">
-                  <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-6">
+                  <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-6">
                     Go to My Account
                   </Button>
                 </Link>
@@ -376,7 +376,7 @@ function SuccessContent() {
                     variants={cardReveal}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 rounded-lg flex items-center justify-center">
+                      <div className="w-12 h-12 bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 rounded-lg flex items-center justify-center">
                         <Package className="w-6 h-6 text-[#CB0000]" />
                       </div>
                       <div>
@@ -390,7 +390,7 @@ function SuccessContent() {
                     </div>
                     <Button
                       onClick={() => handleDownload(item)}
-                      className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-4 group"
+                      className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-4 group"
                     >
                       <Download className="w-4 h-4 mr-2" />
                       Download
@@ -468,7 +468,7 @@ function SuccessContent() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Continue Shopping
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>

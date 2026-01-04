@@ -275,7 +275,7 @@ export default function AdminWorkflowsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>

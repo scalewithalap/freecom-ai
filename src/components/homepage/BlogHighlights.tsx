@@ -164,7 +164,7 @@ export function BlogHighlights() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-[#CB0000]/5 via-[#6900FF]/5 to-[#F5A623]/5">
+                      <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-[#CB0000]/5 via-purple-600/5 to-[#F5A623]/5">
                         <BookOpen className="w-16 h-16 text-gray-200" />
                       </div>
                     )}
@@ -198,7 +198,7 @@ export function BlogHighlights() {
                     </p>
 
                     {/* Read More */}
-                    <span className="text-sm text-[#6900FF] font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span className="text-sm text-purple-600 font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                       Read Article
                       <ArrowRight className="w-4 h-4" />
                     </span>

@@ -125,7 +125,7 @@ export function BundleCard({
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             {isExclusive && (
-              <Badge className="bg-linear-to-r from-[#6900FF] to-[#9B4DFF] text-white border-0 flex items-center gap-1 font-semibold">
+              <Badge className="bg-linear-to-r from-purple-600 to-[#9B4DFF] text-white border-0 flex items-center gap-1 font-semibold">
                 <Crown className="w-3 h-3 fill-current" />
                 Premium Only
               </Badge>
@@ -275,7 +275,7 @@ export function BundleCard({
                 className={`w-full ${
                   inCart
                     ? "bg-green-600 hover:bg-green-700"
-                    : "bg-[#CB0000] hover:bg-[#6900FF]"
+                    : "bg-[#CB0000] hover:bg-purple-600"
                 } text-white font-semibold transition-colors`}
               >
                 <ShoppingCart className="w-4 h-4 mr-2" />

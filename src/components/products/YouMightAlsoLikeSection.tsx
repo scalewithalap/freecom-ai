@@ -86,7 +86,7 @@ export function YouMightAlsoLikeSection({
     return (
       <section className="mt-10 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-8 h-8 text-[#6900FF] animate-spin" />
+          <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
         </div>
       </section>
     );
@@ -115,7 +115,7 @@ export function YouMightAlsoLikeSection({
         </div>
         <Link
           href={`/shop?category=${category}`}
-          className="text-[#CB0000] font-semibold hover:text-[#6900FF] transition-colors flex items-center gap-1"
+          className="text-[#CB0000] font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
         >
           View All <ArrowRight className="w-4 h-4" />
         </Link>

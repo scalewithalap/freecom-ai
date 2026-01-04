@@ -241,7 +241,7 @@ export default function AdminAffiliateDetailPage({
             {!isAdmin ? "Access Denied" : "Affiliate Not Found"}
           </h1>
           <Link href="/admin/affiliates">
-            <Button className="mt-6 bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="mt-6 bg-[#CB0000] hover:bg-purple-600 text-white">
               Back to Affiliates
             </Button>
           </Link>
@@ -449,7 +449,7 @@ export default function AdminAffiliateDetailPage({
               >
                 <DialogTrigger asChild>
                   <Button
-                    className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                    className="w-full bg-[#CB0000] hover:bg-purple-600 text-white"
                     disabled={parseFloat(affiliate.pending_balance || "0") <= 0}
                   >
                     Create Payout
@@ -490,7 +490,7 @@ export default function AdminAffiliateDetailPage({
                       Cancel
                     </Button>
                     <Button
-                      className="bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                      className="bg-[#CB0000] hover:bg-purple-600 text-white"
                       onClick={handleCreatePayout}
                       disabled={actionLoading || !payoutAmount}
                     >

@@ -139,7 +139,7 @@ export default function AffiliateApplyPage() {
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <div className="glass-content-card p-12">
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
                 <AlertCircle className="w-8 h-8 text-[#1a1a1a]/30" />
               </div>
               <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
@@ -149,7 +149,7 @@ export default function AffiliateApplyPage() {
                 Please sign in to apply for the affiliate program.
               </p>
               <Link href="/login">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   Sign In
                 </Button>
               </Link>
@@ -358,7 +358,7 @@ export default function AffiliateApplyPage() {
               {/* Submit */}
               <Button
                 type="submit"
-                className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                className="w-full bg-[#CB0000] hover:bg-purple-600 text-white"
                 disabled={loading}
               >
                 {loading ? (

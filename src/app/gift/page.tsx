@@ -188,7 +188,7 @@ function GiftRedeemContent() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button
                 asChild
-                className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8"
+                className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8"
               >
                 <Link href="/account">
                   <Download className="w-4 h-4 mr-2" />
@@ -207,7 +207,7 @@ function GiftRedeemContent() {
           >
             {/* Header */}
             <div className="text-center mb-10">
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#6900FF] to-purple-500 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-500/30">
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-purple-600 to-purple-500 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-500/30">
                 <Gift className="w-10 h-10 text-white" />
               </div>
               <h1 className="font-heading text-3xl font-bold text-[#070707] mb-3">
@@ -232,7 +232,7 @@ function GiftRedeemContent() {
                 <Button
                   type="submit"
                   disabled={!giftCode.trim() || checking}
-                  className="bg-[#6900FF] hover:bg-[#CB0000] px-8 h-14"
+                  className="bg-purple-600 hover:bg-[#CB0000] px-8 h-14"
                 >
                   {checking ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
@@ -308,7 +308,7 @@ function GiftRedeemContent() {
                       <Button
                         onClick={handleRedeem}
                         disabled={loading}
-                        className="w-full bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-[#6900FF] hover:to-purple-500 text-white font-bold py-6 text-lg"
+                        className="w-full bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-purple-600 hover:to-purple-500 text-white font-bold py-6 text-lg"
                       >
                         {loading ? (
                           <>
@@ -328,7 +328,7 @@ function GiftRedeemContent() {
                           Sign in to redeem your gift
                         </p>
                         <SignInButton mode="modal">
-                          <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 py-6">
+                          <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-6">
                             Sign In to Redeem
                           </Button>
                         </SignInButton>
@@ -351,7 +351,7 @@ export default function GiftRedeemPage() {
       <Suspense
         fallback={
           <main className="pt-24 pb-20 min-h-screen flex items-center justify-center">
-            <Loader2 className="w-8 h-8 animate-spin text-[#6900FF]" />
+            <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
           </main>
         }
       >

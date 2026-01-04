@@ -109,7 +109,7 @@ export function HeroSection() {
             <Link href="/shop">
               <Button
                 size="lg"
-                className="bg-[#CB0000] hover:bg-[#6900FF] border-2 border-[#CB0000] hover:border-[#6900FF] text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                className="bg-[#CB0000] hover:bg-purple-600 border-2 border-[#CB0000] hover:border-purple-600 text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 Explore Products
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

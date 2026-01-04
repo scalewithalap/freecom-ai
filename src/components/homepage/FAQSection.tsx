@@ -28,7 +28,7 @@ const faqs: FAQ[] = [
   {
     question: "What's included in the Premium subscription?",
     answer:
-      "Premium subscribers get 10% off all purchases, exclusive access to premium-only products, early access to new releases, priority customer support with 24-hour response times, and access to our private community of entrepreneurs.",
+      "Premium subscribers get at least extra 10% off all purchases, exclusive access to AI Tools and premium-only products & bundles, early access to new releases, and priority customer support with 24-hour response times.",
   },
   {
     question: "Can I cancel my subscription anytime?",

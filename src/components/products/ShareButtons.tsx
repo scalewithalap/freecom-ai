@@ -162,7 +162,7 @@ export function ShareButtons({ title, description, url }: ShareButtonsProps) {
           <TooltipTrigger asChild>
             <button
               onClick={handleCopyLink}
-              className="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 transition-all duration-200 hover:bg-[#6900FF] hover:text-white hover:border-[#6900FF]"
+              className="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 transition-all duration-200 hover:bg-purple-600 hover:text-white hover:border-purple-600"
             >
               {copied ? (
                 <Check className="w-4 h-4" />

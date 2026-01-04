@@ -70,7 +70,7 @@ export default function SubscribePage() {
                 email and exclusive offers.
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   Explore Products
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
@@ -78,7 +78,7 @@ export default function SubscribePage() {
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="w-20 h-20 mx-auto bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto bg-linear-to-br from-[#CB0000] to-purple-600 rounded-full flex items-center justify-center">
                 <Mail className="w-10 h-10 text-white" />
               </div>
               <h1 className="font-heading text-3xl font-bold text-[#070707]">
@@ -111,7 +111,7 @@ export default function SubscribePage() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full"
+                  className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full"
                 >
                   {isSubmitting ? (
                     <>

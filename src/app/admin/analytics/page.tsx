@@ -157,7 +157,7 @@ export default function AnalyticsDashboard() {
             You do not have permission to access the admin dashboard.
           </p>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -417,7 +417,7 @@ export default function AnalyticsDashboard() {
                       {data.funnelData.length >= 3 && (
                         <li>
                           • Orders per Customer:{" "}
-                          <span className="font-medium text-[#6900FF]">
+                          <span className="font-medium text-purple-600">
                             {data.funnelData[1]?.value > 0
                               ? (
                                   data.funnelData[2].value /

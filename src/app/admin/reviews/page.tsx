@@ -195,7 +195,7 @@ export default function AdminReviewsPage() {
             </div>
             <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Featured</p>
-              <p className="text-2xl font-bold text-[#6900FF]">
+              <p className="text-2xl font-bold text-purple-600">
                 {stats.featured}
               </p>
             </div>
@@ -273,7 +273,7 @@ export default function AdminReviewsPage() {
                   >
                     <div className="flex items-start gap-4">
                       {/* Avatar */}
-                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center shrink-0">
+                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center shrink-0">
                         {review.user_avatar ? (
                           <Image
                             src={review.user_avatar}
@@ -300,7 +300,7 @@ export default function AdminReviewsPage() {
                             </Badge>
                           )}
                           {review.is_featured && (
-                            <Badge className="bg-[#6900FF]/10 text-[#6900FF] border-0 text-xs">
+                            <Badge className="bg-purple-600/10 text-purple-600 border-0 text-xs">
                               Featured
                             </Badge>
                           )}
@@ -379,7 +379,7 @@ export default function AdminReviewsPage() {
                           disabled={actionLoading === review.id}
                           className={
                             review.is_featured
-                              ? "border-[#6900FF] text-[#6900FF] bg-[#6900FF]/10"
+                              ? "border-purple-600 text-purple-600 bg-purple-600/10"
                               : ""
                           }
                         >

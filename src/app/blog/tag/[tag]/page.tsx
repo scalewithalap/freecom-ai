@@ -85,7 +85,7 @@ export default function TagPage({
               animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-12 h-12 bg-linear-to-br from-[#CB0000]/20 to-[#6900FF]/20 rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-linear-to-br from-[#CB0000]/20 to-purple-600/20 rounded-xl flex items-center justify-center">
                 <TagIcon className="w-6 h-6 text-[#CB0000]" />
               </div>
               <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
@@ -131,7 +131,7 @@ export default function TagPage({
                         <div className="flex items-center gap-3 mb-3">
                           <Badge
                             variant="outline"
-                            className="text-[#6900FF] border-[#6900FF]/30 text-xs"
+                            className="text-purple-600 border-purple-600/30 text-xs"
                           >
                             {post.category || "General"}
                           </Badge>

@@ -22,13 +22,14 @@ export const TIER_CREDITS: Record<SubscriptionTier, number> = {
 
 export const TIER_FEATURES: Record<SubscriptionTier, FeatureType[]> = {
   free: ["support_chat"],
-  starter: ["content_studio", "prompt_library", "support_chat"],
+  starter: ["content_studio", "prompt_library", "support_chat", "idea_audit"],
   pro: [
     "content_studio",
     "prompt_library",
     "support_chat",
     "business_brain",
     "document_review",
+    "idea_audit",
   ],
   elite: [
     "content_studio",
@@ -36,6 +37,7 @@ export const TIER_FEATURES: Record<SubscriptionTier, FeatureType[]> = {
     "support_chat",
     "business_brain",
     "document_review",
+    "idea_audit",
   ],
 } as const;
 
@@ -81,6 +83,12 @@ export const FEATURE_INFO: Record<
     description: "24/7 AI-powered customer support",
     creditsPerUse: 0, // Free for all tiers
     minTier: "free",
+  },
+  idea_audit: {
+    name: "Startup Idea Auditor",
+    description: "AI-powered startup idea validation with realtime market data",
+    creditsPerUse: 2,
+    minTier: "starter",
   },
 } as const;
 

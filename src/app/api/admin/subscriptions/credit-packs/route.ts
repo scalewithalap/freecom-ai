@@ -7,38 +7,16 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@clerk/nextjs/server";
+import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-// Admin email check
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || "")
-  .split(",")
-  .map((e) => e.trim().toLowerCase());
-
-async function isAdmin(): Promise<boolean> {
-  const { userId } = await auth();
-  if (!userId) return false;
-
-  const supabase = createServerSupabaseClient();
-  const { data: customer } = await (
-    supabase as ReturnType<typeof createServerSupabaseClient>
-  )
-    .from("customers")
-    .select("email")
-    .eq("clerk_id", userId)
-    .single();
-
-  return customer?.email
-    ? ADMIN_EMAILS.includes(customer.email.toLowerCase())
-    : false;
-}
-
 export async function GET() {
-  try {
-    if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext || !adminContext.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
 
+  try {
     const supabase = createServerSupabaseClient();
 
     const { data: packs, error } = await (supabase as any)
@@ -59,11 +37,12 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  try {
-    if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext || !adminContext.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
 
+  try {
     const body = await request.json();
     const supabase = createServerSupabaseClient();
 
@@ -108,11 +87,12 @@ export async function POST(request: NextRequest) {
 }
 
 export async function PUT(request: NextRequest) {
-  try {
-    if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext || !adminContext.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
 
+  try {
     const body = await request.json();
     const supabase = createServerSupabaseClient();
 
@@ -167,11 +147,12 @@ export async function PUT(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
-  try {
-    if (!(await isAdmin())) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
-    }
+  const adminContext = await verifyAdmin();
+  if (!adminContext || !adminContext.isAdmin) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
 
+  try {
     const { searchParams } = new URL(request.url);
     const packId = searchParams.get("id");
 

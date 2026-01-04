@@ -382,7 +382,7 @@ export default function ShopPage() {
               onClick={() => setFormatFilter(format.id)}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium text-[15px] transition-colors ${
                 formatFilter === format.id
-                  ? "bg-[#6900FF] text-white"
+                  ? "bg-purple-600 text-white"
                   : "text-gray-800 hover:bg-gray-100"
               }`}
             >
@@ -457,7 +457,7 @@ export default function ShopPage() {
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                         <Sparkles className="w-5 h-5 text-[#CB0000]" />
                       </div>
                       <h1 className="gradient-text font-heading text-3xl md:text-4xl font-bold text-[#070707]">
@@ -649,7 +649,7 @@ export default function ShopPage() {
                               {/* Featured Badge */}
                               {product.featured && (
                                 <div className="absolute top-3 left-3 z-10">
-                                  <Badge className="bg-[#6900FF] py-0.5 px-2.5 backdrop-blur-sm text-white border-0 text-xs font-semibold">
+                                  <Badge className="bg-purple-600 py-0.5 px-2.5 backdrop-blur-sm text-white border-0 text-xs font-semibold">
                                     Featured
                                   </Badge>
                                 </div>
@@ -687,7 +687,7 @@ export default function ShopPage() {
                                   <span className="text-gray-700 line-through text-xl">
                                     ${product.originalPrice}
                                   </span>
-                                  <Badge className="bg-[#6900FF] backdrop-blur-sm text-white border-0 text-sm font-semibold">
+                                  <Badge className="bg-purple-600 backdrop-blur-sm text-white border-0 text-sm font-semibold">
                                     -{discount}%
                                   </Badge>
                                 </div>
@@ -754,7 +754,7 @@ export default function ShopPage() {
                   </p>
                   <Button
                     onClick={clearFilters}
-                    className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold"
+                    className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold"
                   >
                     Clear Filters
                   </Button>
@@ -813,7 +813,7 @@ export default function ShopPage() {
               <Link href="/bundles">
                 <Button
                   size="lg"
-                  className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold px-8 group"
+                  className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 group"
                 >
                   Explore Bundles
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

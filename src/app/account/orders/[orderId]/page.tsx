@@ -156,7 +156,7 @@ export default function OrderDetailsPage() {
               Please sign in to view your order.
             </p>
             <Link href="/sign-in">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                 Sign In
               </Button>
             </Link>
@@ -180,7 +180,7 @@ export default function OrderDetailsPage() {
                 "This order doesn't exist or you don't have access to it."}
             </p>
             <Link href="/account">
-              <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                 Back to Account
               </Button>
             </Link>
@@ -299,7 +299,7 @@ export default function OrderDetailsPage() {
                         handleDownload(item.productId, item.productName)
                       }
                       disabled={downloadingId === item.productId}
-                      className="text-[#CB0000] hover:text-[#6900FF] mt-1"
+                      className="text-[#CB0000] hover:text-purple-600 mt-1"
                     >
                       {downloadingId === item.productId ? (
                         <Loader2 className="w-4 h-4 animate-spin mr-1" />

@@ -107,7 +107,7 @@ export default function AuthorPage({
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
             <div className="glass-content-card p-12 text-center">
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
                 <User className="w-8 h-8 text-[#1a1a1a]/30" />
               </div>
               <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
@@ -117,7 +117,7 @@ export default function AuthorPage({
                 The author you&apos;re looking for doesn&apos;t exist.
               </p>
               <Link href="/blog">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back to Blog
                 </Button>
@@ -154,7 +154,7 @@ export default function AuthorPage({
             >
               <div className="flex flex-col md:flex-row items-start gap-8">
                 {/* Avatar */}
-                <div className="relative w-32 h-32 rounded-2xl overflow-hidden bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 shrink-0 flex items-center justify-center">
+                <div className="relative w-32 h-32 rounded-2xl overflow-hidden bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 shrink-0 flex items-center justify-center">
                   {author.avatar_url ? (
                     <Image
                       src={author.avatar_url}
@@ -259,7 +259,7 @@ export default function AuthorPage({
                         <div className="flex items-center gap-3 mb-2">
                           <Badge
                             variant="outline"
-                            className="text-[#6900FF] border-[#6900FF]/30 text-xs"
+                            className="text-purple-600 border-purple-600/30 text-xs"
                           >
                             {post.category || "General"}
                           </Badge>

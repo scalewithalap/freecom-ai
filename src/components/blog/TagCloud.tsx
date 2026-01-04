@@ -67,7 +67,7 @@ export function TagCloud() {
   return (
     <div>
       <h3 className="font-heading font-bold text-lg text-[#070707] mb-4 flex items-center gap-2">
-        <Tag className="w-5 h-5 text-[#6900FF]" />
+        <Tag className="w-5 h-5 text-purple-600" />
         Popular Tags
       </h3>
       <div className="flex flex-wrap gap-2">
@@ -78,7 +78,7 @@ export function TagCloud() {
             className={`
               inline-flex items-center gap-1 px-3 py-1.5 rounded-full
               bg-gray-100 text-[#1a1a1a]/70 
-              hover:bg-[#6900FF]/10 hover:text-[#6900FF] 
+              hover:bg-purple-600/10 hover:text-purple-600 
               transition-colors duration-200
               ${getTagSize(tagData.count)}
             `}

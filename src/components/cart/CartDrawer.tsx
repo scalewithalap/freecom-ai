@@ -57,8 +57,8 @@ export function CartDrawer() {
         className="w-full sm:max-w-[480px] p-0 border-l border-white/10 bg-linear-to-b from-white via-white to-gray-50/80 backdrop-blur-xl flex flex-col overflow-hidden"
       >
         {/* Decorative gradient orbs */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-[#CB0000]/5 to-[#6900FF]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-[#6900FF]/5 to-[#CB0000]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-[#CB0000]/5 to-purple-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-purple-600/5 to-[#CB0000]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
         {/* Header */}
         <SheetHeader className="relative px-6 pt-6 pb-4 border-b border-gray-100">
@@ -82,7 +82,7 @@ export function CartDrawer() {
           <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
             <div className="relative mb-8">
               {/* Animated rings */}
-              <div className="absolute inset-0 w-32 h-32 rounded-full bg-linear-to-r from-[#CB0000]/10 to-[#6900FF]/10 animate-pulse" />
+              <div className="absolute inset-0 w-32 h-32 rounded-full bg-linear-to-r from-[#CB0000]/10 to-purple-600/10 animate-pulse" />
               <div className="relative w-32 h-32 rounded-full bg-linear-to-br from-gray-100 to-gray-50 flex items-center justify-center shadow-inner">
                 <ShoppingBag className="w-14 h-14 text-gray-300" />
               </div>
@@ -96,7 +96,7 @@ export function CartDrawer() {
             <Button
               onClick={closeCart}
               asChild
-              className="bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-[#6900FF] hover:to-[#9B4DFF] text-white font-semibold px-8 py-6 rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-[#6900FF]/20 transition-all duration-300 hover:-translate-y-0.5"
+              className="bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-semibold px-8 py-6 rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5"
             >
               <Link href="/shop">
                 <Sparkles className="w-5 h-5 mr-2" />
@@ -199,7 +199,7 @@ export function CartDrawer() {
               {/* Volume Tier Discount */}
               {volumeDiscount.tier && (
                 <div className="flex items-center gap-3 p-4 bg-linear-to-r from-purple-50 to-violet-50 rounded-2xl border border-purple-100">
-                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#6900FF] to-purple-500 flex items-center justify-center shadow-lg shadow-purple-500/20">
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-purple-600 to-purple-500 flex items-center justify-center shadow-lg shadow-purple-500/20">
                     <Gift className="w-5 h-5 text-white" />
                   </div>
                   <div>
@@ -319,7 +319,7 @@ export function CartDrawer() {
               {/* Checkout Button */}
               <Button
                 asChild
-                className="w-full bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-[#6900FF] hover:to-[#9B4DFF] text-white font-bold py-7 text-lg rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-[#6900FF]/20 transition-all duration-300 hover:-translate-y-0.5 group"
+                className="w-full bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-bold py-7 text-lg rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5 group"
               >
                 <Link href="/checkout" onClick={closeCart}>
                   <Check className="w-5 h-5 mr-2" />

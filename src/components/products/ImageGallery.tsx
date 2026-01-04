@@ -187,7 +187,7 @@ export function ImageGallery({
               {/* Zoom Lens Overlay */}
               {isZooming && (
                 <div
-                  className="absolute pointer-events-none border-2 border-[#6900FF] bg-[#6900FF]/10"
+                  className="absolute pointer-events-none border-2 border-purple-600 bg-purple-600/10"
                   style={{
                     width: lensSize,
                     height: lensSize,
@@ -204,7 +204,7 @@ export function ImageGallery({
             </div>
 
             {/* Click to see full view text */}
-            <p className="text-center text-sm text-[#6900FF] mt-3 cursor-pointer hover:underline flex items-center justify-center gap-1">
+            <p className="text-center text-sm text-purple-600 mt-3 cursor-pointer hover:underline flex items-center justify-center gap-1">
               <ZoomIn className="w-4 h-4" />
               Hover to zoom • Click for full view
             </p>

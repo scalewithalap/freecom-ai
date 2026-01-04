@@ -75,7 +75,7 @@ export function TestimonialsSection({
         {/* Header with Stats */}
         <div className="p-6 border-b border-gray-100">
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-1 h-8 bg-linear-to-b from-[#CB0000] to-[#6900FF] rounded-full" />
+            <span className="w-1 h-8 bg-linear-to-b from-[#CB0000] to-purple-600 rounded-full" />
             <h2 className="font-heading text-2xl font-bold text-[#070707]">
               Customer Reviews
             </h2>
@@ -217,7 +217,7 @@ export function TestimonialsSection({
                         onClick={() => goToPage(page)}
                         className={`w-9 h-9 p-0 ${
                           currentPage === page
-                            ? "bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                            ? "bg-[#CB0000] hover:bg-purple-600 text-white"
                             : ""
                         }`}
                       >

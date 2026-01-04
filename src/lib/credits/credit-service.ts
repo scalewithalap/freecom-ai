@@ -456,6 +456,7 @@ export async function getUsageSummary(customerId: string): Promise<{
     prompt_library: 0,
     document_review: 0,
     support_chat: 0,
+    idea_audit: 0,
   };
 
   if (featureData) {

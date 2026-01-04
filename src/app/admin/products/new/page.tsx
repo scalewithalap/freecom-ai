@@ -353,7 +353,7 @@ export default function ProductEditor() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -690,7 +690,7 @@ export default function ProductEditor() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                  className="w-full bg-[#CB0000] hover:bg-purple-600 text-white"
                   disabled={saving}
                 >
                   {saving ? (

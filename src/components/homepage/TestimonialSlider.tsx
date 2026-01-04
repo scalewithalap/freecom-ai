@@ -364,7 +364,7 @@ function TestimonialCard({
       </p>
       {/* Author */}
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-2xl shrink-0">
+        <div className="w-12 h-12 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center text-white font-bold text-2xl shrink-0">
           {testimonial.avatar ? (
             <Image
               src={testimonial.avatar}

@@ -158,7 +158,7 @@ function SearchContent() {
                 />
                 <Button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-6 rounded-xl bg-[#CB0000] hover:bg-[#6900FF] font-bold"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 px-6 rounded-xl bg-[#CB0000] hover:bg-purple-600 font-bold"
                 >
                   Search
                 </Button>
@@ -207,7 +207,7 @@ function SearchContent() {
                 Try different keywords or browse our products
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   Browse All Products
                 </Button>
               </Link>
@@ -255,7 +255,7 @@ function SearchContent() {
                         </div>
                         <div className="p-5">
                           {product.category_label && (
-                            <span className="text-xs text-[#6900FF] font-medium mb-1 block">
+                            <span className="text-xs text-purple-600 font-medium mb-1 block">
                               {product.category_label}
                             </span>
                           )}
@@ -405,7 +405,7 @@ function SearchContent() {
               initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
             >
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
                 <Search className="w-10 h-10 text-[#CB0000]" />
               </div>
               <h2 className="font-heading text-xl font-bold text-[#070707] mb-2">

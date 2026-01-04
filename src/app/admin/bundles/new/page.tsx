@@ -290,7 +290,7 @@ export default function BundleEditor() {
             You do not have permission to access this page.
           </p>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -762,7 +762,7 @@ export default function BundleEditor() {
                 </Link>
                 <Button
                   type="submit"
-                  className="flex-1 bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                  className="flex-1 bg-[#CB0000] hover:bg-purple-600 text-white"
                   disabled={saving}
                 >
                   {saving ? (

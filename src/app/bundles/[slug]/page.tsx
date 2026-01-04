@@ -207,7 +207,7 @@ function StickyBundleAddToCart({
                 className={`px-6 font-bold ${
                   inCart
                     ? "bg-green-600 hover:bg-green-700 text-white"
-                    : "bg-[#CB0000] hover:bg-[#6900FF] text-white"
+                    : "bg-[#CB0000] hover:bg-purple-600 text-white"
                 }`}
               >
                 <ShoppingCart className="w-4 h-4 mr-2" />
@@ -389,7 +389,7 @@ export default function BundleDetailPage({
               transition={{ duration: 0.4 }}
             >
               <div className="glass-content-card p-12 max-w-md mx-auto">
-                <div className="w-24 h-24 rounded-full bg-linear-to-br from-[#CB0000]/10 to-[#6900FF]/10 flex items-center justify-center mx-auto mb-6">
+                <div className="w-24 h-24 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
                   <Package className="w-12 h-12 text-[#1a1a1a]/30" />
                 </div>
                 <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
@@ -400,7 +400,7 @@ export default function BundleDetailPage({
                   removed.
                 </p>
                 <Link href="/bundles">
-                  <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold rounded-full px-8">
+                  <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
                     Browse All Bundles
                   </Button>
                 </Link>
@@ -475,7 +475,7 @@ export default function BundleDetailPage({
 
               {/* Badges */}
               <div className="flex items-center gap-2 flex-wrap">
-                <Badge className="bg-[#6900FF] text-white border-0 font-semibold">
+                <Badge className="bg-purple-600 text-white border-0 font-semibold">
                   <Gift className="w-3 h-3 mr-1" />
                   Bundle Deal
                 </Badge>
@@ -532,7 +532,7 @@ export default function BundleDetailPage({
               {/* Included Products */}
               <div className="bg-white rounded-xl p-5 border border-gray-200">
                 <h3 className="font-heading font-bold text-lg text-[#070707] mb-4 flex items-center gap-2">
-                  <Package className="w-5 h-5 text-[#6900FF]" />
+                  <Package className="w-5 h-5 text-purple-600" />
                   What's Included ({bundle.product_count} products)
                 </h3>
                 <div className="space-y-3">
@@ -540,7 +540,7 @@ export default function BundleDetailPage({
                     <Link
                       key={product.id}
                       href={`/product/${product.slug}`}
-                      className="flex items-center gap-4 p-3 rounded-lg border border-gray-100 hover:border-[#6900FF] hover:bg-purple-50/30 transition-all group"
+                      className="flex items-center gap-4 p-3 rounded-lg border border-gray-100 hover:border-purple-600 hover:bg-purple-50/30 transition-all group"
                     >
                       <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-gray-100 shrink-0">
                         {product.image_url ? (
@@ -557,7 +557,7 @@ export default function BundleDetailPage({
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-semibold text-[#070707] group-hover:text-[#6900FF] transition-colors truncate">
+                        <h4 className="font-semibold text-[#070707] group-hover:text-purple-600 transition-colors truncate">
                           {product.name}
                         </h4>
                         <p className="text-sm text-gray-500 truncate">
@@ -600,7 +600,7 @@ export default function BundleDetailPage({
 
                   return (
                     <div className="bg-linear-to-br from-purple-50 to-indigo-50 rounded-xl p-5 border border-purple-200">
-                      <h3 className="font-heading font-bold text-lg text-[#6900FF] mb-3 flex items-center gap-2">
+                      <h3 className="font-heading font-bold text-lg text-purple-600 mb-3 flex items-center gap-2">
                         <Sparkles className="w-5 h-5" />
                         Exclusive Bonus Content
                       </h3>
@@ -610,7 +610,7 @@ export default function BundleDetailPage({
                             key={index}
                             className="flex items-center gap-2 text-gray-700"
                           >
-                            <Check className="w-4 h-4 text-[#6900FF] shrink-0" />
+                            <Check className="w-4 h-4 text-purple-600 shrink-0" />
                             {bonus}
                           </li>
                         ))}
@@ -787,7 +787,7 @@ export default function BundleDetailPage({
             <div className="mt-10">
               <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 overflow-hidden">
                 <h2 className="font-heading text-2xl font-bold text-[#070707] mb-6 flex items-center gap-3">
-                  <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-[#6900FF] rounded-full" />
+                  <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-purple-600 rounded-full" />
                   Bundle Overview
                 </h2>
                 <div
@@ -799,7 +799,7 @@ export default function BundleDetailPage({
                     [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4
                     [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4
                     [&_li]:mb-2
-                    [&_a]:text-[#6900FF] [&_a]:underline [&_a]:hover:text-[#CB0000] [&_a]:break-all
+                    [&_a]:text-purple-600 [&_a]:underline [&_a]:hover:text-[#CB0000] [&_a]:break-all
                     [&_strong]:font-bold [&_strong]:text-[#070707]"
                   dangerouslySetInnerHTML={{
                     __html: sanitizeRichContent(bundle.description),
@@ -822,7 +822,7 @@ export default function BundleDetailPage({
           {bundle.faq && bundle.faq.length > 0 && (
             <div className="mt-10 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
               <h2 className="font-heading text-2xl font-bold text-[#070707] mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-[#6900FF] rounded-full" />
+                <span className="w-2 h-8 bg-linear-to-b from-[#070707] to-purple-600 rounded-full" />
                 Frequently Asked Questions
               </h2>
               <Accordion
@@ -855,8 +855,8 @@ export default function BundleDetailPage({
               {/* Header */}
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-[#6900FF]/10 rounded-lg flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-[#6900FF]" />
+                  <div className="w-10 h-10 bg-purple-600/10 rounded-lg flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-purple-600" />
                   </div>
                   <div>
                     <h2 className="font-heading text-xl md:text-2xl font-bold text-[#070707]">
@@ -869,7 +869,7 @@ export default function BundleDetailPage({
                 </div>
                 <Link
                   href="/bundles"
-                  className="text-[#CB0000] font-semibold hover:text-[#6900FF] transition-colors flex items-center gap-1"
+                  className="text-[#CB0000] font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
                 >
                   View All <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -934,7 +934,7 @@ export default function BundleDetailPage({
             className={`flex-1 py-3 font-bold ${
               inCart
                 ? "bg-green-600 hover:bg-green-700"
-                : "bg-[#CB0000] hover:bg-[#6900FF]"
+                : "bg-[#CB0000] hover:bg-purple-600"
             }`}
           >
             <ShoppingCart className="w-4 h-4 mr-2" />

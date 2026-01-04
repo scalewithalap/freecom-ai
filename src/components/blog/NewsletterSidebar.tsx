@@ -81,7 +81,7 @@ export function NewsletterSidebar() {
         <button
           type="submit"
           disabled={isLoading}
-          className="font-bold w-full py-3 bg-[#6900FF] hover:bg-[#CB0000] text-white rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          className="font-bold w-full py-3 bg-purple-600 hover:bg-[#CB0000] text-white rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {isLoading ? (
             <Loader2 className="w-4 h-4 animate-spin" />

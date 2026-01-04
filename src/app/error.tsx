@@ -59,7 +59,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Button
             onClick={reset}
-            className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold"
+            className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold"
           >
             <RefreshCw className="w-4 h-4 mr-2" />
             Try Again

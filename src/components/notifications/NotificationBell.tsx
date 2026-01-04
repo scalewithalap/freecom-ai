@@ -180,7 +180,7 @@ export function NotificationBell() {
               <button
                 onClick={handleMarkAllRead}
                 disabled={loading}
-                className="text-xs text-[#CB0000] hover:text-[#6900FF] font-medium flex items-center gap-1"
+                className="text-xs text-[#CB0000] hover:text-purple-600 font-medium flex items-center gap-1"
               >
                 {loading ? (
                   <Loader2 className="w-3 h-3 animate-spin" />
@@ -240,7 +240,7 @@ export function NotificationBell() {
                                 handleMarkRead(notification.id);
                                 setIsOpen(false);
                               }}
-                              className="text-xs text-[#CB0000] hover:text-[#6900FF] font-medium"
+                              className="text-xs text-[#CB0000] hover:text-purple-600 font-medium"
                             >
                               View →
                             </Link>

@@ -159,8 +159,8 @@ export default function ContactPage() {
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 bg-linear-to-br from-[#6900FF]/10 to-[#9B4DFF]/10 rounded-lg flex items-center justify-center shrink-0">
-                        <MessageSquare className="w-5 h-5 text-[#6900FF]" />
+                      <div className="w-10 h-10 bg-linear-to-br from-purple-600/10 to-[#9B4DFF]/10 rounded-lg flex items-center justify-center shrink-0">
+                        <MessageSquare className="w-5 h-5 text-purple-600" />
                       </div>
                       <div>
                         <p className="font-medium text-[#070707]">
@@ -174,7 +174,7 @@ export default function ContactPage() {
 
                 <div className="glass-feature-card p-6">
                   <div className="flex items-center gap-3 mb-3">
-                    <HelpCircle className="w-5 h-5 text-[#6900FF]" />
+                    <HelpCircle className="w-5 h-5 text-purple-600" />
                     <h3 className="font-semibold text-[#070707]">Quick Help</h3>
                   </div>
                   <p className="text-sm text-[#1a1a1a]/70 mb-3">
@@ -275,7 +275,7 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold py-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                      className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold py-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
                     >
                       {isSubmitting ? (
                         <span className="flex items-center gap-2">

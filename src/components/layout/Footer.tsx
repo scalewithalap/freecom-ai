@@ -155,7 +155,7 @@ export function Footer() {
               <Link href="/pricing">
                 <Button
                   size="lg"
-                  className="bg-[#CB0000] hover:bg-[#6900FF] border-2 border-[#CB0000] hover:border-[#6900FF] text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="bg-[#CB0000] hover:bg-purple-600 border-2 border-[#CB0000] hover:border-purple-600 text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
                 >
                   Get Premium
                   <CrownIcon className="w-5 h-5" />
@@ -164,7 +164,7 @@ export function Footer() {
               <Link href="/shop">
                 <Button
                   size="lg"
-                  className="bg-transparent hover:bg-transparent border-2 hover:border-[#CB0000] border-[#6900FF] hover:text-[#CB0000] text-[#6900FF] font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="bg-transparent hover:bg-transparent border-2 hover:border-[#CB0000] border-purple-600 hover:text-[#CB0000] text-purple-600 font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
                 >
                   Explore Products
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -180,7 +180,7 @@ export function Footer() {
           {/* Decorative Gradient Orbs */}
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#CB0000]/20 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#6900FF]/20 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
           </div>
 
           <div className="relative z-10 px-4 sm:px-6 lg:px-8 w-[95%] mx-auto max-w-[1440px]">

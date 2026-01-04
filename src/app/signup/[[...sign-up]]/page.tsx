@@ -26,14 +26,14 @@ export default function SignupPage() {
           appearance={{
             elements: {
               formButtonPrimary:
-                "bg-[#CB0000] hover:bg-[#6900FF] text-white font-bold transition-colors",
+                "bg-[#CB0000] hover:bg-purple-600 text-white font-bold transition-colors",
               card: "shadow-xl rounded-2xl",
               headerTitle: "hidden",
               headerSubtitle: "hidden",
               socialButtonsBlockButton: "border-gray-200 hover:bg-gray-50",
               formFieldInput:
                 "border-gray-200 focus:border-[#CB0000] focus:ring-[#CB0000]",
-              footerActionLink: "text-[#CB0000] hover:text-[#6900FF]",
+              footerActionLink: "text-[#CB0000] hover:text-purple-600",
             },
             variables: {
               colorPrimary: "#CB0000",

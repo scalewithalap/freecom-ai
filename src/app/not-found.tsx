@@ -12,7 +12,7 @@ export default function NotFound() {
         <div className="max-w-lg w-full text-center">
           {/* 404 Visual */}
           <div className="mb-8">
-            <div className="text-[150px] font-heading font-bold leading-none text-transparent bg-clip-text bg-linear-to-br from-[#CB0000] to-[#6900FF]">
+            <div className="text-[150px] font-heading font-bold leading-none text-transparent bg-clip-text bg-linear-to-br from-[#CB0000] to-purple-600">
               404!
             </div>
           </div>
@@ -40,7 +40,7 @@ export default function NotFound() {
             <Link href="/shop">
               <Button
                 variant="outline"
-                className="w-full h-auto py-4 flex flex-col items-center gap-2 border-gray-200 hover:border-[#6900FF] hover:text-[#6900FF] transition-all"
+                className="w-full h-auto py-4 flex flex-col items-center gap-2 border-gray-200 hover:border-purple-600 hover:text-purple-600 transition-all"
               >
                 <ShoppingBag className="w-5 h-5" />
                 <span className="font-semibold">Shop</span>
@@ -58,7 +58,7 @@ export default function NotFound() {
             <Link href="/contact">
               <Button
                 variant="outline"
-                className="w-full h-auto py-4 flex flex-col items-center gap-2 border-gray-200 hover:border-[#6900FF] hover:text-[#6900FF] transition-all"
+                className="w-full h-auto py-4 flex flex-col items-center gap-2 border-gray-200 hover:border-purple-600 hover:text-purple-600 transition-all"
               >
                 <HelpCircle className="w-5 h-5" />
                 <span className="font-semibold">Help</span>
@@ -68,7 +68,7 @@ export default function NotFound() {
 
           {/* Primary CTA */}
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white font-semibold px-8 py-3">
+            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold px-8 py-3">
               Take Me Home
             </Button>
           </Link>

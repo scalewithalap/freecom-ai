@@ -35,7 +35,7 @@ const features: Feature[] = [
     title: "Expert-Curated Content",
     description:
       "Every product is crafted by industry experts with real-world experience.",
-    gradient: "from-[#6900FF]/10 to-[#9B4DFF]/10",
+    gradient: "from-purple-600/10 to-[#9B4DFF]/10",
   },
   {
     icon: Zap,
@@ -77,14 +77,14 @@ const features: Feature[] = [
     title: "Premium Exclusives",
     description:
       "Subscribers unlock exclusive products and early access to new releases.",
-    gradient: "from-[#9B4DFF]/10 to-[#6900FF]/10",
+    gradient: "from-[#9B4DFF]/10 to-purple-600/10",
   },
   {
     icon: Rocket,
     title: "Growth-Focused",
     description:
       "Every resource is designed to accelerate your business growth and efficiency.",
-    gradient: "from-[#CB0000]/10 to-[#6900FF]/10",
+    gradient: "from-[#CB0000]/10 to-purple-600/10",
   },
 ];
 

@@ -10,6 +10,7 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { CookieConsent } from "@/components/CookieConsent";
 import { LoadingBarWrapper } from "@/components/ui/LoadingBarWrapper";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { AIChatWidget } from "@/components/chat/AIChatWidget";
 import {
   OrganizationSchema,
   WebSiteSchema,
@@ -100,6 +101,7 @@ export default function RootLayout({
           <NewsletterPopup delay={10000} />
           <SalesTickerWidget />
           <ChatWidget />
+          <AIChatWidget />
           <CookieConsent />
           {/* PWA Components */}
           <ServiceWorkerRegistration />

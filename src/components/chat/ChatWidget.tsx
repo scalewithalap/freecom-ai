@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useUser } from "@clerk/nextjs";
+import { usePathname } from "next/navigation";
 import { MessageCircle, X, Loader2, ChevronLeft, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ChatMessage } from "./ChatMessage";
@@ -35,6 +36,7 @@ interface Conversation {
 
 export function ChatWidget() {
   const { user, isLoaded } = useUser();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isPremium, setIsPremium] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -45,6 +47,9 @@ export function ChatWidget() {
   const [messagesLoading, setMessagesLoading] = useState(false);
   const [newConversation, setNewConversation] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Hide on admin pages
+  const isAdminPage = pathname?.startsWith("/admin");
 
   // Check subscription status
   useEffect(() => {
@@ -242,7 +247,7 @@ export function ChatWidget() {
   };
 
   if (loading || !isLoaded) return null;
-  if (!isPremium) return null;
+  if (!isPremium || isAdminPage) return null;
 
   return (
     <>
@@ -250,7 +255,7 @@ export function ChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 bg-linear-to-r from-[#CB0000] to-[#6900FF] rounded-full shadow-lg flex items-center justify-center text-white hover:scale-110 transition-transform"
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 bg-linear-to-r from-[#CB0000] to-purple-600 rounded-full shadow-lg flex items-center justify-center text-white hover:scale-110 transition-transform"
           aria-label="Open support chat"
         >
           <MessageCircle className="w-6 h-6" />
@@ -266,7 +271,7 @@ export function ChatWidget() {
       {isOpen && (
         <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-[350px] md:w-[400px] h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="bg-linear-to-r from-[#CB0000] to-[#6900FF] text-white p-4 flex items-center justify-between">
+          <div className="bg-linear-to-r from-[#CB0000] to-purple-600 text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               {(activeConversation || newConversation) && (
                 <button
@@ -305,7 +310,7 @@ export function ChatWidget() {
                 <div className="p-4">
                   <Button
                     onClick={() => setNewConversation(true)}
-                    className="w-full bg-[#CB0000] hover:bg-[#6900FF] text-white mb-4"
+                    className="w-full bg-[#CB0000] hover:bg-purple-600 text-white mb-4"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     New Conversation

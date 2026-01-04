@@ -28,7 +28,7 @@ const steps: Step[] = [
     title: "Secure Checkout",
     description:
       "Complete your purchase with our secure payment system. We accept all major cards and PayPal.",
-    accent: "from-[#6900FF] to-[#9B4DFF]",
+    accent: "from-purple-600 to-[#9B4DFF]",
   },
   {
     number: "03",
@@ -78,7 +78,7 @@ export function HowItWorks() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#6900FF]/10 text-[#6900FF] text-sm font-semibold mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-purple-600/10 text-purple-600 text-sm font-semibold mb-4">
             Simple Process
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#070707] mb-6">

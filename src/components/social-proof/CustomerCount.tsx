@@ -63,7 +63,7 @@ export function CustomerCount({
   if (variant === "banner") {
     return (
       <div
-        className={`bg-linear-to-r from-[#CB0000] to-[#6900FF] text-white py-2 px-4 ${className}`}
+        className={`bg-linear-to-r from-[#CB0000] to-purple-600 text-white py-2 px-4 ${className}`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-sm">
           <TrendingUp className="w-4 h-4" />
@@ -81,7 +81,7 @@ export function CustomerCount({
     <div
       className={`flex items-center gap-3 p-4 bg-linear-to-r from-gray-50 to-purple-50 rounded-xl ${className}`}
     >
-      <div className="w-12 h-12 bg-linear-to-br from-[#CB0000] to-[#6900FF] rounded-full flex items-center justify-center">
+      <div className="w-12 h-12 bg-linear-to-br from-[#CB0000] to-purple-600 rounded-full flex items-center justify-center">
         <Users className="w-6 h-6 text-white" />
       </div>
       <div>

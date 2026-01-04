@@ -200,8 +200,8 @@ export function RecentlyViewedSection({
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#6900FF]/10 rounded-lg flex items-center justify-center">
-            <Clock className="w-5 h-5 text-[#6900FF]" />
+          <div className="w-10 h-10 bg-purple-600/10 rounded-lg flex items-center justify-center">
+            <Clock className="w-5 h-5 text-purple-600" />
           </div>
           <div>
             <h2 className="font-heading text-xl md:text-2xl font-bold text-[#070707]">
@@ -219,7 +219,7 @@ export function RecentlyViewedSection({
         {type === "products" && (
           <Link
             href="/shop"
-            className="text-[#CB0000] font-semibold hover:text-[#6900FF] transition-colors flex items-center gap-1"
+            className="text-[#CB0000] font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
           >
             View All <ArrowRight className="w-4 h-4" />
           </Link>
@@ -227,7 +227,7 @@ export function RecentlyViewedSection({
         {type === "bundles" && (
           <Link
             href="/bundles"
-            className="text-[#CB0000] font-semibold hover:text-[#6900FF] transition-colors flex items-center gap-1"
+            className="text-[#CB0000] font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
           >
             View All <ArrowRight className="w-4 h-4" />
           </Link>
@@ -237,7 +237,7 @@ export function RecentlyViewedSection({
       {/* Loading state */}
       {loading && (
         <div className="flex items-center justify-center py-8">
-          <Loader2 className="w-6 h-6 text-[#6900FF] animate-spin" />
+          <Loader2 className="w-6 h-6 text-purple-600 animate-spin" />
         </div>
       )}
 
