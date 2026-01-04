@@ -13,6 +13,12 @@ import {
   LogOut,
   Shield,
   Search,
+  Sparkles,
+  PenTool,
+  Brain,
+  FileSearch,
+  BookOpen,
+  ChevronDown,
 } from "lucide-react";
 import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
@@ -24,6 +30,37 @@ import { SearchDrawer } from "@/components/search/SearchDrawer";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 
 const navLinks = [
+  {
+    name: "AI Tools",
+    href: "/studio",
+    isDropdown: true,
+    subLinks: [
+      {
+        name: "Content Studio",
+        href: "/studio",
+        icon: PenTool,
+        description: "Generate marketing content",
+      },
+      {
+        name: "Business Brain",
+        href: "/brain",
+        icon: Brain,
+        description: "AI business advisor",
+      },
+      {
+        name: "Document Review",
+        href: "/review",
+        icon: FileSearch,
+        description: "Analyze documents",
+      },
+      {
+        name: "Prompt Library",
+        href: "/prompts",
+        icon: BookOpen,
+        description: "Curated AI prompts",
+      },
+    ],
+  },
   { name: "Products", href: "/shop" },
   { name: "Bundles", href: "/bundles" },
   { name: "Pricing", href: "/pricing" },
@@ -241,15 +278,58 @@ export function Header() {
 
             {/* Desktop Navigation - Centered */}
             <div className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link) =>
+                link.isDropdown ? (
+                  <div key={link.name} className="relative group">
+                    <button className="flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors">
+                      <Sparkles className="w-4 h-4 text-purple-500" />
+                      {link.name}
+                      <ChevronDown className="w-3 h-3 ml-0.5 group-hover:rotate-180 transition-transform" />
+                    </button>
+                    {/* Dropdown Menu */}
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                      <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-2 min-w-[220px]">
+                        {link.subLinks?.map((subLink) => {
+                          const Icon = subLink.icon;
+                          return (
+                            <Link
+                              key={subLink.href}
+                              href={subLink.href}
+                              className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-purple-50 transition-colors"
+                            >
+                              <Icon className="w-5 h-5 text-purple-600 mt-0.5" />
+                              <div>
+                                <p className="font-semibold text-gray-900 text-sm">
+                                  {subLink.name}
+                                </p>
+                                <p className="text-xs text-gray-500">
+                                  {subLink.description}
+                                </p>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                        <div className="border-t border-gray-100 mt-2 pt-2">
+                          <Link
+                            href="/pricing/ai"
+                            className="flex items-center gap-2 px-3 py-2 text-sm text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
+                          >
+                            View AI Pricing →
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className="text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors"
+                  >
+                    {link.name}
+                  </Link>
+                )
+              )}
             </div>
 
             {/* Right Side - Search, Cart, Auth, CTA */}
@@ -316,16 +396,43 @@ export function Header() {
                   </SheetTrigger>
                   <SheetContent side="right" className="w-80 p-6">
                     <div className="flex flex-col gap-6 mt-8">
-                      {navLinks.map((link) => (
-                        <Link
-                          key={link.name}
-                          href={link.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                        >
-                          {link.name}
-                        </Link>
-                      ))}
+                      {navLinks.map((link) =>
+                        link.isDropdown ? (
+                          <div key={link.name} className="space-y-3">
+                            <div className="flex items-center gap-2 text-xl font-medium text-purple-600">
+                              <Sparkles className="w-5 h-5" />
+                              {link.name}
+                            </div>
+                            <div className="pl-7 space-y-2">
+                              {link.subLinks?.map((subLink) => {
+                                const Icon = subLink.icon;
+                                return (
+                                  <Link
+                                    key={subLink.href}
+                                    href={subLink.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="flex items-center gap-3 py-1.5 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                                  >
+                                    <Icon className="w-4 h-4 text-purple-500" />
+                                    <span className="font-medium">
+                                      {subLink.name}
+                                    </span>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        ) : (
+                          <Link
+                            key={link.name}
+                            href={link.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                          >
+                            {link.name}
+                          </Link>
+                        )
+                      )}
 
                       <div className="border-t pt-6 mt-4 space-y-4">
                         <SignedIn>

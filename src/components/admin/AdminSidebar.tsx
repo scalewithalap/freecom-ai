@@ -34,6 +34,10 @@ import {
   MessageSquareCode,
   MessageSquareText,
   GlobeIcon,
+  CreditCard,
+  Sparkles,
+  Brain,
+  BookOpen,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
@@ -105,6 +109,31 @@ const navGroups = [
     ],
   },
   {
+    label: "AI & Subscriptions",
+    items: [
+      {
+        name: "AI Prompt Library",
+        href: "/admin/ai-prompts",
+        icon: BookOpen,
+      },
+      {
+        name: "AI Knowledge Base",
+        href: "/admin/ai-knowledge-base",
+        icon: Brain,
+      },
+      {
+        name: "Subscription Plans",
+        href: "/admin/subscriptions",
+        icon: CreditCard,
+      },
+      {
+        name: "Credit Packs",
+        href: "/admin/subscriptions/credit-packs",
+        icon: Sparkles,
+      },
+    ],
+  },
+  {
     label: "Settings",
     items: [
       {
@@ -133,6 +162,17 @@ export function AdminSidebar() {
   const isActive = (href: string) => {
     if (href === "/admin") {
       return pathname === "/admin";
+    }
+    // Exact match for subscription plans page (to avoid matching sub-routes)
+    if (href === "/admin/subscriptions") {
+      return pathname === "/admin/subscriptions";
+    }
+    // For credit-packs and knowledge-base, use exact match
+    if (href === "/admin/subscriptions/credit-packs") {
+      return pathname === "/admin/subscriptions/credit-packs";
+    }
+    if (href === "/admin/subscriptions/knowledge-base") {
+      return pathname === "/admin/subscriptions/knowledge-base";
     }
     return pathname.startsWith(href);
   };

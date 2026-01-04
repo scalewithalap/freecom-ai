@@ -4,6 +4,13 @@ import crypto from "crypto";
 import { sendEmail, sendAdminAlert } from "@/lib/email";
 import { OrderConfirmationEmail } from "@/lib/email/templates/order-confirmation";
 
+// Import credit system functions
+import {
+  grantSubscriptionCredits,
+  cancelSubscriptionCredits,
+  addTopupCredits,
+} from "@/lib/credits";
+
 // Paddle webhook secret for signature verification
 const PADDLE_WEBHOOK_SECRET = process.env.PADDLE_WEBHOOK_SECRET;
 
@@ -192,6 +199,79 @@ export async function POST(request: NextRequest) {
       });
       console.log("Custom data:", JSON.stringify(customData));
 
+      // ============================================
+      // CREDIT PACK PURCHASE HANDLING
+      // ============================================
+      const extendedCustomData = customData as Record<string, unknown>;
+      if (extendedCustomData.credit_pack_slug) {
+        console.log(
+          "Processing credit pack purchase:",
+          extendedCustomData.credit_pack_slug
+        );
+
+        const supabase = createServerSupabaseClient();
+
+        // Get customer
+        let customerId = extendedCustomData.customer_id as string | undefined;
+        if (!customerId && clerkId) {
+          const { data: customer } = await (supabase as any)
+            .from("customers")
+            .select("id")
+            .eq("clerk_id", clerkId)
+            .single();
+          customerId = customer?.id;
+        }
+
+        if (!customerId) {
+          console.warn("No customer found for credit pack purchase");
+          return NextResponse.json({ received: true });
+        }
+
+        // Get credit pack
+        const { data: pack } = await (supabase as any)
+          .from("credit_packs")
+          .select("id, credits, price")
+          .eq("slug", extendedCustomData.credit_pack_slug)
+          .single();
+
+        if (!pack) {
+          console.warn(
+            "Credit pack not found:",
+            extendedCustomData.credit_pack_slug
+          );
+          return NextResponse.json({ received: true });
+        }
+
+        // Add top-up credits
+        try {
+          await addTopupCredits(
+            customerId,
+            pack.credits,
+            transactionId || "unknown"
+          );
+          console.log(
+            `Added ${pack.credits} top-up credits to customer ${customerId}`
+          );
+
+          // Record the purchase
+          await (supabase as any).from("credit_topup_purchases").insert({
+            customer_id: customerId,
+            credit_pack_id: pack.id,
+            paddle_transaction_id: transactionId,
+            credits_purchased: pack.credits,
+            amount_paid: pack.price,
+            status: "completed",
+          });
+
+          console.log("Credit pack purchase recorded successfully");
+        } catch (creditError) {
+          console.error("Error adding top-up credits:", creditError);
+        }
+
+        return NextResponse.json({ received: true });
+      }
+
+      // Regular order processing continues below...
       if (!orderId) {
         console.warn("Missing order_id in custom data");
         return NextResponse.json({ received: true });
@@ -921,6 +1001,42 @@ export async function POST(request: NextRequest) {
         console.error("Error creating subscription:", subError);
       } else {
         console.log("Subscription created successfully");
+
+        // Grant AI credits if this is an AI subscription
+        if (planId) {
+          const { data: plan } = await (supabase as any)
+            .from("subscription_plans")
+            .select("tier_slug, monthly_credits, includes_ai_features")
+            .eq("id", planId)
+            .single();
+
+          if (
+            plan?.includes_ai_features &&
+            plan?.tier_slug &&
+            data.current_billing_period
+          ) {
+            try {
+              const cycleStart = new Date(
+                data.current_billing_period.starts_at
+              );
+              const cycleEnd = new Date(data.current_billing_period.ends_at);
+              await grantSubscriptionCredits(
+                customer.id,
+                plan.tier_slug as "starter" | "pro" | "elite",
+                cycleStart,
+                cycleEnd
+              );
+              console.log(
+                `Granted ${plan.monthly_credits} credits for ${plan.tier_slug} tier`
+              );
+            } catch (creditError) {
+              console.error(
+                "Error granting subscription credits:",
+                creditError
+              );
+            }
+          }
+        }
       }
 
       // Log event
@@ -1013,6 +1129,42 @@ export async function POST(request: NextRequest) {
       });
 
       console.log("Subscription updated successfully");
+
+      // If subscription renewed (billing period changed), grant new credits
+      if (newStatus === "active" && data.current_billing_period) {
+        const { data: plan } = await (supabase as any)
+          .from("subscription_plans")
+          .select("tier_slug, monthly_credits, includes_ai_features")
+          .eq("id", subscription.plan_id)
+          .single();
+
+        if (plan?.includes_ai_features && plan?.tier_slug) {
+          const currentCycleStart = new Date(
+            data.current_billing_period.starts_at
+          );
+          const prevCycleStart = subscription.current_period_start
+            ? new Date(subscription.current_period_start)
+            : null;
+
+          // Only grant credits if this is a new billing period
+          if (!prevCycleStart || currentCycleStart > prevCycleStart) {
+            try {
+              const cycleEnd = new Date(data.current_billing_period.ends_at);
+              await grantSubscriptionCredits(
+                subscription.customer_id,
+                plan.tier_slug as "starter" | "pro" | "elite",
+                currentCycleStart,
+                cycleEnd
+              );
+              console.log(
+                `Renewed credits: ${plan.monthly_credits} for ${plan.tier_slug} tier`
+              );
+            } catch (creditError) {
+              console.error("Error granting renewal credits:", creditError);
+            }
+          }
+        }
+      }
     }
 
     // Handle subscription cancelled
@@ -1071,6 +1223,14 @@ export async function POST(request: NextRequest) {
         }
 
         console.log("Subscription cancelled successfully");
+
+        // Reset AI credits to free tier
+        try {
+          await cancelSubscriptionCredits(subscription.customer_id);
+          console.log("AI credits reset for cancelled subscription");
+        } catch (creditError) {
+          console.error("Error resetting subscription credits:", creditError);
+        }
       }
     }
 
