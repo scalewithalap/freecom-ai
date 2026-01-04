@@ -83,12 +83,10 @@ export function HeroSection() {
             variants={fadeInUp}
             className="font-heading font-bold text-[#070707] leading-[1.1] mb-6"
           >
-            <div className="flex flex-col items-center gap-2.5">
-              <span className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
-                Eliminate Complexity.
-              </span>
-              <span className="gradient-text text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
-                Accelerate Growth.
+            <div className="flex flex-col items-center gap-2.5 text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+              Eliminate Complexity.
+              <span className="gradient-text ">
+                Accelerate Growth & Success.
               </span>
             </div>
           </motion.h1>

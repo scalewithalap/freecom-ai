@@ -28,12 +28,12 @@ import {
   ChevronRight,
   LogOut,
   Ticket,
-  ExternalLink,
   ShoppingBasket,
   ClipboardList,
   Search,
   MessageSquareCode,
   MessageSquareText,
+  GlobeIcon,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
@@ -256,10 +256,10 @@ export function AdminSidebar() {
             <PremiumTooltip description="View Store" side="right" size="lg">
               <Link href="/" target="_blank">
                 <div
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors
+                  className="flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors
                    justify-center"
                 >
-                  <ExternalLink className="w-5 h-5 shrink-0 text-gray-600" />
+                  <GlobeIcon className="w-5 h-5 shrink-0 text-gray-600" />
                 </div>
               </Link>
             </PremiumTooltip>
@@ -267,7 +267,7 @@ export function AdminSidebar() {
           {!isCollapsed && (
             <Link href="/" target="_blank">
               <div className="flex items-center gap-2 px-4 py-2.5 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors">
-                <ExternalLink className="w-5 h-5 shrink-0 text-gray-600" />
+                <GlobeIcon className="w-5 h-5 shrink-0 text-gray-600" />
 
                 <span className="text-[15px] font-semibold">View Store</span>
               </div>
@@ -279,7 +279,7 @@ export function AdminSidebar() {
             <PremiumTooltip description="Log out" side="right" size="lg">
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors justify-center"
+                className="w-full flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors justify-center"
               >
                 <LogOut className="w-5 h-5 shrink-0" />
               </button>

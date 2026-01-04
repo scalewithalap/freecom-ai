@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import Link from "next/link";
+import { useUser } from "@clerk/nextjs";
 import {
   Users,
   TrendingUp,
@@ -20,6 +21,12 @@ import { AdminHeader, DateRange } from "@/components/admin/AdminHeader";
 import { StatCard } from "@/components/admin/StatCard";
 import { AdminCard } from "@/components/admin/AdminCard";
 import { PremiumTooltip } from "@/components/ui/tooltip";
+
+// Admin emails from environment variable
+const ADMIN_EMAILS =
+  process.env.NEXT_PUBLIC_ADMIN_EMAILS?.split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean) || [];
 
 interface DashboardStats {
   totalOrders: number;
@@ -44,7 +51,7 @@ interface RecentOrder {
 }
 
 export default function AdminDashboard() {
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const { isLoaded, isSignedIn, user } = useUser();
   const [initialLoading, setInitialLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -59,20 +66,12 @@ export default function AdminDashboard() {
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc");
   const [sortDropdownOpen, setSortDropdownOpen] = useState(false);
 
-  // Check admin status on mount
-  useEffect(() => {
-    async function checkAdmin() {
-      try {
-        const authRes = await fetch("/api/admin/auth");
-        const authData = await authRes.json();
-        setIsAdmin(authData.isAdmin);
-      } catch (error) {
-        console.error("Error:", error);
-        setIsAdmin(false);
-      }
-    }
-    checkAdmin();
-  }, []);
+  // Check admin status using Clerk's cached user data (instant)
+  const isAdmin = useMemo(() => {
+    if (!isLoaded || !isSignedIn || !user) return null;
+    const email = user.emailAddresses[0]?.emailAddress?.toLowerCase();
+    return email ? ADMIN_EMAILS.includes(email) : false;
+  }, [isLoaded, isSignedIn, user]);
 
   // Fetch stats when admin status confirmed or date range changes
   const hasLoadedOnce = useRef(false);
@@ -119,12 +118,35 @@ export default function AdminDashboard() {
     fetchDashboardData();
   }, [isAdmin, dateRangeObj]);
 
-  if (initialLoading) {
+  // Show loading while Clerk is loading or admin status unknown
+  if (!isLoaded || isAdmin === null || initialLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
           <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading Admin Dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // User not signed in - redirect hint
+  if (!isSignedIn) {
+    return (
+      <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
+        <div className="bg-white rounded-2xl p-8 max-w-md text-center shadow-sm border border-gray-100">
+          <AlertCircle className="w-16 h-16 text-amber-500 mx-auto mb-4" />
+          <h1 className="font-heading text-2xl font-bold mb-2">
+            Please Sign In
+          </h1>
+          <p className="text-gray-600 mb-6">
+            You need to be signed in to access the admin dashboard.
+          </p>
+          <Link href="/sign-in">
+            <Button className="bg-[#CB0000] hover:bg-[#6900FF] text-white">
+              Sign In
+            </Button>
+          </Link>
         </div>
       </div>
     );
