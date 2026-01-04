@@ -19,6 +19,9 @@ import {
   FileSearch,
   BookOpen,
   ChevronDown,
+  Boxes,
+  Store,
+  DollarSign,
 } from "lucide-react";
 import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
@@ -33,6 +36,7 @@ const navLinks = [
   {
     name: "AI Tools",
     href: "/studio",
+    icon: Sparkles,
     isDropdown: true,
     subLinks: [
       {
@@ -61,10 +65,10 @@ const navLinks = [
       },
     ],
   },
-  { name: "Products", href: "/shop" },
-  { name: "Bundles", href: "/bundles" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "Blog", href: "/blog" },
+  { name: "Products", href: "/shop", icon: Store },
+  { name: "Bundles", href: "/bundles", icon: Boxes },
+  { name: "Pricing", href: "/pricing", icon: DollarSign },
+  { name: "Blog", href: "/blog", icon: BookOpen },
 ];
 
 // Admin email addresses - users with these emails see the Admin Panel link
@@ -111,7 +115,7 @@ function UserDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-transparent hover:border-[#CB0000] transition-colors"
+        className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#CB0000] hover:border-[#6900FF] transition-colors"
       >
         {userAvatar ? (
           <Image
@@ -121,18 +125,38 @@ function UserDropdown() {
             className="object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-sm">
+          <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-2xl">
             {userName.charAt(0).toUpperCase()}
           </div>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
+        <div className="absolute right-0 mt-2 w-fit bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
           {/* User Info */}
-          <div className="px-4 py-3 border-b border-gray-100">
-            <p className="font-semibold text-[#070707] truncate">{userName}</p>
-            <p className="text-sm text-gray-500 truncate">{userEmail}</p>
+          <div className="flex items-center gap-2.5 px-4 py-3 border-b border-gray-100">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#CB0000] hover:border-[#6900FF] transition-colors">
+              {userAvatar ? (
+                <Image
+                  src={userAvatar}
+                  alt={userName}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-[#6900FF] flex items-center justify-center text-white font-bold text-2xl">
+                  {userName.charAt(0).toUpperCase()}
+                </div>
+              )}
+            </div>
+            <p className="flex flex-col">
+              <span className="font-semibold text-[#070707] truncate">
+                {userName}
+              </span>
+              <span className="text-sm text-gray-500 truncate -mt-0.5">
+                {userEmail}
+              </span>
+            </p>
           </div>
 
           {/* Menu Items */}
@@ -174,7 +198,7 @@ function UserDropdown() {
               className="flex items-center gap-3 px-4 py-2.5 w-full text-left text-gray-700 hover:bg-red-50 hover:text-[#CB0000] transition-colors"
             >
               <LogOut className="w-4 h-4" />
-              Sign Out
+              Sign out
             </button>
           </div>
         </div>
@@ -282,12 +306,12 @@ export function Header() {
                 link.isDropdown ? (
                   <div key={link.name} className="relative group">
                     <button className="flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors">
-                      <Sparkles className="w-4 h-4 text-purple-500" />
+                      <link.icon className="w-4 h-4" />
                       {link.name}
                       <ChevronDown className="w-3 h-3 ml-0.5 group-hover:rotate-180 transition-transform" />
                     </button>
                     {/* Dropdown Menu */}
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <div className="absolute top-full left-full -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                       <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-2 min-w-[220px]">
                         {link.subLinks?.map((subLink) => {
                           const Icon = subLink.icon;
@@ -295,28 +319,20 @@ export function Header() {
                             <Link
                               key={subLink.href}
                               href={subLink.href}
-                              className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-purple-50 transition-colors"
+                              className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-[#6900FF]/5 transition-colors border-t border-gray-100"
                             >
-                              <Icon className="w-5 h-5 text-purple-600 mt-0.5" />
+                              <Icon className="w-5 h-5 text-[#6900FF] mt-0.5" />
                               <div>
                                 <p className="font-semibold text-gray-900 text-sm">
                                   {subLink.name}
                                 </p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-gray-600">
                                   {subLink.description}
                                 </p>
                               </div>
                             </Link>
                           );
                         })}
-                        <div className="border-t border-gray-100 mt-2 pt-2">
-                          <Link
-                            href="/pricing/ai"
-                            className="flex items-center gap-2 px-3 py-2 text-sm text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
-                          >
-                            View AI Pricing →
-                          </Link>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -324,14 +340,14 @@ export function Header() {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors"
+                    className="flex items-center gap-1.5 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors"
                   >
+                    <link.icon className="w-4 h-4" />
                     {link.name}
                   </Link>
                 )
               )}
             </div>
-
             {/* Right Side - Search, Cart, Auth, CTA */}
             <div className="flex items-center gap-2">
               {/* Desktop Search */}
