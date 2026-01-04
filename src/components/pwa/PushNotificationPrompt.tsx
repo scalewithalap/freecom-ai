@@ -41,8 +41,6 @@ export function PushNotificationPrompt({
   }, [swRegistration]);
 
   const handleSubscribe = useCallback(async () => {
-    if (!swRegistration) return;
-
     setIsLoading(true);
     try {
       // Request permission
@@ -52,6 +50,23 @@ export function PushNotificationPrompt({
       if (perm !== "granted") {
         setShowPrompt(false);
         localStorage.setItem("push-notification-prompted", "true");
+        return;
+      }
+
+      // If no service worker (dev mode), just accept the permission
+      if (!swRegistration) {
+        console.log(
+          "[Push] Permission granted, but SW not available (dev mode)"
+        );
+        setShowPrompt(false);
+        localStorage.setItem("push-notification-prompted", "true");
+        // Show a test notification in dev
+        if (process.env.NODE_ENV === "development") {
+          new Notification("Notifications Enabled!", {
+            body: "You'll receive notifications when service worker is active in production.",
+            icon: "/icon-192x192.png",
+          });
+        }
         return;
       }
 
