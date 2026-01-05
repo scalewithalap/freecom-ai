@@ -32,6 +32,7 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Product {
   id: string;
@@ -63,6 +64,9 @@ export default function AdminTestimonialsPage() {
   const [success, setSuccess] = useState(false);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   const [formData, setFormData] = useState({
     productId: "",
@@ -537,9 +541,7 @@ export default function AdminTestimonialsPage() {
                             />
                           ))}
                           <span className="text-sm text-gray-500 ml-2">
-                            {new Date(
-                              testimonial.created_at
-                            ).toLocaleDateString()}
+                            {formatDate(testimonial.created_at)}
                           </span>
                         </div>
 

@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Subscriber {
   id: string;
@@ -87,6 +88,9 @@ export default function AdminEmailPage() {
     "analytics"
   );
 
+  // Date formatting hook
+  const { formatDate } = useDateTime();
+
   useEffect(() => {
     async function checkAdminAndFetch() {
       try {
@@ -141,14 +145,6 @@ export default function AdminEmailPage() {
       </div>
     );
   }
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
 
   const formatEmailType = (type: string) => {
     return type

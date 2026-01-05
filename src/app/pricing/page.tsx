@@ -112,6 +112,7 @@ function PricingPageContent() {
   const [aiFeatures, setAiFeatures] = useState<AIFeature[]>([]);
   const [loading, setLoading] = useState(true);
   const [subscribing, setSubscribing] = useState<string | null>(null);
+  const [affiliateCode, setAffiliateCode] = useState<string>("");
   const { openCheckout } = usePaddle();
   const { user, isSignedIn } = useUser();
   const prefersReducedMotion = useReducedMotion();
@@ -149,6 +150,24 @@ function PricingPageContent() {
     };
 
     fetchData();
+  }, []);
+
+  // Fetch affiliate referral code from cookie (for commission tracking)
+  useEffect(() => {
+    const fetchAffiliateCode = async () => {
+      try {
+        const res = await fetch("/api/affiliate/track");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.referralCode) {
+            setAffiliateCode(data.referralCode);
+          }
+        }
+      } catch {
+        // Ignore errors - affiliate tracking is optional
+      }
+    };
+    fetchAffiliateCode();
   }, []);
 
   // Filter plans by billing interval
@@ -227,6 +246,7 @@ function PricingPageContent() {
         customData: {
           clerk_id: user?.id || "",
           subscription_plan: plan.slug,
+          affiliate_code: affiliateCode,
         },
         settings: {
           displayMode: "overlay",
@@ -257,8 +277,8 @@ function PricingPageContent() {
       openCheckout({
         items: [{ priceId: pack.paddlePriceId, quantity: 1 }],
         customData: {
-          clerk_id: user?.id || "",
-          credit_pack: pack.slug,
+          clerk_id: user?.id,
+          credit_pack_slug: pack.slug,
         },
         settings: {
           displayMode: "overlay",

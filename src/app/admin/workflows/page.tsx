@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Workflow {
   id: string;
@@ -97,6 +98,9 @@ export default function AdminWorkflowsPage() {
   const [editingWorkflow, setEditingWorkflow] = useState<Workflow | null>(null);
   const [saving, setSaving] = useState(false);
   const [toggling, setToggling] = useState<string | null>(null);
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   // Form state
   const [formData, setFormData] = useState({
@@ -245,14 +249,6 @@ export default function AdminWorkflowsPage() {
     setShowModal(false);
     setEditingWorkflow(null);
   }
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
 
   const getTriggerInfo = (type: string) => {
     return TRIGGER_TYPES.find((t) => t.value === type) || TRIGGER_TYPES[0];

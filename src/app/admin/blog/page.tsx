@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface BlogPost {
   id: string;
@@ -60,6 +61,9 @@ export default function AdminBlog() {
     title: string;
   } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   useEffect(() => {
     async function checkAdminAndFetch() {
@@ -322,8 +326,8 @@ export default function AdminBlog() {
                     </td>
                     <td className="px-6 py-4 text-gray-500 text-sm">
                       {post.published_at
-                        ? new Date(post.published_at).toLocaleDateString()
-                        : new Date(post.created_at).toLocaleDateString()}
+                        ? formatDate(post.published_at)
+                        : formatDate(post.created_at)}
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-end gap-2">

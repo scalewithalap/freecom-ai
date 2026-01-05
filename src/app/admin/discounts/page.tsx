@@ -25,6 +25,7 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface DiscountCode {
   id: string;
@@ -58,6 +59,9 @@ export default function AdminDiscountsPage() {
     null
   );
   const [formLoading, setFormLoading] = useState(false);
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
   const [error, setError] = useState("");
 
   // Form state
@@ -253,14 +257,6 @@ export default function AdminDiscountsPage() {
       </div>
     );
   }
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
 
   const getDiscountBadge = (type: string, value: number) => {
     switch (type) {

@@ -23,6 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Review {
   id: string;
@@ -47,6 +48,9 @@ export default function AdminReviewsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [ratingFilter, setRatingFilter] = useState<string>("all");
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   // Fetch all reviews
   useEffect(() => {
@@ -324,7 +328,7 @@ export default function AdminReviewsPage() {
                             />
                           ))}
                           <span className="text-sm text-gray-500 ml-2">
-                            {new Date(review.created_at).toLocaleDateString()}
+                            {formatDate(review.created_at)}
                           </span>
                         </div>
 

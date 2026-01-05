@@ -140,8 +140,7 @@ export function Footer() {
           >
             {/* Headline */}
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-3 tracking-tight">
-              Ready to <span className="gradient-text">Kill</span> the{" "}
-              <span className="gradient-text">Chaos?</span>
+              Ready to <span className="gradient-text">Kill the Chaos?</span>
             </h2>
 
             {/* Sub-headline */}
@@ -174,7 +173,7 @@ export function Footer() {
           </motion.div>
         </div>
       </section>
-      <div className="footer-dark relative overflow-hidden">
+      <div className="dark-gradient-background relative overflow-hidden">
         {/* ===== NEWSLETTER SECTION ===== */}
         <section className="relative z-10 py-20 md:py-28 border-b border-white/10 overflow-hidden">
           {/* Decorative Gradient Orbs */}

@@ -15,6 +15,7 @@ import { createClient } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { toast } from "sonner";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Message {
   id: string;
@@ -57,6 +58,9 @@ export default function AdminChatPage() {
   const [sending, setSending] = useState(false);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Date formatting hook
+  const { formatRelative, formatTime } = useDateTime();
 
   // Fetch conversations
   useEffect(() => {
@@ -215,24 +219,6 @@ export default function AdminChatPage() {
     }
   };
 
-  const formatTime = (dateStr: string) => {
-    const date = new Date(dateStr);
-    const now = new Date();
-    const diff = now.getTime() - date.getTime();
-    const hours = diff / (1000 * 60 * 60);
-
-    if (hours < 24) {
-      return date.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    } else if (hours < 48) {
-      return "Yesterday";
-    } else {
-      return date.toLocaleDateString();
-    }
-  };
-
   const getStatusColor = (status: string) => {
     switch (status) {
       case "open":
@@ -333,7 +319,7 @@ export default function AdminChatPage() {
                       </div>
                       <div className="flex flex-col items-end gap-1">
                         <span className="text-xs text-gray-400">
-                          {formatTime(conv.last_message_at)}
+                          {formatRelative(conv.last_message_at)}
                         </span>
                         {conv.unreadCount > 0 && (
                           <span className="bg-[#CB0000] text-white text-xs px-2 py-0.5 rounded-full">
@@ -432,10 +418,7 @@ export default function AdminChatPage() {
                             }`}
                           >
                             <span className="text-[10px]">
-                              {new Date(msg.created_at).toLocaleTimeString([], {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              })}
+                              {formatTime(msg.created_at)}
                             </span>
                             {msg.sender_type === "admin" &&
                               (msg.is_read ? (

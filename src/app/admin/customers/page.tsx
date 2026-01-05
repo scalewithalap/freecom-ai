@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Customer {
   id: string;
@@ -26,6 +27,9 @@ export default function AdminCustomersPage() {
   const [loading, setLoading] = useState(true);
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   useEffect(() => {
     async function checkAdminAndFetch() {
@@ -89,14 +93,6 @@ export default function AdminCustomersPage() {
       customer.first_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       customer.last_name?.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] flex">

@@ -54,6 +54,43 @@ export async function POST(request: NextRequest) {
       .eq("clerk_id", userId)
       .single();
 
+    // ============================================
+    // SUBSCRIPTION TIER GATE
+    // Only paid subscribers can purchase credit packs
+    // ============================================
+    if (!customer) {
+      return NextResponse.json(
+        { error: "Customer account not found. Please contact support." },
+        { status: 404 }
+      );
+    }
+
+    // Check subscription tier - only paid subscribers can buy credits
+    const { data: subscription } = await (
+      supabase as ReturnType<typeof createServerSupabaseClient>
+    )
+      .from("subscriptions")
+      .select("status, plan_id, subscription_plans(tier_slug, name)")
+      .eq("customer_id", customer.id)
+      .single();
+
+    const tierSlug = (subscription?.subscription_plans as any)?.tier_slug;
+    const isActiveSubscriber = subscription?.status === "active";
+    const isFreeOrNoSubscription =
+      !subscription || tierSlug === "free" || !isActiveSubscriber;
+
+    if (isFreeOrNoSubscription) {
+      return NextResponse.json(
+        {
+          error:
+            "Credit packs are exclusively available to paid subscribers. Please upgrade your subscription to purchase AI credits.",
+          upgradeRequired: true,
+          upgradeUrl: "/pricing",
+        },
+        { status: 403 }
+      );
+    }
+
     // Generate unique order ID
     const orderId = `topup_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
 

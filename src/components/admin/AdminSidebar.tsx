@@ -39,6 +39,7 @@ import {
   Brain,
   BookOpen,
   HelpCircle,
+  Bell,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
@@ -88,29 +89,6 @@ const navGroups = [
     ],
   },
   {
-    label: "Marketing",
-    items: [
-      { name: "Customer Reviews", href: "/admin/reviews", icon: Star },
-      {
-        name: "Mock Testimonials",
-        href: "/admin/testimonials",
-        icon: MessageSquareCode,
-      },
-      { name: "Discounts", href: "/admin/discounts", icon: Ticket },
-      { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
-      { name: "Popups", href: "/admin/popups", icon: MessageSquareText },
-
-      { name: "Email Marketing", href: "/admin/email", icon: Mail },
-      { name: "Email Campaigns", href: "/admin/campaigns", icon: Send },
-      { name: "Email Workflows", href: "/admin/workflows", icon: Zap },
-      {
-        name: "Drip Campaigns",
-        href: "/admin/drip-campaigns",
-        icon: Layers,
-      },
-    ],
-  },
-  {
     label: "AI & Subscriptions",
     items: [
       {
@@ -137,6 +115,30 @@ const navGroups = [
         name: "Credit Packs",
         href: "/admin/subscriptions/credit-packs",
         icon: Sparkles,
+      },
+    ],
+  },
+  {
+    label: "Marketing",
+    items: [
+      { name: "Customer Reviews", href: "/admin/reviews", icon: Star },
+      {
+        name: "Mock Testimonials",
+        href: "/admin/testimonials",
+        icon: MessageSquareCode,
+      },
+      { name: "Discounts", href: "/admin/discounts", icon: Ticket },
+      { name: "Announcements", href: "/admin/announcements", icon: Bell },
+      { name: "Sales Ticker", href: "/admin/sales-ticker", icon: Megaphone },
+      { name: "Popups", href: "/admin/popups", icon: MessageSquareText },
+
+      { name: "Email Marketing", href: "/admin/email", icon: Mail },
+      { name: "Email Campaigns", href: "/admin/campaigns", icon: Send },
+      { name: "Email Workflows", href: "/admin/workflows", icon: Zap },
+      {
+        name: "Drip Campaigns",
+        href: "/admin/drip-campaigns",
+        icon: Layers,
       },
     ],
   },

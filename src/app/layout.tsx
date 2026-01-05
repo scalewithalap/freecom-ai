@@ -20,6 +20,7 @@ import {
   PWAInstallPrompt,
   PushNotificationPrompt,
 } from "@/components/pwa";
+import { DateTimeProvider } from "@/hooks/useDateTime";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -96,7 +97,9 @@ export default function RootLayout({
           <OrganizationSchema />
           <WebSiteSchema />
           <LoadingBarWrapper />
-          <PaddleProvider>{children}</PaddleProvider>
+          <DateTimeProvider>
+            <PaddleProvider>{children}</PaddleProvider>
+          </DateTimeProvider>
           <MobileNav />
           <NewsletterPopup delay={10000} />
           <SalesTickerWidget />

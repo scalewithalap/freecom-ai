@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Referral {
   id: string;
@@ -42,6 +43,9 @@ export function ReferralsTab() {
   const [copied, setCopied] = useState(false);
   const [rewardAmount, setRewardAmount] = useState(5);
   const [discountPercent, setDiscountPercent] = useState(10);
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   useEffect(() => {
     fetchReferrals();
@@ -116,13 +120,6 @@ export function ReferralsTab() {
       copyToClipboard();
     }
   };
-
-  const formatDate = (dateStr: string) =>
-    new Date(dateStr).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
 
   const getStatusBadge = (status: Referral["status"]) => {
     const styles = {

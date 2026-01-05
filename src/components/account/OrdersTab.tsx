@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Purchase {
   id: string;
@@ -54,6 +55,9 @@ export function OrdersTab({
   const [dateFilter, setDateFilter] = useState<DateFilter>("all");
   const [downloadingAll, setDownloadingAll] = useState(false);
   const ordersPerPage = 5;
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   // Group purchases by orderId
   const allOrders = useMemo(() => {
@@ -334,14 +338,7 @@ export function OrdersTab({
                       </p>
                       <p className="text-sm text-gray-500 flex items-center gap-1">
                         <Calendar className="w-3 h-3" />
-                        {new Date(items[0].purchasedAt).toLocaleDateString(
-                          "en-US",
-                          {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          }
-                        )}
+                        {formatDate(items[0].purchasedAt)}
                       </p>
                     </div>
                   </div>

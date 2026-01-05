@@ -20,6 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Campaign {
   id: string;
@@ -74,6 +75,9 @@ export default function AdminCampaignsPage() {
   const [testEmailModal, setTestEmailModal] = useState<string | null>(null);
   const [testEmails, setTestEmails] = useState("");
   const [sendingTest, setSendingTest] = useState(false);
+
+  // Date formatting hook
+  const { formatDateTime } = useDateTime();
 
   // Form state
   const [formData, setFormData] = useState({
@@ -259,16 +263,6 @@ export default function AdminCampaignsPage() {
     setShowModal(false);
     setEditingCampaign(null);
   }
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
 
   const getStatusBadge = (status: string) => {
     const styles: Record<
@@ -478,10 +472,10 @@ export default function AdminCampaignsPage() {
                       </td>
                       <td className="py-4 px-6 text-sm text-gray-500">
                         {campaign.sent_at
-                          ? formatDate(campaign.sent_at)
+                          ? formatDateTime(campaign.sent_at)
                           : campaign.scheduled_at
-                            ? `Scheduled: ${formatDate(campaign.scheduled_at)}`
-                            : formatDate(campaign.created_at)}
+                            ? `Scheduled: ${formatDateTime(campaign.scheduled_at)}`
+                            : formatDateTime(campaign.created_at)}
                       </td>
                       <td className="py-4 px-6">
                         <div className="flex items-center justify-end gap-2">

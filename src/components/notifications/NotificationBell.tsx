@@ -6,7 +6,6 @@ import { useUser } from "@clerk/nextjs";
 import {
   Bell,
   Check,
-  X,
   ShoppingBag,
   MessageSquare,
   Gift,
@@ -14,7 +13,26 @@ import {
   Download,
   Users,
   Loader2,
+  Megaphone,
+  Send,
+  CreditCard,
+  Bot,
+  User,
+  Wrench,
+  Pin,
+  CheckCircle,
 } from "lucide-react";
+import { useDateTime } from "@/hooks/useDateTime";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
 
 interface Notification {
   id: string;
@@ -26,6 +44,20 @@ interface Notification {
   is_read: boolean;
   created_at: string;
 }
+
+interface Announcement {
+  id: string;
+  title: string;
+  content: string;
+  category: string;
+  priority: string;
+  is_pinned: boolean;
+  link: string | null;
+  is_read: boolean;
+  created_at: string;
+}
+
+type FilterType = "all" | "announcements" | "messages";
 
 const NotificationIcon = ({ type }: { type: string }) => {
   const iconClass = "w-4 h-4";
@@ -45,13 +77,41 @@ const NotificationIcon = ({ type }: { type: string }) => {
   }
 };
 
+const AnnouncementIcon = ({ category }: { category: string }) => {
+  const iconClass = "w-4 h-4";
+  switch (category) {
+    case "accounts":
+      return <User className={`${iconClass} text-blue-500`} />;
+    case "ai_tools":
+      return <Bot className={`${iconClass} text-purple-500`} />;
+    case "billing":
+      return <CreditCard className={`${iconClass} text-green-500`} />;
+    case "updates":
+      return <Megaphone className={`${iconClass} text-[#CB0000]`} />;
+    case "maintenance":
+      return <Wrench className={`${iconClass} text-amber-500`} />;
+    default:
+      return <Bell className={`${iconClass} text-gray-500`} />;
+  }
+};
+
 export function NotificationBell() {
   const { user, isLoaded } = useUser();
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [unreadAnnouncements, setUnreadAnnouncements] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Reply state
+  const [showReplyModal, setShowReplyModal] = useState(false);
+  const [replyAnnouncement, setReplyAnnouncement] =
+    useState<Announcement | null>(null);
+  const [replyContent, setReplyContent] = useState("");
+  const [replyLoading, setReplyLoading] = useState(false);
 
   // Fetch notifications
   const fetchNotifications = async () => {
@@ -62,19 +122,39 @@ export function NotificationBell() {
       if (res.ok) {
         const data = await res.json();
         setNotifications(data.notifications || []);
-        setUnreadCount(data.unreadCount || 0);
+        setUnreadNotifications(data.unreadCount || 0);
       }
     } catch (error) {
       console.error("Failed to fetch notifications:", error);
     }
   };
 
+  // Fetch announcements
+  const fetchAnnouncements = async () => {
+    try {
+      const res = await fetch("/api/announcements?limit=10");
+      if (res.ok) {
+        const data = await res.json();
+        setAnnouncements(data.announcements || []);
+        setUnreadAnnouncements(data.unreadCount || 0);
+      }
+    } catch (error) {
+      console.error("Failed to fetch announcements:", error);
+    }
+  };
+
   // Initial fetch and polling
   useEffect(() => {
-    if (isLoaded && user) {
-      fetchNotifications();
+    if (isLoaded) {
+      fetchAnnouncements(); // Announcements visible to all
+      if (user) {
+        fetchNotifications();
+      }
       // Poll every 60 seconds
-      const interval = setInterval(fetchNotifications, 60000);
+      const interval = setInterval(() => {
+        fetchAnnouncements();
+        if (user) fetchNotifications();
+      }, 60000);
       return () => clearInterval(interval);
     }
   }, [isLoaded, user]);
@@ -94,180 +174,407 @@ export function NotificationBell() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Mark all as read
+  // Mark all notifications as read
   const handleMarkAllRead = async () => {
+    if (!user) return;
     setLoading(true);
     try {
-      const res = await fetch("/api/notifications", {
+      // Mark notifications
+      await fetch("/api/notifications", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ markAll: true }),
       });
 
-      if (res.ok) {
-        setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
-        setUnreadCount(0);
-      }
+      // Mark announcements
+      await fetch("/api/announcements", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ markAll: true }),
+      });
+
+      setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
+      setAnnouncements((prev) => prev.map((a) => ({ ...a, is_read: true })));
+      setUnreadNotifications(0);
+      setUnreadAnnouncements(0);
     } catch (error) {
-      console.error("Failed to mark notifications as read:", error);
+      console.error("Failed to mark as read:", error);
     } finally {
       setLoading(false);
     }
   };
 
-  // Mark single as read
-  const handleMarkRead = async (notificationId: string) => {
+  // Mark single notification as read
+  const handleMarkNotificationRead = async (notificationId: string) => {
+    if (!user) return;
     try {
-      const res = await fetch("/api/notifications", {
+      await fetch("/api/notifications", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ notificationIds: [notificationId] }),
       });
 
-      if (res.ok) {
-        setNotifications((prev) =>
-          prev.map((n) =>
-            n.id === notificationId ? { ...n, is_read: true } : n
-          )
-        );
-        setUnreadCount((prev) => Math.max(0, prev - 1));
-      }
+      setNotifications((prev) =>
+        prev.map((n) => (n.id === notificationId ? { ...n, is_read: true } : n))
+      );
+      setUnreadNotifications((prev) => Math.max(0, prev - 1));
     } catch (error) {
       console.error("Failed to mark notification as read:", error);
     }
   };
 
-  // Format time ago
-  const timeAgo = (dateStr: string) => {
-    const date = new Date(dateStr);
-    const now = new Date();
-    const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+  // Mark single announcement as read
+  const handleMarkAnnouncementRead = async (announcementId: string) => {
+    if (!user) return;
+    try {
+      await fetch("/api/announcements", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ announcementId }),
+      });
 
-    if (seconds < 60) return "Just now";
-    if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
-    if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
-    if (seconds < 604800) return `${Math.floor(seconds / 86400)}d ago`;
-    return date.toLocaleDateString();
+      setAnnouncements((prev) =>
+        prev.map((a) => (a.id === announcementId ? { ...a, is_read: true } : a))
+      );
+      setUnreadAnnouncements((prev) => Math.max(0, prev - 1));
+    } catch (error) {
+      console.error("Failed to mark announcement as read:", error);
+    }
   };
 
-  if (!isLoaded || !user) {
-    return null;
-  }
+  // Open reply modal
+  const handleOpenReply = (announcement: Announcement) => {
+    setReplyAnnouncement(announcement);
+    setReplyContent("");
+    setShowReplyModal(true);
+  };
+
+  // Submit reply
+  const handleSubmitReply = async () => {
+    if (!replyAnnouncement || !replyContent.trim()) return;
+    setReplyLoading(true);
+    try {
+      const res = await fetch(
+        `/api/announcements/${replyAnnouncement.id}/reply`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: replyContent.trim() }),
+        }
+      );
+
+      if (res.ok) {
+        toast.success("Reply sent successfully");
+        setShowReplyModal(false);
+        setReplyAnnouncement(null);
+        setReplyContent("");
+        // Mark as read
+        handleMarkAnnouncementRead(replyAnnouncement.id);
+      } else {
+        toast.error("Failed to send reply");
+      }
+    } catch (error) {
+      console.error("Failed to submit reply:", error);
+      toast.error("Failed to send reply");
+    } finally {
+      setReplyLoading(false);
+    }
+  };
+
+  // Use the global date formatting hook
+  const { formatRelative } = useDateTime();
+
+  // Format time ago wrapper for compatibility
+  const timeAgo = (dateStr: string) => formatRelative(dateStr);
+
+  // Total unread count
+  const totalUnread = unreadNotifications + unreadAnnouncements;
+
+  // Get filtered items
+  const getFilteredItems = () => {
+    const announcementItems = announcements.map((a) => ({
+      ...a,
+      itemType: "announcement" as const,
+    }));
+    const notificationItems = notifications.map((n) => ({
+      ...n,
+      itemType: "notification" as const,
+    }));
+
+    switch (activeFilter) {
+      case "announcements":
+        // Sort pinned first, then by date
+        return announcementItems.sort((a, b) => {
+          if (a.is_pinned && !b.is_pinned) return -1;
+          if (!a.is_pinned && b.is_pinned) return 1;
+          return (
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+          );
+        });
+      case "messages":
+        return notificationItems;
+      default:
+        // Combine and sort: pinned announcements first, then by date
+        return [...announcementItems, ...notificationItems].sort((a, b) => {
+          // Pinned announcements always come first
+          const aIsPinned =
+            a.itemType === "announcement" &&
+            (a as (typeof announcementItems)[0]).is_pinned;
+          const bIsPinned =
+            b.itemType === "announcement" &&
+            (b as (typeof announcementItems)[0]).is_pinned;
+          if (aIsPinned && !bIsPinned) return -1;
+          if (!aIsPinned && bIsPinned) return 1;
+          return (
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+          );
+        });
+    }
+  };
+
+  const filteredItems = getFilteredItems();
 
   return (
-    <div className="relative" ref={dropdownRef}>
-      {/* Bell Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 hover:bg-gray-100 rounded-full transition-colors"
-        aria-label="Notifications"
-      >
-        <Bell className="w-5 h-5 text-gray-700" />
-        {unreadCount > 0 && (
-          <span className="absolute top-0 right-0 w-5 h-5 bg-[#CB0000] text-white text-xs font-bold rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
-            {unreadCount > 9 ? "9+" : unreadCount}
-          </span>
-        )}
-      </button>
+    <>
+      <div className="relative" ref={dropdownRef}>
+        {/* Bell Button */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="relative p-2 hover:bg-gray-100 rounded-full transition-colors"
+          aria-label="Notifications"
+        >
+          <Bell className="w-5 h-5 text-gray-700" />
+          {totalUnread > 0 && (
+            <span className="absolute top-0 right-0 w-5 h-5 bg-[#CB0000] text-white text-xs font-bold rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
+              {totalUnread > 9 ? "9+" : totalUnread}
+            </span>
+          )}
+        </button>
 
-      {/* Dropdown */}
-      {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
-            <h3 className="font-semibold text-[#070707]">Notifications</h3>
-            {unreadCount > 0 && (
-              <button
-                onClick={handleMarkAllRead}
-                disabled={loading}
-                className="text-xs text-[#CB0000] hover:text-purple-600 font-medium flex items-center gap-1"
-              >
-                {loading ? (
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                ) : (
-                  <Check className="w-3 h-3" />
-                )}
-                Mark all read
-              </button>
-            )}
-          </div>
+        {/* Dropdown */}
+        {isOpen && (
+          <div className="absolute right-0 mt-2 w-[420px] bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
+            {/* Header */}
+            <div className="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
+              <h3 className="font-semibold text-[#070707]">Notifications</h3>
+              {totalUnread > 0 && user && (
+                <button
+                  onClick={handleMarkAllRead}
+                  disabled={loading}
+                  className="text-xs text-[#CB0000] hover:text-purple-600 font-medium flex items-center gap-1"
+                >
+                  {loading ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Check className="w-3 h-3" />
+                  )}
+                  Mark all as read
+                </button>
+              )}
+            </div>
 
-          {/* Notifications List */}
-          <div className="max-h-96 overflow-y-auto">
-            {notifications.length === 0 ? (
-              <div className="p-8 text-center">
-                <Bell className="w-12 h-12 text-gray-200 mx-auto mb-3" />
-                <p className="text-gray-500 text-sm">No notifications yet</p>
-              </div>
-            ) : (
-              <div className="divide-y">
-                {notifications.map((notification) => (
-                  <div
-                    key={notification.id}
-                    className={`p-4 hover:bg-gray-50 transition-colors ${
-                      !notification.is_read ? "bg-blue-50/50" : ""
+            {/* Filter Tabs */}
+            <div className="flex border-b">
+              {(["all", "announcements", "messages"] as FilterType[]).map(
+                (filter) => (
+                  <button
+                    key={filter}
+                    onClick={() => setActiveFilter(filter)}
+                    className={`flex-1 px-3 py-2 text-xs font-medium capitalize transition-colors ${
+                      activeFilter === filter
+                        ? "text-[#CB0000] border-b-2 border-[#CB0000]"
+                        : "text-gray-500 hover:text-gray-700"
                     }`}
                   >
-                    <div className="flex gap-3">
-                      <div className="shrink-0 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
-                        <NotificationIcon type={notification.type} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="font-medium text-sm text-[#070707] truncate">
-                            {notification.title}
-                          </p>
-                          {!notification.is_read && (
-                            <button
-                              onClick={() => handleMarkRead(notification.id)}
-                              className="shrink-0 text-gray-400 hover:text-gray-600"
-                            >
-                              <X className="w-3 h-3" />
-                            </button>
+                    {filter === "all" ? "All" : filter}
+                    {filter === "announcements" && unreadAnnouncements > 0 && (
+                      <span className="ml-1 text-[10px] bg-[#CB0000] text-white px-1.5 py-0.5 rounded-full">
+                        {unreadAnnouncements}
+                      </span>
+                    )}
+                    {filter === "messages" && unreadNotifications > 0 && (
+                      <span className="ml-1 text-[10px] bg-[#CB0000] text-white px-1.5 py-0.5 rounded-full">
+                        {unreadNotifications}
+                      </span>
+                    )}
+                  </button>
+                )
+              )}
+            </div>
+
+            {/* Items List */}
+            <div className="max-h-96 min-h-[200px] overflow-y-auto">
+              {filteredItems.length === 0 ? (
+                <div className="p-8 text-center">
+                  <Bell className="w-12 h-12 text-gray-200 mx-auto mb-3" />
+                  <p className="text-gray-500 text-sm">No notifications yet</p>
+                </div>
+              ) : (
+                <div className="divide-y">
+                  {filteredItems.map((item) => (
+                    <div
+                      key={`${item.itemType}-${item.id}`}
+                      className={`p-4 hover:bg-gray-50 transition-colors ${
+                        !item.is_read ? "bg-blue-50/50" : ""
+                      }`}
+                    >
+                      <div className="flex gap-3">
+                        <div className="shrink-0 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+                          {item.itemType === "announcement" ? (
+                            <AnnouncementIcon
+                              category={(item as Announcement).category}
+                            />
+                          ) : (
+                            <NotificationIcon
+                              type={(item as Notification).type}
+                            />
                           )}
                         </div>
-                        <p className="text-sm text-gray-600 line-clamp-2 mt-0.5">
-                          {notification.message}
-                        </p>
-                        <div className="flex items-center justify-between mt-2">
-                          <span className="text-xs text-gray-400">
-                            {timeAgo(notification.created_at)}
-                          </span>
-                          {notification.link && (
-                            <Link
-                              href={notification.link}
-                              onClick={() => {
-                                handleMarkRead(notification.id);
-                                setIsOpen(false);
-                              }}
-                              className="text-xs text-[#CB0000] hover:text-purple-600 font-medium"
-                            >
-                              View →
-                            </Link>
-                          )}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-1">
+                              {item.itemType === "announcement" &&
+                                (item as Announcement).is_pinned && (
+                                  <Pin className="w-3 h-3 text-[#CB0000]" />
+                                )}
+                              <p className="font-medium text-sm text-[#070707] truncate">
+                                {item.title}
+                              </p>
+                              {item.itemType === "announcement" && (
+                                <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 capitalize">
+                                  {(item as Announcement).category.replace(
+                                    "_",
+                                    " "
+                                  )}
+                                </span>
+                              )}
+                            </div>
+                            {!item.is_read && user && (
+                              <button
+                                onClick={() =>
+                                  item.itemType === "announcement"
+                                    ? handleMarkAnnouncementRead(item.id)
+                                    : handleMarkNotificationRead(item.id)
+                                }
+                                className="shrink-0 text-gray-400 hover:text-gray-600"
+                              >
+                                <CheckCircle className="w-3 h-3" /> Mark as read
+                              </button>
+                            )}
+                          </div>
+                          <p className="text-sm text-gray-600 line-clamp-2 mt-0.5">
+                            {item.itemType === "announcement"
+                              ? (item as Announcement).content
+                              : (item as Notification).message}
+                          </p>
+                          <div className="flex items-center justify-between mt-2">
+                            <span className="text-xs text-gray-400">
+                              {timeAgo(item.created_at)}
+                            </span>
+                            <div className="flex items-center gap-2">
+                              {item.itemType === "announcement" && user && (
+                                <button
+                                  onClick={() =>
+                                    handleOpenReply(item as Announcement)
+                                  }
+                                  className="text-xs text-purple-600 hover:text-purple-700 font-medium flex items-center gap-1"
+                                >
+                                  <MessageSquare className="w-3 h-3" />
+                                  Reply
+                                </button>
+                              )}
+                              {item.link && (
+                                <Link
+                                  href={item.link}
+                                  onClick={() => {
+                                    if (item.itemType === "announcement") {
+                                      handleMarkAnnouncementRead(item.id);
+                                    } else {
+                                      handleMarkNotificationRead(item.id);
+                                    }
+                                    setIsOpen(false);
+                                  }}
+                                  className="text-xs text-[#CB0000] hover:text-purple-600 font-medium"
+                                >
+                                  View →
+                                </Link>
+                              )}
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Footer */}
+            {filteredItems.length > 0 && (
+              <div className="p-3 border-t bg-gray-50">
+                <Link
+                  href="/notifications"
+                  onClick={() => setIsOpen(false)}
+                  className="block text-center text-sm text-gray-600 hover:text-[#CB0000] font-medium"
+                >
+                  View all notifications
+                </Link>
               </div>
             )}
           </div>
+        )}
+      </div>
 
-          {/* Footer */}
-          {notifications.length > 0 && (
-            <div className="p-3 border-t bg-gray-50">
-              <Link
-                href="/account?tab=notifications"
-                onClick={() => setIsOpen(false)}
-                className="block text-center text-sm text-gray-600 hover:text-[#CB0000] font-medium"
-              >
-                View all notifications
-              </Link>
+      {/* Reply Modal */}
+      <Dialog open={showReplyModal} onOpenChange={setShowReplyModal}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Reply to Announcement</DialogTitle>
+          </DialogHeader>
+          {replyAnnouncement && (
+            <div className="space-y-4">
+              <div className="p-3 bg-gray-50 rounded-lg">
+                <p className="font-medium text-sm">{replyAnnouncement.title}</p>
+                <p className="text-sm text-gray-600 mt-1 line-clamp-2">
+                  {replyAnnouncement.content}
+                </p>
+              </div>
+              <Textarea
+                value={replyContent}
+                onChange={(e) => setReplyContent(e.target.value)}
+                placeholder="Write your reply..."
+                className="min-h-[100px]"
+              />
             </div>
           )}
-        </div>
-      )}
-    </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setShowReplyModal(false)}
+              disabled={replyLoading}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleSubmitReply}
+              disabled={replyLoading || !replyContent.trim()}
+              className="bg-[#CB0000] hover:bg-[#a00000]"
+            >
+              {replyLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4 mr-2" />
+                  Send Reply
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

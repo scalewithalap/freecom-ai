@@ -21,6 +21,7 @@ import {
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminCard } from "@/components/admin/AdminCard";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface AuditLog {
   id: string;
@@ -50,6 +51,9 @@ export default function AuditLogsPage() {
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [filter, setFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
+
+  // Date formatting hook
+  const { formatDateTime } = useDateTime();
 
   useEffect(() => {
     async function checkAdminAndFetch() {
@@ -258,7 +262,7 @@ export default function AuditLogsPage() {
                   filteredLogs.map((log) => (
                     <tr key={log.id} className="hover:bg-gray-50">
                       <td className="py-4 px-6 text-sm text-gray-500">
-                        {new Date(log.created_at).toLocaleString()}
+                        {formatDateTime(log.created_at)}
                       </td>
                       <td className="py-4 px-6">
                         <span className="text-sm font-medium">

@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminCard } from "@/components/admin/AdminCard";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface CartItem {
   id: string;
@@ -46,6 +47,9 @@ export default function AbandonedCartsPage() {
   const [filter, setFilter] = useState<"all" | "pending" | "recovered">(
     "pending"
   );
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   useEffect(() => {
     async function checkAdminAndFetch() {
@@ -290,7 +294,7 @@ export default function AbandonedCartsPage() {
                         </Badge>
                       </td>
                       <td className="py-4 px-6 text-sm text-gray-500">
-                        {new Date(cart.created_at).toLocaleDateString()}
+                        {formatDate(cart.created_at)}
                       </td>
                       <td className="py-4 px-6 text-right">
                         {!cart.recovered && cart.email && (

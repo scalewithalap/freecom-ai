@@ -218,6 +218,7 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [topBarVisible, setTopBarVisible] = useState(true);
   const { getItemCount, openCart } = useCartStore();
   const itemCount = getItemCount();
 
@@ -282,223 +283,254 @@ export function Header() {
 
   return (
     <>
+      {/* Main Header Wrapper - Full Width Fixed */}
       <header
-        className={`mx-auto fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[85%] max-w-[1440px] transition-all duration-300 ease-in-out ${
+        className={`w-full fixed left-0 z-50 transition-all duration-300 ease-in-out ${
           isVisible
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-[calc(100%+2rem)] opacity-0"
+            ? "top-0 translate-y-0 opacity-100"
+            : "-translate-y-full opacity-0"
         }`}
       >
-        <nav className="bg-white/95 backdrop-blur-md rounded-full shadow-lg border border-gray-100 px-8 py-4 section-light-gradient">
-          <div className="flex items-center justify-between relative">
-            {/* Logo */}
-            <Link href="/" className="shrink-0 z-10 flex items-center gap-2">
-              <Image
-                src="/Logo.png"
-                alt="Zero Headache"
-                width={160}
-                height={40}
-                className="h-8 sm:h-10 w-auto"
-                priority
-              />
-              <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-[#CB0000] to-purple-600 text-white rounded-full">
-                Beta
+        {/* Top Bar - Promotional Banner */}
+        {topBarVisible && (
+          <div className="w-full dark-gradient-background text-white py-3 text-center relative">
+            <div className="text-gray-100 max-w-[1440px] w-[95%] mx-auto px-4 flex items-center justify-center gap-2 text-sm">
+              <span className="font-medium ">
+                🔥 Limited Time: Get{" "}
+                <span className="text-[#F5A623] font-bold">30% OFF</span> all
+                Premium Plans.
               </span>
-            </Link>
+              <Link
+                href="/pricing"
+                className="hidden -ml-1 sm:inline font-semibold text-white hover:text-[#F5A623] transition-colors underline underline-offset-2"
+              >
+                Claim Your Discount →
+              </Link>
+            </div>
+            {/* Close Button */}
+            <button
+              onClick={() => setTopBarVisible(false)}
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-white/70 hover:text-white transition-colors"
+              aria-label="Close promotional banner"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
 
-            {/* Desktop Navigation - Centered */}
-            <div className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
-              {navLinks.map((link) =>
-                link.isDropdown ? (
-                  <div key={link.name} className="relative group">
-                    <button className="flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors">
+        {/* Navigation Bar */}
+        <nav className="w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div className="flex items-center justify-between relative">
+              {/* Logo */}
+              <Link href="/" className="shrink-0 z-10 flex items-center gap-2">
+                <Image
+                  src="/Logo.png"
+                  alt="Zero Headache"
+                  width={160}
+                  height={40}
+                  className="h-8 sm:h-10 w-auto"
+                  priority
+                />
+                <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-[#CB0000] to-purple-600 text-white rounded-full">
+                  Beta
+                </span>
+              </Link>
+
+              {/* Desktop Navigation - Centered */}
+              <div className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
+                {navLinks.map((link) =>
+                  link.isDropdown ? (
+                    <div key={link.name} className="relative group">
+                      <button className="flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors">
+                        <link.icon className="w-4 h-4" />
+                        {link.name}
+                        <ChevronDown className="w-3 h-3 ml-0.5 group-hover:rotate-180 transition-transform" />
+                      </button>
+                      {/* Dropdown Menu */}
+                      <div className="absolute top-full left-full -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                        <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-2 min-w-[220px]">
+                          {link.subLinks?.map((subLink) => {
+                            const Icon = subLink.icon;
+                            return (
+                              <Link
+                                key={subLink.href}
+                                href={subLink.href}
+                                className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-purple-600/5 transition-colors border-t border-gray-100"
+                              >
+                                <Icon className="w-5 h-5 text-purple-600 mt-0.5" />
+                                <div>
+                                  <p className="font-semibold text-gray-900 text-sm">
+                                    {subLink.name}
+                                  </p>
+                                  <p className="text-xs text-gray-600">
+                                    {subLink.description}
+                                  </p>
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      className="flex items-center gap-1.5 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors"
+                    >
                       <link.icon className="w-4 h-4" />
                       {link.name}
-                      <ChevronDown className="w-3 h-3 ml-0.5 group-hover:rotate-180 transition-transform" />
-                    </button>
-                    {/* Dropdown Menu */}
-                    <div className="absolute top-full left-full -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                      <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-2 min-w-[220px]">
-                        {link.subLinks?.map((subLink) => {
-                          const Icon = subLink.icon;
-                          return (
-                            <Link
-                              key={subLink.href}
-                              href={subLink.href}
-                              className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-purple-600/5 transition-colors border-t border-gray-100"
-                            >
-                              <Icon className="w-5 h-5 text-purple-600 mt-0.5" />
-                              <div>
-                                <p className="font-semibold text-gray-900 text-sm">
-                                  {subLink.name}
-                                </p>
-                                <p className="text-xs text-gray-600">
-                                  {subLink.description}
-                                </p>
-                              </div>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className="flex items-center gap-1.5 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors"
-                  >
-                    <link.icon className="w-4 h-4" />
-                    {link.name}
-                  </Link>
-                )
-              )}
-            </div>
-            {/* Right Side - Search, Cart, Auth, CTA */}
-            <div className="flex items-center gap-2">
-              {/* Desktop Search */}
-              <button
-                onClick={() => setSearchOpen(true)}
-                className="hidden md:flex p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                aria-label="Search"
-              >
-                <Search className="w-5 h-5" />
-              </button>
-              {/* Cart Button */}
-              <button
-                onClick={openCart}
-                className="relative p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                aria-label="Open cart"
-              >
-                <ShoppingCart className="w-5 h-5" />
-                {mounted && itemCount > 0 && (
-                  <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-[#CB0000] text-white text-xs border-0">
-                    {itemCount}
-                  </Badge>
+                    </Link>
+                  )
                 )}
-              </button>
-
-              {/* Custom User Dropdown */}
-              <SignedIn>
-                <NotificationBell />
-                <UserDropdown />
-              </SignedIn>
-
-              <SignedOut>
-                {/* Account/Login Link (Desktop) */}
-                <Link
-                  href="/login"
-                  className="hidden md:flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                >
-                  <User className="w-5 h-5" />
-                </Link>
-
-                {/* GET PREMIUM CTA (Desktop only) */}
-                <Link href="/pricing" className="hidden md:block">
-                  <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-full px-6 transition-colors duration-300">
-                    GET PREMIUM
-                  </Button>
-                </Link>
-              </SignedOut>
-
-              {/* Mobile Menu - Only render after mount to prevent hydration mismatch */}
-              {mounted && (
-                <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-                  <SheetTrigger asChild className="md:hidden">
-                    <button
-                      className="p-2 text-[#1A1A1A]"
-                      aria-label="Toggle menu"
-                    >
-                      {mobileMenuOpen ? (
-                        <X className="w-6 h-6" />
-                      ) : (
-                        <Menu className="w-6 h-6" />
-                      )}
-                    </button>
-                  </SheetTrigger>
-                  <SheetContent side="right" className="w-80 p-6">
-                    <div className="flex flex-col gap-6 mt-8">
-                      {navLinks.map((link) =>
-                        link.isDropdown ? (
-                          <div key={link.name} className="space-y-3">
-                            <div className="flex items-center gap-2 text-xl font-medium text-purple-600">
-                              <Sparkles className="w-5 h-5" />
-                              {link.name}
-                            </div>
-                            <div className="pl-7 space-y-2">
-                              {link.subLinks?.map((subLink) => {
-                                const Icon = subLink.icon;
-                                return (
-                                  <Link
-                                    key={subLink.href}
-                                    href={subLink.href}
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    className="flex items-center gap-3 py-1.5 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                                  >
-                                    <Icon className="w-4 h-4 text-purple-500" />
-                                    <span className="font-medium">
-                                      {subLink.name}
-                                    </span>
-                                  </Link>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        ) : (
-                          <Link
-                            key={link.name}
-                            href={link.href}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                          >
-                            {link.name}
-                          </Link>
-                        )
-                      )}
-
-                      <div className="border-t pt-6 mt-4 space-y-4">
-                        <SignedIn>
-                          <Link
-                            href="/account"
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                          >
-                            My Account
-                          </Link>
-                        </SignedIn>
-
-                        <SignedOut>
-                          <Link
-                            href="/login"
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
-                          >
-                            Sign In
-                          </Link>
-                        </SignedOut>
-
-                        <Link
-                          href="/pricing"
-                          onClick={() => setMobileMenuOpen(false)}
-                        >
-                          <Button className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-full transition-colors duration-300">
-                            GET PREMIUM
-                          </Button>
-                        </Link>
-                      </div>
-                    </div>
-                  </SheetContent>
-                </Sheet>
-              )}
-              {/* Fallback mobile menu button before mount */}
-              {!mounted && (
+              </div>
+              {/* Right Side - Search, Cart, Auth, CTA */}
+              <div className="flex items-center gap-2">
+                {/* Desktop Search */}
                 <button
-                  className="md:hidden p-2 text-[#1A1A1A]"
-                  aria-label="Toggle Menu"
+                  onClick={() => setSearchOpen(true)}
+                  className="hidden md:flex p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                  aria-label="Search"
                 >
-                  <Menu className="w-6 h-6" />
+                  <Search className="w-5 h-5" />
                 </button>
-              )}
+                {/* Cart Button */}
+                <button
+                  onClick={openCart}
+                  className="relative p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                  aria-label="Open cart"
+                >
+                  <ShoppingCart className="w-5 h-5" />
+                  {mounted && itemCount > 0 && (
+                    <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-[#CB0000] text-white text-xs border-0">
+                      {itemCount}
+                    </Badge>
+                  )}
+                </button>
+
+                {/* Custom User Dropdown */}
+                <SignedIn>
+                  <NotificationBell />
+                  <UserDropdown />
+                </SignedIn>
+
+                <SignedOut>
+                  {/* Account/Login Link (Desktop) */}
+                  <Link
+                    href="/login"
+                    className="hidden md:flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                  >
+                    <User className="w-5 h-5" />
+                  </Link>
+
+                  {/* GET PREMIUM CTA (Desktop only) */}
+                  <Link href="/pricing" className="hidden md:block">
+                    <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-full px-6 transition-colors duration-300">
+                      GET PREMIUM
+                    </Button>
+                  </Link>
+                </SignedOut>
+
+                {/* Mobile Menu - Only render after mount to prevent hydration mismatch */}
+                {mounted && (
+                  <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                    <SheetTrigger asChild className="md:hidden">
+                      <button
+                        className="p-2 text-[#1A1A1A]"
+                        aria-label="Toggle menu"
+                      >
+                        {mobileMenuOpen ? (
+                          <X className="w-6 h-6" />
+                        ) : (
+                          <Menu className="w-6 h-6" />
+                        )}
+                      </button>
+                    </SheetTrigger>
+                    <SheetContent side="right" className="w-80 p-6">
+                      <div className="flex flex-col gap-6 mt-8">
+                        {navLinks.map((link) =>
+                          link.isDropdown ? (
+                            <div key={link.name} className="space-y-3">
+                              <div className="flex items-center gap-2 text-xl font-medium text-purple-600">
+                                <Sparkles className="w-5 h-5" />
+                                {link.name}
+                              </div>
+                              <div className="pl-7 space-y-2">
+                                {link.subLinks?.map((subLink) => {
+                                  const Icon = subLink.icon;
+                                  return (
+                                    <Link
+                                      key={subLink.href}
+                                      href={subLink.href}
+                                      onClick={() => setMobileMenuOpen(false)}
+                                      className="flex items-center gap-3 py-1.5 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                                    >
+                                      <Icon className="w-4 h-4 text-purple-500" />
+                                      <span className="font-medium">
+                                        {subLink.name}
+                                      </span>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ) : (
+                            <Link
+                              key={link.name}
+                              href={link.href}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                            >
+                              {link.name}
+                            </Link>
+                          )
+                        )}
+
+                        <div className="border-t pt-6 mt-4 space-y-4">
+                          <SignedIn>
+                            <Link
+                              href="/account"
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                            >
+                              My Account
+                            </Link>
+                          </SignedIn>
+
+                          <SignedOut>
+                            <Link
+                              href="/login"
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                            >
+                              Sign In
+                            </Link>
+                          </SignedOut>
+
+                          <Link
+                            href="/pricing"
+                            onClick={() => setMobileMenuOpen(false)}
+                          >
+                            <Button className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-full transition-colors duration-300">
+                              GET PREMIUM
+                            </Button>
+                          </Link>
+                        </div>
+                      </div>
+                    </SheetContent>
+                  </Sheet>
+                )}
+                {/* Fallback mobile menu button before mount */}
+                {!mounted && (
+                  <button
+                    className="md:hidden p-2 text-[#1A1A1A]"
+                    aria-label="Toggle Menu"
+                  >
+                    <Menu className="w-6 h-6" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </nav>

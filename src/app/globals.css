@@ -1206,7 +1206,7 @@
    ============================================ */
 
 /* Dark Footer Section */
-.footer-dark {
+.dark-gradient-background {
   background: linear-gradient(
     135deg,
     rgba(11, 11, 11, 0.97) 0%,
@@ -1222,7 +1222,7 @@
 }
 
 /* Footer Glassmorphism Overlay */
-.footer-dark::before {
+.dark-gradient-background::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1234,7 +1234,7 @@
   pointer-events: none;
 }
 
-.footer-dark::after {
+.dark-gradient-background::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1246,16 +1246,16 @@
   pointer-events: none;
 }
 
-.footer-dark h1,
-.footer-dark h2,
-.footer-dark h3,
-.footer-dark h4,
-.footer-dark h5,
-.footer-dark h6 {
+.dark-gradient-background h1,
+.dark-gradient-background h2,
+.dark-gradient-background h3,
+.dark-gradient-background h4,
+.dark-gradient-background h5,
+.dark-gradient-background h6 {
   color: #ffffff;
 }
 
-.footer-dark p {
+.dark-gradient-background p {
   color: rgba(255, 255, 255, 0.65);
 }
 

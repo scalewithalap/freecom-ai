@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Customer {
   id: string;
@@ -58,6 +59,9 @@ export default function CustomerDetailPage() {
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [stats, setStats] = useState<CustomerStats | null>(null);
+
+  // Date formatting hook
+  const { formatDateTime, formatDate } = useDateTime();
 
   useEffect(() => {
     async function checkAdminAndFetch() {
@@ -134,16 +138,6 @@ export default function CustomerDetailPage() {
     );
   }
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
-
   const getStatusColor = (status: string) => {
     switch (status) {
       case "completed":
@@ -204,7 +198,7 @@ export default function CustomerDetailPage() {
               <div className="flex items-center gap-4 mt-2 text-sm text-gray-500">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-4 h-4" />
-                  Joined {formatDate(customer.created_at)}
+                  Joined {formatDateTime(customer.created_at)}
                 </span>
               </div>
             </div>
@@ -269,9 +263,7 @@ export default function CustomerDetailPage() {
                 <div>
                   <p className="text-sm text-gray-500">Last Order</p>
                   <p className="font-heading text-lg font-bold text-[#070707]">
-                    {stats.lastOrder
-                      ? formatDate(stats.lastOrder).split(",")[0]
-                      : "—"}
+                    {stats.lastOrder ? formatDate(stats.lastOrder) : "—"}
                   </p>
                 </div>
                 <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center">
@@ -347,7 +339,7 @@ export default function CustomerDetailPage() {
                         </span>
                       </td>
                       <td className="py-4 px-6 text-sm text-gray-500">
-                        {formatDate(order.created_at)}
+                        {formatDateTime(order.created_at)}
                       </td>
                     </tr>
                   ))

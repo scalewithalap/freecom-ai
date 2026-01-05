@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Product {
   id: string;
@@ -87,6 +88,9 @@ export default function OrderDetailPage() {
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [resendingConfirmation, setResendingConfirmation] = useState(false);
   const [confirmationSent, setConfirmationSent] = useState(false);
+
+  // Date formatting hook
+  const { formatDateTime } = useDateTime();
 
   const handleDownload = async (orderItemId: string) => {
     setDownloadingId(orderItemId);
@@ -184,16 +188,6 @@ export default function OrderDetailPage() {
     );
   }
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
-
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "completed":
@@ -262,7 +256,7 @@ export default function OrderDetailPage() {
               <div className="flex items-center gap-4 text-sm text-gray-500">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-4 h-4" />
-                  {formatDate(order.created_at)}
+                  {formatDateTime(order.created_at)}
                 </span>
                 {order.paddle_transaction_id && (
                   <span className="flex items-center gap-1">
@@ -500,7 +494,7 @@ export default function OrderDetailPage() {
                   </div>
 
                   <p className="text-xs text-gray-400">
-                    Customer since {formatDate(order.customer.created_at)}
+                    Customer since {formatDateTime(order.customer.created_at)}
                   </p>
                 </div>
               ) : order.buyer_email ? (

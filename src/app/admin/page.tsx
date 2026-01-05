@@ -27,6 +27,7 @@ import { AdminHeader, DateRange } from "@/components/admin/AdminHeader";
 import { StatCard } from "@/components/admin/StatCard";
 import { AdminCard } from "@/components/admin/AdminCard";
 import { PremiumTooltip } from "@/components/ui/tooltip";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface DashboardStats {
   totalOrders: number;
@@ -63,10 +64,13 @@ interface RecentOrder {
   customer_name?: string;
 }
 
-export default function AdminDashboard() {
+export default function AdminDashboardPage() {
   // Auth is handled by layout.tsx - if we reach here, user is authenticated admin
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [extendedStats, setExtendedStats] = useState<ExtendedStats>({
     totalAiCreditsUsed: 0,
@@ -569,14 +573,7 @@ export default function AdminDashboard() {
                           </span>
                         </td>
                         <td className="py-4 text-gray-600">
-                          {new Date(order.created_at).toLocaleDateString(
-                            "en-US",
-                            {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                            }
-                          )}
+                          {formatDate(order.created_at)}
                         </td>
                         <td className="py-4 text-gray-600">
                           {order.customer_email}

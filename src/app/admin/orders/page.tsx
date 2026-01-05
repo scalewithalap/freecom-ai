@@ -23,6 +23,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Order {
   id: string;
@@ -57,6 +58,9 @@ export default function AdminOrders() {
   // Bulk selection state
   const [selectedOrders, setSelectedOrders] = useState<Set<string>>(new Set());
   const [bulkUpdating, setBulkUpdating] = useState(false);
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   const fetchOrders = async (page: number, status?: string) => {
     try {
@@ -366,7 +370,7 @@ export default function AdminOrders() {
                           </span>
                         </td>
                         <td className="px-6 py-4 text-gray-500">
-                          {new Date(order.created_at).toLocaleDateString()}
+                          {formatDate(order.created_at)}
                         </td>
                         <td className="px-6 py-4">
                           <Link href={`/admin/orders/${order.id}`}>

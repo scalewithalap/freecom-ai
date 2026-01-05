@@ -38,6 +38,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useDateTime } from "@/hooks/useDateTime";
 
 interface Affiliate {
   id: string;
@@ -98,6 +99,9 @@ export default function AdminAffiliateDetailPage({
   const [payoutAmount, setPayoutAmount] = useState("");
   const [payoutReference, setPayoutReference] = useState("");
   const [actionLoading, setActionLoading] = useState(false);
+
+  // Date formatting hook
+  const { formatDate } = useDateTime();
 
   const fetchData = useCallback(async () => {
     try {
@@ -425,9 +429,7 @@ export default function AdminAffiliateDetailPage({
                 )}
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-gray-400" />
-                  <span>
-                    Joined {new Date(affiliate.created_at).toLocaleDateString()}
-                  </span>
+                  <span>Joined {formatDate(affiliate.created_at)}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-gray-400" />
@@ -550,7 +552,7 @@ export default function AdminAffiliateDetailPage({
                           ${parseFloat(c.commission_amount).toFixed(2)}
                         </TableCell>
                         <TableCell className="text-gray-500 text-sm">
-                          {new Date(c.created_at).toLocaleDateString()}
+                          {formatDate(c.created_at)}
                         </TableCell>
                       </TableRow>
                     ))}
@@ -627,7 +629,7 @@ export default function AdminAffiliateDetailPage({
                           </Badge>
                         </TableCell>
                         <TableCell className="text-gray-500 text-sm">
-                          {new Date(c.created_at).toLocaleDateString()}
+                          {formatDate(c.created_at)}
                         </TableCell>
                       </TableRow>
                     ))
@@ -685,7 +687,7 @@ export default function AdminAffiliateDetailPage({
                           </Badge>
                         </TableCell>
                         <TableCell className="text-gray-500 text-sm">
-                          {new Date(p.created_at).toLocaleDateString()}
+                          {formatDate(p.created_at)}
                         </TableCell>
                       </TableRow>
                     ))

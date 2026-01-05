@@ -782,68 +782,123 @@ export async function POST(request: NextRequest) {
 
         // Create commission if affiliate found
         if (affiliateId) {
-          console.log("Creating affiliate commission for:", affiliateId);
+          console.log(
+            "Checking affiliate commission eligibility for:",
+            affiliateId
+          );
 
-          // Get affiliate's commission rate
+          // ============================================
+          // FIRST-TIME CONVERSION CHECK
+          // Affiliates only get commission for initial customer conversion
+          // ============================================
 
-          const { data: affiliate } = await (supabase as any)
-            .from("affiliates")
-            .select("commission_rate, total_earnings, total_conversions")
-            .eq("id", affiliateId)
-            .single();
+          // Check if customer has any prior orders (repeat customer check)
+          let isFirstTimeCustomer = true;
+          if (customerId) {
+            const { count: priorOrderCount } = await (supabase as any)
+              .from("orders")
+              .select("id", { count: "exact", head: true })
+              .eq("customer_id", customerId)
+              .neq("id", createdOrder.id);
 
-          if (affiliate) {
-            const commissionRate = parseFloat(affiliate.commission_rate || 10);
-            const commissionAmount = total * (commissionRate / 100);
+            if (priorOrderCount && priorOrderCount > 0) {
+              isFirstTimeCustomer = false;
+              console.log(
+                "Skipping commission - customer has prior orders:",
+                priorOrderCount
+              );
+            }
+          }
 
-            // Create commission record
-
-            const { error: commissionError } = await (supabase as any)
+          // Check if this affiliate already earned a commission for this customer
+          let affiliateAlreadyConverted = false;
+          if (customerId && isFirstTimeCustomer) {
+            const { data: existingConversion } = await (supabase as any)
               .from("affiliate_commissions")
-              .insert({
-                affiliate_id: affiliateId,
-                order_id: createdOrder.id,
-                order_total: total,
-                commission_rate: commissionRate,
-                commission_amount: commissionAmount,
-                attribution_source: attributionSource,
-                coupon_code: discountCode || null,
-                status: "pending",
-              });
+              .select("id")
+              .eq("affiliate_id", affiliateId)
+              .limit(1);
 
-            if (commissionError) {
-              console.error("Error creating commission:", commissionError);
-            } else {
-              console.log("Commission created:", {
-                affiliateId,
-                amount: commissionAmount,
-              });
+            // Also check if any affiliate has converted this customer before
+            const { data: anyAffiliateConversion } = await (supabase as any)
+              .from("affiliate_commissions")
+              .select("id, orders!inner(customer_id)")
+              .eq("orders.customer_id", customerId)
+              .limit(1);
 
-              // Update affiliate stats
+            if (
+              (existingConversion && existingConversion.length > 0) ||
+              (anyAffiliateConversion && anyAffiliateConversion.length > 0)
+            ) {
+              affiliateAlreadyConverted = true;
+              console.log(
+                "Skipping commission - customer already converted by an affiliate"
+              );
+            }
+          }
 
-              await (supabase as any)
-                .from("affiliates")
-                .update({
-                  total_earnings:
-                    parseFloat(affiliate.total_earnings || 0) +
-                    commissionAmount,
-                  total_conversions: (affiliate.total_conversions || 0) + 1,
-                })
-                .eq("id", affiliateId);
+          // Only create commission for first-time conversions
+          if (isFirstTimeCustomer && !affiliateAlreadyConverted) {
+            // Get affiliate's commission rate
+            const { data: affiliate } = await (supabase as any)
+              .from("affiliates")
+              .select("commission_rate, total_earnings, total_conversions")
+              .eq("id", affiliateId)
+              .single();
 
-              // Mark referral as converted if from referral link
-              if (attributionSource === "referral_link" && affiliateCode) {
+            if (affiliate) {
+              const commissionRate = parseFloat(
+                affiliate.commission_rate || 10
+              );
+              const commissionAmount = total * (commissionRate / 100);
+
+              // Create commission record
+              const { error: commissionError } = await (supabase as any)
+                .from("affiliate_commissions")
+                .insert({
+                  affiliate_id: affiliateId,
+                  order_id: createdOrder.id,
+                  order_total: total,
+                  commission_rate: commissionRate,
+                  commission_amount: commissionAmount,
+                  attribution_source: attributionSource,
+                  coupon_code: discountCode || null,
+                  status: "pending",
+                });
+
+              if (commissionError) {
+                console.error("Error creating commission:", commissionError);
+              } else {
+                console.log("Commission created:", {
+                  affiliateId,
+                  amount: commissionAmount,
+                });
+
+                // Update affiliate stats
                 await (supabase as any)
-                  .from("affiliate_referrals")
+                  .from("affiliates")
                   .update({
-                    converted: true,
-                    order_id: createdOrder.id,
-                    conversion_value: total,
+                    total_earnings:
+                      parseFloat(affiliate.total_earnings || 0) +
+                      commissionAmount,
+                    total_conversions: (affiliate.total_conversions || 0) + 1,
                   })
-                  .eq("referral_code", affiliateCode.toUpperCase())
-                  .eq("converted", false)
-                  .order("created_at", { ascending: false })
-                  .limit(1);
+                  .eq("id", affiliateId);
+
+                // Mark referral as converted if from referral link
+                if (attributionSource === "referral_link" && affiliateCode) {
+                  await (supabase as any)
+                    .from("affiliate_referrals")
+                    .update({
+                      converted: true,
+                      order_id: createdOrder.id,
+                      conversion_value: total,
+                    })
+                    .eq("referral_code", affiliateCode.toUpperCase())
+                    .eq("converted", false)
+                    .order("created_at", { ascending: false })
+                    .limit(1);
+                }
               }
             }
           }
@@ -1034,6 +1089,129 @@ export async function POST(request: NextRequest) {
                 "Error granting subscription credits:",
                 creditError
               );
+            }
+          }
+        }
+      }
+
+      // ============================================
+      // AFFILIATE COMMISSION TRACKING FOR SUBSCRIPTIONS
+      // ============================================
+      const affiliateCode = customData.affiliate_code as string | undefined;
+      if (affiliateCode && affiliateCode.trim() !== "") {
+        console.log("Checking affiliate code for subscription:", affiliateCode);
+
+        // Get subscription price from Paddle data
+        const subscriptionPrice = data.items?.[0]?.price?.unit_price?.amount
+          ? parseFloat(data.items[0].price.unit_price.amount) / 100
+          : 0;
+
+        if (subscriptionPrice > 0) {
+          // ============================================
+          // FIRST-TIME CONVERSION CHECK FOR SUBSCRIPTIONS
+          // Exclude: renewals, repeat customers, customers with prior purchases
+          // ============================================
+
+          // Check if customer already has prior orders or commissions
+          let isFirstTimeCustomer = true;
+
+          // Check for prior orders
+          const { count: priorOrderCount } = await (supabase as any)
+            .from("orders")
+            .select("id", { count: "exact", head: true })
+            .eq("customer_id", customer.id);
+
+          if (priorOrderCount && priorOrderCount > 0) {
+            isFirstTimeCustomer = false;
+            console.log(
+              "Skipping subscription commission - customer has prior orders"
+            );
+          }
+
+          // Check if this customer was already converted by any affiliate
+          if (isFirstTimeCustomer) {
+            const { data: existingConversion } = await (supabase as any)
+              .from("affiliate_commissions")
+              .select("id")
+              .limit(1);
+
+            // Check subscriptions table for prior active subscriptions
+            const { count: priorSubCount } = await (supabase as any)
+              .from("subscription_events")
+              .select("id", { count: "exact", head: true })
+              .eq("customer_id", customer.id)
+              .eq("event_type", "subscription.created");
+
+            // If there's a prior subscription event (this would be a renewal/re-sub)
+            if (
+              (priorSubCount && priorSubCount > 1) ||
+              (existingConversion && existingConversion.length > 0)
+            ) {
+              isFirstTimeCustomer = false;
+              console.log(
+                "Skipping subscription commission - renewal or prior affiliate conversion"
+              );
+            }
+          }
+
+          if (!isFirstTimeCustomer) {
+            console.log(
+              "Subscription commission skipped - not a first-time conversion"
+            );
+          } else {
+            // Look up affiliate by referral code
+            const { data: affiliate } = await (supabase as any)
+              .from("affiliates")
+              .select(
+                "id, commission_rate, status, total_earnings, total_conversions"
+              )
+              .eq("referral_code", affiliateCode.toUpperCase())
+              .single();
+
+            if (affiliate && affiliate.status === "approved") {
+              const commissionRate = parseFloat(
+                affiliate.commission_rate || 10
+              );
+              const commissionAmount =
+                subscriptionPrice * (commissionRate / 100);
+
+              // Create commission record (subscription doesn't have order_id, so we pass null)
+              const { error: commissionError } = await (supabase as any)
+                .from("affiliate_commissions")
+                .insert({
+                  affiliate_id: affiliate.id,
+                  order_id: null,
+                  order_total: subscriptionPrice,
+                  commission_rate: commissionRate,
+                  commission_amount: commissionAmount,
+                  attribution_source: "referral_link",
+                  coupon_code: null,
+                  status: "pending",
+                });
+
+              if (commissionError) {
+                console.error(
+                  "Error creating subscription commission:",
+                  commissionError
+                );
+              } else {
+                console.log("Subscription commission created:", {
+                  affiliateId: affiliate.id,
+                  amount: commissionAmount,
+                  subscriptionPrice,
+                });
+
+                // Update affiliate stats
+                await (supabase as any)
+                  .from("affiliates")
+                  .update({
+                    total_earnings:
+                      parseFloat(affiliate.total_earnings || 0) +
+                      commissionAmount,
+                    total_conversions: (affiliate.total_conversions || 0) + 1,
+                  })
+                  .eq("id", affiliate.id);
+              }
             }
           }
         }
