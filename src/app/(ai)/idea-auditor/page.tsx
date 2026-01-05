@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Lightbulb,
   Search,
@@ -231,6 +232,7 @@ function SectionCard({
 }
 
 export default function IdeaAuditorPage() {
+  const router = useRouter();
   const { balance, refreshBalance } = useCreditBalance();
   const [ideaTitle, setIdeaTitle] = useState("");
   const [ideaDescription, setIdeaDescription] = useState("");
@@ -263,17 +265,44 @@ export default function IdeaAuditorPage() {
 
       const data = await response.json();
 
-      if (response.ok && data.audit) {
+      // Handle access control errors with toast + upgrade prompt
+      if (response.status === 403) {
+        if (data.code === "INSUFFICIENT_CREDITS") {
+          toast.error("Insufficient Credits", {
+            description: "This audit requires 2 credits.",
+            action: {
+              label: "Get Credits",
+              onClick: () => router.push("/pricing"),
+            },
+          });
+        } else if (data.needsUpgrade) {
+          toast.error("Upgrade Required", {
+            description: data.error || "This feature requires a higher tier.",
+            action: {
+              label: "Upgrade Plan",
+              onClick: () => router.push("/pricing"),
+            },
+          });
+        }
+        return;
+      }
+
+      if (!response.ok) {
+        toast.error(data.error || "Failed to analyze idea");
+        return;
+      }
+
+      if (data.audit) {
         setReport(data.audit);
         setSearchResultsUsed(data.searchResultsUsed || 0);
         refreshBalance();
         toast.success("Audit complete!");
-      } else {
-        toast.error(data.error || "Failed to analyze idea");
       }
     } catch (error) {
       console.error("Audit error:", error);
-      toast.error("Something went wrong. Please try again.");
+      toast.error("Network Error", {
+        description: "Please check your connection and try again.",
+      });
     } finally {
       setIsAnalyzing(false);
     }

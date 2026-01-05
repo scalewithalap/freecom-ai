@@ -6,7 +6,6 @@ import {
   Star,
   Plus,
   Loader2,
-  X,
   Trash2,
   Check,
   Award,
@@ -26,6 +25,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
 
 interface Product {
   id: string;
@@ -226,41 +232,40 @@ export default function AdminTestimonialsPage() {
             subtitle="Manage customer testimonials for products"
             actions={
               <Button
-                onClick={() => {
-                  if (showForm) {
-                    resetForm();
-                  }
-                  setShowForm(!showForm);
-                }}
+                onClick={() => setShowForm(true)}
                 className="bg-[#CB0000] hover:bg-purple-600 text-white"
               >
-                {showForm ? (
-                  <>
-                    <X className="w-4 h-4 mr-2" /> Cancel
-                  </>
-                ) : (
-                  <>
-                    <Plus className="w-4 h-4 mr-2" /> Add Testimonial
-                  </>
-                )}
+                <Plus className="w-4 h-4 mr-2" /> Add Testimonial
               </Button>
             }
           />
 
-          {/* Form */}
-          {showForm && (
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
-              <h2 className="font-heading font-bold text-xl mb-6">
-                {editingId ? "Edit Testimonial" : "New Testimonial"}
-              </h2>
+          {/* Testimonial Modal */}
+          <Dialog
+            open={showForm}
+            onOpenChange={(open) => {
+              if (!open) resetForm();
+              setShowForm(open);
+            }}
+          >
+            <DialogContent className="sm:max-w-lg">
+              <DialogHeader>
+                <DialogTitle>
+                  {editingId ? "Edit Testimonial" : "New Testimonial"}
+                </DialogTitle>
+              </DialogHeader>
+              <form
+                onSubmit={(e) => {
+                  handleSubmit(e);
+                }}
+                className="space-y-4"
+              >
+                {success && (
+                  <div className="bg-green-50 text-green-700 p-3 rounded-lg text-sm">
+                    Testimonial {editingId ? "updated" : "added"} successfully!
+                  </div>
+                )}
 
-              {success && (
-                <div className="bg-green-50 text-green-700 p-4 rounded-lg mb-6">
-                  Testimonial {editingId ? "updated" : "added"} successfully!
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Product Selection */}
                 <div>
                   <Label htmlFor="product">Product *</Label>
@@ -283,10 +288,9 @@ export default function AdminTestimonialsPage() {
                   </Select>
                 </div>
 
-                {/* User Details */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="userName">Customer Name *</Label>
+                    <Label htmlFor="userName">Reviewer Name *</Label>
                     <Input
                       id="userName"
                       value={formData.userName}
@@ -296,13 +300,13 @@ export default function AdminTestimonialsPage() {
                           userName: e.target.value,
                         }))
                       }
-                      placeholder="John Doe"
+                      placeholder="Jane Smith"
                       required
                       className="mt-1"
                     />
                   </div>
                   <div>
-                    <Label htmlFor="userEmail">Customer Email (optional)</Label>
+                    <Label htmlFor="userEmail">Email (optional)</Label>
                     <Input
                       id="userEmail"
                       type="email"
@@ -313,7 +317,7 @@ export default function AdminTestimonialsPage() {
                           userEmail: e.target.value,
                         }))
                       }
-                      placeholder="john@example.com"
+                      placeholder="jane@example.com"
                       className="mt-1"
                     />
                   </div>
@@ -322,7 +326,7 @@ export default function AdminTestimonialsPage() {
                 {/* Rating */}
                 <div>
                   <Label>Rating *</Label>
-                  <div className="flex items-center gap-2 mt-2">
+                  <div className="flex items-center gap-1 mt-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
                         key={star}
@@ -333,10 +337,10 @@ export default function AdminTestimonialsPage() {
                             rating: star.toString(),
                           }))
                         }
-                        className="focus:outline-none"
+                        className="p-0.5 hover:scale-110 transition-transform"
                       >
                         <Star
-                          className={`w-8 h-8 transition-colors ${
+                          className={`w-6 h-6 ${
                             star <= parseInt(formData.rating)
                               ? "text-yellow-400 fill-yellow-400"
                               : "text-gray-200"
@@ -350,7 +354,6 @@ export default function AdminTestimonialsPage() {
                   </div>
                 </div>
 
-                {/* Review Title */}
                 <div>
                   <Label htmlFor="title">Review Title *</Label>
                   <Input
@@ -368,7 +371,6 @@ export default function AdminTestimonialsPage() {
                   />
                 </div>
 
-                {/* Review Content */}
                 <div>
                   <Label htmlFor="content">Review Content *</Label>
                   <Textarea
@@ -383,16 +385,14 @@ export default function AdminTestimonialsPage() {
                     placeholder="What did they love about the product?"
                     required
                     className="mt-1"
-                    rows={4}
+                    rows={3}
                   />
                 </div>
 
-                {/* Toggles */}
                 <div className="flex items-center gap-6">
-                  <div className="flex items-center gap-3">
+                  <label className="flex items-center gap-2">
                     <input
                       type="checkbox"
-                      id="isVerified"
                       checked={formData.isVerified}
                       onChange={(e) =>
                         setFormData((prev) => ({
@@ -402,14 +402,13 @@ export default function AdminTestimonialsPage() {
                       }
                       className="w-4 h-4 text-green-500 rounded"
                     />
-                    <Label htmlFor="isVerified" className="cursor-pointer">
-                      Show as Verified Purchase
-                    </Label>
-                  </div>
-                  <div className="flex items-center gap-3">
+                    <span className="text-sm text-gray-700">
+                      Verified Purchase
+                    </span>
+                  </label>
+                  <label className="flex items-center gap-2">
                     <input
                       type="checkbox"
-                      id="isFeatured"
                       checked={formData.isFeatured}
                       onChange={(e) =>
                         setFormData((prev) => ({
@@ -419,39 +418,47 @@ export default function AdminTestimonialsPage() {
                       }
                       className="w-4 h-4 text-purple-600 rounded"
                     />
-                    <Label htmlFor="isFeatured" className="cursor-pointer">
-                      Mark as Featured
-                    </Label>
-                  </div>
+                    <span className="text-sm text-gray-700">Featured</span>
+                  </label>
                 </div>
 
-                {/* Submit */}
-                <Button
-                  type="submit"
-                  disabled={
-                    submitting ||
-                    !formData.productId ||
-                    !formData.userName ||
-                    !formData.title ||
-                    !formData.content
-                  }
-                  className="w-full bg-[#CB0000] hover:bg-purple-600 text-white"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Adding...
-                    </>
-                  ) : (
-                    <>
-                      <Plus className="w-4 h-4 mr-2" />
-                      Add Testimonial
-                    </>
-                  )}
-                </Button>
+                <DialogFooter>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      resetForm();
+                      setShowForm(false);
+                    }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    disabled={
+                      submitting ||
+                      !formData.productId ||
+                      !formData.userName ||
+                      !formData.title ||
+                      !formData.content
+                    }
+                    className="bg-[#CB0000] hover:bg-purple-600 text-white"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        {editingId ? "Updating..." : "Adding..."}
+                      </>
+                    ) : (
+                      <>
+                        {editingId ? "Update Testimonial" : "Add Testimonial"}
+                      </>
+                    )}
+                  </Button>
+                </DialogFooter>
               </form>
-            </div>
-          )}
+            </DialogContent>
+          </Dialog>
 
           {/* Testimonials List */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">

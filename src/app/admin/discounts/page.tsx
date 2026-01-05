@@ -11,7 +11,6 @@ import {
   Copy,
   Trash2,
   Edit2,
-  X,
   Gift,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -19,6 +18,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
 
 interface DiscountCode {
   id: string;
@@ -490,163 +496,132 @@ export default function AdminDiscountsPage() {
       </main>
 
       {/* Create/Edit Modal */}
-      {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-6 border-b">
-              <h2 className="font-heading text-xl font-bold">
-                {editingDiscount
-                  ? "Edit Discount Code"
-                  : "Create Discount Code"}
-              </h2>
-              <button
-                onClick={() => setShowCreateModal(false)}
-                className="p-2 rounded-lg hover:bg-gray-100"
-              >
-                <X className="w-5 h-5" />
-              </button>
+      <Dialog
+        open={showCreateModal}
+        onOpenChange={(open) => {
+          if (!open) {
+            resetForm();
+            setEditingDiscount(null);
+          }
+          setShowCreateModal(open);
+        }}
+      >
+        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>
+              {editingDiscount ? "Edit Discount Code" : "Create Discount Code"}
+            </DialogTitle>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmit} className="p-6 space-y-6">
+            {error && (
+              <div className="bg-red-50 text-red-700 p-3 rounded-lg text-sm">
+                {error}
+              </div>
+            )}
+
+            {/* Code & Description */}
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Discount Code *
+                </label>
+                <Input
+                  type="text"
+                  value={formData.code}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      code: e.target.value.toUpperCase(),
+                    })
+                  }
+                  placeholder="SAVE20"
+                  required
+                  className="uppercase"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Description
+                </label>
+                <Input
+                  type="text"
+                  value={formData.description}
+                  onChange={(e) =>
+                    setFormData({ ...formData, description: e.target.value })
+                  }
+                  placeholder="Summer sale discount"
+                />
+              </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-6 space-y-6">
-              {error && (
-                <div className="bg-red-50 text-red-700 p-3 rounded-lg text-sm">
-                  {error}
-                </div>
-              )}
+            {/* Discount Type */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Discount Type *
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                {discountTypeOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() =>
+                      setFormData({
+                        ...formData,
+                        discount_type: option.value,
+                      })
+                    }
+                    className={`p-3 rounded-lg border-2 flex flex-col items-center gap-1 transition-colors ${
+                      formData.discount_type === option.value
+                        ? "border-[#CB0000] bg-[#CB0000]/5"
+                        : "border-gray-200 hover:border-gray-300"
+                    }`}
+                  >
+                    <option.icon className="w-5 h-5" />
+                    <span className="text-sm font-medium">{option.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
 
-              {/* Code & Description */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Discount Code *
-                  </label>
+            {/* Discount Value */}
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  {formData.discount_type === "percentage"
+                    ? "Percentage Off *"
+                    : "Amount Off *"}
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
+                    {formData.discount_type === "percentage" ? "%" : "$"}
+                  </span>
                   <Input
-                    type="text"
-                    value={formData.code}
+                    type="number"
+                    value={formData.discount_value}
                     onChange={(e) =>
                       setFormData({
                         ...formData,
-                        code: e.target.value.toUpperCase(),
+                        discount_value: e.target.value,
                       })
                     }
-                    placeholder="SAVE20"
+                    placeholder="20"
                     required
-                    className="uppercase"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Description
-                  </label>
-                  <Input
-                    type="text"
-                    value={formData.description}
-                    onChange={(e) =>
-                      setFormData({ ...formData, description: e.target.value })
+                    className="pl-8"
+                    step="0.01"
+                    min="0"
+                    max={
+                      formData.discount_type === "percentage"
+                        ? "100"
+                        : undefined
                     }
-                    placeholder="Summer sale discount"
                   />
                 </div>
               </div>
-
-              {/* Discount Type */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Discount Type *
-                </label>
-                <div className="grid grid-cols-2 gap-3">
-                  {discountTypeOptions.map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() =>
-                        setFormData({
-                          ...formData,
-                          discount_type: option.value,
-                        })
-                      }
-                      className={`p-3 rounded-lg border-2 flex flex-col items-center gap-1 transition-colors ${
-                        formData.discount_type === option.value
-                          ? "border-[#CB0000] bg-[#CB0000]/5"
-                          : "border-gray-200 hover:border-gray-300"
-                      }`}
-                    >
-                      <option.icon className="w-5 h-5" />
-                      <span className="text-sm font-medium">
-                        {option.label}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Discount Value */}
-              <div className="grid grid-cols-2 gap-4">
+              {formData.discount_type === "percentage" && (
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    {formData.discount_type === "percentage"
-                      ? "Percentage Off *"
-                      : "Amount Off *"}
-                  </label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
-                      {formData.discount_type === "percentage" ? "%" : "$"}
-                    </span>
-                    <Input
-                      type="number"
-                      value={formData.discount_value}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          discount_value: e.target.value,
-                        })
-                      }
-                      placeholder="20"
-                      required
-                      className="pl-8"
-                      step="0.01"
-                      min="0"
-                      max={
-                        formData.discount_type === "percentage"
-                          ? "100"
-                          : undefined
-                      }
-                    />
-                  </div>
-                </div>
-                {formData.discount_type === "percentage" && (
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                      Max Discount Amount
-                    </label>
-                    <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
-                        $
-                      </span>
-                      <Input
-                        type="number"
-                        value={formData.max_discount_amount}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            max_discount_amount: e.target.value,
-                          })
-                        }
-                        placeholder="50"
-                        className="pl-8"
-                        step="0.01"
-                        min="0"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Min Order & Usage Limits */}
-              <div className="grid grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Min Order Amount
+                    Max Discount Amount
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
@@ -654,136 +629,163 @@ export default function AdminDiscountsPage() {
                     </span>
                     <Input
                       type="number"
-                      value={formData.min_order_amount}
+                      value={formData.max_discount_amount}
                       onChange={(e) =>
                         setFormData({
                           ...formData,
-                          min_order_amount: e.target.value,
+                          max_discount_amount: e.target.value,
                         })
                       }
-                      placeholder="0"
+                      placeholder="50"
                       className="pl-8"
                       step="0.01"
                       min="0"
                     />
                   </div>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Usage Limit
-                  </label>
+              )}
+            </div>
+
+            {/* Min Order & Usage Limits */}
+            <div className="grid grid-cols-3 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Min Order Amount
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
+                    $
+                  </span>
                   <Input
                     type="number"
-                    value={formData.usage_limit}
+                    value={formData.min_order_amount}
                     onChange={(e) =>
-                      setFormData({ ...formData, usage_limit: e.target.value })
+                      setFormData({
+                        ...formData,
+                        min_order_amount: e.target.value,
+                      })
                     }
-                    placeholder="Unlimited"
+                    placeholder="0"
+                    className="pl-8"
+                    step="0.01"
                     min="0"
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Uses Per Customer
-                  </label>
-                  <Input
-                    type="number"
-                    value={formData.usage_per_customer}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        usage_per_customer: e.target.value,
-                      })
-                    }
-                    placeholder="1"
-                    min="1"
-                  />
-                </div>
               </div>
-
-              {/* Date Range */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Starts At
-                  </label>
-                  <Input
-                    type="date"
-                    value={formData.starts_at}
-                    onChange={(e) =>
-                      setFormData({ ...formData, starts_at: e.target.value })
-                    }
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Expires At
-                  </label>
-                  <Input
-                    type="date"
-                    value={formData.expires_at}
-                    onChange={(e) =>
-                      setFormData({ ...formData, expires_at: e.target.value })
-                    }
-                  />
-                </div>
-              </div>
-
-              {/* Options */}
-              <div className="flex items-center gap-6">
-                <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={formData.first_purchase_only}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        first_purchase_only: e.target.checked,
-                      })
-                    }
-                    className="w-4 h-4 rounded border-gray-300"
-                  />
-                  <span className="text-sm text-gray-700">
-                    First purchase only
-                  </span>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Usage Limit
                 </label>
-                <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={formData.is_active}
-                    onChange={(e) =>
-                      setFormData({ ...formData, is_active: e.target.checked })
-                    }
-                    className="w-4 h-4 rounded border-gray-300"
-                  />
-                  <span className="text-sm text-gray-700">Active</span>
+                <Input
+                  type="number"
+                  value={formData.usage_limit}
+                  onChange={(e) =>
+                    setFormData({ ...formData, usage_limit: e.target.value })
+                  }
+                  placeholder="Unlimited"
+                  min="0"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Uses Per Customer
                 </label>
+                <Input
+                  type="number"
+                  value={formData.usage_per_customer}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      usage_per_customer: e.target.value,
+                    })
+                  }
+                  placeholder="1"
+                  min="1"
+                />
               </div>
+            </div>
 
-              {/* Actions */}
-              <div className="flex justify-end gap-3 pt-4 border-t">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setShowCreateModal(false)}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  type="submit"
-                  disabled={formLoading}
-                  className="bg-[#CB0000] hover:bg-purple-600"
-                >
-                  {formLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                  ) : null}
-                  {editingDiscount ? "Update Discount" : "Create Discount"}
-                </Button>
+            {/* Date Range */}
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Starts At
+                </label>
+                <Input
+                  type="date"
+                  value={formData.starts_at}
+                  onChange={(e) =>
+                    setFormData({ ...formData, starts_at: e.target.value })
+                  }
+                />
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Expires At
+                </label>
+                <Input
+                  type="date"
+                  value={formData.expires_at}
+                  onChange={(e) =>
+                    setFormData({ ...formData, expires_at: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+
+            {/* Options */}
+            <div className="flex items-center gap-6">
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={formData.first_purchase_only}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      first_purchase_only: e.target.checked,
+                    })
+                  }
+                  className="w-4 h-4 rounded border-gray-300"
+                />
+                <span className="text-sm text-gray-700">
+                  First purchase only
+                </span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={formData.is_active}
+                  onChange={(e) =>
+                    setFormData({ ...formData, is_active: e.target.checked })
+                  }
+                  className="w-4 h-4 rounded border-gray-300"
+                />
+                <span className="text-sm text-gray-700">Active</span>
+              </label>
+            </div>
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShowCreateModal(false)}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="submit"
+                disabled={formLoading}
+                className="bg-[#CB0000] hover:bg-purple-600"
+              >
+                {formLoading ? (
+                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                ) : null}
+                {editingDiscount ? "Update Discount" : "Create Discount"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -38,6 +38,7 @@ import {
   Sparkles,
   Brain,
   BookOpen,
+  HelpCircle,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
@@ -58,6 +59,7 @@ const navGroups = [
       { name: "Bundles", href: "/admin/bundles", icon: Boxes },
       { name: "Categories & Formats", href: "/admin/categories", icon: Tag },
       { name: "Blogs", href: "/admin/blog", icon: PenSquare },
+      { name: "FAQs", href: "/admin/faqs", icon: HelpCircle },
     ],
   },
   {

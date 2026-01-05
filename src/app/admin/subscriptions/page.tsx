@@ -11,6 +11,7 @@ import {
   Zap,
   Crown,
   Trash2,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
@@ -47,8 +48,8 @@ const TIER_COLORS: Record<
   { bg: string; text: string; icon: React.ElementType }
 > = {
   starter: { bg: "bg-blue-50", text: "text-blue-700", icon: Zap },
-  pro: { bg: "bg-purple-50", text: "text-purple-700", icon: Crown },
-  elite: { bg: "bg-amber-50", text: "text-amber-700", icon: CreditCard },
+  pro: { bg: "bg-purple-50", text: "text-purple-700", icon: Sparkles },
+  elite: { bg: "bg-amber-50", text: "text-amber-700", icon: Crown },
 };
 
 interface AIFeature {

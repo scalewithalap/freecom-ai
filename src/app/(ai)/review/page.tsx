@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import {
   FileSearch,
   Upload,
@@ -13,6 +14,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCreditBalance } from "../CreditContext";
 import { UpgradePrompt } from "@/components/credits";
@@ -71,6 +73,7 @@ const RISK_CONFIG = {
 };
 
 export default function DocumentReviewPage() {
+  const router = useRouter();
   const { balance, refreshBalance } = useCreditBalance();
   const [documentType, setDocumentType] = useState("contract");
   const [documentText, setDocumentText] = useState("");
@@ -132,7 +135,37 @@ export default function DocumentReviewPage() {
 
       const data = await response.json();
 
-      if (response.ok && data.analysis) {
+      // Handle access control errors with toast + upgrade prompt
+      if (response.status === 403) {
+        if (data.code === "INSUFFICIENT_CREDITS") {
+          toast.error("Insufficient Credits", {
+            description: "You don't have enough credits for this action.",
+            action: {
+              label: "Get Credits",
+              onClick: () => router.push("/pricing"),
+            },
+          });
+        } else if (data.needsUpgrade) {
+          toast.error("Upgrade Required", {
+            description:
+              data.error || "This feature requires Pro or Elite tier.",
+            action: {
+              label: "Upgrade Plan",
+              onClick: () => router.push("/pricing"),
+            },
+          });
+        }
+        return;
+      }
+
+      if (!response.ok) {
+        toast.error("Analysis Failed", {
+          description: data.error || "Something went wrong. Please try again.",
+        });
+        return;
+      }
+
+      if (data.analysis) {
         const newReview: ReviewResult = {
           id: Date.now().toString(),
           documentName: documentName || "Untitled Document",
@@ -146,9 +179,13 @@ export default function DocumentReviewPage() {
         };
         setReviews([newReview, ...reviews]);
         await refreshBalance();
+        toast.success("Document analyzed successfully!");
       }
     } catch (error) {
       console.error("Error analyzing document:", error);
+      toast.error("Network Error", {
+        description: "Please check your connection and try again.",
+      });
     } finally {
       setIsAnalyzing(false);
     }

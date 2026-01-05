@@ -62,7 +62,7 @@ export function UpgradePrompt({
             : `Only ${creditsRemaining} credits left.`}
         </span>
         <Link
-          href="/pricing/ai"
+          href="/pricing"
           className="text-purple-600 hover:text-purple-700 font-medium flex items-center gap-1"
         >
           Upgrade to {upgrade.nextTierLabel}
@@ -93,7 +93,7 @@ export function UpgradePrompt({
           </div>
         </div>
         <Link
-          href="/pricing/ai"
+          href="/pricing"
           onClick={onUpgradeClick}
           className="px-4 py-2 bg-white text-purple-600 font-medium rounded-xl hover:bg-white/90 transition-colors flex items-center gap-2"
         >
@@ -140,7 +140,7 @@ export function UpgradePrompt({
 
           <div className="flex items-center gap-3">
             <Link
-              href="/pricing/ai"
+              href="/pricing"
               onClick={onUpgradeClick}
               className="px-4 py-2 bg-linear-to-r from-purple-600 to-blue-600 text-white font-medium rounded-xl hover:from-purple-700 hover:to-blue-700 transition-colors flex items-center gap-2"
             >
@@ -148,7 +148,7 @@ export function UpgradePrompt({
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/pricing/ai"
+              href="/pricing"
               className="px-4 py-2 text-gray-600 hover:text-gray-900 font-medium"
             >
               Compare Plans

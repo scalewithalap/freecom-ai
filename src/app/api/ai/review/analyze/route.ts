@@ -165,27 +165,22 @@ export async function POST(request: NextRequest) {
     // Check feature access (Pro/Elite only)
     const accessCheck = await canUseFeature(customer.id, "document_review");
     if (!accessCheck.allowed) {
+      // Determine if this is a tier issue or credits issue
+      const isTierIssue = accessCheck.reason?.includes("requires");
       return NextResponse.json(
         {
           error: accessCheck.reason,
+          code: isTierIssue ? "TIER_ACCESS_DENIED" : "INSUFFICIENT_CREDITS",
           creditsAvailable: accessCheck.creditsAvailable,
+          creditsNeeded: 1,
+          needsUpgrade: true,
         },
         { status: 403 }
       );
     }
 
-    // Consume credit
-    const consumeResult = await consumeCredit(
-      customer.id,
-      "document_review",
-      1
-    );
-    if (!consumeResult.success) {
-      return NextResponse.json(
-        { error: consumeResult.errorMessage || "Failed to consume credit" },
-        { status: 402 }
-      );
-    }
+    // NOTE: Credit consumption moved AFTER successful AI generation
+    // to ensure users are never charged for failed requests
 
     // Get the analysis prompt
     const systemPrompt =
@@ -241,6 +236,20 @@ Provide your analysis in the specified JSON format.`;
       };
     }
 
+    // Consume credit ONLY after successful AI generation
+    const consumeResult = await consumeCredit(
+      customer.id,
+      "document_review",
+      1
+    );
+    if (!consumeResult.success) {
+      // Log but don't fail - user already received the response
+      console.error(
+        "Credit consumption failed after successful generation:",
+        consumeResult.errorMessage
+      );
+    }
+
     // Log the generation and store the review
     const { data: reviewRecord } = await (supabase as any)
       .from("ai_document_reviews")
@@ -281,7 +290,8 @@ Provide your analysis in the specified JSON format.`;
     return NextResponse.json({
       analysis,
       reviewId: reviewRecord?.id,
-      creditsRemaining: consumeResult.creditsRemaining,
+      creditsRemaining:
+        consumeResult?.creditsRemaining ?? accessCheck.creditsAvailable - 1,
       latencyMs,
     });
   } catch (error) {

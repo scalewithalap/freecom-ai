@@ -183,23 +183,22 @@ export async function POST(request: NextRequest) {
     // Check feature access (requires credits)
     const accessCheck = await canUseFeature(customer.id, "idea_audit");
     if (!accessCheck.allowed) {
+      // Determine if this is a tier issue or credits issue
+      const isTierIssue = accessCheck.reason?.includes("requires");
       return NextResponse.json(
         {
           error: accessCheck.reason,
+          code: isTierIssue ? "TIER_ACCESS_DENIED" : "INSUFFICIENT_CREDITS",
           creditsAvailable: accessCheck.creditsAvailable,
+          creditsNeeded: 2,
+          needsUpgrade: true,
         },
         { status: 403 }
       );
     }
 
-    // Consume 2 credits for comprehensive audit
-    const consumeResult = await consumeCredit(customer.id, "idea_audit", 2);
-    if (!consumeResult.success) {
-      return NextResponse.json(
-        { error: consumeResult.errorMessage || "Failed to consume credits" },
-        { status: 402 }
-      );
-    }
+    // NOTE: Credit consumption (2 credits) moved AFTER successful AI generation
+    // to ensure users are never charged for failed requests
 
     // Perform web searches for realtime data
     const searchQueries = [
@@ -285,6 +284,16 @@ Provide your analysis in the specified JSON format. Be brutally honest but const
       };
     }
 
+    // Consume 2 credits ONLY after successful AI generation
+    const consumeResult = await consumeCredit(customer.id, "idea_audit", 2);
+    if (!consumeResult.success) {
+      // Log but don't fail - user already received the response
+      console.error(
+        "Credit consumption failed after successful generation:",
+        consumeResult.errorMessage
+      );
+    }
+
     // Log the generation
     await (supabase as any).from("ai_generations").insert({
       customer_id: customer.id,
@@ -305,7 +314,8 @@ Provide your analysis in the specified JSON format. Be brutally honest but const
     return NextResponse.json({
       audit: auditReport,
       searchResultsUsed: allResults.length,
-      creditsRemaining: consumeResult.creditsRemaining,
+      creditsRemaining:
+        consumeResult?.creditsRemaining ?? accessCheck.creditsAvailable - 2,
       latencyMs,
     });
   } catch (error) {

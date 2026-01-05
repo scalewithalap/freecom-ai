@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import {
   PenTool,
   Loader2,
@@ -11,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCreditBalance } from "../CreditContext";
 import { UpgradePrompt } from "@/components/credits";
@@ -48,6 +50,7 @@ interface Generation {
 }
 
 export default function ContentStudioPage() {
+  const router = useRouter();
   const { balance, refreshBalance } = useCreditBalance();
   const [topic, setTopic] = useState("");
   const [contentType, setContentType] = useState("social_post");
@@ -89,7 +92,36 @@ export default function ContentStudioPage() {
 
       const data = await response.json();
 
-      if (response.ok && data.content) {
+      // Handle access control errors with toast + upgrade prompt
+      if (response.status === 403) {
+        if (data.code === "INSUFFICIENT_CREDITS") {
+          toast.error("Insufficient Credits", {
+            description: "You don't have enough credits for this action.",
+            action: {
+              label: "Get Credits",
+              onClick: () => router.push("/pricing"),
+            },
+          });
+        } else if (data.needsUpgrade) {
+          toast.error("Upgrade Required", {
+            description: data.error || "This feature requires a higher tier.",
+            action: {
+              label: "Upgrade Plan",
+              onClick: () => router.push("/pricing"),
+            },
+          });
+        }
+        return;
+      }
+
+      if (!response.ok) {
+        toast.error("Generation Failed", {
+          description: data.error || "Something went wrong. Please try again.",
+        });
+        return;
+      }
+
+      if (data.content) {
         const newGeneration: Generation = {
           id: Date.now().toString(),
           content: data.content,
@@ -98,11 +130,12 @@ export default function ContentStudioPage() {
         };
         setGenerations([newGeneration, ...generations]);
         await refreshBalance();
-      } else {
-        console.error("Generation failed:", data.error);
       }
     } catch (error) {
       console.error("Error generating content:", error);
+      toast.error("Network Error", {
+        description: "Please check your connection and try again.",
+      });
     } finally {
       setIsGenerating(false);
     }

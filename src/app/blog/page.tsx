@@ -135,7 +135,7 @@ export default function BlogPage() {
                       <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                         <BookOpen className="w-5 h-5 text-[#CB0000]" />
                       </div>
-                      <h1 className="gradient-text font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                      <h1 className="font-heading gradient-text text-3xl md:text-4xl pb-0.5 font-bold">
                         Zero Headache Blog
                       </h1>
                       {/* Posts Count Badge */}
@@ -150,7 +150,7 @@ export default function BlogPage() {
                         </div>
                       </div>
                     </div>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-[#1a1a1a]/70 text-lg">
                       Actionable insights on building, launching, and scaling
                       digital products.
                     </p>
@@ -346,10 +346,10 @@ export default function BlogPage() {
                                   ] || post.category}
                                 </Badge>
                               </div>
-                              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2 group-hover:text-purple-600 transition-colors">
+                              <h3 className="font-heading font-bold text-2xl text-[#070707] mb-2 group-hover:text-purple-600 transition-colors">
                                 {post.title}
                               </h3>
-                              <p className="text-[#1a1a1a]/70 text-sm line-clamp-2 mb-3">
+                              <p className="text-[#1a1a1a]/70 text-md line-clamp-2 mb-3">
                                 {post.excerpt}
                               </p>
                               <div className="flex items-center gap-3 text-sm text-[#1a1a1a]/60">
@@ -374,15 +374,6 @@ export default function BlogPage() {
                                   {calculateReadTime(post.content)}
                                 </span>
                               </div>
-                            </div>
-                            <div className="flex items-center mr-6 hover:font-semibold text-[#cb0000] hover:text-purple-600/80 transition-colors">
-                              <Link
-                                href={`/blog/${post.slug}`}
-                                className="flex items-center group"
-                              >
-                                Read More
-                                <ArrowBigRight className="w-4 h-4 ml-1 translate-x-0 group-hover:translate-x-1 transition-all" />
-                              </Link>
                             </div>
                           </Link>
                         </motion.div>

@@ -94,7 +94,7 @@ export async function getCreditBalanceByClerkId(
 export async function consumeCredit(
   customerId: string,
   feature: FeatureType,
-  credits: number = 1
+  credits: number
 ): Promise<ConsumeResult> {
   const supabase = createServerSupabaseClient();
 
@@ -112,7 +112,7 @@ export async function consumeCredit(
     return {
       success: false,
       creditsRemaining: 0,
-      errorMessage: "Failed to consume credit",
+      errorMessage: "Failed to consume credit!",
     };
   }
 
@@ -122,7 +122,7 @@ export async function consumeCredit(
     return {
       success: false,
       creditsRemaining: 0,
-      errorMessage: "No response from credit function",
+      errorMessage: "No response from credits!",
     };
   }
 
@@ -146,7 +146,7 @@ export async function canUseFeature(
     return {
       allowed: false,
       creditsAvailable: 0,
-      reason: "No credit account found",
+      reason: "No credits found!",
     };
   }
 
@@ -157,7 +157,7 @@ export async function canUseFeature(
     return {
       allowed: false,
       creditsAvailable: balance.totalAvailable,
-      reason: `${featureInfo.name} requires ${featureInfo.minTier} tier or higher`,
+      reason: `${featureInfo.name} requires ${featureInfo.minTier} Plan or higher`,
     };
   }
 
@@ -167,7 +167,7 @@ export async function canUseFeature(
     return {
       allowed: false,
       creditsAvailable: balance.totalAvailable,
-      reason: "Insufficient credits",
+      reason: "Insufficient credits!",
     };
   }
 

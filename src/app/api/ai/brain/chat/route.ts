@@ -88,23 +88,22 @@ export async function POST(request: NextRequest) {
     // Check feature access (Pro/Elite only)
     const accessCheck = await canUseFeature(customer.id, "business_brain");
     if (!accessCheck.allowed) {
+      // Determine if this is a tier issue or credits issue
+      const isTierIssue = accessCheck.reason?.includes("requires");
       return NextResponse.json(
         {
           error: accessCheck.reason,
+          code: isTierIssue ? "TIER_ACCESS_DENIED" : "INSUFFICIENT_CREDITS",
           creditsAvailable: accessCheck.creditsAvailable,
+          creditsNeeded: 1,
+          needsUpgrade: true,
         },
         { status: 403 }
       );
     }
 
-    // Consume credit
-    const consumeResult = await consumeCredit(customer.id, "business_brain", 1);
-    if (!consumeResult.success) {
-      return NextResponse.json(
-        { error: consumeResult.errorMessage || "Failed to consume credit" },
-        { status: 402 }
-      );
-    }
+    // NOTE: Credit consumption moved AFTER successful AI generation
+    // to ensure users are never charged for failed requests
 
     // Get business context if available
     const { data: businessContext } = await (supabase as any)
@@ -162,6 +161,16 @@ Use this context to provide more relevant and personalized advice.`;
     const generatedResponse = response.text();
     const latencyMs = Date.now() - startTime;
 
+    // Consume credit ONLY after successful AI generation
+    const consumeResult = await consumeCredit(customer.id, "business_brain", 1);
+    if (!consumeResult.success) {
+      // Log but don't fail - user already received the response
+      console.error(
+        "Credit consumption failed after successful generation:",
+        consumeResult.errorMessage
+      );
+    }
+
     // Log the generation
     await (supabase as any).from("ai_generations").insert({
       customer_id: customer.id,
@@ -177,7 +186,8 @@ Use this context to provide more relevant and personalized advice.`;
 
     return NextResponse.json({
       response: generatedResponse,
-      creditsRemaining: consumeResult.creditsRemaining,
+      creditsRemaining:
+        consumeResult?.creditsRemaining ?? accessCheck.creditsAvailable - 1,
       latencyMs,
     });
   } catch (error) {

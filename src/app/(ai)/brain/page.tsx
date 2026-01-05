@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import {
   Brain,
   Send,
@@ -11,6 +12,7 @@ import {
   User,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCreditBalance } from "../CreditContext";
 import { UpgradePrompt } from "@/components/credits";
@@ -30,6 +32,7 @@ interface Conversation {
 }
 
 export default function BusinessBrainPage() {
+  const router = useRouter();
   const { balance, refreshBalance } = useCreditBalance();
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConversation, setActiveConversation] =
@@ -97,7 +100,50 @@ export default function BusinessBrainPage() {
 
       const data = await response.json();
 
-      if (response.ok && data.response) {
+      // Handle access control errors with toast + upgrade prompt
+      if (response.status === 403) {
+        if (data.code === "INSUFFICIENT_CREDITS") {
+          toast.error("Insufficient Credits", {
+            description: "You don't have enough credits for this action.",
+            action: {
+              label: "Get Credits",
+              onClick: () => router.push("/pricing"),
+            },
+          });
+        } else if (data.needsUpgrade) {
+          toast.error("Upgrade Required", {
+            description: data.error || "This feature requires a higher tier.",
+            action: {
+              label: "Upgrade Plan",
+              onClick: () => router.push("/pricing"),
+            },
+          });
+        }
+        // Remove the user message since request failed
+        setActiveConversation(activeConversation);
+        setConversations(
+          conversations.map((c) =>
+            c.id === activeConversation.id ? activeConversation : c
+          )
+        );
+        return;
+      }
+
+      if (!response.ok) {
+        toast.error("Generation Failed", {
+          description: data.error || "Something went wrong. Please try again.",
+        });
+        // Remove the user message since request failed
+        setActiveConversation(activeConversation);
+        setConversations(
+          conversations.map((c) =>
+            c.id === activeConversation.id ? activeConversation : c
+          )
+        );
+        return;
+      }
+
+      if (data.response) {
         const assistantMessage: Message = {
           id: (Date.now() + 1).toString(),
           role: "assistant",
@@ -118,6 +164,16 @@ export default function BusinessBrainPage() {
       }
     } catch (error) {
       console.error("Error sending message:", error);
+      toast.error("Network Error", {
+        description: "Please check your connection and try again.",
+      });
+      // Remove the user message since request failed
+      setActiveConversation(activeConversation);
+      setConversations(
+        conversations.map((c) =>
+          c.id === activeConversation.id ? activeConversation : c
+        )
+      );
     } finally {
       setIsThinking(false);
     }

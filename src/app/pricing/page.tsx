@@ -4,21 +4,20 @@ import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  Check,
   Crown,
   Zap,
-  Star,
   ArrowRight,
   Loader2,
-  ChevronDown,
-  ChevronUp,
   Sparkles,
   Brain,
-  ShoppingBag,
   Percent,
   Gift,
-  Shield,
-  Clock,
+  PackagePlus,
+  Flame,
+  Bot,
+  DollarSign,
+  UserStar,
+  TicketPercent,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Header } from "@/components/layout/Header";
@@ -28,10 +27,10 @@ import { usePaddle } from "@/components/providers/paddle-provider";
 import { useUser } from "@clerk/nextjs";
 import {
   HeroOrbs,
-  MinimalOrbs,
   staggerContainer,
   cardReveal,
 } from "@/components/shared/PageAnimations";
+import { FAQSection } from "@/components/faq/FAQSection";
 
 interface SubscriptionPlan {
   id: string;
@@ -45,6 +44,7 @@ interface SubscriptionPlan {
   storeDiscountPercent: number;
   hasPrioritySupport: boolean;
   hasEarlyAccess: boolean;
+  hasExclusiveAccess: boolean;
   hasPremiumProducts: boolean;
   isPopular: boolean;
   features: string[];
@@ -74,54 +74,34 @@ const TIER_CONFIG: Record<
 > = {
   starter: {
     icon: Zap,
-    gradient: "from-blue-500 to-cyan-500",
-    bgLight: "bg-blue-50",
-    textColor: "text-blue-600",
-    borderColor: "border-blue-200",
+    gradient: "from-[#CB0000] to-[#CB0000]",
+    bgLight: "bg-[#CB0000]/5",
+    textColor: "text-[#CB0000]",
+    borderColor: "border-[#CB0000]/20",
   },
   pro: {
-    icon: Crown,
-    gradient: "from-purple-600 to-pink-500",
-    bgLight: "bg-purple-50",
-    textColor: "text-purple-600",
-    borderColor: "border-purple-200",
+    icon: Sparkles,
+    gradient: "from-[#9810fa] to-[#CB0000]",
+    bgLight: "bg-[#9810fa]/5",
+    textColor: "text-[#9810fa]",
+    borderColor: "border-[#9810fa]/20",
   },
   elite: {
-    icon: Star,
-    gradient: "from-amber-500 to-orange-500",
-    bgLight: "bg-amber-50",
-    textColor: "text-amber-600",
-    borderColor: "border-amber-200",
+    icon: Crown,
+    gradient: "from-[#CB0000] to-[#CB0000]",
+    bgLight: "bg-[#CB0000]/5",
+    textColor: "text-[#CB0000]",
+    borderColor: "border-[#CB0000]/20",
   },
 };
 
-const FAQ_ITEMS = [
-  {
-    question: "Can I switch plans anytime?",
-    answer:
-      "Yes! You can upgrade or downgrade your plan at any time. When upgrading, you'll be charged the prorated difference. When downgrading, the change takes effect at your next billing cycle.",
-  },
-  {
-    question: "What happens to my AI credits if I cancel?",
-    answer:
-      "Your AI credits remain available until the end of your current billing period. After that, any unused credits expire. We recommend using your credits before canceling.",
-  },
-  {
-    question: "Do store discounts apply to bundles?",
-    answer:
-      "Yes! Your subscriber discount applies to all products and bundles in our store, stacking with any existing promotions.",
-  },
-  {
-    question: "What are AI credits used for?",
-    answer:
-      "AI credits power our AI tools: Content Studio for marketing copy, Business Brain for strategic advice, and Document Analyzer. Each generation consumes 1 credit.",
-  },
-  {
-    question: "Is there a free trial?",
-    answer:
-      "We don't offer a free trial, but you can browse our shop and use the AI Concierge chat for free. If you're not satisfied, we offer a 14-day money-back guarantee on all subscriptions.",
-  },
-];
+interface AIFeature {
+  id: string;
+  feature_key: string;
+  name: string;
+  credits_per_use: number;
+  is_active: boolean;
+}
 
 function PricingPageContent() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
@@ -129,15 +109,15 @@ function PricingPageContent() {
   );
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [creditPacks, setCreditPacks] = useState<CreditPack[]>([]);
+  const [aiFeatures, setAiFeatures] = useState<AIFeature[]>([]);
   const [loading, setLoading] = useState(true);
   const [subscribing, setSubscribing] = useState<string | null>(null);
-  const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const { openCheckout } = usePaddle();
   const { user, isSignedIn } = useUser();
   const prefersReducedMotion = useReducedMotion();
   const shouldAnimate = !prefersReducedMotion;
 
-  // Fetch subscription plans and credit packs
+  // Fetch subscription plans, credit packs, and AI features
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -154,6 +134,13 @@ function PricingPageContent() {
           const data = await packsRes.json();
           setCreditPacks(data.packs || []);
         }
+
+        // Fetch AI features for dynamic listing
+        const featuresRes = await fetch("/api/ai/features");
+        if (featuresRes.ok) {
+          const data = await featuresRes.json();
+          setAiFeatures(data.features || []);
+        }
       } catch (error) {
         console.error("Error fetching pricing data:", error);
       } finally {
@@ -169,7 +156,7 @@ function PricingPageContent() {
     (p) => p.billingInterval === (billingCycle === "monthly" ? "month" : "year")
   );
 
-  // Calculate annual savings
+  // Calculate annual savings in dollars
   const getAnnualSavings = (tierSlug: string) => {
     const monthly = plans.find(
       (p) => p.tierSlug === tierSlug && p.billingInterval === "month"
@@ -183,54 +170,43 @@ function PricingPageContent() {
     return 0;
   };
 
-  // Generate features from plan data using templates
-  const generatePlanFeatures = (plan: SubscriptionPlan): string[] => {
-    const features: string[] = [];
+  // Get core features for a plan
+  const getCoreFeatures = (plan: SubscriptionPlan) => {
+    const baseFeatures = [
+      {
+        icon: Bot,
+        label: `${plan.monthlyCredits} AI credits/month`,
+      },
+      {
+        icon: Percent,
+        label: `Extra ${plan.storeDiscountPercent}% Discount on Purchases`,
+      },
+    ];
 
-    // Template-based features with variables
-    if (plan.monthlyCredits > 0) {
-      features.push(`${plan.monthlyCredits} AI credits/month`);
-    }
+    // Add dynamic AI tools from Supabase (exclude support_chat - available for everyone)
+    const aiToolFeatures = aiFeatures
+      .filter((feature) => feature.feature_key !== "support_chat")
+      .map((feature) => ({
+        icon: Sparkles,
+        label: `Access to ${feature.name}`,
+      }));
 
-    if (plan.storeDiscountPercent > 0) {
-      features.push(`Extra ${plan.storeDiscountPercent}% off all purchases`);
-    }
+    const additionalFeatures = [
+      {
+        icon: Flame,
+        label: `Unlock premium products & bundles`,
+      },
+      {
+        icon: PackagePlus,
+        label: `Early access to new releases`,
+      },
+      {
+        icon: UserStar,
+        label: `Priority customer support`,
+      },
+    ];
 
-    if (plan.hasPremiumProducts) {
-      features.push("Access to premium products & bundles");
-    }
-
-    if (plan.hasEarlyAccess) {
-      features.push("Early access to new releases");
-    }
-
-    if (plan.hasPrioritySupport) {
-      features.push("Priority customer support");
-    }
-
-    // Add any additional features from database
-    if (plan.features && plan.features.length > 0) {
-      // Filter out features that are already templated above
-      const templatedPatterns = [
-        /^\d+ AI credits/i,
-        /extra.*\d+%.*off/i,
-        /\d+%.*discount/i,
-        /premium products/i,
-        /early access/i,
-        /priority.*support/i,
-      ];
-
-      plan.features.forEach((f) => {
-        const isTemplated = templatedPatterns.some((pattern) =>
-          pattern.test(f)
-        );
-        if (!isTemplated) {
-          features.push(f);
-        }
-      });
-    }
-
-    return features;
+    return [...baseFeatures, ...aiToolFeatures, ...additionalFeatures];
   };
 
   const handleSubscribe = async (plan: SubscriptionPlan) => {
@@ -299,65 +275,70 @@ function PricingPageContent() {
   return (
     <>
       <Header />
-
-      <main className="min-h-screen bg-linear-to-b from-gray-50 via-white to-gray-50">
-        {/* Hero Section */}
-        <section className="relative pt-24 pb-12 overflow-hidden">
-          <HeroOrbs />
-          <div className="container mx-auto px-4 relative z-10">
-            <motion.div
-              initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.6 }}
-              className="text-center max-w-3xl mx-auto"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 rounded-full text-purple-700 text-sm font-medium mb-6">
-                <Sparkles className="w-4 h-4" />
-                Simple, transparent pricing
+      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+        {/* Gradient Orbs Background */}
+        <HeroOrbs />
+        {/* Page Header */}
+        <div className="relative z-10 glass-hero-section px-4 sm:px-6 py-2">
+          <motion.div
+            className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="glass-content-card w-[95%] mx-4 sm:mx-6 lg:mx-8 mt-4 mb-4 rounded-2xl max-w-[1440px] xl:mx-auto">
+              <div className="p-8">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
+                        <DollarSign className="w-5 h-5 text-[#CB0000]" />
+                      </div>
+                      <h1 className="font-heading gradient-text text-3xl md:text-4xl pb-0.5 font-bold">
+                        Simple & Transparent Pricing
+                      </h1>
+                    </div>
+                    <p className="text-[#1a1a1a]/70 max-w-[75%] text-lg">
+                      AI-powered tools, exclusive store discounts, and premium
+                      content — all in one subscription. Choose the plan that
+                      helps you grow & be the best.
+                    </p>
+                  </div>
+                  {/* Billing Toggle */}
+                  <div className="inline-flex items-center gap-2 p-1 bg-gray-100 rounded-full w-full max-w-fit">
+                    <button
+                      onClick={() => setBillingCycle("monthly")}
+                      className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
+                        billingCycle === "monthly"
+                          ? "bg-white text-gray-900 shadow-sm font-semibold"
+                          : "text-gray-600 hover:text-gray-900"
+                      }`}
+                    >
+                      Monthly
+                    </button>
+                    <button
+                      onClick={() => setBillingCycle("yearly")}
+                      className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
+                        billingCycle === "yearly"
+                          ? "bg-white text-gray-900 shadow-sm font-semibold"
+                          : "text-gray-600 hover:text-gray-900"
+                      }`}
+                    >
+                      Yearly
+                      <span className="px-2.5 py-1 bg-[#CB0000] text-white text-xs rounded-full">
+                        Save 20%
+                      </span>
+                    </button>
+                  </div>
+                </div>
               </div>
-
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                Choose Your <span className="gradient-text">Growth Plan.</span>
-              </h1>
-
-              <p className="text-lg text-gray-600 mb-8">
-                AI-powered tools, exclusive store discounts, and premium content
-                — all in one subscription. Pick the plan that fits your journey.
-              </p>
-
-              {/* Billing Toggle */}
-              <div className="inline-flex items-center gap-2 p-1 bg-gray-100 rounded-full">
-                <button
-                  onClick={() => setBillingCycle("monthly")}
-                  className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
-                    billingCycle === "monthly"
-                      ? "bg-white text-gray-900 shadow-sm"
-                      : "text-gray-600 hover:text-gray-900"
-                  }`}
-                >
-                  Monthly
-                </button>
-                <button
-                  onClick={() => setBillingCycle("yearly")}
-                  className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
-                    billingCycle === "yearly"
-                      ? "bg-white text-gray-900 shadow-sm"
-                      : "text-gray-600 hover:text-gray-900"
-                  }`}
-                >
-                  Yearly
-                  <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">
-                    Save 20%
-                  </span>
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        </section>
+            </div>
+          </motion.div>
+        </div>
 
         {/* Pricing Cards */}
-        <section className="py-12">
-          <div className="container mx-auto px-4">
+        <section className="max-w-[1440px] mx-auto w-[95%] px-5 pt-8 pb-4">
+          <div className="container mx-auto">
             {loading ? (
               <div className="flex items-center justify-center py-20">
                 <Loader2 className="w-10 h-10 text-purple-600 animate-spin" />
@@ -374,23 +355,29 @@ function PricingPageContent() {
                 variants={shouldAnimate ? staggerContainer : undefined}
                 initial="hidden"
                 animate="visible"
-                className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto"
+                className="grid md:grid-cols-3 gap-10 mx-auto max-w-[92%]"
               >
-                {filteredPlans.map((plan) => {
+                {filteredPlans.map((plan, index) => {
                   const config =
                     TIER_CONFIG[plan.tierSlug] || TIER_CONFIG.starter;
+                  const coreFeatures = getCoreFeatures(plan);
                   const Icon = config.icon;
                   const savings = getAnnualSavings(plan.tierSlug);
+                  const monthlyPrice =
+                    billingCycle === "yearly"
+                      ? Math.round(plan.price / 12)
+                      : plan.price;
+                  const isMiddleCard = index === 1;
 
                   return (
                     <motion.div
                       key={plan.id}
                       variants={shouldAnimate ? cardReveal : undefined}
                       className={`relative bg-white rounded-2xl border-2 overflow-hidden transition-all hover:shadow-xl ${
-                        plan.isPopular
+                        plan.isPopular || isMiddleCard
                           ? "border-purple-400 shadow-lg ring-2 ring-purple-100"
                           : "border-gray-200"
-                      }`}
+                      } ${isMiddleCard ? "-mt-8 mb-8" : ""}`}
                     >
                       {/* Popular Badge */}
                       {plan.isPopular && (
@@ -408,9 +395,17 @@ function PricingPageContent() {
                             <Icon className="w-6 h-6" />
                           </div>
                           <div>
-                            <h3 className="text-xl font-bold text-gray-900">
-                              {plan.name}
-                            </h3>
+                            <div className="flex items-center gap-2">
+                              <h3 className="text-2xl font-bold text-gray-900">
+                                {plan.name}
+                              </h3>
+                              {billingCycle === "yearly" && savings > 0 && (
+                                <p className="flex items-center text-md px-2.5 py-1 bg-[#CB0000]/50 text-black text-xs font-bold rounded-full">
+                                  <TicketPercent className="w-5 h-5 mr-1" />
+                                  <span>Save ${savings.toFixed(0)}/year</span>
+                                </p>
+                              )}
+                            </div>
                             <p className="text-sm text-gray-600">
                               {plan.description}
                             </p>
@@ -418,84 +413,47 @@ function PricingPageContent() {
                         </div>
 
                         {/* Price */}
-                        <div className="flex items-baseline justify-center gap-1 mb-2">
-                          <span className="text-4xl font-bold text-gray-900">
-                            $
-                            {billingCycle === "monthly"
-                              ? `${plan.price}`
-                              : `${plan.price / 12}`}
-                          </span>
-                          <span className="text-gray-500">
-                            /
-                            {billingCycle === "monthly"
-                              ? "month"
-                              : `month billed yearly as $${(plan.price / 12) * 12}`}
-                          </span>
+                        <div className="mb-4 pt-1.5">
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-5xl font-black text-gray-900">
+                              ${monthlyPrice}
+                            </span>
+                            <span className="text-gray-600 font-medium">
+                              /month
+                            </span>
+                          </div>
+                          {billingCycle === "yearly" && (
+                            <p className="text-lg text-gray-600 mt-1.5">
+                              Billed at ${plan.price}/year
+                            </p>
+                          )}
                         </div>
-
-                        {billingCycle === "yearly" && savings > 0 && (
-                          <p className="text-sm text-green-600 font-medium text-center">
-                            🎉 Save ${savings.toFixed(0)}/year
-                          </p>
-                        )}
                       </div>
 
                       {/* Benefits Highlights */}
                       <div className="p-6 border-t border-gray-100">
-                        <div className="grid grid-cols-2 gap-3 mb-6">
-                          <div className="flex items-center gap-2 text-sm">
-                            <Brain className={`w-4 h-4 ${config.textColor}`} />
-                            <span className="font-medium">
-                              {plan.monthlyCredits} AI Credits
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2 text-sm">
-                            <Percent
-                              className={`w-4 h-4 ${config.textColor}`}
-                            />
-                            <span className="font-medium">
-                              {plan.storeDiscountPercent}% Off Store
-                            </span>
-                          </div>
-                          {plan.hasPremiumProducts && (
-                            <div className="flex items-center gap-2 text-sm">
-                              <ShoppingBag
-                                className={`w-4 h-4 ${config.textColor}`}
-                              />
-                              <span>Premium Products</span>
-                            </div>
-                          )}
-                          {plan.hasEarlyAccess && (
-                            <div className="flex items-center gap-2 text-sm">
-                              <Clock
-                                className={`w-4 h-4 ${config.textColor}`}
-                              />
-                              <span>Early Access</span>
-                            </div>
-                          )}
-                          {plan.hasPrioritySupport && (
-                            <div className="flex items-center gap-2 text-sm">
-                              <Shield
-                                className={`w-4 h-4 ${config.textColor}`}
-                              />
-                              <span>Priority Support</span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Feature List */}
-                        <div className="space-y-3 mb-6">
-                          {generatePlanFeatures(plan).map((feature, i) => (
-                            <div
-                              key={i}
-                              className="flex items-start gap-2 text-sm text-gray-600"
-                            >
-                              <Check
-                                className={`w-4 h-4 mt-0.5 ${config.textColor} shrink-0`}
-                              />
-                              <span>{feature}</span>
-                            </div>
-                          ))}
+                        {/* Core Features with Icons */}
+                        <div className="space-y-4">
+                          {coreFeatures.map((feature, i) => {
+                            const Icon = feature.icon;
+                            return (
+                              <div
+                                key={i}
+                                className="pb-4 flex items-center gap-3 text-sm border-b border-gray-200"
+                              >
+                                <div
+                                  className={`w-10 h-10 rounded-lg ${config.bgLight} flex items-center justify-center`}
+                                >
+                                  <Icon
+                                    className={`w-5 h-5 ${config.textColor}`}
+                                  />
+                                </div>
+                                <span className="font-semibold text-gray-800 text-[16px]">
+                                  {feature.label}
+                                </span>
+                              </div>
+                            );
+                          })}
                         </div>
 
                         {/* CTA Button */}
@@ -590,86 +548,12 @@ function PricingPageContent() {
         {/* FAQ Section */}
         <section className="py-16">
           <div className="container mx-auto px-4 max-w-3xl">
-            <motion.div
-              initial={shouldAnimate ? { opacity: 0 } : undefined}
-              whileInView={shouldAnimate ? { opacity: 1 } : undefined}
-              viewport={{ once: true }}
-              className="text-center mb-10"
-            >
-              <h2 className="text-3xl font-bold mb-4">
-                Frequently Asked Questions
-              </h2>
-              <p className="text-gray-600">
-                Got questions? We&apos;ve got answers.
-              </p>
-            </motion.div>
-
-            <div className="space-y-3">
-              {FAQ_ITEMS.map((faq, index) => (
-                <div
-                  key={index}
-                  className="bg-white rounded-xl border border-gray-200 overflow-hidden"
-                >
-                  <button
-                    onClick={() =>
-                      setExpandedFaq(expandedFaq === index ? null : index)
-                    }
-                    className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
-                  >
-                    <span className="font-medium text-gray-900">
-                      {faq.question}
-                    </span>
-                    {expandedFaq === index ? (
-                      <ChevronUp className="w-5 h-5 text-gray-400" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 text-gray-400" />
-                    )}
-                  </button>
-                  {expandedFaq === index && (
-                    <div className="px-6 pb-4 text-gray-600">{faq.answer}</div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="relative max-w-4xl mx-auto bg-linear-to-r from-purple-600 to-pink-500 rounded-3xl p-8 md:p-12 overflow-hidden">
-              <MinimalOrbs />
-              <div className="relative z-10 text-center text-white">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                  Ready to Grow Your Business?
-                </h2>
-                <p className="text-lg opacity-90 mb-8 max-w-xl mx-auto">
-                  Join thousands of entrepreneurs using our AI tools and premium
-                  resources to work smarter, not harder.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Link href="/shop">
-                    <Button
-                      size="lg"
-                      className="bg-white text-purple-600 hover:bg-gray-100 font-medium"
-                    >
-                      Browse Products
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </Link>
-                  <Link href="/studio">
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      className="border-white text-white hover:bg-white/10 font-medium"
-                    >
-                      Try AI Studio
-                      <Sparkles className="w-4 h-4 ml-2" />
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <FAQSection
+              category="billing"
+              title="Frequently Asked Questions"
+              variant="compact"
+              showViewAll={true}
+            />
           </div>
         </section>
       </main>

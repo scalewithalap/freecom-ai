@@ -419,8 +419,8 @@ export default function BundlesPage() {
                       <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
                         <Boxes className="w-5 h-5 text-[#CB0000]" />
                       </div>
-                      <h1 className="font-heading gradient-text text-3xl md:text-4xl font-bold text-[#070707]">
-                        Bundles
+                      <h1 className="font-heading gradient-text text-3xl md:text-4xl pb-0.5 font-bold">
+                        Browse Bundles
                       </h1>
                       {/* Savings Highlight */}
                       <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-2">
@@ -432,7 +432,7 @@ export default function BundlesPage() {
                         </div>
                       </div>
                     </div>
-                    <p className="text-gray-600 mt-1">
+                    <p className="text-[#1a1a1a]/80 text-lg">
                       Get more value with our curated product bundles while
                       saving big.
                     </p>
