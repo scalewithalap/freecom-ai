@@ -9,6 +9,7 @@ import { SalesTickerWidget } from "@/components/layout/SalesTickerWidget";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { CookieConsent } from "@/components/CookieConsent";
 import { LoadingBarWrapper } from "@/components/ui/LoadingBarWrapper";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { AIChatWidget } from "@/components/chat/AIChatWidget";
 import {
@@ -103,6 +104,7 @@ export default function RootLayout({
           <MobileNav />
           <NewsletterPopup delay={10000} />
           <SalesTickerWidget />
+          <ScrollToTop />
           <ChatWidget />
           <AIChatWidget />
           <CookieConsent />

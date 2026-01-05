@@ -1251,12 +1251,9 @@
 .dark-gradient-background h3,
 .dark-gradient-background h4,
 .dark-gradient-background h5,
-.dark-gradient-background h6 {
-  color: #ffffff;
-}
-
+.dark-gradient-background h6,
 .dark-gradient-background p {
-  color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
 }
 
 /* Footer Link Styles */

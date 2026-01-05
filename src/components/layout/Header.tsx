@@ -19,9 +19,6 @@ import {
   FileSearch,
   BookOpen,
   ChevronDown,
-  Boxes,
-  Store,
-  DollarSign,
 } from "lucide-react";
 import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
@@ -31,6 +28,7 @@ import { useCartStore } from "@/lib/store/cart-store";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { SearchDrawer } from "@/components/search/SearchDrawer";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { HeaderTopBar } from "./HeaderTopBar";
 
 const navLinks = [
   {
@@ -71,10 +69,10 @@ const navLinks = [
       },
     ],
   },
-  { name: "Products", href: "/shop", icon: Store },
-  { name: "Bundles", href: "/bundles", icon: Boxes },
-  { name: "Pricing", href: "/pricing", icon: DollarSign },
-  { name: "Blog", href: "/blog", icon: BookOpen },
+  { name: "Products", href: "/shop" },
+  { name: "Bundles", href: "/bundles" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Blog", href: "/blog" },
 ];
 
 // Admin email addresses - users with these emails see the Admin Panel link
@@ -218,9 +216,9 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [topBarVisible, setTopBarVisible] = useState(true);
   const { getItemCount, openCart } = useCartStore();
   const itemCount = getItemCount();
+  const [showTopBar, setShowTopBar] = useState(true);
 
   // Prevent hydration mismatch - only show cart count after client mount
   useEffect(() => {
@@ -235,6 +233,13 @@ export function Header() {
 
     const updateHeader = () => {
       const currentScrollY = window.scrollY;
+
+      // Logic for Top Bar visibility - only show at very top
+      if (currentScrollY < 10) {
+        setShowTopBar(true);
+      } else {
+        setShowTopBar(false);
+      }
 
       // Don't hide if mobile menu is open
       if (mobileMenuOpen) {
@@ -283,43 +288,19 @@ export function Header() {
 
   return (
     <>
-      {/* Main Header Wrapper - Full Width Fixed */}
       <header
-        className={`w-full fixed left-0 z-50 transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 z-50 w-screen transition-all duration-300 ease-in-out ${
           isVisible
-            ? "top-0 translate-y-0 opacity-100"
+            ? "translate-y-0 opacity-100"
             : "-translate-y-full opacity-0"
         }`}
       >
-        {/* Top Bar - Promotional Banner */}
-        {topBarVisible && (
-          <div className="w-full dark-gradient-background text-white py-3 text-center relative">
-            <div className="text-gray-100 max-w-[1440px] w-[95%] mx-auto px-4 flex items-center justify-center gap-2 text-sm">
-              <span className="font-medium ">
-                🔥 Limited Time: Get{" "}
-                <span className="text-[#F5A623] font-bold">30% OFF</span> all
-                Premium Plans.
-              </span>
-              <Link
-                href="/pricing"
-                className="hidden -ml-1 sm:inline font-semibold text-white hover:text-[#F5A623] transition-colors underline underline-offset-2"
-              >
-                Claim Your Discount →
-              </Link>
-            </div>
-            {/* Close Button */}
-            <button
-              onClick={() => setTopBarVisible(false)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-white/70 hover:text-white transition-colors"
-              aria-label="Close promotional banner"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        )}
-
-        {/* Navigation Bar */}
-        <nav className="w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div
+          className={`transition-all duration-300 ease-in-out overflow-hidden ${showTopBar ? "max-h-12 opacity-100" : "max-h-0 opacity-0"}`}
+        >
+          <HeaderTopBar />
+        </div>
+        <nav className="bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 w-full section-light-gradient">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center justify-between relative">
               {/* Logo */}
@@ -338,32 +319,32 @@ export function Header() {
               </Link>
 
               {/* Desktop Navigation - Centered */}
-              <div className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
+              <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
                 {navLinks.map((link) =>
                   link.isDropdown ? (
-                    <div key={link.name} className="relative group">
-                      <button className="flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors">
-                        <link.icon className="w-4 h-4" />
+                    <div key={link.name} className="relative group z-50">
+                      <button className="flex items-center gap-1.5 text-purple-600 hover:text-[#CB0000] font-bold text-lg transition-colors">
+                        <link.icon className="w-5 h-5" />
                         {link.name}
-                        <ChevronDown className="w-3 h-3 ml-0.5 group-hover:rotate-180 transition-transform" />
+                        <ChevronDown className="w-4 h-4 group-hover:rotate-180 transition-transform" />
                       </button>
                       {/* Dropdown Menu */}
-                      <div className="absolute top-full left-full -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                        <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-2 min-w-[220px]">
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                        <div className="bg-white rounded-xl shadow-xl p-2 border border-gray-200 min-w-[280px] gap-2 flex flex-col">
                           {link.subLinks?.map((subLink) => {
                             const Icon = subLink.icon;
                             return (
                               <Link
                                 key={subLink.href}
                                 href={subLink.href}
-                                className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-purple-600/5 transition-colors border-t border-gray-100"
+                                className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-purple-600/1 hover:bg-purple-600/5 transition-colors border border-gray-200"
                               >
-                                <Icon className="w-5 h-5 text-purple-600 mt-0.5" />
+                                <Icon className="w-5 h-5 text-purple-600 mr-1" />
                                 <div>
-                                  <p className="font-semibold text-gray-900 text-sm">
+                                  <p className="font-semibold text-gray-900 text-md">
                                     {subLink.name}
                                   </p>
-                                  <p className="text-xs text-gray-600">
+                                  <p className="text-sm text-gray-600">
                                     {subLink.description}
                                   </p>
                                 </div>
@@ -377,9 +358,8 @@ export function Header() {
                     <Link
                       key={link.name}
                       href={link.href}
-                      className="flex items-center gap-1.5 text-[#1A1A1A] hover:text-[#CB0000] font-bold transition-colors"
+                      className="text-[#1A1A1A] hover:text-[#CB0000] font-bold text-lg transition-colors"
                     >
-                      <link.icon className="w-4 h-4" />
                       {link.name}
                     </Link>
                   )
