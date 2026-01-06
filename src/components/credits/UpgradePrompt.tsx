@@ -16,23 +16,23 @@ const TIER_UPGRADES = {
   free: {
     nextTier: "starter",
     nextTierLabel: "Starter",
-    credits: 100,
+    credits: 250,
     price: 25,
-    message: "Unlock AI features with 100 monthly credits",
+    message: "Unlock all AI features with 250 monthly credits.",
   },
   starter: {
     nextTier: "pro",
     nextTierLabel: "Pro",
-    credits: 250,
+    credits: 550,
     price: 50,
-    message: "Get 2.5x more credits + Business Brain & Document Review",
+    message: "Get 2.2x more credits than Starter: 550 monthly credits.",
   },
   pro: {
     nextTier: "elite",
     nextTierLabel: "Elite",
-    credits: 1500,
+    credits: 2500,
     price: 200,
-    message: "Maximum power with 1500 monthly credits",
+    message: "Get 4.5x more credits than Pro: 2500 monthly credits.",
   },
   elite: null,
 };
@@ -77,25 +77,27 @@ export function UpgradePrompt({
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-linear-to-r from-purple-600 to-blue-600 text-white px-4 py-3 rounded-xl flex items-center justify-between"
+        className="bg-linear-to-r from-[#CB0000] to-purple-600 text-white px-4 py-3 rounded-xl flex items-center justify-between"
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-            <Crown className="w-5 h-5" />
+          <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+            <Crown className="w-6 h-6" />
           </div>
           <div>
-            <p className="font-medium">
+            <p className="font-semibold text-lg text-white">
               {creditsRemaining === 0
                 ? "You're out of credits!"
                 : `Only ${creditsRemaining} credits remaining`}
             </p>
-            <p className="text-sm text-white/80">{upgrade.message}</p>
+            <p className="text-md font-medium text-white/90">
+              {upgrade.message}
+            </p>
           </div>
         </div>
         <Link
           href="/pricing"
           onClick={onUpgradeClick}
-          className="px-4 py-2 bg-white text-purple-600 font-medium rounded-xl hover:bg-white/90 transition-colors flex items-center gap-2"
+          className="px-4 py-2 bg-white text-[#CB0000] hover:text-purple-600 font-bold rounded-xl transition-colors flex items-center gap-2"
         >
           Upgrade Now
           <ArrowRight className="w-4 h-4" />
@@ -128,13 +130,13 @@ export function UpgradePrompt({
               <p className="text-2xl font-bold text-gray-900">
                 {upgrade.credits}
               </p>
-              <p className="text-xs text-gray-500">credits/mo</p>
+              <p className="text-xs text-gray-500">credits/month</p>
             </div>
             <div className="bg-gray-50 rounded-xl px-4 py-2">
               <p className="text-2xl font-bold text-gray-900">
                 ${upgrade.price}
               </p>
-              <p className="text-xs text-gray-500">per month</p>
+              <p className="text-xs text-gray-500">/month</p>
             </div>
           </div>
 
@@ -159,7 +161,7 @@ export function UpgradePrompt({
 
       {feature && (
         <p className="text-xs text-gray-500 mt-4 pt-4 border-t border-gray-100">
-          You need credits to use {feature}
+          You need credits to use {feature}.
         </p>
       )}
     </motion.div>

@@ -1257,68 +1257,69 @@ ALTER TABLE order_bumps ENABLE ROW LEVEL SECURITY;
 ALTER TABLE post_purchase_upsells ENABLE ROW LEVEL SECURITY;
 
 -- ============================================================================
--- CONSOLIDATED RLS POLICIES (Performance Optimized with InitPlan pattern)
+-- CONSOLIDATED RLS POLICIES (Security Hardened with InitPlan pattern)
 -- ============================================================================
 
--- Service role policies (all tables)
-CREATE POLICY "service_manage_customers" ON customers FOR ALL USING (true);
-CREATE POLICY "service_manage_admin_emails" ON admin_emails FOR ALL USING (true);
-CREATE POLICY "service_manage_orders" ON orders FOR ALL USING (true);
-CREATE POLICY "service_manage_order_items" ON order_items FOR ALL USING (true);
-CREATE POLICY "service_manage_purchases" ON purchases FOR ALL USING (true);
-CREATE POLICY "service_manage_products" ON products FOR ALL USING (true);
-CREATE POLICY "service_manage_product_formats" ON product_formats FOR ALL USING (true);
-CREATE POLICY "service_manage_bundles" ON bundles FOR ALL USING (true);
-CREATE POLICY "service_manage_bundle_products" ON bundle_products FOR ALL USING (true);
-CREATE POLICY "service_manage_product_reviews" ON product_reviews FOR ALL USING (true);
-CREATE POLICY "service_manage_review_votes" ON review_votes FOR ALL USING (true);
-CREATE POLICY "service_manage_review_rewards" ON review_rewards FOR ALL USING (true);
-CREATE POLICY "service_manage_blog_authors" ON blog_authors FOR ALL USING (true);
-CREATE POLICY "service_manage_blog_categories" ON blog_categories FOR ALL USING (true);
-CREATE POLICY "service_manage_blog_posts" ON blog_posts FOR ALL USING (true);
-CREATE POLICY "service_manage_blog_newsletter" ON blog_newsletter_signups FOR ALL USING (true);
-CREATE POLICY "service_manage_email_subscribers" ON email_subscribers FOR ALL USING (true);
-CREATE POLICY "service_manage_email_campaigns" ON email_campaigns FOR ALL USING (true);
-CREATE POLICY "service_manage_email_variants" ON email_campaign_variants FOR ALL USING (true);
-CREATE POLICY "service_manage_email_triggers" ON email_triggers FOR ALL USING (true);
-CREATE POLICY "service_manage_drip_campaigns" ON email_drip_campaigns FOR ALL USING (true);
-CREATE POLICY "service_manage_drip_steps" ON email_drip_steps FOR ALL USING (true);
-CREATE POLICY "service_manage_drip_enrollments" ON email_drip_enrollments FOR ALL USING (true);
-CREATE POLICY "service_manage_email_events" ON email_events FOR ALL USING (true);
-CREATE POLICY "service_manage_email_sequences" ON email_sequences FOR ALL USING (true);
-CREATE POLICY "service_manage_abandoned_carts" ON abandoned_carts FOR ALL USING (true);
-CREATE POLICY "service_manage_discount_codes" ON discount_codes FOR ALL USING (true);
-CREATE POLICY "service_manage_discount_usage" ON discount_code_usage FOR ALL USING (true);
-CREATE POLICY "service_manage_affiliates" ON affiliates FOR ALL USING (true);
-CREATE POLICY "service_manage_affiliate_referrals" ON affiliate_referrals FOR ALL USING (true);
-CREATE POLICY "service_manage_affiliate_commissions" ON affiliate_commissions FOR ALL USING (true);
-CREATE POLICY "service_manage_affiliate_payouts" ON affiliate_payouts FOR ALL USING (true);
-CREATE POLICY "service_manage_affiliate_coupons" ON affiliate_coupons FOR ALL USING (true);
-CREATE POLICY "service_manage_subscription_plans" ON subscription_plans FOR ALL USING (true);
-CREATE POLICY "service_manage_subscriptions" ON subscriptions FOR ALL USING (true);
-CREATE POLICY "service_manage_subscription_events" ON subscription_events FOR ALL USING (true);
-CREATE POLICY "service_manage_site_settings" ON site_settings FOR ALL USING (true);
-CREATE POLICY "service_manage_support_conversations" ON support_conversations FOR ALL USING (true);
-CREATE POLICY "service_manage_support_messages" ON support_messages FOR ALL USING (true);
-CREATE POLICY "service_manage_support_attachments" ON support_attachments FOR ALL USING (true);
-CREATE POLICY "service_manage_customer_segments" ON customer_segments FOR ALL USING (true);
-CREATE POLICY "service_manage_segment_definitions" ON segment_definitions FOR ALL USING (true);
-CREATE POLICY "service_manage_segment_discounts" ON segment_discounts FOR ALL USING (true);
-CREATE POLICY "service_manage_segment_usage" ON segment_discount_usage FOR ALL USING (true);
-CREATE POLICY "service_manage_product_views" ON product_views FOR ALL USING (true);
-CREATE POLICY "service_manage_cms_content" ON cms_content FOR ALL USING (true);
-CREATE POLICY "service_manage_saved_items" ON saved_items FOR ALL USING (true);
-CREATE POLICY "service_manage_wishlists" ON shareable_wishlists FOR ALL USING (true);
-CREATE POLICY "service_manage_gift_purchases" ON gift_purchases FOR ALL USING (true);
-CREATE POLICY "service_manage_product_versions" ON product_versions FOR ALL USING (true);
-CREATE POLICY "service_manage_customer_versions" ON customer_product_versions FOR ALL USING (true);
-CREATE POLICY "service_manage_download_attempts" ON download_attempts FOR ALL USING (true);
-CREATE POLICY "service_manage_search_queries" ON search_queries FOR ALL USING (true);
-CREATE POLICY "service_manage_search_clicks" ON search_clicks FOR ALL USING (true);
-CREATE POLICY "service_manage_search_history" ON user_search_history FOR ALL USING (true);
-CREATE POLICY "service_manage_purchase_pairs" ON product_purchase_pairs FOR ALL USING (true);
-CREATE POLICY "service_manage_order_bumps" ON order_bumps FOR ALL USING (true);
-CREATE POLICY "service_manage_upsells" ON post_purchase_upsells FOR ALL USING (true);
+-- Service role policies (all tables) - Using proper auth.role() check
+-- Note: Service role bypasses RLS, but explicit policies prevent linter warnings
+CREATE POLICY "service_manage_customers" ON customers FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_admin_emails" ON admin_emails FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_orders" ON orders FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_order_items" ON order_items FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_purchases" ON purchases FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_products" ON products FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_product_formats" ON product_formats FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_bundles" ON bundles FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_bundle_products" ON bundle_products FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_product_reviews" ON product_reviews FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_review_votes" ON review_votes FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_review_rewards" ON review_rewards FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_blog_authors" ON blog_authors FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_blog_categories" ON blog_categories FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_blog_posts" ON blog_posts FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_blog_newsletter" ON blog_newsletter_signups FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_email_subscribers" ON email_subscribers FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_email_campaigns" ON email_campaigns FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_email_variants" ON email_campaign_variants FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_email_triggers" ON email_triggers FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_drip_campaigns" ON email_drip_campaigns FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_drip_steps" ON email_drip_steps FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_drip_enrollments" ON email_drip_enrollments FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_email_events" ON email_events FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_email_sequences" ON email_sequences FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_abandoned_carts" ON abandoned_carts FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_discount_codes" ON discount_codes FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_discount_usage" ON discount_code_usage FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_affiliates" ON affiliates FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_affiliate_referrals" ON affiliate_referrals FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_affiliate_commissions" ON affiliate_commissions FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_affiliate_payouts" ON affiliate_payouts FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_affiliate_coupons" ON affiliate_coupons FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_subscription_plans" ON subscription_plans FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_subscriptions" ON subscriptions FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_subscription_events" ON subscription_events FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_site_settings" ON site_settings FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_support_conversations" ON support_conversations FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_support_messages" ON support_messages FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_support_attachments" ON support_attachments FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_customer_segments" ON customer_segments FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_segment_definitions" ON segment_definitions FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_segment_discounts" ON segment_discounts FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_segment_usage" ON segment_discount_usage FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_product_views" ON product_views FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_cms_content" ON cms_content FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_saved_items" ON saved_items FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_wishlists" ON shareable_wishlists FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_gift_purchases" ON gift_purchases FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_product_versions" ON product_versions FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_customer_versions" ON customer_product_versions FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_download_attempts" ON download_attempts FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_search_queries" ON search_queries FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_search_clicks" ON search_clicks FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_search_history" ON user_search_history FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_purchase_pairs" ON product_purchase_pairs FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_order_bumps" ON order_bumps FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_manage_upsells" ON post_purchase_upsells FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
 -- Public read policies (for storefront)
 CREATE POLICY "public_read_products" ON products FOR SELECT USING (is_active = true);
@@ -1336,7 +1337,7 @@ CREATE POLICY "public_read_discounts" ON discount_codes FOR SELECT USING (is_act
 CREATE POLICY "public_read_versions" ON product_versions FOR SELECT USING (true);
 CREATE POLICY "public_read_wishlists" ON shareable_wishlists FOR SELECT USING (is_public = true);
 
--- User-specific policies (with InitPlan optimization)
+-- User-specific policies (with InitPlan optimization using (SELECT auth.uid()))
 CREATE POLICY "users_view_own_profile" ON customers FOR SELECT
   USING (clerk_id = (SELECT auth.uid()::text));
 
@@ -1363,6 +1364,21 @@ CREATE POLICY "users_view_own_downloads" ON download_attempts FOR SELECT
 
 CREATE POLICY "users_view_own_versions" ON customer_product_versions FOR SELECT
   USING (customer_id IN (SELECT id FROM customers WHERE clerk_id = (SELECT auth.uid()::text)));
+
+-- User ownership policies for user-generated content (with InitPlan optimization)
+CREATE POLICY "users_insert_own_reviews" ON product_reviews FOR INSERT
+  WITH CHECK (user_id = (SELECT auth.uid())::text);
+CREATE POLICY "users_update_own_reviews" ON product_reviews FOR UPDATE
+  USING (user_id = (SELECT auth.uid())::text) WITH CHECK (user_id = (SELECT auth.uid())::text);
+CREATE POLICY "users_delete_own_reviews" ON product_reviews FOR DELETE
+  USING (user_id = (SELECT auth.uid())::text);
+
+CREATE POLICY "users_insert_own_votes" ON review_votes FOR INSERT
+  WITH CHECK (user_id = (SELECT auth.uid())::text);
+CREATE POLICY "users_update_own_votes" ON review_votes FOR UPDATE
+  USING (user_id = (SELECT auth.uid())::text) WITH CHECK (user_id = (SELECT auth.uid())::text);
+CREATE POLICY "users_delete_own_votes" ON review_votes FOR DELETE
+  USING (user_id = (SELECT auth.uid())::text);
 
 -- ============================================================================
 -- SECTION 18: TRIGGERS
@@ -1689,25 +1705,15 @@ CREATE INDEX IF NOT EXISTS idx_marketing_popups_slug ON marketing_popups(slug);
 ALTER TABLE marketing_popups ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies for marketing_popups
+-- Public can read active popups only
 CREATE POLICY "Allow public read active popups"
   ON marketing_popups FOR SELECT
   USING (is_active = true);
 
-CREATE POLICY "Allow authenticated read all popups"
-  ON marketing_popups FOR SELECT
-  TO authenticated USING (true);
-
-CREATE POLICY "Allow authenticated insert popups"
-  ON marketing_popups FOR INSERT
-  TO authenticated WITH CHECK (true);
-
-CREATE POLICY "Allow authenticated update popups"
-  ON marketing_popups FOR UPDATE
-  TO authenticated USING (true) WITH CHECK (true);
-
-CREATE POLICY "Allow authenticated delete popups"
-  ON marketing_popups FOR DELETE
-  TO authenticated USING (true);
+-- Admin management via service role only (no overly permissive authenticated access)
+CREATE POLICY "service_manage_marketing_popups"
+  ON marketing_popups FOR ALL
+  USING ((SELECT auth.role()) = 'service_role');
 
 -- Default First Order popup
 INSERT INTO marketing_popups (
@@ -2051,20 +2057,20 @@ ALTER TABLE ai_brain_conversations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ai_document_reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ai_support_knowledge ENABLE ROW LEVEL SECURITY;
 
--- Service role access (for API routes)
-CREATE POLICY "service_customer_credits" ON customer_credits FOR ALL USING (true);
-CREATE POLICY "service_credit_transactions" ON credit_transactions FOR ALL USING (true);
-CREATE POLICY "service_credit_topup_purchases" ON credit_topup_purchases FOR ALL USING (true);
-CREATE POLICY "service_ai_generations" ON ai_generations FOR ALL USING (true);
-CREATE POLICY "service_ai_brand_voices" ON ai_brand_voices FOR ALL USING (true);
-CREATE POLICY "service_ai_business_contexts" ON ai_business_contexts FOR ALL USING (true);
-CREATE POLICY "service_ai_brain_conversations" ON ai_brain_conversations FOR ALL USING (true);
-CREATE POLICY "service_ai_document_reviews" ON ai_document_reviews FOR ALL USING (true);
-CREATE POLICY "service_ai_support_knowledge" ON ai_support_knowledge FOR ALL USING (true);
+-- Service role access (for API routes) - Using proper auth.role() check
+CREATE POLICY "service_customer_credits" ON customer_credits FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_credit_transactions" ON credit_transactions FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_credit_topup_purchases" ON credit_topup_purchases FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_ai_generations" ON ai_generations FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_ai_brand_voices" ON ai_brand_voices FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_ai_business_contexts" ON ai_business_contexts FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_ai_brain_conversations" ON ai_brain_conversations FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_ai_document_reviews" ON ai_document_reviews FOR ALL USING ((SELECT auth.role()) = 'service_role');
+CREATE POLICY "service_ai_support_knowledge" ON ai_support_knowledge FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
--- Consolidated RLS policies (single policy per table for SELECT)
-CREATE POLICY "allow_read_credit_packs" ON credit_packs FOR SELECT USING (true);
-CREATE POLICY "allow_read_ai_prompts" ON ai_prompts FOR SELECT USING (true);
+-- Public read policies for AI features
+CREATE POLICY "allow_read_credit_packs" ON credit_packs FOR SELECT USING (is_active = true);
+CREATE POLICY "allow_read_ai_prompts" ON ai_prompts FOR SELECT USING (is_public = true OR is_system = true);
 CREATE POLICY "allow_read_prompts" ON prompts FOR SELECT USING (is_active = true);
 
 -- ============================================================================
@@ -2660,6 +2666,388 @@ Template sections:
 WHERE NOT EXISTS (SELECT 1 FROM prompts LIMIT 1);
 
 -- ============================================================================
+-- SECTION 28: FAQ SYSTEM
+-- ============================================================================
+
+-- FAQ Categories Table
+CREATE TABLE IF NOT EXISTS faq_categories (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  slug TEXT UNIQUE NOT NULL,
+  description TEXT,
+  display_order INTEGER DEFAULT 0,
+  icon TEXT DEFAULT 'help-circle',
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- FAQs Table
+CREATE TABLE IF NOT EXISTS faqs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  category_id UUID REFERENCES faq_categories(id) ON DELETE SET NULL,
+  question TEXT NOT NULL,
+  answer TEXT NOT NULL,
+  display_order INTEGER DEFAULT 0,
+  is_featured BOOLEAN DEFAULT FALSE,
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Indexes for performance
+CREATE INDEX IF NOT EXISTS idx_faqs_category_id ON faqs(category_id);
+CREATE INDEX IF NOT EXISTS idx_faqs_display_order ON faqs(display_order);
+CREATE INDEX IF NOT EXISTS idx_faqs_is_active ON faqs(is_active);
+CREATE INDEX IF NOT EXISTS idx_faq_categories_slug ON faq_categories(slug);
+CREATE INDEX IF NOT EXISTS idx_faq_categories_display_order ON faq_categories(display_order);
+
+-- Updated_at triggers
+DROP TRIGGER IF EXISTS update_faq_categories_updated_at ON faq_categories;
+CREATE TRIGGER update_faq_categories_updated_at
+  BEFORE UPDATE ON faq_categories
+  FOR EACH ROW
+  EXECUTE FUNCTION update_updated_at_column();
+
+DROP TRIGGER IF EXISTS update_faqs_updated_at ON faqs;
+CREATE TRIGGER update_faqs_updated_at
+  BEFORE UPDATE ON faqs
+  FOR EACH ROW
+  EXECUTE FUNCTION update_updated_at_column();
+
+-- Enable RLS
+ALTER TABLE faq_categories ENABLE ROW LEVEL SECURITY;
+ALTER TABLE faqs ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies
+CREATE POLICY "public_read_active_faq_categories" ON faq_categories 
+  FOR SELECT USING (is_active = TRUE);
+
+CREATE POLICY "service_manage_faq_categories" ON faq_categories 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+CREATE POLICY "public_read_active_faqs" ON faqs 
+  FOR SELECT USING (is_active = TRUE);
+
+CREATE POLICY "service_manage_faqs" ON faqs 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- Seed default FAQ categories
+INSERT INTO faq_categories (name, slug, description, display_order, icon) VALUES
+  ('General', 'general', 'General questions about our platform', 1, 'info'),
+  ('Accounts', 'accounts', 'Account management and login issues', 2, 'user'),
+  ('Billing & Payments', 'billing', 'Payment methods, invoices, and refunds', 3, 'credit-card'),
+  ('AI Tools', 'ai-tools', 'Questions about our AI-powered features', 4, 'sparkles'),
+  ('Products & Downloads', 'products', 'Product access and download support', 5, 'download')
+ON CONFLICT (slug) DO NOTHING;
+
+-- Seed Homepage General FAQs
+INSERT INTO faqs (category_id, question, answer, display_order, is_featured, is_active)
+SELECT 
+  (SELECT id FROM faq_categories WHERE slug = 'general'),
+  question,
+  answer,
+  row_number,
+  is_featured,
+  TRUE
+FROM (VALUES
+  (1, 'What happens after I purchase a product?', 
+   'After your purchase is confirmed, you''ll receive immediate access to download your product. All purchases are available in your account dashboard under ''My Downloads''. You''ll also receive a confirmation email with download links.', TRUE),
+  
+  (2, 'What is your refund policy?', 
+   'Due to the nature of digital products, all sales are final. We encourage you to review product descriptions, previews, and sample content carefully before purchasing. If you experience technical issues accessing your purchase, our support team is here to help resolve them.', FALSE),
+  
+  (3, 'What''s included in the Premium subscription?', 
+   'Premium subscribers get at least extra 10% off all purchases, exclusive access to AI Tools and premium-only products & bundles, early access to new releases, and priority customer support with 24-hour response times.', TRUE),
+  
+  (4, 'Can I cancel my subscription anytime?', 
+   'Yes! You can cancel your subscription at any time from your account settings. You''ll continue to have access to all premium benefits until the end of your current billing period. Any products you''ve purchased remain yours forever.', FALSE),
+  
+  (5, 'Do purchased products receive updates?', 
+   'Yes! All digital products include lifetime updates at no additional cost. When we improve or expand a product, you''ll receive the updated version automatically in your downloads section.', FALSE),
+  
+  (6, 'What payment methods do you accept?', 
+   'We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and Apple Pay through our secure payment processor. All transactions are encrypted and secure.', FALSE),
+  
+  (7, 'Can I share my purchases with my team?', 
+   'Our individual licenses are for personal use. If you need team access, please check our bundle offerings or contact us for team/enterprise licensing options.', FALSE),
+  
+  (8, 'How do I get support if I need help?', 
+   'You can reach our support team through the Contact page or by emailing contact@zeroheadache.co. Free users typically receive responses within 48-72 hours, while Premium subscribers get priority support with responses within 24 hours.', FALSE)
+) AS v(row_number, question, answer, is_featured)
+ON CONFLICT DO NOTHING;
+
+-- Seed Pricing Page FAQs
+INSERT INTO faqs (category_id, question, answer, display_order, is_featured, is_active)
+SELECT 
+  (SELECT id FROM faq_categories WHERE slug = 'billing'),
+  question,
+  answer,
+  row_number,
+  FALSE,
+  TRUE
+FROM (VALUES
+  (1, 'Can I switch plans anytime?', 
+   'Yes! You can upgrade or downgrade your plan at any time. When upgrading, you''ll be charged the prorated difference. When downgrading, the change takes effect at your next billing cycle.'),
+  
+  (2, 'What happens to my AI credits if I cancel?', 
+   'Your AI credits remain available until the end of your current billing period. After that, any unused credits expire. We recommend using your credits before canceling.'),
+  
+  (3, 'Do store discounts apply to bundles?', 
+   'Yes! Your subscriber discount applies to all products and bundles in our store, stacking with any existing promotions.'),
+  
+  (4, 'What are AI credits used for?', 
+   'AI credits power our AI tools: Content Studio for marketing copy, Business Brain for strategic advice, and Document Analyzer. Each generation consumes 1 credit.'),
+  
+  (5, 'Is there a free trial?', 
+   'We don''t offer a free trial, but you can browse our shop and use the AI Concierge chat for free. If you''re not satisfied, we offer a 14-day money-back guarantee on all subscriptions.')
+) AS v(row_number, question, answer)
+ON CONFLICT DO NOTHING;
+
+-- ============================================================================
+-- SECTION 29: ANNOUNCEMENT SYSTEM
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS announcements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title VARCHAR(255) NOT NULL,
+  content TEXT NOT NULL,
+  category VARCHAR(50) NOT NULL DEFAULT 'general',
+  priority VARCHAR(20) NOT NULL DEFAULT 'normal',
+  is_active BOOLEAN DEFAULT true,
+  is_pinned BOOLEAN DEFAULT false,
+  target_audience VARCHAR(50) DEFAULT 'all',
+  link VARCHAR(500),
+  publish_at TIMESTAMPTZ DEFAULT NOW(),
+  expires_at TIMESTAMPTZ,
+  created_by VARCHAR(255) NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  
+  CONSTRAINT valid_category CHECK (category IN ('general', 'accounts', 'ai_tools', 'billing', 'updates', 'maintenance')),
+  CONSTRAINT valid_priority CHECK (priority IN ('low', 'normal', 'high', 'urgent')),
+  CONSTRAINT valid_audience CHECK (target_audience IN ('all', 'subscribers', 'premium'))
+);
+
+CREATE TABLE IF NOT EXISTS announcement_reads (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  announcement_id UUID NOT NULL REFERENCES announcements(id) ON DELETE CASCADE,
+  user_id VARCHAR(255) NOT NULL,
+  read_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(announcement_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS announcement_replies (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  announcement_id UUID NOT NULL REFERENCES announcements(id) ON DELETE CASCADE,
+  user_id VARCHAR(255) NOT NULL,
+  user_email VARCHAR(255),
+  user_name VARCHAR(255),
+  content TEXT NOT NULL,
+  is_read_by_admin BOOLEAN DEFAULT false,
+  admin_response TEXT,
+  responded_at TIMESTAMPTZ,
+  responded_by VARCHAR(255),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Indexes
+CREATE INDEX IF NOT EXISTS idx_announcements_is_active ON announcements(is_active);
+CREATE INDEX IF NOT EXISTS idx_announcements_category ON announcements(category);
+CREATE INDEX IF NOT EXISTS idx_announcements_publish_at ON announcements(publish_at);
+CREATE INDEX IF NOT EXISTS idx_announcements_priority ON announcements(priority);
+CREATE INDEX IF NOT EXISTS idx_announcement_reads_user ON announcement_reads(user_id);
+CREATE INDEX IF NOT EXISTS idx_announcement_reads_announcement ON announcement_reads(announcement_id);
+CREATE INDEX IF NOT EXISTS idx_announcement_replies_announcement ON announcement_replies(announcement_id);
+CREATE INDEX IF NOT EXISTS idx_announcement_replies_user ON announcement_replies(user_id);
+CREATE INDEX IF NOT EXISTS idx_announcement_replies_unread ON announcement_replies(is_read_by_admin) WHERE is_read_by_admin = false;
+
+-- Enable RLS
+ALTER TABLE announcements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE announcement_reads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE announcement_replies ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies
+CREATE POLICY "public_read_active_announcements" ON announcements 
+  FOR SELECT USING (is_active = true AND publish_at <= NOW() AND (expires_at IS NULL OR expires_at > NOW()));
+
+CREATE POLICY "service_manage_announcements" ON announcements 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+CREATE POLICY "users_view_reads" ON announcement_reads 
+  FOR SELECT USING (true);
+
+CREATE POLICY "users_insert_own_reads" ON announcement_reads 
+  FOR INSERT WITH CHECK (user_id = (SELECT auth.uid())::text);
+
+CREATE POLICY "service_manage_reads" ON announcement_reads 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+CREATE POLICY "users_view_own_replies" ON announcement_replies 
+  FOR SELECT USING (user_id = (SELECT auth.uid())::text);
+
+CREATE POLICY "users_insert_own_replies" ON announcement_replies 
+  FOR INSERT WITH CHECK (user_id = (SELECT auth.uid())::text);
+
+CREATE POLICY "service_manage_replies" ON announcement_replies 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- ============================================================================
+-- SECTION 30: AI CONTENT TYPES
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS ai_content_types (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  key TEXT UNIQUE NOT NULL,
+  label TEXT NOT NULL,
+  icon TEXT NOT NULL DEFAULT '✨',
+  system_prompt TEXT,
+  placeholder TEXT,
+  display_order INTEGER DEFAULT 0,
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE ai_content_types ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "public_read_active_content_types" ON ai_content_types 
+  FOR SELECT USING (is_active = true);
+
+CREATE POLICY "service_manage_content_types" ON ai_content_types 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- Seed default content types
+INSERT INTO ai_content_types (key, label, icon, system_prompt, placeholder, display_order)
+VALUES 
+  ('social_post', 'Social Media Post', '📱', 
+   'You are a social media marketing expert. Create engaging, shareable social media content that drives engagement and follows best practices for the platform. Include relevant hashtags where appropriate.',
+   'What would you like to post about?', 1),
+  ('email_subject', 'Email Subject Line', '📧',
+   'You are an email marketing specialist. Create compelling, click-worthy email subject lines that improve open rates. Keep them concise, create urgency or curiosity, and avoid spam triggers.',
+   'What is the email about?', 2),
+  ('email_body', 'Email Body', '✉️',
+   'You are an email copywriter. Write professional, engaging email content that drives action. Structure with a clear hook, value proposition, and call-to-action.',
+   'What message do you want to convey?', 3),
+  ('product_description', 'Product Description', '🛍️',
+   'You are an e-commerce copywriter. Create compelling product descriptions that highlight benefits, features, and create desire. Focus on how the product solves customer problems.',
+   'Describe your product...', 4),
+  ('blog_intro', 'Blog Introduction', '📝',
+   'You are a content strategist. Write captivating blog introductions that hook readers and set up the value they will get from reading. Use storytelling and curiosity gaps.',
+   'What is your blog post about?', 5),
+  ('ad_copy', 'Ad Copy', '📢',
+   'You are a direct response copywriter. Create persuasive ad copy that grabs attention, creates desire, and drives clicks. Focus on benefits and include a clear CTA.',
+   'What are you advertising?', 6),
+  ('tagline', 'Tagline/Slogan', '💬',
+   'You are a brand strategist. Create memorable, catchy taglines and slogans that capture brand essence. Keep them short, punchy, and memorable.',
+   'Describe your brand or product...', 7),
+  ('cta', 'Call to Action', '🎯',
+   'You are a conversion optimization expert. Create compelling calls-to-action that drive clicks and conversions. Use action verbs and create urgency.',
+   'What action do you want users to take?', 8),
+  ('custom', 'Custom Prompt', '✨',
+   'You are a versatile AI assistant. Help the user with their specific request. Be creative, helpful, and provide high-quality output.',
+   'Enter your custom prompt...', 9)
+ON CONFLICT (key) DO UPDATE SET
+  label = EXCLUDED.label,
+  icon = EXCLUDED.icon,
+  system_prompt = COALESCE(ai_content_types.system_prompt, EXCLUDED.system_prompt),
+  placeholder = COALESCE(ai_content_types.placeholder, EXCLUDED.placeholder),
+  display_order = EXCLUDED.display_order,
+  updated_at = NOW();
+
+-- ============================================================================
+-- SECTION 31: AI FEATURE CONFIG
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS ai_feature_config (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  feature_key TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  description TEXT,
+  credits_per_use INTEGER NOT NULL DEFAULT 1,
+  min_tier TEXT NOT NULL DEFAULT 'starter',
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_feature_config_key ON ai_feature_config(feature_key);
+
+ALTER TABLE ai_feature_config ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "public_read_ai_feature_config" ON ai_feature_config 
+  FOR SELECT USING (is_active = true);
+
+CREATE POLICY "service_manage_ai_feature_config" ON ai_feature_config 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- Seed default feature config
+INSERT INTO ai_feature_config (feature_key, name, description, credits_per_use, min_tier)
+VALUES 
+  ('content_studio', 'AI Content Studio', 'Generate marketing copy, social posts, emails, and more', 1, 'starter'),
+  ('business_brain', 'Business Brain AI', 'Your personalized AI business advisor', 1, 'pro'),
+  ('prompt_library', 'Prompt Library', 'Access curated prompts and create your own', 1, 'starter'),
+  ('document_review', 'Contract & Pitch Review', 'AI analysis of contracts, pitch decks, and sales pages', 1, 'pro'),
+  ('support_chat', 'AI Support Chat', '24/7 AI-powered customer support', 0, 'free'),
+  ('idea_audit', 'Startup Idea Auditor', 'AI-powered startup idea validation with realtime market data', 2, 'starter')
+ON CONFLICT (feature_key) DO UPDATE SET
+  name = EXCLUDED.name,
+  description = EXCLUDED.description,
+  updated_at = NOW();
+
+-- ============================================================================
+-- SECTION 32: AI SUPPORT LOGS
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS ai_support_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  customer_id UUID REFERENCES customers(id) ON DELETE SET NULL,
+  conversation_id UUID REFERENCES support_conversations(id) ON DELETE SET NULL,
+  user_message TEXT NOT NULL,
+  ai_response TEXT NOT NULL,
+  ai_confidence DECIMAL(3,2),
+  needs_human_handoff BOOLEAN DEFAULT FALSE,
+  latency_ms INTEGER,
+  feedback_helpful BOOLEAN,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_support_logs_customer ON ai_support_logs(customer_id);
+CREATE INDEX IF NOT EXISTS idx_ai_support_logs_created ON ai_support_logs(created_at);
+CREATE INDEX IF NOT EXISTS idx_ai_support_logs_handoff ON ai_support_logs(needs_human_handoff);
+
+ALTER TABLE ai_support_logs ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "users_read_own_ai_support_logs" ON ai_support_logs 
+  FOR SELECT USING (customer_id IN (SELECT id FROM customers WHERE clerk_id = (SELECT auth.uid())::text));
+
+CREATE POLICY "service_manage_ai_support_logs" ON ai_support_logs 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- ============================================================================
+-- SECTION 33: ANALYTICS TABLE RLS
+-- ============================================================================
+-- page_views and web_vitals tables - requires validation-based INSERT policies
+
+-- Ensure page_views and web_vitals have proper RLS with validation
+ALTER TABLE page_views ENABLE ROW LEVEL SECURITY;
+ALTER TABLE web_vitals ENABLE ROW LEVEL SECURITY;
+
+-- page_views: Anyone can insert with required fields
+CREATE POLICY "public_insert_page_views" ON page_views 
+  FOR INSERT WITH CHECK (page_id IS NOT NULL AND page_type IS NOT NULL);
+
+CREATE POLICY "service_manage_page_views" ON page_views 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- web_vitals: Anyone can insert with required fields
+CREATE POLICY "public_insert_web_vitals" ON web_vitals 
+  FOR INSERT WITH CHECK (metric_name IS NOT NULL AND metric_value IS NOT NULL);
+
+CREATE POLICY "service_manage_web_vitals" ON web_vitals 
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- ============================================================================
 -- SCHEMA COMPLETE!
 -- ============================================================================
 -- This complete schema includes:
@@ -2683,4 +3071,9 @@ WHERE NOT EXISTS (SELECT 1 FROM prompts LIMIT 1);
 -- ✅ AI Monetization: Credit system, transactions, generations
 -- ✅ AI Features: Content Studio, Business Brain, Document Review
 -- ✅ Prompt Library: Curated prompts with premium access control
+-- ✅ FAQ System: Categories and FAQs with RLS
+-- ✅ Announcements: Announcements, Reads, Replies
+-- ✅ AI Content Types: Configurable content types for AI Studio
+-- ✅ AI Feature Config: Credit costs per AI feature
+-- ✅ AI Support Logs: Logging for AI support interactions
 -- ============================================================================

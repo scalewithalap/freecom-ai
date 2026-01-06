@@ -40,6 +40,8 @@ import {
   BookOpen,
   HelpCircle,
   Bell,
+  CircleDollarSign,
+  Coins,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
@@ -92,8 +94,8 @@ const navGroups = [
     label: "AI & Subscriptions",
     items: [
       {
-        name: "Credits for AI Features",
-        href: "/admin/ai-features",
+        name: "AI Studio Content",
+        href: "/admin/content-types",
         icon: Sparkles,
       },
       {
@@ -107,6 +109,11 @@ const navGroups = [
         icon: Brain,
       },
       {
+        name: "Credits for AI Features",
+        href: "/admin/ai-features",
+        icon: Coins,
+      },
+      {
         name: "Subscription Plans",
         href: "/admin/subscriptions",
         icon: CreditCard,
@@ -114,7 +121,7 @@ const navGroups = [
       {
         name: "Credit Packs",
         href: "/admin/subscriptions/credit-packs",
-        icon: Sparkles,
+        icon: CircleDollarSign,
       },
     ],
   },

@@ -17,17 +17,62 @@ import { Button } from "@/components/ui/button";
 import { useCreditBalance } from "../CreditContext";
 import { UpgradePrompt } from "@/components/credits";
 
-// Content types
-const CONTENT_TYPES = [
-  { id: "social_post", label: "Social Media Post", icon: "📱" },
-  { id: "email_subject", label: "Email Subject Line", icon: "📧" },
-  { id: "email_body", label: "Email Body", icon: "✉️" },
-  { id: "product_description", label: "Product Description", icon: "🛍️" },
-  { id: "blog_intro", label: "Blog Introduction", icon: "📝" },
-  { id: "ad_copy", label: "Ad Copy", icon: "📢" },
-  { id: "tagline", label: "Tagline/Slogan", icon: "💬" },
-  { id: "cta", label: "Call to Action", icon: "🎯" },
-  { id: "custom", label: "Custom Prompt", icon: "✨" },
+// Fallback content types if database is not available
+const FALLBACK_CONTENT_TYPES = [
+  {
+    key: "social_post",
+    label: "Social Media Post",
+    icon: "📱",
+    placeholder: "What would you like to post about?",
+  },
+  {
+    key: "email_subject",
+    label: "Email Subject Line",
+    icon: "📧",
+    placeholder: "What is the email about?",
+  },
+  {
+    key: "email_body",
+    label: "Email Body",
+    icon: "✉️",
+    placeholder: "What message do you want to convey?",
+  },
+  {
+    key: "product_description",
+    label: "Product Description",
+    icon: "🛍️",
+    placeholder: "Describe your product...",
+  },
+  {
+    key: "blog_intro",
+    label: "Blog Introduction",
+    icon: "📝",
+    placeholder: "What is your blog post about?",
+  },
+  {
+    key: "ad_copy",
+    label: "Ad Copy",
+    icon: "📢",
+    placeholder: "What are you advertising?",
+  },
+  {
+    key: "tagline",
+    label: "Tagline/Slogan",
+    icon: "💬",
+    placeholder: "Describe your brand or product...",
+  },
+  {
+    key: "cta",
+    label: "Call to Action",
+    icon: "🎯",
+    placeholder: "What action do you want users to take?",
+  },
+  {
+    key: "custom",
+    label: "Custom Prompt",
+    icon: "✨",
+    placeholder: "Enter your custom prompt...",
+  },
 ];
 
 // Tone options
@@ -42,6 +87,14 @@ const TONES = [
   "Inspirational",
 ];
 
+interface ContentType {
+  key: string;
+  label: string;
+  icon: string;
+  placeholder?: string | null;
+  system_prompt?: string | null;
+}
+
 interface Generation {
   id: string;
   content: string;
@@ -52,6 +105,9 @@ interface Generation {
 export default function ContentStudioPage() {
   const router = useRouter();
   const { balance, refreshBalance } = useCreditBalance();
+  const [contentTypes, setContentTypes] = useState<ContentType[]>(
+    FALLBACK_CONTENT_TYPES
+  );
   const [topic, setTopic] = useState("");
   const [contentType, setContentType] = useState("social_post");
   const [tone, setTone] = useState("Professional");
@@ -60,6 +116,25 @@ export default function ContentStudioPage() {
   const [generations, setGenerations] = useState<Generation[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
+
+  // Fetch content types from database
+  useEffect(() => {
+    const fetchContentTypes = async () => {
+      try {
+        const res = await fetch("/api/content-types");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.contentTypes && data.contentTypes.length > 0) {
+            setContentTypes(data.contentTypes);
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching content types:", error);
+        // Keep using fallback types
+      }
+    };
+    fetchContentTypes();
+  }, []);
 
   // Check for prefilled prompt from Prompt Library
   useEffect(() => {
@@ -71,7 +146,7 @@ export default function ContentStudioPage() {
     }
   }, []);
 
-  const selectedType = CONTENT_TYPES.find((t) => t.id === contentType);
+  const selectedType = contentTypes.find((t) => t.key === contentType);
 
   const handleGenerate = async () => {
     if (!topic.trim() || isGenerating) return;
@@ -211,15 +286,15 @@ export default function ContentStudioPage() {
                     exit={{ opacity: 0, y: -10 }}
                     className="absolute z-10 w-full mt-2 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden"
                   >
-                    {CONTENT_TYPES.map((type) => (
+                    {contentTypes.map((type) => (
                       <button
-                        key={type.id}
+                        key={type.key}
                         onClick={() => {
-                          setContentType(type.id);
+                          setContentType(type.key);
                           setShowTypeDropdown(false);
                         }}
                         className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors ${
-                          type.id === contentType
+                          type.key === contentType
                             ? "bg-purple-50 text-purple-700"
                             : ""
                         }`}
@@ -332,10 +407,10 @@ export default function ContentStudioPage() {
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs text-gray-500 flex items-center gap-2">
                       <span>
-                        {CONTENT_TYPES.find((t) => t.id === gen.contentType)
+                        {contentTypes.find((t) => t.key === gen.contentType)
                           ?.icon || "📝"}
                       </span>
-                      {CONTENT_TYPES.find((t) => t.id === gen.contentType)
+                      {contentTypes.find((t) => t.key === gen.contentType)
                         ?.label || "Content"}
                     </span>
                     <div className="flex items-center gap-1">
