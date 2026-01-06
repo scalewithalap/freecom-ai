@@ -119,7 +119,7 @@ function UserDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-[#CB0000] hover:border-purple-600 transition-colors"
+        className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-zh-primary hover:border-purple-600 transition-colors"
       >
         {userAvatar ? (
           <Image
@@ -129,7 +129,7 @@ function UserDropdown() {
             className="object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center text-white font-bold text-2xl">
+          <div className="w-full h-full bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center text-white font-bold text-2xl">
             {userName.charAt(0).toUpperCase()}
           </div>
         )}
@@ -139,7 +139,7 @@ function UserDropdown() {
         <div className="absolute right-0 mt-2 w-fit bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
           {/* User Info */}
           <div className="flex items-center gap-2.5 px-4 py-3 border-b border-gray-100">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#CB0000] hover:border-purple-600 transition-colors">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-zh-primary hover:border-purple-600 transition-colors">
               {userAvatar ? (
                 <Image
                   src={userAvatar}
@@ -148,13 +148,13 @@ function UserDropdown() {
                   className="object-cover"
                 />
               ) : (
-                <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center text-white font-bold text-2xl">
+                <div className="w-full h-full bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center text-white font-bold text-2xl">
                   {userName.charAt(0).toUpperCase()}
                 </div>
               )}
             </div>
             <p className="flex flex-col">
-              <span className="font-semibold text-[#070707] truncate">
+              <span className="font-semibold text-zh-headline truncate">
                 {userName}
               </span>
               <span className="text-sm text-gray-500 truncate -mt-0.5">
@@ -168,7 +168,7 @@ function UserDropdown() {
             <Link
               href="/account"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-[#CB0000] transition-colors"
+              className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-zh-primary transition-colors"
             >
               <Download className="w-4 h-4" />
               My Downloads
@@ -177,7 +177,7 @@ function UserDropdown() {
             <Link
               href="#"
               onClick={() => openUserProfile()}
-              className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-[#CB0000] transition-colors"
+              className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-zh-primary transition-colors"
             >
               <Settings className="w-4 h-4" />
               My Account
@@ -199,7 +199,7 @@ function UserDropdown() {
           <div className="border-t border-gray-100 pt-2">
             <button
               onClick={handleSignOut}
-              className="flex items-center gap-3 px-4 py-2.5 w-full text-left text-gray-700 hover:bg-red-50 hover:text-[#CB0000] transition-colors"
+              className="flex items-center gap-3 px-4 py-2.5 w-full text-left text-gray-700 hover:bg-red-50 hover:text-zh-primary transition-colors"
             >
               <LogOut className="w-4 h-4" />
               Sign out
@@ -313,7 +313,7 @@ export function Header() {
                   className="h-8 sm:h-10 w-auto"
                   priority
                 />
-                <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-[#CB0000] to-purple-600 text-white rounded-full">
+                <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-zh-primary to-purple-600 text-white rounded-full">
                   Beta
                 </span>
               </Link>
@@ -323,7 +323,7 @@ export function Header() {
                 {navLinks.map((link) =>
                   link.isDropdown ? (
                     <div key={link.name} className="relative group z-50">
-                      <button className="flex items-center gap-1.5 text-purple-600 hover:text-[#CB0000] font-bold text-lg transition-colors">
+                      <button className="flex items-center gap-1.5 text-purple-600 hover:text-zh-primary font-bold text-lg transition-colors">
                         <link.icon className="w-5 h-5" />
                         {link.name}
                         <ChevronDown className="w-4 h-4 group-hover:rotate-180 transition-transform" />
@@ -358,7 +358,7 @@ export function Header() {
                     <Link
                       key={link.name}
                       href={link.href}
-                      className="text-[#1A1A1A] hover:text-[#CB0000] font-bold text-lg transition-colors"
+                      className="text-zh-body hover:text-zh-primary font-bold text-lg transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -370,7 +370,7 @@ export function Header() {
                 {/* Desktop Search */}
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="hidden md:flex p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                  className="hidden md:flex p-2 text-zh-body hover:text-zh-primary transition-colors"
                   aria-label="Search"
                 >
                   <Search className="w-5 h-5" />
@@ -378,12 +378,12 @@ export function Header() {
                 {/* Cart Button */}
                 <button
                   onClick={openCart}
-                  className="relative p-2 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                  className="relative p-2 text-zh-body hover:text-zh-primary transition-colors"
                   aria-label="Open cart"
                 >
                   <ShoppingCart className="w-5 h-5" />
                   {mounted && itemCount > 0 && (
-                    <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-[#CB0000] text-white text-xs border-0">
+                    <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-zh-primary text-white text-xs border-0">
                       {itemCount}
                     </Badge>
                   )}
@@ -399,14 +399,14 @@ export function Header() {
                   {/* Account/Login Link (Desktop) */}
                   <Link
                     href="/login"
-                    className="hidden md:flex items-center gap-1 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                    className="hidden md:flex items-center gap-1 text-zh-body hover:text-zh-primary transition-colors"
                   >
                     <User className="w-5 h-5" />
                   </Link>
 
                   {/* GET PREMIUM CTA (Desktop only) */}
                   <Link href="/pricing" className="hidden md:block">
-                    <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-full px-6 transition-colors duration-300">
+                    <Button className="bg-zh-primary hover:bg-purple-600 text-white font-semibold rounded-full px-6 transition-colors duration-300">
                       GET PREMIUM
                     </Button>
                   </Link>
@@ -417,7 +417,7 @@ export function Header() {
                   <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                     <SheetTrigger asChild className="md:hidden">
                       <button
-                        className="p-2 text-[#1A1A1A]"
+                        className="p-2 text-zh-body"
                         aria-label="Toggle menu"
                       >
                         {mobileMenuOpen ? (
@@ -444,7 +444,7 @@ export function Header() {
                                       key={subLink.href}
                                       href={subLink.href}
                                       onClick={() => setMobileMenuOpen(false)}
-                                      className="flex items-center gap-3 py-1.5 text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                                      className="flex items-center gap-3 py-1.5 text-zh-body hover:text-zh-primary transition-colors"
                                     >
                                       <Icon className="w-4 h-4 text-purple-500" />
                                       <span className="font-medium">
@@ -460,7 +460,7 @@ export function Header() {
                               key={link.name}
                               href={link.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                              className="text-xl font-medium text-zh-body hover:text-zh-primary transition-colors"
                             >
                               {link.name}
                             </Link>
@@ -472,7 +472,7 @@ export function Header() {
                             <Link
                               href="/account"
                               onClick={() => setMobileMenuOpen(false)}
-                              className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                              className="block text-xl font-medium text-zh-body hover:text-zh-primary transition-colors"
                             >
                               My Account
                             </Link>
@@ -482,7 +482,7 @@ export function Header() {
                             <Link
                               href="/login"
                               onClick={() => setMobileMenuOpen(false)}
-                              className="block text-xl font-medium text-[#1A1A1A] hover:text-[#CB0000] transition-colors"
+                              className="block text-xl font-medium text-zh-body hover:text-zh-primary transition-colors"
                             >
                               Sign In
                             </Link>
@@ -492,7 +492,7 @@ export function Header() {
                             href="/pricing"
                             onClick={() => setMobileMenuOpen(false)}
                           >
-                            <Button className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-full transition-colors duration-300">
+                            <Button className="w-full bg-zh-primary hover:bg-purple-600 text-white font-semibold rounded-full transition-colors duration-300">
                               GET PREMIUM
                             </Button>
                           </Link>
@@ -504,7 +504,7 @@ export function Header() {
                 {/* Fallback mobile menu button before mount */}
                 {!mounted && (
                   <button
-                    className="md:hidden p-2 text-[#1A1A1A]"
+                    className="md:hidden p-2 text-zh-body"
                     aria-label="Toggle Menu"
                   >
                     <Menu className="w-6 h-6" />

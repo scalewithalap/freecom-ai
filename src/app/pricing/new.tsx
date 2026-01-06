@@ -263,7 +263,7 @@ function PricingPageContent() {
 
   const handleSubscribe = async (plan: SubscriptionPlan) => {
     if (!isSignedIn) {
-      window.location.href = "/sign-in?redirect=/pricing";
+      window.location.href = "/login?redirect_url=/pricing";
       return;
     }
 
@@ -293,7 +293,7 @@ function PricingPageContent() {
 
   const handleBuyCredits = async (pack: CreditPack) => {
     if (!isSignedIn) {
-      window.location.href = "/sign-in?redirect=/pricing";
+      window.location.href = "/login?redirect_url=/pricing";
       return;
     }
 

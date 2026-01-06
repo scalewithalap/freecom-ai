@@ -132,13 +132,13 @@ export default function PromptLibraryPage() {
             business growth. Sign in to view and use prompts.
           </p>
           <div className="flex items-center justify-center gap-4">
-            <Link href="/sign-in?redirect=/prompts">
+            <Link href="/login?redirect_url=/prompts">
               <Button className="bg-[#CB0000] hover:bg-[#A00000] text-white">
                 Sign In
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <Link href="/sign-up?redirect=/prompts">
+            <Link href="/signup?redirect_url=/prompts">
               <Button variant="outline">Create Account</Button>
             </Link>
           </div>

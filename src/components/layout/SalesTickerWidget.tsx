@@ -181,9 +181,7 @@ export function SalesTickerWidget() {
   const isAdminPage = pathname?.startsWith("/admin");
   const isCheckoutPage = pathname?.startsWith("/checkout");
   const isAuthPage =
-    pathname?.startsWith("/sign-in") ||
-    pathname?.startsWith("/sign-up") ||
-    pathname?.startsWith("/login");
+    pathname?.startsWith("/login") || pathname?.startsWith("/signup");
 
   // Always hide on admin, checkout, and auth pages
   if (isAdminPage || isCheckoutPage || isAuthPage) {

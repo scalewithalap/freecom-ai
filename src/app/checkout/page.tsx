@@ -655,7 +655,7 @@ function CheckoutContent() {
                         Please sign in to complete your purchase and access your
                         downloads.
                       </p>
-                      <Link href="/sign-in?redirect_url=/checkout">
+                      <Link href="/login?redirect_url=/checkout">
                         <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                           Sign In to Continue
                         </Button>

@@ -17,7 +17,7 @@ export default async function AdminLayout({
 
   // If not signed in, redirect to sign-in
   if (!userId) {
-    redirect("/sign-in?redirect_url=/admin");
+    redirect("/login?redirect_url=/admin");
   }
 
   // Get user details

@@ -81,7 +81,11 @@ export function BundleCard({
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (isLocked) return;
+    if (isLocked) {
+      toast.error("Only premium members can buy this bundle!");
+      window.open("/pricing", "_blank");
+      return;
+    }
 
     addItem({
       id: bundle.id,
@@ -106,7 +110,7 @@ export function BundleCard({
       downloadUrl: "",
     });
 
-    toast.success(`${bundle.name} added to cart!`, {
+    toast.success(`${bundle.name} has been added to cart!`, {
       description: `$${bundle.price.toFixed(2)}`,
     });
   };
@@ -125,13 +129,13 @@ export function BundleCard({
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             {isExclusive && (
-              <Badge className="bg-linear-to-r from-purple-600 to-[#9B4DFF] text-white border-0 flex items-center gap-1 font-semibold">
+              <Badge className="bg-linear-to-r from-zh-primary to-[#9B4DFF] text-white border-0 flex items-center gap-1 font-semibold">
                 <Crown className="w-3 h-3 fill-current" />
                 Premium Only
               </Badge>
             )}
             {bundle.bestseller && (
-              <Badge className="bg-[#CB0000] text-white border-0 flex items-center gap-1 font-semibold">
+              <Badge className="bg-zh-primary text-white border-0 flex items-center gap-1 font-semibold">
                 <Flame className="w-3 h-3 fill-current" />
                 Bestseller
               </Badge>
@@ -145,7 +149,7 @@ export function BundleCard({
           </div>
 
           {bundle.savings_percent > 0 && (
-            <Badge className="absolute top-3 right-3 z-10 bg-[#CB0000] text-white backdrop-blur-sm border-0 text-xs font-semibold">
+            <Badge className="absolute top-3 right-3 z-10 bg-zh-primary text-white backdrop-blur-sm border-0 text-xs font-semibold">
               {bundle.savings_percent}% OFF
             </Badge>
           )}
@@ -169,12 +173,12 @@ export function BundleCard({
         {/* Content */}
         <div className="p-5">
           {/* Title */}
-          <h3 className="font-heading font-bold text-[#070707] text-[22px] group-hover:text-[#CB0000] transition-colors line-clamp-1">
+          <h3 className="font-heading font-bold text-zh-headline text-[22px] group-hover:text-zh-primary transition-colors line-clamp-1">
             {bundle.name}
           </h3>
 
           {/* Description */}
-          <p className="text-md text-gray-600 mt-0.5 mb-2.5 line-clamp-2">
+          <p className="text-md text-zh-body mt-0.5 mb-2.5 line-clamp-2">
             {bundle.short_description || bundle.description}
           </p>
 
@@ -213,8 +217,8 @@ export function BundleCard({
                     <Image
                       src={product.image_url}
                       alt={product.name}
-                      width={28}
-                      height={28}
+                      width={30}
+                      height={30}
                       className="object-cover w-full h-full"
                     />
                   ) : (
@@ -225,20 +229,20 @@ export function BundleCard({
                 </div>
               ))}
               {bundle.products.length > 3 && (
-                <div className="w-7 h-7 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-600">
+                <div className="w-7 h-7 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600">
                   +{bundle.products.length - 3}
                 </div>
               )}
             </div>
-            <span className="text-xs text-gray-500">
-              {bundle.product_count} items included
+            <span className="text-sm text-zh-body">
+              Included {bundle.product_count} products.
             </span>
           </div>
 
           {/* Price */}
           <div className="flex items-center justify-between pt-4 border-t">
             <div className="flex items-center gap-2">
-              <span className="font-heading font-bold text-xl text-[#070707]">
+              <span className="font-heading font-bold text-xl text-zh-headline">
                 ${bundle.price}
               </span>
               {bundle.total_value > bundle.price && (
@@ -260,13 +264,10 @@ export function BundleCard({
           <div className="mt-4">
             {isLocked ? (
               <Button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-                className="w-full bg-gray-500 hover:bg-gray-600 text-white font-semibold cursor-not-allowed"
+                onClick={handleAddToCart}
+                className="w-full bg-gray-500 hover:bg-gray-600 text-white font-semibold"
               >
-                <Lock className="w-4 h-4 mr-2" />
+                <Lock className="w-4 h-4" />
                 Subscribe to Unlock
               </Button>
             ) : (
@@ -275,11 +276,11 @@ export function BundleCard({
                 className={`w-full ${
                   inCart
                     ? "bg-green-600 hover:bg-green-700"
-                    : "bg-[#CB0000] hover:bg-purple-600"
+                    : "bg-zh-primary hover:bg-zh-primary-hover"
                 } text-white font-semibold transition-colors`}
               >
-                <ShoppingCart className="w-4 h-4 mr-2" />
-                {inCart ? "In Cart" : "Add to Cart"}
+                <ShoppingCart className="w-4 h-4" />
+                {inCart ? "Already in Cart" : "Add to Cart"}
               </Button>
             )}
           </div>

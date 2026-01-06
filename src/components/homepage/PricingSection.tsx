@@ -66,7 +66,7 @@ export function PricingSection() {
 
   const handleSubscribe = async (plan: Plan) => {
     if (!isSignedIn) {
-      window.location.href = "/sign-in?redirect=/pricing";
+      window.location.href = "/login?redirect_url=/pricing";
       return;
     }
 

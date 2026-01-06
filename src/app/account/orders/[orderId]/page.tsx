@@ -155,7 +155,7 @@ export default function OrderDetailsPage() {
             <p className="text-gray-600 mb-6">
               Please sign in to view your order.
             </p>
-            <Link href="/sign-in">
+            <Link href="/login">
               <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
                 Sign In
               </Button>

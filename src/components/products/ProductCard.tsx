@@ -65,9 +65,13 @@ export function ProductCard({
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (isLocked) return; // Don't add to cart if locked
+    if (isLocked) {
+      toast.error("Only premium members can buy this product!");
+      window.open("/pricing", "_blank");
+      return;
+    }
     addItem(product);
-    toast.success(`${product.name} added to cart!`, {
+    toast.success(`${product.name} has been added to cart!`, {
       description: `$${product.price.toFixed(2)}`,
     });
   };
@@ -86,25 +90,25 @@ export function ProductCard({
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             {isExclusive && (
-              <Badge className="bg-linear-to-r from-purple-600 to-[#9B4DFF] text-white border-0 flex items-center gap-1">
+              <Badge className="bg-linear-to-r from-zh-primary to-[#9B4DFF] text-white border-0 flex items-center gap-1">
                 <Crown className="w-3 h-3 fill-current" />
                 Premium Only
               </Badge>
             )}
             {product.bestseller && (
-              <Badge className="bg-[#F5A623] text-white border-0 flex items-center gap-1">
+              <Badge className="bg-zh-accent text-white border-0 flex items-center gap-1">
                 <Flame className="w-3 h-3 fill-current" />
                 Bestseller
               </Badge>
             )}
             {product.featured && (
-              <Badge className="bg-[#F5A623] text-white border-0 flex items-center gap-1">
+              <Badge className="bg-zh-accent text-white border-0 flex items-center gap-1">
                 <Star className="w-3 h-3 fill-current" />
                 Featured
               </Badge>
             )}
             {discount > 0 && (
-              <Badge className="bg-[#CB0000] text-white border-0">
+              <Badge className="bg-zh-primary text-white border-0">
                 {discount}% OFF
               </Badge>
             )}
@@ -149,12 +153,12 @@ export function ProductCard({
           </div>
 
           {/* Title */}
-          <h3 className="font-heading font-bold text-[#070707] text-[22px] group-hover:text-[#CB0000] transition-colors line-clamp-1">
+          <h3 className="font-heading font-bold text-zh-headline text-[22px] group-hover:text-zh-primary transition-colors line-clamp-1">
             {product.name}
           </h3>
 
           {/* Description */}
-          <p className="text-md text-gray-600 mt-0.5 mb-2.5 line-clamp-2">
+          <p className="text-md text-zh-body mt-0.5 mb-2.5 line-clamp-2">
             {product.shortDescription}
           </p>
 
@@ -183,7 +187,7 @@ export function ProductCard({
           {/* Price */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="font-heading font-bold text-2xl text-[#CB0000]">
+              <span className="font-heading font-bold text-2xl text-zh-primary">
                 ${product.price}
               </span>
               {product.originalPrice && (
@@ -205,13 +209,10 @@ export function ProductCard({
           <div className="mt-4">
             {isLocked ? (
               <Button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-                className="w-full bg-gray-500 hover:bg-gray-600 text-white font-semibold cursor-not-allowed"
+                onClick={handleAddToCart}
+                className="w-full bg-gray-500 hover:bg-gray-600 text-white font-semibold"
               >
-                <Lock className="w-4 h-4 mr-2" />
+                <Lock className="w-4 h-4" />
                 Subscribe to Unlock
               </Button>
             ) : (
@@ -220,11 +221,11 @@ export function ProductCard({
                 className={`w-full ${
                   inCart
                     ? "bg-green-600 hover:bg-green-700"
-                    : "bg-[#CB0000] hover:bg-purple-600"
+                    : "bg-zh-primary hover:bg-zh-primary-hover"
                 } text-white font-semibold transition-colors`}
               >
-                <ShoppingCart className="w-4 h-4 mr-2" />
-                {inCart ? "In Cart" : "Add to Cart"}
+                <ShoppingCart className="w-4 h-4" />
+                {inCart ? "Already in Cart" : "Add to Cart"}
               </Button>
             )}
           </div>

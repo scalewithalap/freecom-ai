@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Crown,
@@ -9,7 +8,6 @@ import {
   ArrowRight,
   Loader2,
   Sparkles,
-  Brain,
   Percent,
   Gift,
   PackagePlus,
@@ -230,7 +228,7 @@ function PricingPageContent() {
 
   const handleSubscribe = async (plan: SubscriptionPlan) => {
     if (!isSignedIn) {
-      window.location.href = "/sign-in?redirect=/pricing";
+      window.location.href = "/login?redirect_url=/pricing";
       return;
     }
 
@@ -264,7 +262,7 @@ function PricingPageContent() {
 
   const handleBuyCreditPack = async (pack: CreditPack) => {
     if (!isSignedIn) {
-      window.location.href = "/sign-in?redirect=/pricing";
+      window.location.href = "/login?redirect_url=/pricing";
       return;
     }
 
