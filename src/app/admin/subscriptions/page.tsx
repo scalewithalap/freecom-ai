@@ -673,7 +673,7 @@ function PlanEditModal({
             <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
               {aiFeatures.length === 0 ? (
                 <p className="text-sm text-gray-500 italic">
-                  No AI features configured. Add features in AI Feature Credits.
+                  No AI features configured. Add features in AI Features & Credits.
                 </p>
               ) : (
                 <div className="grid grid-cols-2 gap-3">

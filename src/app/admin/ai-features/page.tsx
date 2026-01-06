@@ -212,7 +212,7 @@ export default function AIFeaturesPage() {
 
       <main className="admin-main-content p-8 transition-all duration-300">
         <AdminHeader
-          title="AI Feature Credits"
+          title="AI Features & Credits"
           subtitle="Configure credit costs and access tiers for each AI feature"
           showSearch={false}
         />

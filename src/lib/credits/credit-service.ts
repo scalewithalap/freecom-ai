@@ -457,6 +457,11 @@ export async function getUsageSummary(customerId: string): Promise<{
     document_review: 0,
     support_chat: 0,
     idea_audit: 0,
+    // New AI Modules
+    virtual_studio: 0,
+    cinematic_creator: 0,
+    growth_engine: 0,
+    audio_lab: 0,
   };
 
   if (featureData) {

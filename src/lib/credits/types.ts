@@ -59,7 +59,12 @@ export type FeatureType =
   | "prompt_library"
   | "document_review"
   | "support_chat"
-  | "idea_audit";
+  | "idea_audit"
+  // New AI Modules
+  | "virtual_studio" // AI Image Generation
+  | "cinematic_creator" // AI Video Generation
+  | "growth_engine" // AI SEO Audit
+  | "audio_lab"; // AI Music Generation
 
 export interface CreditTransaction {
   id: string;

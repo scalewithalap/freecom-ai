@@ -22,7 +22,17 @@ export const TIER_CREDITS: Record<SubscriptionTier, number> = {
 
 export const TIER_FEATURES: Record<SubscriptionTier, FeatureType[]> = {
   free: ["support_chat"],
-  starter: ["content_studio", "prompt_library", "support_chat", "idea_audit"],
+  starter: [
+    "content_studio",
+    "prompt_library",
+    "support_chat",
+    "idea_audit",
+    // New AI Modules
+    "virtual_studio",
+    "cinematic_creator",
+    "growth_engine",
+    "audio_lab",
+  ],
   pro: [
     "content_studio",
     "prompt_library",
@@ -30,6 +40,11 @@ export const TIER_FEATURES: Record<SubscriptionTier, FeatureType[]> = {
     "business_brain",
     "document_review",
     "idea_audit",
+    // New AI Modules
+    "virtual_studio",
+    "cinematic_creator",
+    "growth_engine",
+    "audio_lab",
   ],
   elite: [
     "content_studio",
@@ -38,6 +53,11 @@ export const TIER_FEATURES: Record<SubscriptionTier, FeatureType[]> = {
     "business_brain",
     "document_review",
     "idea_audit",
+    // New AI Modules
+    "virtual_studio",
+    "cinematic_creator",
+    "growth_engine",
+    "audio_lab",
   ],
 } as const;
 
@@ -88,6 +108,35 @@ export const FEATURE_INFO: Record<
     name: "Startup Idea Auditor",
     description: "AI-powered startup idea validation with realtime market data",
     creditsPerUse: 2,
+    minTier: "starter",
+  },
+  // New AI Modules
+  virtual_studio: {
+    name: "Virtual Studio",
+    description:
+      "AI image generation for product photography, ad creatives, and brand assets",
+    creditsPerUse: 2,
+    minTier: "starter",
+  },
+  cinematic_creator: {
+    name: "Cinematic Creator",
+    description:
+      "AI video generation for commercials, social reels, and explainers",
+    creditsPerUse: 5,
+    minTier: "starter",
+  },
+  growth_engine: {
+    name: "Growth Engine",
+    description:
+      "Real-time SEO audit with SERP analysis and optimization recommendations",
+    creditsPerUse: 5,
+    minTier: "starter",
+  },
+  audio_lab: {
+    name: "Audio Lab",
+    description:
+      "AI music and audio generation for ads, podcasts, and brand content",
+    creditsPerUse: 4,
     minTier: "starter",
   },
 } as const;

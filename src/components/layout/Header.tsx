@@ -19,6 +19,9 @@ import {
   FileSearch,
   BookOpen,
   ChevronDown,
+  Film,
+  ImageIcon,
+  Music,
 } from "lucide-react";
 import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
@@ -33,39 +36,66 @@ import { HeaderTopBar } from "./HeaderTopBar";
 const navLinks = [
   {
     name: "AI Tools",
-    href: "/studio",
+    href: "/ai-tools",
     icon: Sparkles,
     isDropdown: true,
     subLinks: [
       {
-        name: "Content Studio",
-        href: "/studio",
-        icon: PenTool,
-        description: "Generate marketing content",
+        name: "Growth Engine",
+        href: "/growth-engine",
+        icon: Search,
+        description: "Real-time SEO audit.",
       },
       {
         name: "Business Brain",
         href: "/brain",
         icon: Brain,
-        description: "AI business advisor",
+        description: "AI business advisor.",
       },
       {
-        name: "Document Review",
+        name: "Contract Analyzer",
         href: "/review",
         icon: FileSearch,
-        description: "Analyze documents",
-      },
-      {
-        name: "Prompt Library",
-        href: "/prompts",
-        icon: BookOpen,
-        description: "Curated AI prompts",
+        description: "Review contracts.",
       },
       {
         name: "Idea Auditor",
         href: "/idea-auditor",
         icon: Sparkles,
-        description: "Audit your startup ideas",
+        description: "Audit your startup ideas.",
+      },
+      {
+        name: "Content Studio",
+        href: "/studio",
+        icon: PenTool,
+        description: "Generate marketing content.",
+      },
+
+      {
+        name: "Prompt Library",
+        href: "/prompts",
+        icon: BookOpen,
+        description: "Curated AI prompts.",
+      },
+
+      {
+        name: "Virtual Studio",
+        href: "/virtual-studio",
+        icon: ImageIcon,
+        description: "AI image generation.",
+      },
+      {
+        name: "Cinematic Creator",
+        href: "/cinematic-creator",
+        icon: Film,
+        description: "AI video generation.",
+      },
+
+      {
+        name: "Audio Lab",
+        href: "/audio-lab",
+        icon: Music,
+        description: "AI music generation.",
       },
     ],
   },
@@ -323,14 +353,17 @@ export function Header() {
                 {navLinks.map((link) =>
                   link.isDropdown ? (
                     <div key={link.name} className="relative group z-50">
-                      <button className="flex items-center gap-1.5 text-purple-600 hover:text-zh-primary font-bold text-lg transition-colors">
+                      <Link
+                        href={link.href}
+                        className="flex items-center gap-1.5 text-purple-600 hover:text-zh-primary font-bold text-lg transition-colors"
+                      >
                         <link.icon className="w-5 h-5" />
                         {link.name}
                         <ChevronDown className="w-4 h-4 group-hover:rotate-180 transition-transform" />
-                      </button>
+                      </Link>
                       {/* Dropdown Menu */}
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                        <div className="bg-white rounded-xl shadow-xl p-2 border border-gray-200 min-w-[280px] gap-2 flex flex-col">
+                      <div className="absolute top-full left-full -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                        <div className="bg-white rounded-xl shadow-xl p-3 border border-gray-200 min-w-[820px] grid grid-cols-3 gap-2">
                           {link.subLinks?.map((subLink) => {
                             const Icon = subLink.icon;
                             return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -34,7 +34,6 @@ import {
   MessageSquareCode,
   MessageSquareText,
   GlobeIcon,
-  CreditCard,
   Sparkles,
   Brain,
   BookOpen,
@@ -42,6 +41,7 @@ import {
   Bell,
   CircleDollarSign,
   Coins,
+  LayoutList,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
@@ -99,6 +99,11 @@ const navGroups = [
         icon: Sparkles,
       },
       {
+        name: "AI Features & Credits",
+        href: "/admin/ai-features",
+        icon: LayoutList,
+      },
+      {
         name: "AI Prompt Library",
         href: "/admin/ai-prompts",
         icon: BookOpen,
@@ -109,19 +114,14 @@ const navGroups = [
         icon: Brain,
       },
       {
-        name: "Credits for AI Features",
-        href: "/admin/ai-features",
-        icon: Coins,
-      },
-      {
         name: "Subscription Plans",
         href: "/admin/subscriptions",
-        icon: CreditCard,
+        icon: CircleDollarSign,
       },
       {
         name: "Credit Packs",
         href: "/admin/subscriptions/credit-packs",
-        icon: CircleDollarSign,
+        icon: Coins,
       },
     ],
   },
@@ -165,6 +165,8 @@ const navGroups = [
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const sidebarRef = useRef<HTMLElement>(null);
+  const activeItemRef = useRef<HTMLAnchorElement>(null);
   const [isCollapsed, setIsCollapsed] = useState(() => {
     // Initialize from localStorage if available (client-side only)
     if (typeof window !== "undefined") {
@@ -210,9 +212,25 @@ export function AdminSidebar() {
     );
   }, [isCollapsed]);
 
+  // Scroll active nav item into view when pathname changes
+  useEffect(() => {
+    // Small delay to ensure DOM is ready
+    const timer = setTimeout(() => {
+      if (activeItemRef.current && sidebarRef.current) {
+        activeItemRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
   return (
     <>
       <aside
+        ref={sidebarRef}
         className={`overflow-auto scrollbar-hide fixed left-0 top-0 h-screen bg-white border-r border-gray-100 p-4 z-50 transition-all duration-300 ease-in-out flex flex-col ${
           isCollapsed ? "w-[80px]" : "w-[265px]"
         }`}
@@ -265,17 +283,22 @@ export function AdminSidebar() {
               {/* Group Items */}
               <div>
                 {group.items.map((item) => {
+                  const itemIsActive = isActive(item.href);
                   const NavLink = (
-                    <Link key={item.href} href={item.href}>
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      ref={itemIsActive ? activeItemRef : null}
+                    >
                       <div
                         className={`flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md transition-all duration-200 relative group ${
-                          isActive(item.href)
+                          itemIsActive
                             ? "bg-[#CB0000] text-white shadow-sm font-bold"
                             : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 font-semibold"
                         } ${isCollapsed ? "justify-center px-2" : ""}`}
                       >
                         <item.icon
-                          className={`w-5 h-5 shrink-0 ${isActive(item.href) ? "" : "text-gray-600"}`}
+                          className={`w-5 h-5 shrink-0 ${itemIsActive ? "" : "text-gray-600"}`}
                         />
                         {!isCollapsed && (
                           <span className="text-[15px] truncate">
