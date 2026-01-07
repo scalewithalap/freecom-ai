@@ -167,7 +167,7 @@ const TOOL_METADATA: Record<
 
 // Default metadata for tools not in the mapping
 const DEFAULT_METADATA = {
-  href: "/ai-tools",
+  href: "/ai-studio",
   icon: Sparkles,
   gradient: "from-gray-500 to-gray-600",
   bgColor: "bg-gray-50",

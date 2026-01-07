@@ -31,6 +31,9 @@ interface FeatureConfig {
   min_tier: string;
   is_active: boolean;
   updated_at: string;
+  icon_key: string | null;
+  href: string | null;
+  display_order: number;
 }
 
 const TIER_CONFIG: Record<
@@ -318,15 +321,15 @@ export default function AIFeaturesPage() {
                         }`}
                       >
                         <td className="px-4 py-4">
-                          <div className="flex items-center gap-3">
+                          <div className="flex items-start gap-3">
                             <div
-                              className={`w-10 h-10 ${tierConfig.bgColor} rounded-xl flex items-center justify-center`}
+                              className={`w-10 h-10 ${tierConfig.bgColor} rounded-xl flex items-center justify-center shrink-0 mt-1`}
                             >
                               <TierIcon
                                 className={`w-5 h-5 ${tierConfig.color}`}
                               />
                             </div>
-                            <div className="flex-1">
+                            <div className="flex-1 space-y-2">
                               <Input
                                 type="text"
                                 value={getEditedValue(feature, "name")}
@@ -336,9 +339,41 @@ export default function AIFeaturesPage() {
                                 className="font-medium text-gray-900 border-gray-200 focus:ring-[#CB0000] max-w-[220px]"
                                 placeholder="Feature name"
                               />
-                              <p className="text-xs text-gray-500 mt-1 ml-1">
-                                {feature.feature_key}
-                              </p>
+                              <Input
+                                type="text"
+                                value={
+                                  getEditedValue(feature, "description") || ""
+                                }
+                                onChange={(e) =>
+                                  updateEdit(
+                                    feature.id,
+                                    "description",
+                                    e.target.value
+                                  )
+                                }
+                                className="text-sm text-gray-600 border-gray-200 focus:ring-[#CB0000] max-w-[280px]"
+                                placeholder="Short description..."
+                              />
+                              <div className="flex items-center gap-2 mt-1">
+                                <Input
+                                  type="text"
+                                  value={
+                                    getEditedValue(feature, "icon_key") || ""
+                                  }
+                                  onChange={(e) =>
+                                    updateEdit(
+                                      feature.id,
+                                      "icon_key",
+                                      e.target.value
+                                    )
+                                  }
+                                  className="text-xs text-gray-500 border-gray-200 focus:ring-[#CB0000] w-24"
+                                  placeholder="icon_key"
+                                />
+                                <span className="text-xs text-gray-400">
+                                  {feature.feature_key}
+                                </span>
+                              </div>
                             </div>
                           </div>
                         </td>
@@ -444,7 +479,7 @@ export default function AIFeaturesPage() {
             </div>
             <div>
               <h3 className="font-semibold text-blue-900 mb-2">
-                How Credits Work
+                How Credits Work?
               </h3>
               <ul className="text-sm text-blue-800 space-y-1">
                 <li>

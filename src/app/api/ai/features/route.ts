@@ -16,6 +16,9 @@ interface FeatureConfig {
   credits_per_use: number;
   min_tier: string;
   is_active: boolean;
+  href: string | null;
+  icon_key: string | null;
+  display_order: number;
 }
 
 // GET - List all active AI features (public read access)
@@ -26,10 +29,10 @@ export async function GET() {
     const { data: features, error } = await (supabase as any)
       .from("ai_feature_config")
       .select(
-        "id, feature_key, name, description, credits_per_use, min_tier, is_active"
+        "id, feature_key, name, description, credits_per_use, min_tier, is_active, href, icon_key, display_order"
       )
       .eq("is_active", true)
-      .order("name", { ascending: true });
+      .order("display_order", { ascending: true });
 
     if (error) {
       // If table doesn't exist, return empty array instead of error

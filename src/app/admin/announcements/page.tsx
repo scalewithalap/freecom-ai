@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { DateTimePicker } from "@/components/ui/datetime-picker";
 import { Badge } from "@/components/ui/badge";
 import {
   Select,
@@ -127,8 +128,8 @@ export default function AdminAnnouncementsPage() {
     is_pinned: false,
     target_audience: "all",
     link: "",
-    publish_at: new Date().toISOString().slice(0, 16),
-    expires_at: "",
+    publish_at: new Date() as Date | null,
+    expires_at: null as Date | null,
   });
 
   // Replies state
@@ -226,8 +227,8 @@ export default function AdminAnnouncementsPage() {
       is_pinned: false,
       target_audience: "all",
       link: "",
-      publish_at: new Date().toISOString().slice(0, 16),
-      expires_at: "",
+      publish_at: new Date(),
+      expires_at: null,
     });
     setShowDialog(true);
   };
@@ -244,10 +245,10 @@ export default function AdminAnnouncementsPage() {
       is_pinned: announcement.is_pinned,
       target_audience: announcement.target_audience,
       link: announcement.link || "",
-      publish_at: announcement.publish_at.slice(0, 16),
+      publish_at: new Date(announcement.publish_at),
       expires_at: announcement.expires_at
-        ? announcement.expires_at.slice(0, 16)
-        : "",
+        ? new Date(announcement.expires_at)
+        : null,
     });
     setShowDialog(true);
   };
@@ -263,9 +264,17 @@ export default function AdminAnnouncementsPage() {
     setFormLoading(true);
     try {
       const payload = {
-        ...formData,
+        title: formData.title,
+        content: formData.content,
+        category: formData.category,
+        priority: formData.priority,
+        is_active: formData.is_active,
+        is_pinned: formData.is_pinned,
+        target_audience: formData.target_audience,
         link: formData.link || null,
-        expires_at: formData.expires_at || null,
+        publish_at:
+          formData.publish_at?.toISOString() || new Date().toISOString(),
+        expires_at: formData.expires_at?.toISOString() || null,
       };
 
       const res = await fetch("/api/admin/announcements", {
@@ -742,27 +751,30 @@ export default function AdminAnnouncementsPage() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="publish_at">Publish At</Label>
-                <Input
-                  id="publish_at"
-                  type="datetime-local"
-                  value={formData.publish_at}
-                  onChange={(e) =>
-                    setFormData({ ...formData, publish_at: e.target.value })
-                  }
-                  className="mt-1"
-                />
+                <div className="mt-1">
+                  <DateTimePicker
+                    id="publish_at"
+                    value={formData.publish_at}
+                    onChange={(date) =>
+                      setFormData({ ...formData, publish_at: date })
+                    }
+                    placeholder="Select publish date..."
+                  />
+                </div>
               </div>
               <div>
                 <Label htmlFor="expires_at">Expires At (Optional)</Label>
-                <Input
-                  id="expires_at"
-                  type="datetime-local"
-                  value={formData.expires_at}
-                  onChange={(e) =>
-                    setFormData({ ...formData, expires_at: e.target.value })
-                  }
-                  className="mt-1"
-                />
+                <div className="mt-1">
+                  <DateTimePicker
+                    id="expires_at"
+                    value={formData.expires_at}
+                    onChange={(date) =>
+                      setFormData({ ...formData, expires_at: date })
+                    }
+                    placeholder="Select expiry date..."
+                    minDate={formData.publish_at || undefined}
+                  />
+                </div>
               </div>
             </div>
 

@@ -70,8 +70,17 @@ export async function PUT(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { id, name, description, credits_per_use, min_tier, is_active } =
-      body;
+    const {
+      id,
+      name,
+      description,
+      credits_per_use,
+      min_tier,
+      is_active,
+      icon_key,
+      href,
+      display_order,
+    } = body;
 
     if (!id) {
       return NextResponse.json(
@@ -101,6 +110,9 @@ export async function PUT(request: NextRequest) {
       updateData.credits_per_use = credits_per_use;
     if (min_tier !== undefined) updateData.min_tier = min_tier;
     if (is_active !== undefined) updateData.is_active = is_active;
+    if (icon_key !== undefined) updateData.icon_key = icon_key;
+    if (href !== undefined) updateData.href = href;
+    if (display_order !== undefined) updateData.display_order = display_order;
 
     const { data: updated, error } = await (supabase as any)
       .from("ai_feature_config")

@@ -23,6 +23,9 @@ import {
   ImageIcon,
   Music,
   CreditCard,
+  MessageCircle,
+  Lightbulb,
+  type LucideIcon,
 } from "lucide-react";
 import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
@@ -34,72 +37,106 @@ import { SearchDrawer } from "@/components/search/SearchDrawer";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { HeaderTopBar } from "./HeaderTopBar";
 
-const navLinks = [
+// Icon mapping for dynamic AI tools from database
+const ICON_MAP: Record<string, LucideIcon> = {
+  search: Search,
+  brain: Brain,
+  "file-search": FileSearch,
+  sparkles: Sparkles,
+  "pen-tool": PenTool,
+  "book-open": BookOpen,
+  image: ImageIcon,
+  film: Film,
+  music: Music,
+  "message-circle": MessageCircle,
+  lightbulb: Lightbulb,
+  "credit-card": CreditCard,
+};
+
+// Fallback AI tools sublinks if database is unavailable
+const FALLBACK_AI_TOOLS = [
   {
-    name: "AI Tools",
-    href: "/ai-tools",
-    icon: Sparkles,
-    isDropdown: true,
-    subLinks: [
-      {
-        name: "Growth Engine",
-        href: "/growth-engine",
-        icon: Search,
-        description: "Real-time SEO audit.",
-      },
-      {
-        name: "Business Brain",
-        href: "/brain",
-        icon: Brain,
-        description: "AI business advisor.",
-      },
-      {
-        name: "Contract Analyzer",
-        href: "/review",
-        icon: FileSearch,
-        description: "Review contracts.",
-      },
-      {
-        name: "Idea Auditor",
-        href: "/idea-auditor",
-        icon: Sparkles,
-        description: "Audit your startup ideas.",
-      },
-      {
-        name: "Content Studio",
-        href: "/studio",
-        icon: PenTool,
-        description: "Generate marketing content.",
-      },
-
-      {
-        name: "Prompt Library",
-        href: "/prompts",
-        icon: BookOpen,
-        description: "Curated AI prompts.",
-      },
-
-      {
-        name: "Virtual Studio",
-        href: "/virtual-studio",
-        icon: ImageIcon,
-        description: "AI image generation.",
-      },
-      {
-        name: "Cinematic Creator",
-        href: "/cinematic-creator",
-        icon: Film,
-        description: "AI video generation.",
-      },
-
-      {
-        name: "Audio Lab",
-        href: "/audio-lab",
-        icon: Music,
-        description: "AI music generation.",
-      },
-    ],
+    name: "Growth Engine",
+    href: "/growth-engine",
+    icon: Search,
+    description: "Real-time SEO audit.",
   },
+  {
+    name: "Business Brain",
+    href: "/brain",
+    icon: Brain,
+    description: "AI business advisor.",
+  },
+  {
+    name: "Contract Analyzer",
+    href: "/review",
+    icon: FileSearch,
+    description: "Review contracts.",
+  },
+  {
+    name: "Idea Auditor",
+    href: "/idea-auditor",
+    icon: Sparkles,
+    description: "Audit your startup ideas.",
+  },
+  {
+    name: "Content Studio",
+    href: "/studio",
+    icon: PenTool,
+    description: "Generate marketing content.",
+  },
+  {
+    name: "Prompt Library",
+    href: "/prompts",
+    icon: BookOpen,
+    description: "Curated AI prompts.",
+  },
+  {
+    name: "Virtual Studio",
+    href: "/virtual-studio",
+    icon: ImageIcon,
+    description: "AI image generation.",
+  },
+  {
+    name: "Cinematic Creator",
+    href: "/cinematic-creator",
+    icon: Film,
+    description: "AI video generation.",
+  },
+  {
+    name: "Audio Lab",
+    href: "/audio-lab",
+    icon: Music,
+    description: "AI music generation.",
+  },
+];
+
+interface AIFeature {
+  id: string;
+  feature_key: string;
+  name: string;
+  description: string | null;
+  href: string | null;
+  icon_key: string | null;
+}
+
+interface AIToolSubLink {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  description: string;
+}
+
+interface NavLink {
+  name: string;
+  href: string;
+  icon?: LucideIcon;
+  isDropdown?: boolean;
+  subLinks?: AIToolSubLink[];
+}
+
+// Static nav links (non-AI)
+const staticNavLinks: NavLink[] = [
   { name: "Products", href: "/shop" },
   { name: "Bundles", href: "/bundles" },
   { name: "Pricing", href: "/pricing" },
@@ -259,11 +296,56 @@ export function Header() {
   const { getItemCount, openCart } = useCartStore();
   const itemCount = getItemCount();
   const [showTopBar, setShowTopBar] = useState(true);
+  const [aiTools, setAiTools] = useState<AIToolSubLink[]>(FALLBACK_AI_TOOLS);
 
   // Prevent hydration mismatch - only show cart count after client mount
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Fetch AI tools from Supabase
+  useEffect(() => {
+    const fetchAITools = async () => {
+      try {
+        const res = await fetch("/api/ai/features");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.features && data.features.length > 0) {
+            // Filter out support_chat and map to sublink format
+            const tools: AIToolSubLink[] = data.features
+              .filter(
+                (f: AIFeature) => f.feature_key !== "support_chat" && f.href
+              )
+              .map((f: AIFeature) => ({
+                name: f.name,
+                href: f.href || "/ai-studio",
+                icon: ICON_MAP[f.icon_key || "sparkles"] || Sparkles,
+                description: f.description || "",
+              }));
+            if (tools.length > 0) {
+              setAiTools(tools);
+            }
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching AI tools:", error);
+        // Keep using fallback
+      }
+    };
+    fetchAITools();
+  }, []);
+
+  // Computed navLinks combining dynamic AI tools with static links
+  const navLinks: NavLink[] = [
+    {
+      name: "AI Studio",
+      href: "/ai-studio",
+      icon: Sparkles,
+      isDropdown: true,
+      subLinks: aiTools,
+    },
+    ...staticNavLinks,
+  ];
 
   // Robust sticky header - hide on scroll down, show on scroll up
   useEffect(() => {
@@ -367,7 +449,7 @@ export function Header() {
                         href={link.href}
                         className="flex items-center gap-1.5 text-purple-600 hover:text-zh-primary font-bold text-lg transition-colors"
                       >
-                        <link.icon className="w-5 h-5" />
+                        {link.icon && <link.icon className="w-5 h-5" />}
                         {link.name}
                         <ChevronDown className="w-4 h-4 group-hover:rotate-180 transition-transform" />
                       </Link>

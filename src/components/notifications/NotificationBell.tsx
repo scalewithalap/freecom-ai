@@ -363,7 +363,7 @@ export function NotificationBell({
         >
           <Bell className="w-5 h-5" />
           {totalUnread > 0 && (
-            <span className="absolute -top-1 -right-1.5 h-5 w-5 bg-[#CB0000] text-white text-[11px] font-semibold rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
+            <span className="absolute top-1 right-1 h-4 w-4 bg-[#CB0000] text-white text-[11px] font-semibold rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
               {totalUnread > 9 ? "9+" : totalUnread}
             </span>
           )}
@@ -427,19 +427,19 @@ export function NotificationBell({
               {filteredItems.length === 0 ? (
                 <div className="p-8 text-center">
                   <Bell className="w-12 h-12 text-gray-200 mx-auto mb-3" />
-                  <p className="text-gray-500 text-sm">No notifications yet</p>
+                  <p className="text-gray-500 text-sm">No notifications yet!</p>
                 </div>
               ) : (
                 <div className="divide-y">
                   {filteredItems.map((item) => (
                     <div
                       key={`${item.itemType}-${item.id}`}
-                      className={`p-4 hover:bg-gray-50 transition-colors ${
-                        !item.is_read ? "bg-blue-50/50" : ""
+                      className={`py-3 px-4 hover:bg-gray-50 transition-colors ${
+                        !item.is_read ? "bg-purple-600/5" : ""
                       }`}
                     >
                       <div className="flex gap-3">
-                        <div className="shrink-0 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+                        <div className="shrink-0 w-8 h-8 rounded-full border border-gray-300 bg-gray-100 flex items-center justify-center">
                           {item.itemType === "announcement" ? (
                             <AnnouncementIcon
                               category={(item as Announcement).category}
@@ -452,7 +452,7 @@ export function NotificationBell({
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-center gap-1 flex-wrap">
                               {item.itemType === "announcement" &&
                                 (item as Announcement).is_pinned && (
                                   <Pin className="w-3 h-3 text-[#CB0000]" />
@@ -461,34 +461,40 @@ export function NotificationBell({
                                 {item.title}
                               </p>
                               {item.itemType === "announcement" && (
-                                <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 capitalize">
-                                  {(item as Announcement).category.replace(
-                                    "_",
-                                    " "
-                                  )}
-                                </span>
+                                <>
+                                  <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded border border-gray-300 bg-gray-100 text-gray-600 capitalize">
+                                    {(item as Announcement).category.replace(
+                                      "_",
+                                      " "
+                                    )}
+                                  </span>
+                                  <span
+                                    className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded capitalize ${
+                                      (item as Announcement).priority ===
+                                      "urgent"
+                                        ? "bg-red-100 text-red-700 border border-red-200"
+                                        : (item as Announcement).priority ===
+                                            "high"
+                                          ? "bg-amber-100 text-amber-700 border border-amber-200"
+                                          : (item as Announcement).priority ===
+                                              "low"
+                                            ? "bg-gray-100 text-gray-600 border border-gray-200"
+                                            : "bg-blue-100 text-blue-700 border border-blue-200"
+                                    }`}
+                                  >
+                                    {(item as Announcement).priority}
+                                  </span>
+                                </>
                               )}
                             </div>
-                            {!item.is_read && user && (
-                              <button
-                                onClick={() =>
-                                  item.itemType === "announcement"
-                                    ? handleMarkAnnouncementRead(item.id)
-                                    : handleMarkNotificationRead(item.id)
-                                }
-                                className="shrink-0 text-gray-400 hover:text-gray-600"
-                              >
-                                <CheckCircle className="w-3 h-3" /> Mark as read
-                              </button>
-                            )}
                           </div>
                           <p className="text-sm text-gray-600 line-clamp-2 mt-0.5">
                             {item.itemType === "announcement"
                               ? (item as Announcement).content
                               : (item as Notification).message}
                           </p>
-                          <div className="flex items-center justify-between mt-2">
-                            <span className="text-xs text-gray-400">
+                          <div className="flex items-center justify-between mt-3">
+                            <span className="text-xs text-gray-500">
                               {timeAgo(item.created_at)}
                             </span>
                             <div className="flex items-center gap-2">
@@ -497,7 +503,7 @@ export function NotificationBell({
                                   onClick={() =>
                                     handleOpenReply(item as Announcement)
                                   }
-                                  className="text-xs text-purple-600 hover:text-purple-700 font-medium flex items-center gap-1"
+                                  className="text-xs text-[#CB0000] hover:text-purple-600 font-medium flex items-center gap-1"
                                 >
                                   <MessageSquare className="w-3 h-3" />
                                   Reply
@@ -518,6 +524,19 @@ export function NotificationBell({
                                 >
                                   View →
                                 </Link>
+                              )}
+                              {!item.is_read && user && (
+                                <button
+                                  onClick={() =>
+                                    item.itemType === "announcement"
+                                      ? handleMarkAnnouncementRead(item.id)
+                                      : handleMarkNotificationRead(item.id)
+                                  }
+                                  className="shrink-0 text-gray-500 hover:text-gray-700 flex items-center gap-1"
+                                >
+                                  <CheckCircle className="w-3 h-3" />{" "}
+                                  <span className="text-xs">Mark as read</span>
+                                </button>
                               )}
                             </div>
                           </div>
