@@ -13,7 +13,7 @@ import {
   LazyBlogHighlights,
   LazyCompetitorComparison,
   LazyFAQSection,
-  LazyTrustIndicators,
+  BeforeFooter,
 } from "@/components/homepage";
 
 export default function HomePage() {
@@ -55,9 +55,10 @@ export default function HomePage() {
         {/* FAQ - Expandable accordion */}
         <LazyFAQSection />
 
-        {/* Trust Indicators - Social proof stats and badges */}
-        <LazyTrustIndicators />
+        {/* Decision Gate CTA with Trust Indicators - Before Footer */}
+        <BeforeFooter />
       </main>
+
       <Footer />
     </>
   );

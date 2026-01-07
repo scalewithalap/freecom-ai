@@ -22,6 +22,7 @@ import {
   Film,
   ImageIcon,
   Music,
+  CreditCard,
 } from "lucide-react";
 import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
@@ -205,12 +206,21 @@ function UserDropdown() {
             </Link>
 
             <Link
+              href="/billing"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-zh-primary transition-colors"
+            >
+              <CreditCard className="w-4 h-4" />
+              Billing & Plans
+            </Link>
+
+            <Link
               href="#"
               onClick={() => openUserProfile()}
               className="flex items-center gap-3 px-4 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-zh-primary transition-colors"
             >
               <Settings className="w-4 h-4" />
-              My Account
+              Account Settings
             </Link>
 
             {isAdmin && (
@@ -338,8 +348,8 @@ export function Header() {
                 <Image
                   src="/Logo.png"
                   alt="Zero Headache"
-                  width={160}
-                  height={40}
+                  width={200}
+                  height={0}
                   className="h-8 sm:h-10 w-auto"
                   priority
                 />
@@ -363,7 +373,7 @@ export function Header() {
                       </Link>
                       {/* Dropdown Menu */}
                       <div className="absolute top-full left-full -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                        <div className="bg-white rounded-xl shadow-xl p-3 border border-gray-200 min-w-[820px] grid grid-cols-3 gap-2">
+                        <div className="bg-white rounded-xl shadow-xl p-3 border border-gray-200 min-w-[600px] grid grid-cols-2 gap-2">
                           {link.subLinks?.map((subLink) => {
                             const Icon = subLink.icon;
                             return (
@@ -399,7 +409,7 @@ export function Header() {
                 )}
               </div>
               {/* Right Side - Search, Cart, Auth, CTA */}
-              <div className="flex items-center gap-2">
+              <div className="flex items-center">
                 {/* Desktop Search */}
                 <button
                   onClick={() => setSearchOpen(true)}
@@ -416,31 +426,38 @@ export function Header() {
                 >
                   <ShoppingCart className="w-5 h-5" />
                   {mounted && itemCount > 0 && (
-                    <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-zh-primary text-white text-xs border-0">
+                    <Badge className="absolute top-0 right-0 h-4 w-4 flex items-center justify-center font-semibold p-0 bg-zh-primary text-white text-[11px] border-0">
                       {itemCount}
                     </Badge>
                   )}
                 </button>
 
                 {/* Custom User Dropdown */}
-                <SignedIn>
-                  <NotificationBell />
-                  <UserDropdown />
-                </SignedIn>
+                <div className="ml-0.5 flex items-center gap-2">
+                  <SignedIn>
+                    <NotificationBell />
+                    <UserDropdown />
+                  </SignedIn>
+                </div>
 
                 <SignedOut>
                   {/* Account/Login Link (Desktop) */}
-                  <Link
-                    href="/login"
-                    className="hidden md:flex items-center gap-1 text-zh-body hover:text-zh-primary transition-colors"
+                  <button
+                    className="hidden md:flex p-2 text-zh-body hover:text-zh-primary transition-colors"
+                    aria-label="Search"
                   >
-                    <User className="w-5 h-5" />
-                  </Link>
+                    <Link
+                      href="/login"
+                      className="hidden md:flex items-center gap-1 text-zh-body hover:text-zh-primary transition-colors"
+                    >
+                      <User className="w-5 h-5" />
+                    </Link>
+                  </button>
 
                   {/* GET PREMIUM CTA (Desktop only) */}
-                  <Link href="/pricing" className="hidden md:block">
-                    <Button className="bg-zh-primary hover:bg-purple-600 text-white font-semibold rounded-full px-6 transition-colors duration-300">
-                      GET PREMIUM
+                  <Link href="/pricing" className="hidden md:block ml-1">
+                    <Button className="from-zh-primary hover:opacity-80 to-purple-600 bg-linear-to-r text-white font-bold rounded-full px-6 text-md transition-colors duration-300">
+                      Get Premium
                     </Button>
                   </Link>
                 </SignedOut>

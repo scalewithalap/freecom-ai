@@ -70,7 +70,8 @@ export async function PUT(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { id, credits_per_use, min_tier, is_active } = body;
+    const { id, name, description, credits_per_use, min_tier, is_active } =
+      body;
 
     if (!id) {
       return NextResponse.json(
@@ -94,6 +95,8 @@ export async function PUT(request: NextRequest) {
     const updateData: Record<string, unknown> = {
       updated_at: new Date().toISOString(),
     };
+    if (name !== undefined) updateData.name = name;
+    if (description !== undefined) updateData.description = description;
     if (credits_per_use !== undefined)
       updateData.credits_per_use = credits_per_use;
     if (min_tier !== undefined) updateData.min_tier = min_tier;

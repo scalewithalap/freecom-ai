@@ -1,6 +1,5 @@
 // Homepage Components - Barrel Export
 export { HeroSection } from "./HeroSection";
-export { TrustIndicators } from "./TrustIndicators";
 export { FeaturesGrid } from "./FeaturesGrid";
 export { BundleShowcase } from "./BundleShowcase";
 export { HowItWorks } from "./HowItWorks";
@@ -11,6 +10,7 @@ export { FAQSection } from "./FAQSection";
 export { NewsletterCapture } from "./NewsletterCapture";
 export { FeaturedProducts } from "./FeaturedProducts";
 export { BlogHighlights } from "./BlogHighlights";
+export { BeforeFooter } from "./BeforeFooter";
 export { ScrollReveal, StaggerContainer, StaggerItem } from "./ScrollReveal";
 export {
   LazyLoadSection,
@@ -22,6 +22,6 @@ export {
   LazyBundleShowcase,
   LazyBlogHighlights,
   LazyFeaturedProducts,
-  LazyTrustIndicators,
+  LazyBeforeFooter,
 } from "./LazyLoadSection";
 export * from "./AnimationVariants";

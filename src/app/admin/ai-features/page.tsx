@@ -326,11 +326,17 @@ export default function AIFeaturesPage() {
                                 className={`w-5 h-5 ${tierConfig.color}`}
                               />
                             </div>
-                            <div>
-                              <p className="font-medium text-gray-900">
-                                {feature.name}
-                              </p>
-                              <p className="text-sm text-gray-500">
+                            <div className="flex-1">
+                              <Input
+                                type="text"
+                                value={getEditedValue(feature, "name")}
+                                onChange={(e) =>
+                                  updateEdit(feature.id, "name", e.target.value)
+                                }
+                                className="font-medium text-gray-900 border-gray-200 focus:ring-[#CB0000] max-w-[220px]"
+                                placeholder="Feature name"
+                              />
+                              <p className="text-xs text-gray-500 mt-1 ml-1">
                                 {feature.feature_key}
                               </p>
                             </div>

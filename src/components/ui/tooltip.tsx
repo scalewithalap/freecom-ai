@@ -33,21 +33,21 @@ const variantStyles = {
 };
 
 const sizeStyles = {
-  sm: "px-3 py-2 max-w-[200px]",
-  md: "px-4 py-3 max-w-[280px]",
-  lg: "px-5 py-4 max-w-[360px]",
+  sm: "px-3 py-1 max-w-[200px]",
+  md: "px-4 py-2 max-w-[280px]",
+  lg: "px-5 py-3 max-w-[360px]",
 };
 
 const titleSizeStyles = {
-  sm: "text-xs",
-  md: "text-sm",
-  lg: "text-base",
+  sm: "text-sm",
+  md: "text-md",
+  lg: "text-lg",
 };
 
 const descriptionSizeStyles = {
-  sm: "text-[11px]",
-  md: "text-xs",
-  lg: "text-sm",
+  sm: "text-xs",
+  md: "text-sm",
+  lg: "text-md",
 };
 
 // Detect touch device
@@ -179,7 +179,7 @@ export function PremiumTooltip({
                   {title && (
                     <p
                       className={cn(
-                        "font-heading font-semibold text-[#070707] mb-0.5",
+                        "font-heading font-bold text-[#070707] mb-0.5",
                         titleSizeStyles[size]
                       )}
                     >
@@ -188,7 +188,7 @@ export function PremiumTooltip({
                   )}
                   <p
                     className={cn(
-                      "text-[#6b6b6b] leading-relaxed",
+                      "text-[#070707]/70 font-semibold leading-relaxed",
                       descriptionSizeStyles[size]
                     )}
                   >

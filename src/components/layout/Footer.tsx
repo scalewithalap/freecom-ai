@@ -9,11 +9,8 @@ import {
   Twitter,
   Rss,
   ArrowRight,
-  CrownIcon,
 } from "lucide-react";
 import { FooterNewsletterForm } from "@/components/email/FooterNewsletterForm";
-import { MinimalOrbs } from "../shared/PageAnimations";
-import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
 // Footer Navigation Data
@@ -127,52 +124,6 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden w-full" role="contentinfo">
-      {/* ===== TOP SECTION: Decision Gate ===== */}
-      <section className="relative z-10 border-t border-black/10 section-pastel-gradient">
-        <MinimalOrbs />
-        <div className="w-[95%] mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-          <motion.div
-            className="text-center max-w-3xl mx-auto"
-            initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
-            whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-          >
-            {/* Headline */}
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-3 tracking-tight">
-              Ready to <span className="gradient-text">Kill the Chaos?</span>
-            </h2>
-
-            {/* Sub-headline */}
-            <p className="text-[22px] text-black/60 max-w-4xl mx-auto mb-6">
-              Stop browsing and start executing. Download the system, install
-              the blueprint, and get back to work.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/pricing">
-                <Button
-                  size="lg"
-                  className="bg-[#CB0000] hover:bg-purple-600 border-2 border-[#CB0000] hover:border-purple-600 text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
-                >
-                  Get Premium
-                  <CrownIcon className="w-5 h-5" />
-                </Button>
-              </Link>
-              <Link href="/shop">
-                <Button
-                  size="lg"
-                  className="bg-transparent hover:bg-transparent border-2 hover:border-[#CB0000] border-purple-600 hover:text-[#CB0000] text-purple-600 font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
-                >
-                  Explore Products
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
       <div className="dark-gradient-background relative overflow-hidden">
         {/* ===== NEWSLETTER SECTION ===== */}
         <section className="relative z-10 py-20 md:py-28 border-b border-white/10 overflow-hidden">

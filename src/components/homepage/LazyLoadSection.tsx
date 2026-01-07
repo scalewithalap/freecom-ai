@@ -104,7 +104,7 @@ export const LazyFeaturedProducts = createLazySection(
   "FeaturedProducts"
 );
 
-export const LazyTrustIndicators = createLazySection(
-  () => import("./TrustIndicators"),
-  "TrustIndicators"
+export const LazyBeforeFooter = createLazySection(
+  () => import("./BeforeFooter"),
+  "BeforeFooter"
 );

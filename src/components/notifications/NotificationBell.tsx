@@ -95,7 +95,13 @@ const AnnouncementIcon = ({ category }: { category: string }) => {
   }
 };
 
-export function NotificationBell() {
+export interface NotificationBellProps {
+  position?: "bottom-right" | "top-left" | "top-right";
+}
+
+export function NotificationBell({
+  position = "bottom-right",
+}: NotificationBellProps) {
   const { user, isLoaded } = useUser();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
@@ -334,18 +340,30 @@ export function NotificationBell() {
 
   const filteredItems = getFilteredItems();
 
+  const getDropdownClasses = () => {
+    switch (position) {
+      case "top-left":
+        return "absolute left-0 bottom-full mb-2 origin-bottom-left";
+      case "top-right":
+        return "absolute right-0 bottom-full mb-2 origin-bottom-right";
+      case "bottom-right":
+      default:
+        return "absolute right-0 top-full mt-2 origin-top-right";
+    }
+  };
+
   return (
     <>
       <div className="relative" ref={dropdownRef}>
         {/* Bell Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative p-2 hover:bg-gray-100 rounded-full transition-colors"
+          className="relative p-2 rounded-full transition-colors"
           aria-label="Notifications"
         >
-          <Bell className="w-5 h-5 text-gray-700" />
+          <Bell className="w-5 h-5" />
           {totalUnread > 0 && (
-            <span className="absolute top-0 right-0 w-5 h-5 bg-[#CB0000] text-white text-xs font-bold rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
+            <span className="absolute -top-1 -right-1.5 h-5 w-5 bg-[#CB0000] text-white text-[11px] font-semibold rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
               {totalUnread > 9 ? "9+" : totalUnread}
             </span>
           )}
@@ -353,7 +371,9 @@ export function NotificationBell() {
 
         {/* Dropdown */}
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-[420px] bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
+          <div
+            className={`${getDropdownClasses()} w-[420px] bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden`}
+          >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
               <h3 className="font-semibold text-[#070707]">Notifications</h3>

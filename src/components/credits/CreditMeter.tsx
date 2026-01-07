@@ -62,16 +62,16 @@ export function CreditMeter({
     return (
       <PremiumTooltip
         title="AI Credits"
-        description={`${subscriptionRemaining} subscription + ${topupCredits} top-up credits available`}
-        side="bottom"
+        description={`Monthly credits ${subscriptionCredits} + Top-up credits ${topupCredits}`}
+        side="right"
+        className="max-w-fit"
       >
         <button
           onClick={onTopupClick}
-          className="flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-purple-50 to-blue-50 rounded-full border border-purple-100 hover:border-purple-200 transition-colors"
+          className="h-10 flex items-center justify-center gap-2 px-4 rounded-full border border-gray-200 hover:border-gray-200 transition-colors"
         >
-          <Zap className="w-4 h-4 text-purple-600" />
+          <Zap className="w-5 h-5 text-gray-600" />
           <span className={`font-bold ${statusColor}`}>{totalAvailable}</span>
-          <span className="text-xs text-gray-500">credits</span>
         </button>
       </PremiumTooltip>
     );
@@ -148,7 +148,7 @@ export function CreditMeter({
         {showTopupButton && onTopupClick && (
           <button
             onClick={onTopupClick}
-            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-medium rounded-xl hover:from-purple-700 hover:to-blue-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-linear-to-r from-purple-600 to-blue-600 text-white text-sm font-medium rounded-xl hover:from-purple-700 hover:to-blue-700 transition-colors"
           >
             <Zap className="w-4 h-4" />
             Get More Credits
