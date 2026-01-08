@@ -86,7 +86,7 @@ export default function AuthorPage({
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
             <div className="glass-content-card p-12">
@@ -103,7 +103,7 @@ export default function AuthorPage({
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
             <div className="glass-content-card p-12 text-center">
@@ -133,7 +133,7 @@ export default function AuthorPage({
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 glass-page-section relative">
+      <main className="pb-20 glass-page-section relative">
         <HeroOrbs />
         {/* Author Header */}
         <div className="relative z-10 py-16">

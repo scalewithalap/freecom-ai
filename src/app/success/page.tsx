@@ -56,7 +56,7 @@ function SuccessLoading() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+      <main className="pb-20 min-h-screen glass-page-section relative">
         <MinimalOrbs />
         <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
           <div className="glass-content-card p-12">
@@ -239,7 +239,7 @@ function SuccessContent() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <motion.div
@@ -268,7 +268,7 @@ function SuccessContent() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <motion.div
@@ -310,7 +310,7 @@ function SuccessContent() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+      <main className="pb-20 min-h-screen glass-page-section relative">
         <HeroOrbs />
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* Success Header */}

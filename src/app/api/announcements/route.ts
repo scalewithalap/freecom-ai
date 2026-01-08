@@ -14,6 +14,34 @@ export async function GET(req: NextRequest) {
 
     const supabase = createServerSupabaseClient();
 
+    // Check if user is a premium subscriber
+    let isPremiumUser = false;
+
+    if (userId) {
+      // Get customer by clerk_id
+      const { data: customer } = await (supabase as any)
+        .from("customers")
+        .select("id")
+        .eq("clerk_id", userId)
+        .single();
+
+      if (customer) {
+        // Check for active subscription
+        const { data: subscription } = await (supabase as any)
+          .from("subscriptions")
+          .select("status")
+          .eq("customer_id", customer.id)
+          .single();
+
+        if (
+          subscription &&
+          ["active", "trialing", "past_due"].includes(subscription.status)
+        ) {
+          isPremiumUser = true;
+        }
+      }
+    }
+
     // Build query for active, published announcements
     let query = (supabase as any)
       .from("announcements")
@@ -39,6 +67,30 @@ export async function GET(req: NextRequest) {
 
     if (error) throw error;
 
+    // Filter announcements by target_audience
+    // Guests (not logged in) can only see "all" audience announcements
+    // Logged-in users see based on their subscription status
+    const filteredByAudience = (announcements || []).filter(
+      (a: { target_audience: string }) => {
+        // If not logged in, only show "all" announcements
+        if (!userId) {
+          return a.target_audience === "all";
+        }
+
+        // Logged-in user filtering
+        switch (a.target_audience) {
+          case "all":
+            return true; // All logged-in users can see
+          case "premium":
+            return isPremiumUser; // Only premium users can see
+          case "free":
+            return !isPremiumUser; // Only free users can see
+          default:
+            return true; // Default to showing (backwards compatibility)
+        }
+      }
+    );
+
     // If user is logged in, get their read status
     let reads: string[] = [];
     if (userId) {
@@ -53,7 +105,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Combine announcements with read status
-    const announcementsWithStatus = (announcements || []).map(
+    const announcementsWithStatus = filteredByAudience.map(
       (a: { id: string; [key: string]: unknown }) => ({
         ...a,
         is_read: reads.includes(a.id),

@@ -67,7 +67,7 @@ export default function TagPage({
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 glass-page-section relative">
+      <main className="pb-20 glass-page-section relative">
         <HeroOrbs />
         {/* Page Header */}
         <div className="relative z-10 py-12">

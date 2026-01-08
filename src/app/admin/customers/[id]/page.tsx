@@ -15,10 +15,22 @@ import {
   CheckCircle,
   TrendingUp,
   Mail,
+  MessageCircle,
+  Send,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { useDateTime } from "@/hooks/useDateTime";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 interface Customer {
   id: string;
@@ -60,6 +72,12 @@ export default function CustomerDetailPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [stats, setStats] = useState<CustomerStats | null>(null);
 
+  // Message modal state
+  const [messageModalOpen, setMessageModalOpen] = useState(false);
+  const [messageSubject, setMessageSubject] = useState("");
+  const [messageContent, setMessageContent] = useState("");
+  const [sendingMessage, setSendingMessage] = useState(false);
+
   // Date formatting hook
   const { formatDateTime, formatDate } = useDateTime();
 
@@ -95,6 +113,43 @@ export default function CustomerDetailPage() {
     checkAdminAndFetch();
   }, [customerId]);
 
+  // Send message handler
+  const handleSendMessage = async () => {
+    if (!messageContent.trim()) {
+      toast.error("Please enter a message");
+      return;
+    }
+
+    setSendingMessage(true);
+    try {
+      const res = await fetch("/api/admin/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "startConversation",
+          customerId: customer?.id,
+          subject: messageSubject || "Message from Support",
+          content: messageContent,
+        }),
+      });
+
+      if (res.ok) {
+        toast.success("Message sent successfully!");
+        setMessageModalOpen(false);
+        setMessageSubject("");
+        setMessageContent("");
+      } else {
+        const data = await res.json();
+        toast.error(data.error || "Failed to send message");
+      }
+    } catch (error) {
+      console.error("Error sending message:", error);
+      toast.error("Failed to send message");
+    } finally {
+      setSendingMessage(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
@@ -128,7 +183,7 @@ export default function CustomerDetailPage() {
         <div className="text-center">
           <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-gray-900 mb-2">
-            Customer Not Found
+            Customer Not Found!
           </h1>
           <Link href="/admin/customers">
             <Button>Back to Customers</Button>
@@ -203,6 +258,14 @@ export default function CustomerDetailPage() {
               </div>
             </div>
             <div className="flex gap-2">
+              <Button
+                variant="outline"
+                onClick={() => setMessageModalOpen(true)}
+                className="border-zh-primary text-zh-primary hover:bg-zh-primary hover:text-white"
+              >
+                <MessageCircle className="w-4 h-4 mr-2" />
+                Send Message
+              </Button>
               <Button variant="outline" asChild>
                 <a href={`mailto:${customer.email}`}>
                   <Mail className="w-4 h-4 mr-2" />
@@ -349,6 +412,70 @@ export default function CustomerDetailPage() {
           </div>
         </div>
       </main>
+
+      {/* Message Modal */}
+      <Dialog open={messageModalOpen} onOpenChange={setMessageModalOpen}>
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <MessageCircle className="w-5 h-5 text-zh-primary" />
+              Send Message to{" "}
+              {customer?.first_name || customer?.email?.split("@")[0]}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">
+                Subject (optional)
+              </label>
+              <Input
+                placeholder="e.g., Order Update, Support Follow-up"
+                value={messageSubject}
+                onChange={(e) => setMessageSubject(e.target.value)}
+                className="focus:ring-zh-primary focus:border-zh-primary"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">
+                Message <span className="text-red-500">*</span>
+              </label>
+              <Textarea
+                placeholder="Type your message here..."
+                value={messageContent}
+                onChange={(e) => setMessageContent(e.target.value)}
+                rows={5}
+                className="resize-none focus:ring-zh-primary focus:border-zh-primary"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setMessageModalOpen(false)}
+              disabled={sendingMessage}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleSendMessage}
+              disabled={sendingMessage || !messageContent.trim()}
+              className="bg-zh-primary hover:bg-zh-primary/90"
+            >
+              {sendingMessage ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4 mr-2" />
+                  Send Message
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -21,6 +21,7 @@ import {
   Wrench,
   Pin,
   CheckCircle,
+  MessageCircle,
 } from "lucide-react";
 import { useDateTime } from "@/hooks/useDateTime";
 import {
@@ -57,7 +58,16 @@ interface Announcement {
   created_at: string;
 }
 
-type FilterType = "all" | "announcements" | "messages";
+interface SupportConversation {
+  id: string;
+  subject: string;
+  status: string;
+  unreadCount: number;
+  lastMessage?: { content: string; sender_type: string; sender_name: string };
+  last_message_at: string;
+}
+
+type FilterType = "announcements" | "messages";
 
 const NotificationIcon = ({ type }: { type: string }) => {
   const iconClass = "w-4 h-4";
@@ -111,7 +121,7 @@ export function NotificationBell({
   const [unreadAnnouncements, setUnreadAnnouncements] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
+  const [activeFilter, setActiveFilter] = useState<FilterType>("announcements");
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Reply state
@@ -120,6 +130,38 @@ export function NotificationBell({
     useState<Announcement | null>(null);
   const [replyContent, setReplyContent] = useState("");
   const [replyLoading, setReplyLoading] = useState(false);
+
+  // Support chat state
+  const [supportUnread, setSupportUnread] = useState(0);
+  const [hasSupport, setHasSupport] = useState(false);
+  const [supportConversations, setSupportConversations] = useState<
+    SupportConversation[]
+  >([]);
+  const [supportConversationIds, setSupportConversationIds] = useState<
+    string[]
+  >([]);
+
+  // Fetch support conversations (for unread count and list)
+  const fetchSupportChats = async () => {
+    if (!user) return;
+    try {
+      const res = await fetch("/api/customer/chat");
+      if (res.ok) {
+        const data = await res.json();
+        const conversations = data.conversations || [];
+        setSupportUnread(data.unreadCount || 0);
+        setHasSupport(conversations.length > 0);
+        setSupportConversations(conversations);
+        // Store conversation IDs with unread messages
+        const unreadConvIds = conversations
+          .filter((c: { unreadCount: number }) => c.unreadCount > 0)
+          .map((c: { id: string }) => c.id);
+        setSupportConversationIds(unreadConvIds);
+      }
+    } catch (error) {
+      console.error("Failed to fetch support chats:", error);
+    }
+  };
 
   // Fetch notifications
   const fetchNotifications = async () => {
@@ -157,11 +199,15 @@ export function NotificationBell({
       fetchAnnouncements(); // Announcements visible to all
       if (user) {
         fetchNotifications();
+        fetchSupportChats();
       }
       // Poll every 60 seconds
       const interval = setInterval(() => {
         fetchAnnouncements();
-        if (user) fetchNotifications();
+        if (user) {
+          fetchNotifications();
+          fetchSupportChats();
+        }
       }, 60000);
       return () => clearInterval(interval);
     }
@@ -295,8 +341,8 @@ export function NotificationBell({
   // Format time ago wrapper for compatibility
   const timeAgo = (dateStr: string) => formatRelative(dateStr);
 
-  // Total unread count
-  const totalUnread = unreadNotifications + unreadAnnouncements;
+  // Total unread count (includes support chat messages)
+  const totalUnread = unreadNotifications + unreadAnnouncements + supportUnread;
 
   // Get filtered items
   const getFilteredItems = () => {
@@ -403,39 +449,100 @@ export function NotificationBell({
 
             {/* Filter Tabs */}
             <div className="flex border-b">
-              {(["all", "announcements", "messages"] as FilterType[]).map(
-                (filter) => (
-                  <button
-                    key={filter}
-                    onClick={() => setActiveFilter(filter)}
-                    className={`flex-1 px-3 py-2 text-xs font-medium capitalize transition-colors ${
-                      activeFilter === filter
-                        ? "text-zh-primary border-b-2 border-zh-primary"
-                        : "text-gray-500 hover:text-gray-700"
-                    }`}
-                  >
-                    {filter === "all" ? "All" : filter}
-                    {filter === "announcements" && unreadAnnouncements > 0 && (
-                      <span className="ml-1 text-[10px] bg-zh-primary text-white px-1.5 py-0.5 rounded-full">
-                        {unreadAnnouncements}
-                      </span>
-                    )}
-                    {filter === "messages" && unreadNotifications > 0 && (
-                      <span className="ml-1 text-[10px] bg-zh-primary text-white px-1.5 py-0.5 rounded-full">
-                        {unreadNotifications}
-                      </span>
-                    )}
-                  </button>
-                )
-              )}
+              {(["announcements", "messages"] as FilterType[]).map((filter) => (
+                <button
+                  key={filter}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`flex-1 px-3 py-2 text-xs font-medium capitalize transition-colors ${
+                    activeFilter === filter
+                      ? "text-zh-primary border-b-2 border-zh-primary"
+                      : "text-gray-500 hover:text-gray-700"
+                  }`}
+                >
+                  {filter === "announcements" ? "Announcements" : "Messages"}
+                  {filter === "announcements" && unreadAnnouncements > 0 && (
+                    <span className="ml-1 text-[10px] bg-zh-primary text-white px-1.5 py-0.5 rounded-full">
+                      {unreadAnnouncements}
+                    </span>
+                  )}
+                  {filter === "messages" && unreadNotifications > 0 && (
+                    <span className="ml-1 text-[10px] bg-zh-primary text-white px-1.5 py-0.5 rounded-full">
+                      {unreadNotifications}
+                    </span>
+                  )}
+                </button>
+              ))}
             </div>
 
             {/* Items List */}
             <div className="max-h-96 min-h-[200px] overflow-y-auto">
-              {filteredItems.length === 0 ? (
+              {/* For "messages" tab, show support conversations list */}
+              {activeFilter === "messages" && user ? (
+                supportConversations.length === 0 ? (
+                  <div className="p-8 text-center">
+                    <MessageCircle className="w-12 h-12 text-gray-200 mx-auto mb-3" />
+                    <p className="text-gray-500 text-sm">No messages yet!</p>
+                    <p className="text-gray-400 text-xs mt-1">
+                      When our team messages you, they'll appear here
+                    </p>
+                  </div>
+                ) : (
+                  <div className="divide-y">
+                    {supportConversations.slice(0, 5).map((conv) => (
+                      <Link
+                        key={conv.id}
+                        href="/notifications?tab=support"
+                        onClick={() => setIsOpen(false)}
+                        className={`block py-3 px-4 hover:bg-gray-50 transition-colors ${
+                          conv.unreadCount > 0 ? "bg-purple-600/5" : ""
+                        }`}
+                      >
+                        <div className="flex gap-3">
+                          <div className="shrink-0 w-8 h-8 rounded-full bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center">
+                            <MessageCircle className="w-4 h-4 text-white" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="font-medium text-sm text-zh-headline truncate">
+                                {conv.subject || "Support Conversation"}
+                              </p>
+                              {conv.unreadCount > 0 && (
+                                <span className="shrink-0 w-5 h-5 bg-zh-primary rounded-full text-white text-xs font-bold flex items-center justify-center">
+                                  {conv.unreadCount}
+                                </span>
+                              )}
+                            </div>
+                            {conv.lastMessage && (
+                              <p className="text-xs text-gray-500 truncate mt-0.5">
+                                {conv.lastMessage.sender_type === "customer"
+                                  ? "You: "
+                                  : "Support: "}
+                                {conv.lastMessage.content}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                    {supportConversations.length > 5 && (
+                      <Link
+                        href="/notifications?tab=support"
+                        onClick={() => setIsOpen(false)}
+                        className="block py-3 px-4 text-center text-sm text-zh-primary hover:underline"
+                      >
+                        View all {supportConversations.length} conversations →
+                      </Link>
+                    )}
+                  </div>
+                )
+              ) : filteredItems.length === 0 ? (
                 <div className="p-8 text-center">
                   <Bell className="w-12 h-12 text-gray-200 mx-auto mb-3" />
-                  <p className="text-gray-500 text-sm">No notifications yet!</p>
+                  <p className="text-gray-500 text-sm">
+                    {activeFilter === "announcements"
+                      ? "No announcements yet!"
+                      : "No notifications yet!"}
+                  </p>
                 </div>
               ) : (
                 <div className="divide-y">

@@ -122,7 +122,7 @@ export default function FAQPage() {
   return (
     <>
       <Header />
-      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+      <main className="pb-10 min-h-screen glass-page-section">
         {/* Gradient Orbs Background */}
         <HeroOrbs />
 

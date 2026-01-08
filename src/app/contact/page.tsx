@@ -56,7 +56,7 @@ export default function ContactPage() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto py-16 text-center">
             <motion.div
@@ -101,7 +101,7 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 glass-page-section relative min-h-screen">
+      <main className="pb-20 glass-page-section relative min-h-screen">
         <HeroOrbs />
 
         {/* Page Header */}

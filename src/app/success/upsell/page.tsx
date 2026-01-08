@@ -141,7 +141,7 @@ function UpsellContent() {
   return (
     <>
       <Header />
-      <main className="min-h-screen glass-page-section relative pt-24 pb-20">
+      <main className="min-h-screen glass-page-section relative pb-20">
         <HeroOrbs />
         {/* Urgency Bar */}
         <div className="fixed top-20 left-0 right-0 z-40 bg-zh-headline text-white py-3 px-4">

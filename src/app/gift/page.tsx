@@ -120,7 +120,7 @@ function GiftRedeemContent() {
   };
 
   return (
-    <main className="pt-24 pb-20 min-h-screen bg-linear-to-br from-purple-50 via-white to-pink-50">
+    <main className="pb-20 min-h-screen bg-linear-to-br from-purple-50 via-white to-pink-50">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Success State */}
         {redemptionResult ? (
@@ -350,7 +350,7 @@ export default function GiftRedeemPage() {
       <Header />
       <Suspense
         fallback={
-          <main className="pt-24 pb-20 min-h-screen flex items-center justify-center">
+          <main className="pb-20 min-h-screen flex items-center justify-center">
             <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
           </main>
         }

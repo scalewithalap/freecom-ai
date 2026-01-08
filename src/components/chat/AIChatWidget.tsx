@@ -36,11 +36,38 @@ export function AIChatWidget() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showWelcome, setShowWelcome] = useState(true);
+  const [isFeatureEnabled, setIsFeatureEnabled] = useState<boolean | null>(
+    null
+  );
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Hide on admin pages
   const isAdminPage = pathname?.startsWith("/admin");
+
+  // Check if support_chat feature is enabled
+  useEffect(() => {
+    const checkFeatureEnabled = async () => {
+      try {
+        const res = await fetch("/api/ai/features");
+        if (res.ok) {
+          const data = await res.json();
+          const supportChatFeature = data.features?.find(
+            (f: any) => f.feature_key === "support_chat"
+          );
+          setIsFeatureEnabled(supportChatFeature?.is_active ?? false);
+        } else {
+          // If API fails, default to hidden
+          setIsFeatureEnabled(false);
+        }
+      } catch (error) {
+        console.error("Error checking chat feature status:", error);
+        setIsFeatureEnabled(false);
+      }
+    };
+
+    checkFeatureEnabled();
+  }, []);
 
   // Scroll to bottom on new messages
   useEffect(() => {
@@ -131,7 +158,11 @@ export function AIChatWidget() {
     }
   };
 
-  if (!isLoaded || isAdminPage) return null;
+  // Don't render if: not loaded, on admin page, or feature is disabled
+  if (!isLoaded || isAdminPage || isFeatureEnabled === false) return null;
+
+  // Still loading feature status - don't show yet
+  if (isFeatureEnabled === null) return null;
 
   return (
     <>

@@ -265,7 +265,7 @@ export default function AffiliateDashboard() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-6xl mx-auto px-4 py-16 text-center">
             <motion.div
@@ -293,7 +293,7 @@ export default function AffiliateDashboard() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <motion.div
@@ -328,7 +328,7 @@ export default function AffiliateDashboard() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative overflow-hidden">
+        <main className="pb-20 min-h-screen glass-page-section relative overflow-hidden">
           <HeroOrbs />
           <div className="relative z-10 max-w-4xl mx-auto px-4 py-16">
             <motion.div
@@ -442,7 +442,7 @@ export default function AffiliateDashboard() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <motion.div
@@ -508,7 +508,7 @@ export default function AffiliateDashboard() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+      <main className="pb-20 min-h-screen glass-page-section relative">
         <HeroOrbs />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Premium Header */}

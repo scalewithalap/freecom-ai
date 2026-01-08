@@ -165,12 +165,6 @@ export function ProductCard({
           {/* Rating */}
           {rating !== null && (
             <div className="flex items-center gap-1.5 mb-2.5">
-              {rating > 0 && (
-                <Badge className="bg-zh-primary text-white border-0 flex items-center gap-1">
-                  <Star className="w-3 h-3 fill-current" />
-                  {rating.toFixed(0)}
-                </Badge>
-              )}
               <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
@@ -183,7 +177,12 @@ export function ProductCard({
                   />
                 ))}
               </div>
-
+              {rating > 0 && (
+                <Badge className="bg-zh-primary text-white border-0 flex items-center gap-1">
+                  <Star className="w-3 h-3 fill-current" />
+                  {rating.toFixed(0)}
+                </Badge>
+              )}
               <span className="text-gray-500 text-sm">
                 ({reviewCount == 0 ? "No reviews" : `${reviewCount} reviews`})
               </span>

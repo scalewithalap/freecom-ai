@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Search, LayoutGrid, List, type LucideIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { useTopBar } from "@/contexts/TopBarContext";
 
 interface PageHeaderBadge {
   icon: LucideIcon;
@@ -63,20 +64,23 @@ export function PageHeader({
 }: PageHeaderProps) {
   const prefersReducedMotion = useReducedMotion();
   const shouldAnimate = !prefersReducedMotion;
+  const { isTopBarVisible } = useTopBar();
 
   // Check if right side controls should be shown
   const hasControls =
     (showSearch && onSearchChange) || (showViewToggle && onViewModeChange);
 
   return (
-    <div className="relative z-10 glass-hero-section px-4 sm:px-6 py-2">
+    <div
+      className={`relative z-10 glass-hero-section py-2 transition-all duration-300 ${isTopBarVisible ? "pt-30" : "pt-20"}`}
+    >
       <motion.div
         className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
         initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
         animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.5 }}
       >
-        <div className="glass-content-card w-[95%] mx-4 sm:mx-6 lg:mx-8 mt-4 mb-4 rounded-2xl max-w-[1440px] xl:mx-auto">
+        <div className="glass-content-card w-full mt-4 mb-4 rounded-2xl max-w-[1440px] mx-auto">
           <div className="p-8">
             <div
               className={`flex flex-col ${hasControls ? "md:flex-row md:items-center md:justify-between" : ""} gap-4`}

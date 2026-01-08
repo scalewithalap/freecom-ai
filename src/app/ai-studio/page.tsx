@@ -271,7 +271,7 @@ export default function AIToolsPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-linear-to-br from-purple-50 via-white to-white pt-24 pb-16">
+      <main className="min-h-screen bg-linear-to-br from-purple-50 via-white to-white pb-16">
         {/* Hero Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div

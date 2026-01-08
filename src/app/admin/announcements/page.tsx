@@ -99,8 +99,8 @@ const PRIORITIES = [
 
 const AUDIENCES = [
   { value: "all", label: "All Users" },
-  { value: "subscribers", label: "Subscribers Only" },
-  { value: "premium", label: "Premium Only" },
+  { value: "premium", label: "Premium Users" },
+  { value: "free", label: "Free Users" },
 ];
 
 export default function AdminAnnouncementsPage() {
@@ -627,7 +627,7 @@ export default function AdminAnnouncementsPage() {
           }
         }}
       >
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
               {editingAnnouncement
@@ -668,7 +668,7 @@ export default function AdminAnnouncementsPage() {
             </div>
 
             {/* Category & Priority */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-3">
               <div>
                 <Label>Category</Label>
                 <Select

@@ -15,7 +15,7 @@ export default function RefundPolicyPage() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20">
+      <main className="pb-20">
         {/* Hero Header */}
         <section className="glass-hero-section py-8 relative">
           <HeroOrbs />

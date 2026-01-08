@@ -273,7 +273,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main className="pt-25 pb-10 min-h-screen">
+      <main className="pb-10 min-h-screen">
         {/* Hero Section */}
         <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Gradient Orbs Background */}

@@ -162,7 +162,7 @@ export default function CartPage() {
   return (
     <>
       <Header />
-      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+      <main className="pb-10 min-h-screen glass-page-section">
         <HeroOrbs />
         <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Page Header */}

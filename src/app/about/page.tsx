@@ -52,7 +52,7 @@ export default function AboutPage() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 glass-page-section relative min-h-screen">
+      <main className="pb-20 glass-page-section relative min-h-screen">
         <HeroOrbs />
 
         {/* Page Header */}

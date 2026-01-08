@@ -116,10 +116,10 @@ export function PushNotificationPrompt({
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -100, opacity: 0 }}
-          className="fixed top-20 left-4 right-4 md:left-auto md:right-6 md:max-w-sm z-40"
+          className="fixed top-15 right-2 md:max-w-sm z-90"
         >
           <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-200/60 p-5 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-purple-600 to-(--zh-primary)" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-purple-600 to-zh-primary" />
 
             <button
               onClick={handleDismiss}
@@ -151,7 +151,7 @@ export function PushNotificationPrompt({
                   <Button
                     onClick={handleSubscribe}
                     disabled={isLoading}
-                    className="flex-1 bg-linear-to-r from-purple-600 to-(--zh-primary) hover:opacity-90 text-white font-bold rounded-xl"
+                    className="flex-1 bg-linear-to-r from-purple-600 to-zh-primary hover:opacity-90 text-white font-bold rounded-xl"
                   >
                     {isLoading ? "Enabling..." : "Enable Notifications"}
                   </Button>

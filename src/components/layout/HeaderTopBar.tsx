@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { X } from "lucide-react";
+import { useTopBar } from "@/contexts/TopBarContext";
 
 export function HeaderTopBar() {
-  const [isVisible, setIsVisible] = useState(true);
+  const { isTopBarVisible, dismissTopBar } = useTopBar();
 
-  if (!isVisible) return null;
+  if (!isTopBarVisible) return null;
 
   return (
     <div className="w-full dark-gradient-background text-white">
@@ -23,7 +23,7 @@ export function HeaderTopBar() {
         </div>
 
         <button
-          onClick={() => setIsVisible(false)}
+          onClick={dismissTopBar}
           className="sm:absolute sm:right-4 p-1 mr-5 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
           aria-label="Dismiss Topbar"
         >

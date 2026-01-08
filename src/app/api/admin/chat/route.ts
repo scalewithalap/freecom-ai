@@ -102,7 +102,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/admin/chat - Admin reply to conversation
+// POST /api/admin/chat - Admin reply to conversation OR start new conversation
 export async function POST(request: NextRequest) {
   try {
     const { userId } = await auth();
@@ -118,14 +118,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { conversationId, content } = body;
-
-    if (!conversationId || !content?.trim()) {
-      return NextResponse.json(
-        { error: "Conversation ID and content are required" },
-        { status: 400 }
-      );
-    }
+    const { action, conversationId, customerId, content, subject } = body;
 
     const supabase = createServerSupabaseClient();
 
@@ -140,6 +133,69 @@ export async function POST(request: NextRequest) {
         "Support Team";
     } catch {
       // Use default
+    }
+
+    // Handle starting a new conversation (admin-initiated)
+    if (action === "startConversation") {
+      if (!customerId || !content?.trim()) {
+        return NextResponse.json(
+          { error: "Customer ID and content are required" },
+          { status: 400 }
+        );
+      }
+
+      // Create conversation
+      const { data: conversation, error: convError } = await (supabase as any)
+        .from("support_conversations")
+        .insert({
+          customer_id: customerId,
+          subject: subject || "Message from Support",
+          status: "pending",
+          priority: "normal",
+          assigned_admin_id: userId,
+          last_message_at: new Date().toISOString(),
+        })
+        .select()
+        .single();
+
+      if (convError) {
+        console.error("Error creating conversation:", convError);
+        return NextResponse.json(
+          { error: "Failed to create conversation" },
+          { status: 500 }
+        );
+      }
+
+      // Create first message
+      const { data: message, error: msgError } = await (supabase as any)
+        .from("support_messages")
+        .insert({
+          conversation_id: conversation.id,
+          sender_type: "admin",
+          sender_id: userId,
+          sender_name: adminName,
+          content,
+        })
+        .select()
+        .single();
+
+      if (msgError) {
+        console.error("Error creating message:", msgError);
+        return NextResponse.json(
+          { error: "Failed to send message" },
+          { status: 500 }
+        );
+      }
+
+      return NextResponse.json({ conversation, message });
+    }
+
+    // Default: Reply to existing conversation
+    if (!conversationId || !content?.trim()) {
+      return NextResponse.json(
+        { error: "Conversation ID and content are required" },
+        { status: 400 }
+      );
     }
 
     // Create message
@@ -163,10 +219,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Update conversation status to pending (waiting for customer)
+    // Update conversation status and last_message_at
     await (supabase as any)
       .from("support_conversations")
-      .update({ status: "pending", assigned_admin_id: userId })
+      .update({
+        status: "pending",
+        assigned_admin_id: userId,
+        last_message_at: new Date().toISOString(),
+      })
       .eq("id", conversationId);
 
     return NextResponse.json({ message });

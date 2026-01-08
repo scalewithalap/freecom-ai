@@ -429,7 +429,7 @@ export default function ShopPage() {
   return (
     <>
       <Header />
-      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+      <main className="pb-10 min-h-screen glass-page-section">
         {/* Gradient Orbs Background */}
         <HeroOrbs />
         {/* Page Header */}
@@ -470,7 +470,7 @@ export default function ShopPage() {
         </PageHeader>
 
         {/* Products Content */}
-        <div className="max-w-[1440px] mx-auto w-[95%] px-5 pt-2 pb-8">
+        <div className="max-w-[1440px] mx-auto pt-2 pb-8">
           <div className="flex gap-8">
             {/* Desktop Sidebar Filters */}
             <aside className="hidden lg:block w-[290px] shrink-0">

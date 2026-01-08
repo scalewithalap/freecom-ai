@@ -104,7 +104,7 @@ export default function CartRestorePage() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <div className="glass-content-card p-12">
@@ -122,7 +122,7 @@ export default function CartRestorePage() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <div className="glass-content-card p-12">
@@ -151,7 +151,7 @@ export default function CartRestorePage() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+      <main className="pb-20 min-h-screen glass-page-section relative">
         <HeroOrbs />
         <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
           <motion.div

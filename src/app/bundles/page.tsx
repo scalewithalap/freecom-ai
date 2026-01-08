@@ -303,7 +303,7 @@ export default function BundlesPage() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center py-32">
             <div className="glass-content-card p-12 text-center">
@@ -321,7 +321,7 @@ export default function BundlesPage() {
     return (
       <>
         <Header />
-        <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+        <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
             <div className="glass-content-card p-12 max-w-md mx-auto">
@@ -352,7 +352,7 @@ export default function BundlesPage() {
   return (
     <>
       <Header />
-      <main className="pt-25 pb-10 min-h-screen glass-page-section">
+      <main className="pb-10 min-h-screen glass-page-section">
         {/* Gradient Orbs Background */}
         <HeroOrbs />
         {/* Page Header */}

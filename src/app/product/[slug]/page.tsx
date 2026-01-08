@@ -228,7 +228,7 @@ export default function ProductPage({
     return (
       <>
         <Header />
-        <main className="min-h-screen pt-24 glass-page-section relative">
+        <main className="min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
             <div className="glass-content-card p-12 text-center">
@@ -246,7 +246,7 @@ export default function ProductPage({
     return (
       <>
         <Header />
-        <main className="min-h-screen pt-24 glass-page-section relative">
+        <main className="min-h-screen glass-page-section relative">
           <MinimalOrbs />
           <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 min-h-[60vh]">
             <motion.div

@@ -124,7 +124,7 @@ function SearchContent() {
   return (
     <>
       <Header />
-      <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
+      <main className="pb-20 min-h-screen glass-page-section relative">
         <HeroOrbs />
         <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto py-8">
           {/* Back Link */}
