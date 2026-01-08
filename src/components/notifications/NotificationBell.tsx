@@ -97,10 +97,12 @@ const AnnouncementIcon = ({ category }: { category: string }) => {
 
 export interface NotificationBellProps {
   position?: "bottom-right" | "top-left" | "top-right";
+  badgePosition?: "default" | "sidebar";
 }
 
 export function NotificationBell({
   position = "bottom-right",
+  badgePosition = "default",
 }: NotificationBellProps) {
   const { user, isLoaded } = useUser();
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -363,7 +365,13 @@ export function NotificationBell({
         >
           <Bell className="w-5 h-5" />
           {totalUnread > 0 && (
-            <span className="absolute top-1 right-1 h-4 w-4 bg-[#CB0000] text-white text-[11px] font-semibold rounded-full flex items-center justify-center transform translate-x-1 -translate-y-1">
+            <span
+              className={`absolute bg-[#CB0000] text-white font-semibold rounded-full flex items-center justify-center ${
+                badgePosition === "sidebar"
+                  ? "-top-2 -right-2 h-5 w-5 text-[11px]"
+                  : "top-0 right-0 h-4 w-4 text-[10px]"
+              }`}
+            >
               {totalUnread > 9 ? "9+" : totalUnread}
             </span>
           )}

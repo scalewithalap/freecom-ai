@@ -42,13 +42,47 @@ import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
+import { type LucideIcon } from "lucide-react";
+
 // Admin emails
 const ADMIN_EMAILS = process.env.NEXT_PUBLIC_ADMIN_EMAILS?.split(",").map(
   (email) => email.trim().toLowerCase()
 );
 
-// AI Navigation items
-const aiNavItems = [
+// Icon mapping for dynamic AI tools from database
+const ICON_MAP: Record<string, LucideIcon> = {
+  search: Search,
+  brain: Brain,
+  "file-search": FileSearch,
+  sparkles: Sparkles,
+  "pen-tool": PenTool,
+  "book-open": BookOpen,
+  image: ImageIcon,
+  film: Film,
+  music: Music,
+  lightbulb: Lightbulb,
+  "credit-card": CreditCard,
+};
+
+interface AIFeature {
+  id: string;
+  feature_key: string;
+  name: string;
+  description: string | null;
+  href: string | null;
+  icon_key: string | null;
+  display_order: number;
+}
+
+interface AINavItem {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  description: string;
+}
+
+// Fallback AI Navigation items
+const FALLBACK_AI_TOOLS: AINavItem[] = [
   {
     name: "Growth Engine",
     href: "/growth-engine",
@@ -317,6 +351,41 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
   const { items, openCart } = useCartStore();
   const cartItemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
+  // Dynamic AI tools from Supabase
+  const [aiNavItems, setAiNavItems] = useState<AINavItem[]>(FALLBACK_AI_TOOLS);
+
+  // Fetch AI tools from API
+  useEffect(() => {
+    const fetchAITools = async () => {
+      try {
+        const res = await fetch("/api/ai/features");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.features && data.features.length > 0) {
+            // Filter out support_chat and map to nav item format
+            const tools: AINavItem[] = data.features
+              .filter(
+                (f: AIFeature) => f.feature_key !== "support_chat" && f.href
+              )
+              .map((f: AIFeature) => ({
+                name: f.name,
+                href: f.href || "/ai-tools",
+                icon: ICON_MAP[f.icon_key || "sparkles"] || Sparkles,
+                description: f.description || "",
+              }));
+            if (tools.length > 0) {
+              setAiNavItems(tools);
+            }
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching AI tools for sidebar:", error);
+        // Keep using fallback
+      }
+    };
+    fetchAITools();
+  }, []);
+
   // Persist collapsed state
   useEffect(() => {
     localStorage.setItem("ai_sidebar_collapsed", String(isCollapsed));
@@ -386,16 +455,9 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
               )}
               {aiNavItems.map((item) => {
                 const isActive = pathname.startsWith(item.href);
-                const NavLink = (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`group relative flex items-center gap-3 px-3 py-2.5 text-md font-semibold transition-all duration-200 ${
-                      isActive
-                        ? "bg-linear-to-r to-purple-600 from-zh-primary text-white shadow-lg shadow-purple-600/25"
-                        : "text-gray-700 hover:bg-gray-50 hover:text-zh-primary hover:border border-gray-200"
-                    } ${isCollapsed ? "justify-center px-0 w-10 h-10 rounded-full" : "rounded-xl"}`}
-                  >
+
+                const linkContent = (
+                  <>
                     <item.icon
                       className={`w-5 h-5 shrink-0 transition-colors ${
                         isActive
@@ -409,21 +471,48 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                     {isActive && !isCollapsed && (
                       <ChevronRight className="w-4 h-4 ml-auto" />
                     )}
-                  </Link>
+                  </>
                 );
 
+                // Collapsed: Show title + description in tooltip
+                // Expanded: Show only description in tooltip on hover
                 return isCollapsed ? (
                   <PremiumTooltip
                     key={item.href}
-                    description={item.name}
+                    title={item.name}
+                    description={item.description}
                     side="right"
-                    size="lg"
-                    asChild={false}
+                    size="md"
                   >
-                    {NavLink}
+                    <Link
+                      href={item.href}
+                      className={`group relative flex items-center justify-center w-10 h-10 rounded-full text-md font-semibold transition-all duration-200 ${
+                        isActive
+                          ? "bg-linear-to-r to-purple-600 from-zh-primary text-white shadow-lg shadow-purple-600/25"
+                          : "text-gray-700 hover:bg-gray-50 hover:text-zh-primary"
+                      }`}
+                    >
+                      {linkContent}
+                    </Link>
                   </PremiumTooltip>
                 ) : (
-                  NavLink
+                  <PremiumTooltip
+                    key={item.href}
+                    description={item.description}
+                    side="right"
+                    size="md"
+                  >
+                    <Link
+                      href={item.href}
+                      className={`group relative flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-md font-semibold transition-all duration-200 ${
+                        isActive
+                          ? "bg-linear-to-r to-purple-600 from-zh-primary text-white shadow-lg shadow-purple-600/25"
+                          : "text-gray-700 hover:bg-gray-50 hover:text-zh-primary hover:border border-gray-200"
+                      }`}
+                    >
+                      {linkContent}
+                    </Link>
+                  </PremiumTooltip>
                 );
               })}
             </nav>
@@ -486,7 +575,10 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                     side={isCollapsed ? "right" : "bottom"}
                   >
                     <div className="relative w-10 h-10 flex items-center justify-center rounded-full text-gray-700 bg-white border border-gray-200 hover:text-purple-600 hover:border-purple-200 hover:shadow-md transition-all cursor-pointer">
-                      <NotificationBell position="top-left" />
+                      <NotificationBell
+                        position="top-left"
+                        badgePosition="sidebar"
+                      />
                     </div>
                   </PremiumTooltip>
                 </div>
