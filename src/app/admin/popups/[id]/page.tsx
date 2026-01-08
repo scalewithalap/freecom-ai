@@ -171,7 +171,7 @@ export default function AdminPopupEditPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
+        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
       </div>
     );
   }
@@ -185,7 +185,7 @@ export default function AdminPopupEditPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -275,14 +275,14 @@ export default function AdminPopupEditPage() {
                   onClick={() => handleChange("target_audience", option.value)}
                   className={`p-4 rounded-lg border-2 transition-all ${
                     formData.target_audience === option.value
-                      ? "border-[#CB0000] bg-red-50"
+                      ? "border-zh-primary bg-red-50"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
                   <option.icon
                     className={`w-6 h-6 mx-auto mb-2 ${
                       formData.target_audience === option.value
-                        ? "text-[#CB0000]"
+                        ? "text-zh-primary"
                         : "text-gray-400"
                     }`}
                   />
@@ -318,14 +318,14 @@ export default function AdminPopupEditPage() {
                   onClick={() => handleChange("trigger_type", option.value)}
                   className={`p-4 rounded-lg border-2 transition-all ${
                     formData.trigger_type === option.value
-                      ? "border-[#CB0000] bg-red-50"
+                      ? "border-zh-primary bg-red-50"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
                   <option.icon
                     className={`w-6 h-6 mx-auto mb-2 ${
                       formData.trigger_type === option.value
-                        ? "text-[#CB0000]"
+                        ? "text-zh-primary"
                         : "text-gray-400"
                     }`}
                   />
@@ -390,7 +390,7 @@ export default function AdminPopupEditPage() {
                   onClick={() => handleChange("frequency", option.value)}
                   className={`p-4 rounded-lg border-2 transition-all ${
                     formData.frequency === option.value
-                      ? "border-[#CB0000] bg-red-50"
+                      ? "border-zh-primary bg-red-50"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -439,14 +439,14 @@ export default function AdminPopupEditPage() {
                   onClick={() => handleChange("position", option.value)}
                   className={`p-4 rounded-lg border-2 transition-all ${
                     formData.position === option.value
-                      ? "border-[#CB0000] bg-red-50"
+                      ? "border-zh-primary bg-red-50"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
                   <option.icon
                     className={`w-6 h-6 mx-auto mb-2 ${
                       formData.position === option.value
-                        ? "text-[#CB0000]"
+                        ? "text-zh-primary"
                         : "text-gray-400"
                     }`}
                   />
@@ -611,7 +611,7 @@ export default function AdminPopupEditPage() {
             <Button
               type="submit"
               disabled={saving}
-              className="bg-[#CB0000] hover:bg-purple-600"
+              className="bg-zh-primary hover:bg-purple-600"
             >
               {saving ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />

@@ -138,7 +138,7 @@ export default function AnalyticsDashboard() {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading analytics...</p>
         </div>
       </div>
@@ -157,7 +157,7 @@ export default function AnalyticsDashboard() {
             You do not have permission to access the admin dashboard.
           </p>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -403,7 +403,7 @@ export default function AnalyticsDashboard() {
                     <ul className="text-sm text-gray-600 space-y-1">
                       <li>
                         • User to Customer Rate:{" "}
-                        <span className="font-medium text-[#CB0000]">
+                        <span className="font-medium text-zh-primary">
                           {data.funnelData[0]?.value > 0
                             ? Math.round(
                                 (data.funnelData[1].value /

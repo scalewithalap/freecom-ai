@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
 import {
   HelpCircle,
-  Search,
   ChevronDown,
   ChevronUp,
   Loader2,
@@ -17,6 +16,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {
   HeroOrbs,
   staggerContainer,
@@ -127,45 +127,16 @@ export default function FAQPage() {
         <HeroOrbs />
 
         {/* Page Header */}
-        <div className="relative z-10 glass-hero-section px-4 sm:px-6 py-2">
-          <motion.div
-            className="glass-content-card w-[95%] mx-4 sm:mx-6 lg:mx-8 mt-4 mb-4 rounded-2xl max-w-[1440px] xl:mx-auto"
-            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="p-8">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
-                      <HelpCircle className="w-5 h-5 text-[#CB0000]" />
-                    </div>
-                    <h1 className="font-heading gradient-text text-3xl md:text-4xl pb-0.5 font-bold">
-                      Frequently Asked Questions
-                    </h1>
-                  </div>
-                  <p className="text-[#1a1a1a]/70 max-w-xl text-lg">
-                    Find answers to common questions about our products,
-                    subscriptions, AI tools, and more.
-                  </p>
-                </div>
-
-                {/* Search Bar */}
-                <div className="relative w-full md:w-80">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Search questions..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 bg-white/80 border border-gray-200 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000] transition-colors"
-                  />
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+        <PageHeader
+          icon={HelpCircle}
+          title="Frequently Asked"
+          gradientTitle="Questions"
+          subtitle="Find answers to common questions about our products, subscriptions, AI tools, and more."
+          showSearch={true}
+          searchPlaceholder="Search questions..."
+          searchValue={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
 
         {/* Category Tabs */}
         {categories.length > 0 && (
@@ -180,7 +151,7 @@ export default function FAQPage() {
                 onClick={() => setActiveCategory(null)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   !activeCategory
-                    ? "bg-[#CB0000] text-white shadow-sm"
+                    ? "bg-zh-primary text-white shadow-sm"
                     : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
                 }`}
               >
@@ -194,7 +165,7 @@ export default function FAQPage() {
                     onClick={() => setActiveCategory(cat.slug)}
                     className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
                       activeCategory === cat.slug
-                        ? "bg-[#CB0000] text-white shadow-sm"
+                        ? "bg-zh-primary text-white shadow-sm"
                         : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
                     }`}
                   >
@@ -211,7 +182,7 @@ export default function FAQPage() {
         <section className="max-w-[1440px] mx-auto w-[95%] px-4 sm:px-6 lg:px-8">
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-10 h-10 text-[#CB0000] animate-spin" />
+              <Loader2 className="w-10 h-10 text-zh-primary animate-spin" />
             </div>
           ) : filteredGrouped.length === 0 ? (
             <div className="glass-content-card p-12 text-center rounded-2xl">
@@ -229,7 +200,7 @@ export default function FAQPage() {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="mt-4 text-[#CB0000] hover:underline font-medium"
+                  className="mt-4 text-zh-primary hover:underline font-medium"
                 >
                   Clear search
                 </button>
@@ -283,8 +254,8 @@ export default function FAQPage() {
                       {/* Category Header */}
                       <div className="p-5 border-b border-gray-100 bg-gray-50/60">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
-                            <Icon className="w-5 h-5 text-[#CB0000]" />
+                          <div className="w-10 h-10 rounded-xl bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center">
+                            <Icon className="w-5 h-5 text-zh-primary" />
                           </div>
                           <div>
                             <h2 className="text-lg font-semibold text-gray-900">
@@ -336,7 +307,7 @@ export default function FAQPage() {
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#CB0000] hover:bg-purple-600 text-white font-semibold rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-zh-primary hover:bg-purple-600 text-white font-semibold rounded-xl transition-colors"
             >
               Contact Support
             </a>
@@ -365,14 +336,14 @@ function FAQItem({ faq, isExpanded, onToggle, shouldAnimate }: FAQItemProps) {
         className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-50/50 transition-colors group"
         aria-expanded={isExpanded}
       >
-        <span className="font-medium text-gray-900 pr-4 group-hover:text-[#CB0000] transition-colors">
+        <span className="font-medium text-gray-900 pr-4 group-hover:text-zh-primary transition-colors">
           {faq.question}
         </span>
-        <span className="shrink-0 w-8 h-8 rounded-full bg-gray-100 group-hover:bg-[#CB0000]/10 flex items-center justify-center transition-colors">
+        <span className="shrink-0 w-8 h-8 rounded-full bg-gray-100 group-hover:bg-zh-primary/10 flex items-center justify-center transition-colors">
           {isExpanded ? (
-            <ChevronUp className="w-4 h-4 text-gray-600 group-hover:text-[#CB0000]" />
+            <ChevronUp className="w-4 h-4 text-gray-600 group-hover:text-zh-primary" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-gray-600 group-hover:text-[#CB0000]" />
+            <ChevronDown className="w-4 h-4 text-gray-600 group-hover:text-zh-primary" />
           )}
         </span>
       </button>

@@ -145,7 +145,7 @@ export function SearchBar({
             onChange={handleInputChange}
             onFocus={() => query && setIsOpen(true)}
             placeholder="Search products..."
-            className="w-full pl-10 pr-10 py-2.5 bg-gray-100 border-0 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#CB0000] focus:bg-white transition-all"
+            className="w-full pl-10 pr-10 py-2.5 bg-gray-100 border-0 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-zh-primary focus:bg-white transition-all"
           />
           {query && (
             <button
@@ -168,7 +168,7 @@ export function SearchBar({
         <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden z-50 max-h-[400px] overflow-y-auto">
           {isLoading ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="w-6 h-6 text-[#CB0000] animate-spin" />
+              <Loader2 className="w-6 h-6 text-zh-primary animate-spin" />
             </div>
           ) : results.length > 0 ? (
             <>
@@ -194,11 +194,11 @@ export function SearchBar({
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-[#070707] truncate text-sm">
+                      <p className="font-medium text-zh-headline truncate text-sm">
                         {result.name}
                       </p>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-[#CB0000]">
+                        <span className="text-sm font-semibold text-zh-primary">
                           ${result.price}
                         </span>
                         <span
@@ -221,7 +221,7 @@ export function SearchBar({
               {/* View All Results */}
               <button
                 onClick={handleSubmit}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-gray-50 text-[#CB0000] font-medium hover:bg-gray-100 transition-colors text-sm"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-gray-50 text-zh-primary font-medium hover:bg-gray-100 transition-colors text-sm"
               >
                 View all results for &quot;{query}&quot;
                 <ArrowRight className="w-4 h-4" />
@@ -235,7 +235,7 @@ export function SearchBar({
               </p>
               <Link
                 href="/shop"
-                className="text-[#CB0000] text-sm hover:underline mt-1 inline-block"
+                className="text-zh-primary text-sm hover:underline mt-1 inline-block"
               >
                 Browse all products
               </Link>

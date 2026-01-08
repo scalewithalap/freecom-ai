@@ -77,7 +77,7 @@ export function UpgradePrompt({
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-linear-to-r from-[#CB0000] to-purple-600 text-white px-4 py-3 rounded-xl flex items-center justify-between"
+        className="bg-linear-to-r from-zh-primary to-purple-600 text-white px-4 py-3 rounded-xl flex items-center justify-between"
       >
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
@@ -97,7 +97,7 @@ export function UpgradePrompt({
         <Link
           href="/pricing"
           onClick={onUpgradeClick}
-          className="px-4 py-2 bg-white text-[#CB0000] hover:text-purple-600 font-bold rounded-xl transition-colors flex items-center gap-2"
+          className="px-4 py-2 bg-white text-zh-primary hover:text-purple-600 font-bold rounded-xl transition-colors flex items-center gap-2"
         >
           Upgrade Now
           <ArrowRight className="w-4 h-4" />

@@ -94,7 +94,7 @@ export default function AdminSettings() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
+        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
       </div>
     );
   }
@@ -108,7 +108,7 @@ export default function AdminSettings() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -130,8 +130,8 @@ export default function AdminSettings() {
           {/* Cache Management */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 rounded-lg flex items-center justify-center">
-                <RefreshCw className="w-5 h-5 text-[#CB0000]" />
+              <div className="w-10 h-10 bg-linear-to-br from-zh-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
+                <RefreshCw className="w-5 h-5 text-zh-primary" />
               </div>
               <div>
                 <h2 className="font-heading font-bold text-xl">
@@ -165,7 +165,7 @@ export default function AdminSettings() {
                     className={`min-w-[140px] ${
                       cacheCleared
                         ? "bg-green-500 hover:bg-green-600"
-                        : "bg-[#CB0000] hover:bg-purple-600"
+                        : "bg-zh-primary hover:bg-purple-600"
                     }`}
                   >
                     {clearingCache ? (

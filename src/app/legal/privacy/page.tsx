@@ -5,6 +5,7 @@ import { Shield, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 
 export default function PrivacyPage() {
@@ -16,42 +17,29 @@ export default function PrivacyPage() {
       <Header />
       <main className="pt-24 pb-20">
         {/* Hero Header */}
-        <section className="glass-hero-section py-12 relative">
+        <section className="glass-hero-section py-8 relative">
           <HeroOrbs />
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.5 }}
+          <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
+            <Link
+              href="/"
+              className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-6 transition-colors group text-sm"
             >
-              <Link
-                href="/"
-                className="inline-flex items-center text-[#1a1a1a]/60 hover:text-[#CB0000] mb-6 transition-colors group text-sm"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                Back to Home
-              </Link>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
-                  <Shield className="w-6 h-6 text-[#CB0000]" />
-                </div>
-                <div>
-                  <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
-                    Privacy Policy
-                  </h1>
-                  <p className="text-[#1a1a1a]/50 text-sm">
-                    Last updated: December 17, 2024
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+              <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
+              Back to Home
+            </Link>
+            <PageHeader
+              icon={Shield}
+              title="Privacy"
+              gradientTitle="Policy"
+              subtitle="Last updated: December 17, 2024"
+            />
           </div>
         </section>
 
         {/* Content */}
         <section className="glass-page-section py-12 relative">
           <MinimalOrbs />
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
             <motion.div
               className="glass-content-card p-8 md:p-12"
               initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
@@ -59,11 +47,11 @@ export default function PrivacyPage() {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <div
-                className="prose prose-lg max-w-none text-[#1a1a1a]/80
-                prose-headings:font-heading prose-headings:text-[#070707]
+                className="prose prose-lg max-w-none text-(--zh-body)/80
+                prose-headings:font-heading prose-headings:text-zh-headline
                 prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-4
-                prose-a:text-[#CB0000] prose-a:no-underline hover:prose-a:underline
-                prose-strong:text-[#070707]
+                prose-a:text-zh-primary prose-a:no-underline hover:prose-a:underline
+                prose-strong:text-zh-headline
                 prose-ul:list-disc prose-ul:ml-6
                 prose-li:mb-2"
               >

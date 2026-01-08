@@ -121,7 +121,7 @@ export function ChatInput({ onSend, onUpload, disabled }: ChatInputProps) {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={disabled || sending}
-              className="p-2 text-gray-500 hover:text-[#CB0000] disabled:opacity-50"
+              className="p-2 text-gray-500 hover:text-zh-primary disabled:opacity-50"
             >
               <Paperclip className="w-5 h-5" />
             </button>
@@ -135,7 +135,7 @@ export function ChatInput({ onSend, onUpload, disabled }: ChatInputProps) {
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Type a message..."
           disabled={disabled || sending}
-          className="flex-1 px-4 py-2 bg-gray-100 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#CB0000] disabled:opacity-50"
+          className="flex-1 px-4 py-2 bg-gray-100 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-zh-primary disabled:opacity-50"
         />
 
         {/* Send Button */}
@@ -147,7 +147,7 @@ export function ChatInput({ onSend, onUpload, disabled }: ChatInputProps) {
             (!message.trim() && attachments.length === 0) ||
             attachments.some((a) => a.uploading)
           }
-          className="p-2 bg-[#CB0000] hover:bg-purple-600 rounded-full w-10 h-10"
+          className="p-2 bg-zh-primary hover:bg-purple-600 rounded-full w-10 h-10"
         >
           {sending ? (
             <Loader2 className="w-4 h-4 animate-spin" />

@@ -204,7 +204,7 @@ export function RecentlyViewedSection({
             <Clock className="w-5 h-5 text-purple-600" />
           </div>
           <div>
-            <h2 className="font-heading text-xl md:text-2xl font-bold text-[#070707]">
+            <h2 className="font-heading text-xl md:text-2xl font-bold text-zh-headline">
               {title}
             </h2>
             <p className="text-sm text-gray-500">
@@ -219,7 +219,7 @@ export function RecentlyViewedSection({
         {type === "products" && (
           <Link
             href="/shop"
-            className="text-[#CB0000] font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
+            className="text-zh-primary font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
           >
             View All <ArrowRight className="w-4 h-4" />
           </Link>
@@ -227,7 +227,7 @@ export function RecentlyViewedSection({
         {type === "bundles" && (
           <Link
             href="/bundles"
-            className="text-[#CB0000] font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
+            className="text-zh-primary font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
           >
             View All <ArrowRight className="w-4 h-4" />
           </Link>

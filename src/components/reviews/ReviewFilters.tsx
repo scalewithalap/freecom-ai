@@ -50,7 +50,7 @@ export function ReviewFilters({
       <div className="flex flex-wrap items-start gap-6 p-4 bg-gray-50 rounded-xl">
         {/* Average Rating */}
         <div className="text-center">
-          <p className="text-4xl font-bold text-[#070707]">
+          <p className="text-4xl font-bold text-zh-headline">
             {averageRating.toFixed(1)}
           </p>
           <div className="flex items-center justify-center gap-0.5 my-1">
@@ -93,8 +93,8 @@ export function ReviewFilters({
                   <div
                     className={`h-full transition-all ${
                       isActive
-                        ? "bg-[#CB0000]"
-                        : "bg-[#F5A623] group-hover:bg-[#CB0000]"
+                        ? "bg-zh-primary"
+                        : "bg-[#F5A623] group-hover:bg-zh-primary"
                     }`}
                     style={{ width: `${percentage}%` }}
                   />
@@ -132,7 +132,7 @@ export function ReviewFilters({
                   }}
                   className={`w-full px-4 py-2 text-left text-sm hover:bg-gray-50 first:rounded-t-lg last:rounded-b-lg ${
                     sortBy === option.value
-                      ? "text-[#CB0000] font-medium"
+                      ? "text-zh-primary font-medium"
                       : "text-gray-700"
                   }`}
                 >
@@ -160,7 +160,7 @@ export function ReviewFilters({
         {filterRating > 0 && (
           <button
             onClick={() => onFilterRatingChange(0)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-full bg-[#CB0000]/10 text-[#CB0000] border border-[#CB0000]/20"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-full bg-zh-primary/10 text-zh-primary border border-zh-primary/20"
           >
             <Star className="w-3.5 h-3.5 fill-current" />
             {filterRating} Star Only
@@ -176,7 +176,7 @@ export function ReviewFilters({
               onVerifiedOnlyChange(false);
               onSortChange("recent");
             }}
-            className="text-sm text-gray-500 hover:text-[#CB0000] underline"
+            className="text-sm text-gray-500 hover:text-zh-primary underline"
           >
             Clear all
           </button>

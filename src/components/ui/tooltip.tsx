@@ -179,7 +179,7 @@ export function PremiumTooltip({
                   {title && (
                     <p
                       className={cn(
-                        "font-heading font-bold text-[#070707] mb-0.5",
+                        "font-heading font-bold text-zh-headline mb-0.5",
                         titleSizeStyles[size]
                       )}
                     >
@@ -188,7 +188,7 @@ export function PremiumTooltip({
                   )}
                   <p
                     className={cn(
-                      "text-[#070707]/70 font-semibold leading-relaxed",
+                      "text-zh-headline/70 font-semibold leading-relaxed",
                       descriptionSizeStyles[size]
                     )}
                   >

@@ -123,7 +123,7 @@ export function FAQSection({
   if (loading) {
     return (
       <div className={`flex items-center justify-center py-12 ${className}`}>
-        <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin" />
+        <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
       </div>
     );
   }
@@ -149,8 +149,8 @@ export function FAQSection({
       {showTitle && (
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
-              <HelpCircle className="w-5 h-5 text-[#CB0000]" />
+            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center">
+              <HelpCircle className="w-5 h-5 text-zh-primary" />
             </div>
             <h2 className="text-xl md:text-2xl font-bold text-gray-900">
               {title}
@@ -159,7 +159,7 @@ export function FAQSection({
           {showViewAll && (
             <Link
               href="/faq"
-              className="text-sm text-[#CB0000] hover:underline font-medium"
+              className="text-sm text-zh-primary hover:underline font-medium"
             >
               View all →
             </Link>
@@ -184,7 +184,7 @@ export function FAQSection({
             >
               <AccordionTrigger className="py-4 hover:no-underline group">
                 <div className="text-left pr-4">
-                  <span className="font-medium text-gray-900 group-hover:text-[#CB0000] transition-colors">
+                  <span className="font-medium text-gray-900 group-hover:text-zh-primary transition-colors">
                     {faq.question}
                   </span>
                   {showCategories && faq.category && (

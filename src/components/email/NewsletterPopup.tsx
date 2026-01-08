@@ -244,7 +244,7 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
         </button>
 
         {/* Header gradient */}
-        <div className="bg-linear-to-r from-[#CB0000] to-purple-600 p-6 text-center">
+        <div className="bg-linear-to-r from-zh-primary to-purple-600 p-6 text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4">
             {isSuccess ? (
               <Gift className="w-8 h-8 text-white" />
@@ -306,7 +306,7 @@ export function NewsletterPopup({ delay = 10000 }: NewsletterPopupProps) {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-semibold py-3 rounded-full transition-all duration-300"
+                  className="w-full bg-zh-primary hover:bg-purple-600 text-white font-semibold py-3 rounded-full transition-all duration-300"
                 >
                   {isLoading
                     ? "Subscribing..."

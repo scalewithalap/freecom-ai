@@ -204,7 +204,7 @@ export default function AIFeaturesPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
+        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
       </div>
     );
   }
@@ -336,7 +336,7 @@ export default function AIFeaturesPage() {
                                 onChange={(e) =>
                                   updateEdit(feature.id, "name", e.target.value)
                                 }
-                                className="font-medium text-gray-900 border-gray-200 focus:ring-[#CB0000] max-w-[220px]"
+                                className="font-medium text-gray-900 border-gray-200 focus:ring-zh-primary max-w-[220px]"
                                 placeholder="Feature name"
                               />
                               <Input
@@ -351,7 +351,7 @@ export default function AIFeaturesPage() {
                                     e.target.value
                                   )
                                 }
-                                className="text-sm text-gray-600 border-gray-200 focus:ring-[#CB0000] max-w-[280px]"
+                                className="text-sm text-gray-600 border-gray-200 focus:ring-zh-primary max-w-[280px]"
                                 placeholder="Short description..."
                               />
                               <div className="flex items-center gap-2 mt-1">
@@ -367,7 +367,7 @@ export default function AIFeaturesPage() {
                                       e.target.value
                                     )
                                   }
-                                  className="text-xs text-gray-500 border-gray-200 focus:ring-[#CB0000] w-24"
+                                  className="text-xs text-gray-500 border-gray-200 focus:ring-zh-primary w-24"
                                   placeholder="icon_key"
                                 />
                                 <span className="text-xs text-gray-400">
@@ -391,7 +391,7 @@ export default function AIFeaturesPage() {
                                   parseInt(e.target.value) || 0
                                 )
                               }
-                              className="w-20 text-center border-gray-200 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                              className="w-20 text-center border-gray-200 focus:ring-zh-primary/20 focus:border-zh-primary"
                             />
                           </div>
                         </td>
@@ -406,7 +406,7 @@ export default function AIFeaturesPage() {
                                   e.target.value
                                 )
                               }
-                              className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                              className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                             >
                               {TIERS.map((tier) => (
                                 <option key={tier} value={tier}>
@@ -449,7 +449,7 @@ export default function AIFeaturesPage() {
                                 !hasChanges(feature.id) || saving === feature.id
                               }
                               size="sm"
-                              className="bg-[#CB0000] hover:bg-[#A00000] text-white"
+                              className="bg-zh-primary hover:bg-[#A00000] text-white"
                             >
                               {saving === feature.id ? (
                                 <Loader2 className="w-4 h-4 animate-spin" />

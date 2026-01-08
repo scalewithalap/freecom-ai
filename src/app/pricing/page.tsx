@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { usePaddle } from "@/components/providers/paddle-provider";
 import { useUser } from "@clerk/nextjs";
@@ -72,24 +73,24 @@ const TIER_CONFIG: Record<
 > = {
   starter: {
     icon: Zap,
-    gradient: "from-[#CB0000] to-[#CB0000]",
-    bgLight: "bg-[#CB0000]/5",
-    textColor: "text-[#CB0000]",
-    borderColor: "border-[#CB0000]/20",
+    gradient: "from-zh-primary to-(--zh-primary)",
+    bgLight: "bg-zh-primary/5",
+    textColor: "text-zh-primary",
+    borderColor: "border-zh-primary/20",
   },
   pro: {
     icon: Sparkles,
-    gradient: "from-[#9810fa] to-[#CB0000]",
+    gradient: "from-[#9810fa] to-(--zh-primary)",
     bgLight: "bg-[#9810fa]/5",
     textColor: "text-[#9810fa]",
     borderColor: "border-[#9810fa]/20",
   },
   elite: {
     icon: Crown,
-    gradient: "from-[#CB0000] to-[#CB0000]",
-    bgLight: "bg-[#CB0000]/5",
-    textColor: "text-[#CB0000]",
-    borderColor: "border-[#CB0000]/20",
+    gradient: "from-zh-primary to-(--zh-primary)",
+    bgLight: "bg-zh-primary/5",
+    textColor: "text-zh-primary",
+    borderColor: "border-zh-primary/20",
   },
 };
 
@@ -297,65 +298,43 @@ function PricingPageContent() {
         {/* Gradient Orbs Background */}
         <HeroOrbs />
         {/* Page Header */}
-        <div className="relative z-10 glass-hero-section px-4 sm:px-6 py-2">
-          <motion.div
-            className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="glass-content-card w-[95%] mx-4 sm:mx-6 lg:mx-8 mt-4 mb-4 rounded-2xl max-w-[1440px] xl:mx-auto">
-              <div className="p-8">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
-                        <DollarSign className="w-5 h-5 text-[#CB0000]" />
-                      </div>
-                      <h1 className="font-heading gradient-text text-3xl md:text-4xl pb-0.5 font-bold">
-                        Simple & Transparent Pricing
-                      </h1>
-                    </div>
-                    <p className="text-[#1a1a1a]/70 max-w-[75%] text-lg">
-                      AI-powered tools, exclusive store discounts, and premium
-                      content — all in one subscription. Choose the plan that
-                      helps you grow & be the best.
-                    </p>
-                  </div>
-                  {/* Billing Toggle */}
-                  <div className="inline-flex items-center gap-2 p-1 bg-gray-100 rounded-full w-full max-w-fit">
-                    <button
-                      onClick={() => setBillingCycle("monthly")}
-                      className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
-                        billingCycle === "monthly"
-                          ? "bg-white text-gray-900 shadow-sm font-semibold"
-                          : "text-gray-600 hover:text-gray-900"
-                      }`}
-                    >
-                      Monthly
-                    </button>
-                    <button
-                      onClick={() => setBillingCycle("yearly")}
-                      className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
-                        billingCycle === "yearly"
-                          ? "bg-white text-gray-900 shadow-sm font-semibold"
-                          : "text-gray-600 hover:text-gray-900"
-                      }`}
-                    >
-                      Yearly
-                      <span className="px-2.5 py-1 bg-[#CB0000] text-white text-xs rounded-full">
-                        Save 20%
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+        <PageHeader
+          icon={DollarSign}
+          title="Simple & Transparent"
+          gradientTitle="Pricing"
+          subtitle="AI-powered tools, exclusive store discounts, and premium content — all in one subscription. Choose the plan that helps you grow & be the best."
+        />
 
         {/* Pricing Cards */}
-        <section className="max-w-[1440px] mx-auto w-[95%] px-5 pt-8 pb-4">
+        <section className="max-w-[1440px] mx-auto w-[95%] px-5 pt-1 pb-4">
+          {/* Billing Toggle */}
+          <div className="flex justify-end mb-6 px-13">
+            <div className="inline-flex items-center gap-2 p-1 bg-gray-100 rounded-full w-full max-w-fit">
+              <button
+                onClick={() => setBillingCycle("monthly")}
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
+                  billingCycle === "monthly"
+                    ? "bg-white text-gray-900 shadow-sm font-semibold"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                onClick={() => setBillingCycle("yearly")}
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
+                  billingCycle === "yearly"
+                    ? "bg-white text-gray-900 shadow-sm font-semibold"
+                    : "text-gray-600 hover:text-gray-900"
+                }`}
+              >
+                Yearly
+                <span className="px-2.5 py-1 bg-zh-primary text-white text-xs rounded-full">
+                  Save 50%
+                </span>
+              </button>
+            </div>
+          </div>
           <div className="container mx-auto">
             {loading ? (
               <div className="flex items-center justify-center py-20">
@@ -418,7 +397,7 @@ function PricingPageContent() {
                                 {plan.name}
                               </h3>
                               {billingCycle === "yearly" && savings > 0 && (
-                                <p className="flex items-center text-md px-2.5 py-1 bg-[#CB0000]/50 text-black text-xs font-bold rounded-full">
+                                <p className="flex items-center text-md px-2.5 py-1 bg-zh-primary/50 text-black text-xs font-bold rounded-full">
                                   <TicketPercent className="w-5 h-5 mr-1" />
                                   <span>Save ${savings.toFixed(0)}/year</span>
                                 </p>

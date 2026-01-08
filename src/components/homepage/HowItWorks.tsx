@@ -20,7 +20,7 @@ const steps: Step[] = [
     title: "Browse & Choose",
     description:
       "Explore our curated collection of premium digital products. Find exactly what you need to level up your business.",
-    accent: "from-[#CB0000] to-[#FF6B6B]",
+    accent: "from-zh-primary to-[#FF6B6B]",
   },
   {
     number: "02",
@@ -81,12 +81,12 @@ export function HowItWorks() {
           <span className="inline-block px-4 py-1.5 rounded-full bg-purple-600/10 text-purple-600 text-sm font-semibold mb-4">
             Simple Process
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#070707] mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
             From Zero to Hero in
             <br />
             <span className="gradient-text">Four Simple Steps</span>
           </h2>
-          <p className="text-lg text-[#1a1a1a]/70">
+          <p className="text-lg text-(--zh-body)/70">
             Getting started with Zero Headache is quick and easy. Here&apos;s
             how to unlock your potential.
           </p>
@@ -120,15 +120,15 @@ export function HowItWorks() {
                 </div>
 
                 {/* Icon */}
-                <div className="w-12 h-12 mb-4 text-[#070707]/80">
+                <div className="w-12 h-12 mb-4 text-zh-headline/80">
                   <step.icon className="w-full h-full" strokeWidth={1.5} />
                 </div>
 
                 {/* Content */}
-                <h3 className="font-heading text-xl font-bold text-[#070707] mb-3">
+                <h3 className="font-heading text-xl font-bold text-zh-headline mb-3">
                   {step.title}
                 </h3>
-                <p className="text-[#1a1a1a]/60 leading-relaxed">
+                <p className="text-(--zh-body)/60 leading-relaxed">
                   {step.description}
                 </p>
               </div>

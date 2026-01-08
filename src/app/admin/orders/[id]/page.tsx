@@ -151,7 +151,7 @@ export default function OrderDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
       </div>
     );
   }
@@ -238,7 +238,7 @@ export default function OrderDetailPage() {
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="font-heading text-2xl font-bold text-[#070707]">
+                <h1 className="font-heading text-2xl font-bold text-zh-headline">
                   Order ID: {order.order_id}
                 </h1>
                 <button
@@ -284,7 +284,7 @@ export default function OrderDetailPage() {
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-white rounded-xl shadow-sm overflow-hidden">
               <div className="p-6 border-b border-gray-100">
-                <h2 className="font-heading text-lg font-bold text-[#070707]">
+                <h2 className="font-heading text-lg font-bold text-zh-headline">
                   Order Items ({order.order_items.length})
                 </h2>
               </div>
@@ -396,7 +396,7 @@ export default function OrderDetailPage() {
                 )}
                 <div className="border-t border-gray-200 pt-3 flex justify-between">
                   <span className="font-heading font-bold">Total</span>
-                  <span className="font-heading text-xl font-bold text-[#070707]">
+                  <span className="font-heading text-xl font-bold text-zh-headline">
                     ${total.toFixed(2)}
                   </span>
                 </div>
@@ -454,7 +454,7 @@ export default function OrderDetailPage() {
                         className="w-12 h-12 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="w-12 h-12 bg-linear-to-br from-[#CB0000] to-purple-600 rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-linear-to-br from-zh-primary to-purple-600 rounded-full flex items-center justify-center">
                         <span className="text-white font-bold text-lg">
                           {(
                             order.customer.first_name?.[0] ||
@@ -480,13 +480,13 @@ export default function OrderDetailPage() {
                   {/* Customer Stats */}
                   <div className="grid grid-cols-2 gap-3">
                     <div className="bg-gray-50 rounded-lg p-3 text-center">
-                      <p className="text-2xl font-bold text-[#070707]">
+                      <p className="text-2xl font-bold text-zh-headline">
                         {order.customer.total_orders}
                       </p>
                       <p className="text-xs text-gray-500">Total Orders</p>
                     </div>
                     <div className="bg-gray-50 rounded-lg p-3 text-center">
-                      <p className="text-2xl font-bold text-[#070707]">
+                      <p className="text-2xl font-bold text-zh-headline">
                         {order.customer.clerk_id ? "✓" : "—"}
                       </p>
                       <p className="text-xs text-gray-500">Account</p>

@@ -72,7 +72,7 @@ export function HeroSection() {
         >
           {/* Badge */}
           <motion.div variants={fadeInUp} className="inline-block mb-6">
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm font-medium text-[#070707]">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm font-medium text-zh-headline">
               <Sparkles className="w-4 h-4 text-[#F5A623]" />
               Premium Digital Resources for Entrepreneurs
             </span>
@@ -81,7 +81,7 @@ export function HeroSection() {
           {/* Main Headline */}
           <motion.h1
             variants={fadeInUp}
-            className="font-heading font-bold text-[#070707] leading-[1.1] mb-6"
+            className="font-heading font-bold text-zh-headline leading-[1.1] mb-6"
           >
             <div className="flex flex-col items-center gap-2.5 text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
               Eliminate Complexity.
@@ -94,7 +94,7 @@ export function HeroSection() {
           {/* Subheadline */}
           <motion.p
             variants={fadeInUp}
-            className="text-lg sm:text-xl md:text-2xl text-[#1a1a1a]/70 max-w-5xl mx-auto mb-10 leading-relaxed"
+            className="text-lg sm:text-xl md:text-2xl text-(--zh-body)/70 max-w-5xl mx-auto mb-10 leading-relaxed"
           >
             Digital products and battle-tested systems that transform
             overwhelmed entrepreneurs into systematic operators who execute
@@ -109,7 +109,7 @@ export function HeroSection() {
             <Link href="/shop">
               <Button
                 size="lg"
-                className="bg-[#CB0000] hover:bg-purple-600 border-2 border-[#CB0000] hover:border-purple-600 text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                className="bg-zh-primary hover:bg-purple-600 border-2 border-zh-primary hover:border-purple-600 text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 Explore Products
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -119,7 +119,7 @@ export function HeroSection() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-[#070707] text-[#070707] hover:bg-[#070707] hover:text-white font-semibold text-lg px-8 py-3 rounded-full transition-all duration-300"
+                className="border-2 border-(--zh-headline) text-zh-headline hover:bg-zh-headline hover:text-white font-semibold text-lg px-8 py-3 rounded-full transition-all duration-300"
               >
                 Explore Bundles
                 <BoxesIcon className="w-5 h-5" />
@@ -130,7 +130,7 @@ export function HeroSection() {
           {/* Trust Micro-Badge */}
           <motion.div
             variants={fadeInUp}
-            className="mt-12 flex items-center justify-center gap-6 text-sm text-[#1a1a1a]/60"
+            className="mt-12 flex items-center justify-center gap-6 text-sm text-(--zh-body)/60"
           >
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 bg-green-500 rounded-full" />
@@ -157,28 +157,30 @@ export function HeroSection() {
           <div className="glass-card-strong rounded-3xl p-8 md:p-12 text-center">
             <div className="flex items-center justify-center gap-8 flex-wrap">
               <div>
-                <p className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                <p className="font-heading text-3xl md:text-4xl font-bold text-zh-headline">
                   5,000+
                 </p>
-                <p className="text-sm text-[#1a1a1a]/60 mt-1">
+                <p className="text-sm text-(--zh-body)/60 mt-1">
                   Entrepreneurs Served
                 </p>
               </div>
               <div className="hidden sm:block w-px h-12 bg-gray-200" />
               <div>
-                <p className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                <p className="font-heading text-3xl md:text-4xl font-bold text-zh-headline">
                   50+
                 </p>
-                <p className="text-sm text-[#1a1a1a]/60 mt-1">
+                <p className="text-sm text-(--zh-body)/60 mt-1">
                   Premium Products
                 </p>
               </div>
               <div className="hidden sm:block w-px h-12 bg-gray-200" />
               <div>
-                <p className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
+                <p className="font-heading text-3xl md:text-4xl font-bold text-zh-headline">
                   4.9★
                 </p>
-                <p className="text-sm text-[#1a1a1a]/60 mt-1">Average Rating</p>
+                <p className="text-sm text-(--zh-body)/60 mt-1">
+                  Average Rating
+                </p>
               </div>
             </div>
           </div>

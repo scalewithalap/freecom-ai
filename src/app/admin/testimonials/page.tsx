@@ -237,7 +237,7 @@ export default function AdminTestimonialsPage() {
             actions={
               <Button
                 onClick={() => setShowForm(true)}
-                className="bg-[#CB0000] hover:bg-purple-600 text-white"
+                className="bg-zh-primary hover:bg-purple-600 text-white"
               >
                 <Plus className="w-4 h-4 mr-2" /> Add Testimonial
               </Button>
@@ -446,7 +446,7 @@ export default function AdminTestimonialsPage() {
                       !formData.title ||
                       !formData.content
                     }
-                    className="bg-[#CB0000] hover:bg-purple-600 text-white"
+                    className="bg-zh-primary hover:bg-purple-600 text-white"
                   >
                     {submitting ? (
                       <>
@@ -474,7 +474,7 @@ export default function AdminTestimonialsPage() {
 
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin" />
+                <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
               </div>
             ) : testimonials.length === 0 ? (
               <div className="text-center py-12">
@@ -493,7 +493,7 @@ export default function AdminTestimonialsPage() {
                   >
                     <div className="flex items-start gap-4">
                       {/* Avatar */}
-                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center shrink-0">
+                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center shrink-0">
                         {testimonial.user_avatar ? (
                           <Image
                             src={testimonial.user_avatar}
@@ -511,7 +511,7 @@ export default function AdminTestimonialsPage() {
                       {/* Content */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="font-semibold text-[#070707]">
+                          <span className="font-semibold text-zh-headline">
                             {testimonial.user_name}
                           </span>
                           {testimonial.is_verified_purchase && (
@@ -545,7 +545,7 @@ export default function AdminTestimonialsPage() {
                           </span>
                         </div>
 
-                        <h4 className="font-medium text-[#070707] mb-1">
+                        <h4 className="font-medium text-zh-headline mb-1">
                           {testimonial.title}
                         </h4>
                         <p className="text-gray-600 text-sm line-clamp-2">

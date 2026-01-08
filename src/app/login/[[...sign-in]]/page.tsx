@@ -8,12 +8,12 @@ export default function LoginPage() {
         {/* Logo */}
         <Link href="/" className="block text-center mb-8">
           <span className="font-heading text-2xl font-black">
-            <span className="text-[#CB0000]">ZERO</span>
-            <span className="text-[#070707]"> HEADACHE</span>
+            <span className="text-zh-primary">ZERO</span>
+            <span className="text-zh-headline"> HEADACHE</span>
           </span>
         </Link>
 
-        <h1 className="text-center font-heading text-3xl font-bold text-[#070707]">
+        <h1 className="text-center font-heading text-3xl font-bold text-zh-headline">
           Welcome Back
         </h1>
         <p className="mt-2 text-center text-gray-600">
@@ -26,14 +26,14 @@ export default function LoginPage() {
           appearance={{
             elements: {
               formButtonPrimary:
-                "bg-[#CB0000] hover:bg-purple-600 text-white font-bold transition-colors",
+                "bg-zh-primary hover:bg-purple-600 text-white font-bold transition-colors",
               card: "shadow-xl rounded-2xl",
               headerTitle: "hidden",
               headerSubtitle: "hidden",
               socialButtonsBlockButton: "border-gray-200 hover:bg-gray-50",
               formFieldInput:
-                "border-gray-200 focus:border-[#CB0000] focus:ring-[#CB0000]",
-              footerActionLink: "text-[#CB0000] hover:text-purple-600",
+                "border-gray-200 focus:border-zh-primary focus:ring-zh-primary",
+              footerActionLink: "text-zh-primary hover:text-purple-600",
             },
             variables: {
               colorPrimary: "#CB0000",

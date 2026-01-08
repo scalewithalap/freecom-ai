@@ -119,7 +119,7 @@ export function PushNotificationPrompt({
           className="fixed top-20 left-4 right-4 md:left-auto md:right-6 md:max-w-sm z-40"
         >
           <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-200/60 p-5 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-purple-600 to-[#CB0000]" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-purple-600 to-(--zh-primary)" />
 
             <button
               onClick={handleDismiss}
@@ -129,16 +129,16 @@ export function PushNotificationPrompt({
             </button>
 
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-linear-to-br from-purple-600/10 to-[#CB0000]/10 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-linear-to-br from-purple-600/10 to-(--zh-primary)/10 flex items-center justify-center shrink-0">
                 <Bell className="w-6 h-6 text-purple-600" />
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-heading font-bold text-[#070707]">
+                  <h3 className="font-heading font-bold text-zh-headline">
                     Stay Updated
                   </h3>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-linear-to-r from-purple-600/10 to-[#CB0000]/10 rounded-full text-xs font-medium text-purple-600">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-linear-to-r from-purple-600/10 to-(--zh-primary)/10 rounded-full text-xs font-medium text-purple-600">
                     <Sparkles className="w-3 h-3" />
                     New
                   </span>
@@ -151,7 +151,7 @@ export function PushNotificationPrompt({
                   <Button
                     onClick={handleSubscribe}
                     disabled={isLoading}
-                    className="flex-1 bg-linear-to-r from-purple-600 to-[#CB0000] hover:opacity-90 text-white font-bold rounded-xl"
+                    className="flex-1 bg-linear-to-r from-purple-600 to-(--zh-primary) hover:opacity-90 text-white font-bold rounded-xl"
                   >
                     {isLoading ? "Enabling..." : "Enable Notifications"}
                   </Button>

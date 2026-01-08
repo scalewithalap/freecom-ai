@@ -28,13 +28,13 @@ export function OrderBump({ bump, isSelected, onToggle }: OrderBumpProps) {
       className={cn(
         "relative border-2 rounded-xl p-4 transition-all cursor-pointer",
         isSelected
-          ? "border-[#CB0000] bg-red-50/30"
-          : "border-dashed border-gray-300 hover:border-[#CB0000]/50"
+          ? "border-zh-primary bg-red-50/30"
+          : "border-dashed border-gray-300 hover:border-zh-primary/50"
       )}
       onClick={() => onToggle(bump)}
     >
       {/* Badge */}
-      <div className="absolute -top-3 left-4 px-3 py-1 bg-linear-to-r from-[#CB0000] to-[#FF4444] text-white text-xs font-bold rounded-full flex items-center gap-1">
+      <div className="absolute -top-3 left-4 px-3 py-1 bg-linear-to-r from-zh-primary to-[#FF4444] text-white text-xs font-bold rounded-full flex items-center gap-1">
         <Gift className="w-3 h-3" />
         ONE-TIME OFFER
       </div>
@@ -45,7 +45,7 @@ export function OrderBump({ bump, isSelected, onToggle }: OrderBumpProps) {
           className={cn(
             "w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 transition-colors",
             isSelected
-              ? "bg-[#CB0000] border-[#CB0000]"
+              ? "bg-zh-primary border-zh-primary"
               : "border-gray-300 bg-white"
           )}
         >
@@ -64,14 +64,14 @@ export function OrderBump({ bump, isSelected, onToggle }: OrderBumpProps) {
 
         {/* Content */}
         <div className="flex-1 min-w-0">
-          <h4 className="font-bold text-[#070707] text-sm leading-tight mb-1">
+          <h4 className="font-bold text-zh-headline text-sm leading-tight mb-1">
             {bump.headline}
           </h4>
           <p className="text-xs text-gray-600 mb-2 line-clamp-2">
             {bump.description}
           </p>
           <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-[#CB0000]">
+            <span className="text-lg font-bold text-zh-primary">
               ${bump.bump_price.toFixed(2)}
             </span>
             <span className="text-sm text-gray-400 line-through">
@@ -89,7 +89,7 @@ export function OrderBump({ bump, isSelected, onToggle }: OrderBumpProps) {
         <Zap className="w-4 h-4 text-[#F5A623]" />
         <span className="text-gray-600">
           {isSelected ? (
-            <span className="text-[#CB0000] font-medium">
+            <span className="text-zh-primary font-medium">
               Added to your order!
             </span>
           ) : (
@@ -117,8 +117,8 @@ export function OrderBumpsContainer({
 
   return (
     <div className="space-y-4">
-      <h3 className="font-bold text-[#070707] flex items-center gap-2">
-        <Gift className="w-5 h-5 text-[#CB0000]" />
+      <h3 className="font-bold text-zh-headline flex items-center gap-2">
+        <Gift className="w-5 h-5 text-zh-primary" />
         Special Offers Just For You
       </h3>
       {bumps.map((bump) => (

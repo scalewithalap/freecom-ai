@@ -2,28 +2,21 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Search,
   Loader2,
-  LayoutGrid,
-  List,
-  ShoppingCart,
-  Package,
   ArrowRight,
   SlidersHorizontal,
   X,
-  Plus,
   TrendingUp,
   Flame,
   Store,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import {
   Sheet,
@@ -33,7 +26,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Product } from "@/lib/data/products";
-import { useCartStore } from "@/lib/store/cart-store";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Pagination, PageSizeSelector } from "@/components/ui/pagination";
 import { HeroOrbs } from "@/components/shared/PageAnimations";
@@ -88,11 +80,9 @@ export default function ShopPage() {
   const [formatFilter, setFormatFilter] = useState("all");
   const [featuredOnly, setFeaturedOnly] = useState(false);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200]);
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const { addItem, isInCart } = useCartStore();
   const [productRatings, setProductRatings] = useState<
     Record<string, { rating: number; count: number }>
   >({});
@@ -302,12 +292,6 @@ export default function ShopPage() {
     }
   }, [categoryFilter, formatFilter, searchQuery]);
 
-  const handleAddToCart = (e: React.MouseEvent, product: Product) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addItem(product);
-  };
-
   // Filter sidebar content
   const filtersContent = (
     <div className="space-y-6">
@@ -351,7 +335,7 @@ export default function ShopPage() {
               onClick={() => setCategoryFilter(category.id)}
               className={`w-full flex items-center font-medium justify-between px-3 py-2 rounded-lg text-[15px] transition-colors ${
                 categoryFilter === category.id
-                  ? "bg-[#CB0000] text-white"
+                  ? "bg-zh-primary text-white"
                   : "text-gray-800 hover:bg-gray-100"
               }`}
             >
@@ -414,9 +398,13 @@ export default function ShopPage() {
             className="w-full"
           />
           <div className="flex items-center justify-between text-sm">
-            <span className="font-medium text-[#070707]">${priceRange[0]}</span>
+            <span className="font-medium text-zh-headline">
+              ${priceRange[0]}
+            </span>
             <span className="text-gray-500">to</span>
-            <span className="font-medium text-[#070707]">${priceRange[1]}</span>
+            <span className="font-medium text-zh-headline">
+              ${priceRange[1]}
+            </span>
           </div>
         </div>
       </div>
@@ -426,7 +414,7 @@ export default function ShopPage() {
         <Button
           variant="outline"
           onClick={clearFilters}
-          className="w-full border-[#CB0000] text-[#CB0000] hover:bg-[#CB0000] hover:text-white"
+          className="w-full border-zh-primary text-zh-primary hover:bg-zh-primary hover:text-white"
         >
           <X className="w-4 h-4 mr-2" />
           Clear all Filters
@@ -445,106 +433,41 @@ export default function ShopPage() {
         {/* Gradient Orbs Background */}
         <HeroOrbs />
         {/* Page Header */}
-        <div className="relative z-10 glass-hero-section px-4 sm:px-6 py-2">
-          <motion.div
-            className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="glass-content-card w-[95%] mx-4 sm:mx-6 lg:mx-8 mt-4 mb-4 rounded-2xl max-w-[1440px] xl:mx-auto">
-              <div className="p-8">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
-                        <Store className="w-5 h-5 text-[#CB0000]" />
-                      </div>
-                      <h1 className="font-heading gradient-text text-3xl md:text-4xl pb-0.5 font-bold">
-                        Explore <span className="gradient-text">Products</span>
-                      </h1>
-                    </div>
-                    <p className="text-[#1a1a1a]/80 text-lg">
-                      Battle-tested digital tools to eliminate complexity and
-                      accelerate your growth.
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    {/* Search Box */}
-                    <div className="relative w-full md:w-85">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                      <Input
-                        type="text"
-                        placeholder="Search through the library for products..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10 bg-gray-50 border-gray-200"
-                      />
-                    </div>
-
-                    {/* View Toggle */}
-                    <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-lg">
-                      <button
-                        onClick={() => setViewMode("grid")}
-                        className={`p-2 rounded-md transition-colors ${
-                          viewMode === "grid"
-                            ? "bg-white text-[#070707] shadow-sm"
-                            : "text-gray-500 hover:text-gray-700"
-                        }`}
-                        aria-label="Grid view"
-                      >
-                        <LayoutGrid className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={() => setViewMode("list")}
-                        className={`p-2 rounded-md transition-colors ${
-                          viewMode === "list"
-                            ? "bg-white text-[#070707] shadow-sm"
-                            : "text-gray-500 hover:text-gray-700"
-                        }`}
-                        aria-label="List view"
-                      >
-                        <List className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* View Toggle + Mobile Filter */}
-                <div className="flex items-center justify-end gap-2 mt-4 lg:hidden">
-                  {/* Mobile Filter Button */}
-                  <Sheet
-                    open={mobileFiltersOpen}
-                    onOpenChange={setMobileFiltersOpen}
-                  >
-                    <SheetTrigger asChild className="lg:hidden">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="flex items-center gap-2"
-                      >
-                        <SlidersHorizontal className="w-4 h-4" />
-                        Filters
-                        {hasActiveFilters && (
-                          <span className="w-2 h-2 bg-[#CB0000] rounded-full" />
-                        )}
-                      </Button>
-                    </SheetTrigger>
-                    <SheetContent side="left" className="w-[280px] bg-white">
-                      <SheetHeader className="mb-6">
-                        <SheetTitle className="font-heading">
-                          Filters
-                        </SheetTitle>
-                      </SheetHeader>
-                      {filtersContent}
-                    </SheetContent>
-                  </Sheet>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+        <PageHeader
+          icon={Store}
+          title="Explore"
+          gradientTitle="Products"
+          subtitle="Battle-tested digital tools to eliminate complexity and accelerate your growth."
+          showSearch={true}
+          searchPlaceholder="Search through the library for products..."
+          searchValue={searchQuery}
+          onSearchChange={setSearchQuery}
+        >
+          {/* Mobile Filter Button */}
+          <div className="flex items-center justify-end gap-2 mt-4 lg:hidden">
+            <Sheet open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
+              <SheetTrigger asChild className="lg:hidden">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="flex items-center gap-2"
+                >
+                  <SlidersHorizontal className="w-4 h-4" />
+                  Filters
+                  {hasActiveFilters && (
+                    <span className="w-2 h-2 bg-zh-primary rounded-full" />
+                  )}
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-[280px] bg-white">
+                <SheetHeader className="mb-6">
+                  <SheetTitle className="font-heading">Filters</SheetTitle>
+                </SheetHeader>
+                {filtersContent}
+              </SheetContent>
+            </Sheet>
+          </div>
+        </PageHeader>
 
         {/* Products Content */}
         <div className="max-w-[1440px] mx-auto w-[95%] px-5 pt-2 pb-8">
@@ -558,8 +481,8 @@ export default function ShopPage() {
                   animate={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
                   transition={{ duration: 0.5, delay: 0.1 }}
                 >
-                  <h2 className="font-heading font-bold text-lg mb-4 flex items-center gap-2 text-[#070707]">
-                    <SlidersHorizontal className="w-5 h-5 text-[#CB0000]" />
+                  <h2 className="font-heading font-bold text-lg mb-4 flex items-center gap-2 text-zh-headline">
+                    <SlidersHorizontal className="w-5 h-5 text-zh-primary" />
                     Filters
                   </h2>
                   {filtersContent}
@@ -574,11 +497,11 @@ export default function ShopPage() {
                 <div className="flex items-center gap-4">
                   <p className="text-sm text-gray-600">
                     Showing{" "}
-                    <span className="font-semibold text-[#070707]">
+                    <span className="font-semibold text-zh-headline">
                       {paginatedProducts.length}
                     </span>{" "}
                     of{" "}
-                    <span className="font-semibold text-[#070707]">
+                    <span className="font-semibold text-zh-headline">
                       {filteredProducts.length}
                     </span>{" "}
                     {filteredProducts.length === 1 ? "product" : "products"}
@@ -586,7 +509,7 @@ export default function ShopPage() {
                   {hasActiveFilters && (
                     <button
                       onClick={clearFilters}
-                      className="text-sm text-[#CB0000] hover:underline flex items-center gap-1"
+                      className="text-sm text-zh-primary hover:underline flex items-center gap-1"
                     >
                       <X className="w-3 h-3" />
                       Clear filters
@@ -607,145 +530,30 @@ export default function ShopPage() {
               {isLoading ? (
                 <div className="flex items-center justify-center py-32">
                   <div className="text-center">
-                    <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
+                    <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
                     <p className="text-gray-600">Loading products...</p>
                   </div>
                 </div>
               ) : filteredProducts.length > 0 ? (
-                viewMode === "grid" ? (
-                  /* Grid View - Using ProductCard Component */
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {paginatedProducts.map((product) => (
-                      <ProductCard
-                        key={product.id}
-                        product={product}
-                        variant="default"
-                        isSubscriber={isSubscriber}
-                        rating={productRatings[product.id]?.rating}
-                        reviewCount={productRatings[product.id]?.count}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  /* List View */
-                  <div className="space-y-4">
-                    {paginatedProducts.map((product) => {
-                      const inCart = isInCart(product.id);
-                      const discount = product.originalPrice
-                        ? Math.round(
-                            (1 - product.price / product.originalPrice) * 100
-                          )
-                        : 0;
-
-                      return (
-                        <Link
-                          href={`/product/${product.slug}`}
-                          key={product.id}
-                          className="group block"
-                        >
-                          <div className="bg-white rounded-xl overflow-hidden border border-gray-300 hover:shadow-lg transition-all duration-300 flex">
-                            {/* Image */}
-                            <div className="relative w-48 shrink-0 bg-linear-to-br from-gray-100 to-gray-50">
-                              {/* Featured Badge */}
-                              {product.featured && (
-                                <div className="absolute top-3 left-3 z-10">
-                                  <Badge className="bg-purple-600 py-0.5 px-2.5 backdrop-blur-sm text-white border-0 text-xs font-semibold">
-                                    Featured
-                                  </Badge>
-                                </div>
-                              )}
-                              {product.image &&
-                              product.image !== "/products/default.png" ? (
-                                <Image
-                                  src={product.image}
-                                  alt={product.name}
-                                  fill
-                                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                />
-                              ) : (
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                  <Package className="w-12 h-12 text-gray-300" />
-                                </div>
-                              )}
-                            </div>
-
-                            {/* Content */}
-                            <div className="flex-1 py-2.5 px-5 flex flex-col justify-between">
-                              <div className="flex justify-between">
-                                <div>
-                                  <h3 className="font-heading font-bold text-lg text-[#070707] mb-0.5 group-hover:text-[#CB0000] transition-colors">
-                                    {product.name}
-                                  </h3>
-                                  <p className="text-base text-gray-600 line-clamp-2 max-w-xl">
-                                    {product.shortDescription}
-                                  </p>
-                                </div>
-                                <div className="flex items-center gap-2 mt-2">
-                                  <span className="font-bold text-2xl text-[#CB0000]">
-                                    ${product.price}
-                                  </span>
-                                  <span className="text-gray-700 line-through text-xl">
-                                    ${product.originalPrice}
-                                  </span>
-                                  <Badge className="bg-purple-600 backdrop-blur-sm text-white border-0 text-sm font-semibold">
-                                    -{discount}%
-                                  </Badge>
-                                </div>
-                              </div>
-                              <div className="flex items-center justify-between mt-4 pt-3 pb-1.5 border-t">
-                                <div className="flex items-center gap-8 text-sm">
-                                  <div>
-                                    <span className="text-gray-600 font-semibold">
-                                      Category:
-                                    </span>
-                                    <span className="ml-1 font-bold">
-                                      {product.categoryLabel}
-                                    </span>
-                                  </div>
-                                  <div>
-                                    <span className="text-gray-600 font-semibold">
-                                      Format:
-                                    </span>
-                                    <span className="ml-1 font-bold">
-                                      {product.formatLabel}
-                                    </span>
-                                  </div>
-                                </div>
-                                <Button
-                                  onClick={(e) => handleAddToCart(e, product)}
-                                  variant="outline"
-                                  className={`${
-                                    inCart
-                                      ? "text-black bg-transparent hover:text-white hover:bg-[#CB0000]"
-                                      : "text-white hover:text-black bg-[#CB0000] hover:bg-transparent"
-                                  } border-2 backdrop-blur-lg font-bold text-[16px]`}
-                                >
-                                  {inCart ? (
-                                    <span className="flex items-center gap-2">
-                                      <ShoppingCart className="w-6 h-6" />{" "}
-                                      Already in Cart
-                                    </span>
-                                  ) : (
-                                    <span className="flex items-center gap-1.5">
-                                      <Plus className="w-6 h-6" /> Add to Cart
-                                    </span>
-                                  )}
-                                </Button>
-                              </div>
-                            </div>
-                          </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {paginatedProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      variant="default"
+                      isSubscriber={isSubscriber}
+                      rating={productRatings[product.id]?.rating}
+                      reviewCount={productRatings[product.id]?.count}
+                    />
+                  ))}
+                </div>
               ) : (
                 /* No Results */
                 <div className="text-center py-20">
                   <div className="w-25 h-25 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Search className="w-12.5 h-12.5 text-gray-500" />
                   </div>
-                  <h3 className="font-heading font-bold text-2xl text-[#070707] mb-2">
+                  <h3 className="font-heading font-bold text-2xl text-zh-headline mb-2">
                     No products found!
                   </h3>
                   <p className="text-gray-600 mb-6 mx-auto text-lg max-w-xl">
@@ -754,7 +562,7 @@ export default function ShopPage() {
                   </p>
                   <Button
                     onClick={clearFilters}
-                    className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold"
+                    className="bg-zh-primary hover:bg-purple-600 text-white font-semibold"
                   >
                     Clear Filters
                   </Button>
@@ -790,19 +598,19 @@ export default function ShopPage() {
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="max-w-[80%]">
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="bg-[#CB0000]/2.5 border border-[#CB0000]/10 rounded-lg px-4 py-2">
+                  <div className="bg-zh-primary/2.5 border border-zh-primary/10 rounded-lg px-4 py-2">
                     <div className="flex items-center gap-2 font-bold text-xl">
-                      <TrendingUp className="w-5 h-5 text-[#CB0000] mr-1" />
-                      <span className="text-[#CB0000] ">Save up to 85%</span>
+                      <TrendingUp className="w-5 h-5 text-zh-primary mr-1" />
+                      <span className="text-zh-primary ">Save up to 85%</span>
                     </div>
                   </div>
                 </div>
                 <div className="max-w-[80%]">
-                  <h3 className="font-heading text-2xl md:text-3xl font-bold text-[#070707] mb-2">
+                  <h3 className="font-heading text-2xl md:text-3xl font-bold text-zh-headline mb-2">
                     Complete Systems.{" "}
                     <span className="gradient-text">Zero Guesswork.</span>
                   </h3>
-                  <p className="text-[#1a1a1a]/70 text-lg font-medium mb-1">
+                  <p className="text-(--zh-body)/70 text-lg font-medium mb-1">
                     Individual tools fix leaks. Systems build empires. Save up
                     to 85% instantly when you buy our curated stacks designed to
                     dominate specific domains.
@@ -813,7 +621,7 @@ export default function ShopPage() {
               <Link href="/bundles">
                 <Button
                   size="lg"
-                  className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 group"
+                  className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 group"
                 >
                   Explore Bundles
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

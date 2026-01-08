@@ -124,7 +124,7 @@ export function ReviewForm({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="font-heading text-2xl font-bold text-[#070707] mb-2"
+                className="font-heading text-2xl font-bold text-zh-headline mb-2"
               >
                 Thank You!
               </motion.h2>
@@ -143,7 +143,7 @@ export function ReviewForm({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="bg-linear-to-br from-purple-600/5 to-[#CB0000]/5 border-2 border-dashed border-purple-600/30 rounded-xl p-6 mb-6"
+                className="bg-linear-to-br from-purple-600/5 to-(--zh-primary)/5 border-2 border-dashed border-purple-600/30 rounded-xl p-6 mb-6"
               >
                 <div className="flex items-center justify-center gap-2 text-purple-600 mb-3">
                   <Gift className="w-5 h-5" />
@@ -152,14 +152,14 @@ export function ReviewForm({
                   </span>
                 </div>
 
-                <p className="text-3xl font-heading font-bold text-[#070707] mb-1">
+                <p className="text-3xl font-heading font-bold text-zh-headline mb-1">
                   {reward.discountPercent}% OFF
                 </p>
                 <p className="text-sm text-gray-500 mb-4">Your next purchase</p>
 
                 {/* Discount Code */}
                 <div className="flex items-center justify-center gap-2 bg-white rounded-lg p-3 border border-gray-200">
-                  <code className="font-mono text-lg font-bold text-[#070707] tracking-wider">
+                  <code className="font-mono text-lg font-bold text-zh-headline tracking-wider">
                     {reward.code}
                   </code>
                   <button
@@ -187,7 +187,7 @@ export function ReviewForm({
               >
                 <Button
                   onClick={handleCloseWithReward}
-                  className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold py-6 rounded-xl"
+                  className="w-full bg-zh-primary hover:bg-purple-600 text-white font-bold py-6 rounded-xl"
                 >
                   Continue Shopping
                 </Button>
@@ -206,7 +206,7 @@ export function ReviewForm({
               <div className="p-6 border-b border-gray-100">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="font-heading text-xl font-bold text-[#070707]">
+                    <h2 className="font-heading text-xl font-bold text-zh-headline">
                       Write a Review
                     </h2>
                     <p className="text-sm text-gray-500 mt-1">{productName}</p>
@@ -303,7 +303,7 @@ export function ReviewForm({
                   </Button>
                   <Button
                     type="submit"
-                    className="flex-1 bg-[#CB0000] hover:bg-purple-600"
+                    className="flex-1 bg-zh-primary hover:bg-purple-600"
                     disabled={loading}
                   >
                     {loading ? (

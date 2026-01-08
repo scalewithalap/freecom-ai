@@ -235,7 +235,7 @@ export default function AdminDiscountsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
       </div>
     );
   }
@@ -249,7 +249,7 @@ export default function AdminDiscountsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -302,7 +302,7 @@ export default function AdminDiscountsPage() {
           actions={
             <Button
               onClick={openCreateModal}
-              className="bg-[#CB0000] hover:bg-purple-600"
+              className="bg-zh-primary hover:bg-purple-600"
             >
               <Plus className="w-4 h-4 mr-2" />
               Create Discount
@@ -314,7 +314,7 @@ export default function AdminDiscountsPage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">Total Discounts</p>
-            <p className="font-heading text-2xl font-bold text-[#070707]">
+            <p className="font-heading text-2xl font-bold text-zh-headline">
               {discounts.length}
             </p>
           </div>
@@ -350,7 +350,7 @@ export default function AdminDiscountsPage() {
         {/* Discounts Table */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="p-6 border-b border-gray-100">
-            <h2 className="font-heading text-lg font-bold text-[#070707]">
+            <h2 className="font-heading text-lg font-bold text-zh-headline">
               All Discount Codes
             </h2>
           </div>
@@ -393,7 +393,7 @@ export default function AdminDiscountsPage() {
                       <tr key={discount.id} className="hover:bg-gray-50">
                         <td className="py-4 px-6">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono font-bold text-[#070707]">
+                            <span className="font-mono font-bold text-zh-headline">
                               {discount.code}
                             </span>
                             <button
@@ -410,7 +410,7 @@ export default function AdminDiscountsPage() {
                           )}
                         </td>
                         <td className="py-4 px-6">
-                          <span className="inline-flex px-2 py-1 text-xs font-bold rounded-full bg-[#CB0000]/10 text-[#CB0000]">
+                          <span className="inline-flex px-2 py-1 text-xs font-bold rounded-full bg-zh-primary/10 text-zh-primary">
                             {getDiscountBadge(
                               discount.discount_type,
                               discount.discount_value
@@ -569,7 +569,7 @@ export default function AdminDiscountsPage() {
                     }
                     className={`p-3 rounded-lg border-2 flex flex-col items-center gap-1 transition-colors ${
                       formData.discount_type === option.value
-                        ? "border-[#CB0000] bg-[#CB0000]/5"
+                        ? "border-zh-primary bg-zh-primary/5"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
@@ -771,7 +771,7 @@ export default function AdminDiscountsPage() {
               <Button
                 type="submit"
                 disabled={formLoading}
-                className="bg-[#CB0000] hover:bg-purple-600"
+                className="bg-zh-primary hover:bg-purple-600"
               >
                 {formLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin mr-2" />

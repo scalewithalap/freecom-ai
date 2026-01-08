@@ -134,7 +134,7 @@ export function AdminHeader({
     <div className="flex items-center justify-between mb-8">
       {/* Left - Title */}
       <div>
-        <h1 className="font-heading text-2xl font-bold text-[#070707]">
+        <h1 className="font-heading text-2xl font-bold text-zh-headline">
           {title}
         </h1>
         {subtitle && <p className="text-gray-500 mt-1">{subtitle}</p>}
@@ -151,7 +151,7 @@ export function AdminHeader({
               placeholder={searchPlaceholder}
               value={localSearchValue}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm w-64 focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000] transition-colors"
+              className="pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm w-64 focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary transition-colors"
             />
           </div>
         )}
@@ -178,7 +178,7 @@ export function AdminHeader({
                     onClick={() => handleDateRangeSelect(range)}
                     className={`w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 transition-colors ${
                       selectedDateRange === range.value
-                        ? "text-[#CB0000] font-medium bg-[#CB0000]/5"
+                        ? "text-zh-primary font-medium bg-zh-primary/5"
                         : "text-gray-600"
                     }`}
                   >
@@ -196,7 +196,7 @@ export function AdminHeader({
         {/* Admin Profile */}
         <div className="flex items-center gap-3 pl-4 border-l border-gray-200">
           <div className="text-right hidden sm:block">
-            <p className="text-sm font-medium text-[#070707]">{userName}</p>
+            <p className="text-sm font-medium text-zh-headline">{userName}</p>
             <p className="text-xs text-gray-500">Admin</p>
           </div>
           <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-gray-100">
@@ -209,7 +209,7 @@ export function AdminHeader({
                 className="object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center text-white font-bold text-sm">
+              <div className="w-full h-full bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center text-white font-bold text-sm">
                 {userName.charAt(0).toUpperCase()}
               </div>
             )}

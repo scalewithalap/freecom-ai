@@ -68,7 +68,9 @@ export function TrustBadges({
             >
               <badge.icon className={`w-5 h-5 ${badge.color}`} />
             </div>
-            <p className="font-medium text-sm text-[#070707]">{badge.title}</p>
+            <p className="font-medium text-sm text-zh-headline">
+              {badge.title}
+            </p>
             <p className="text-xs text-gray-500">{badge.description}</p>
           </div>
         ))}
@@ -85,7 +87,9 @@ export function TrustBadges({
           className={`${badge.bgColor} rounded-xl p-4 flex flex-col items-center text-center`}
         >
           <badge.icon className={`w-6 h-6 ${badge.color} mb-2`} />
-          <p className="font-semibold text-sm text-[#070707]">{badge.title}</p>
+          <p className="font-semibold text-sm text-zh-headline">
+            {badge.title}
+          </p>
           <p className="text-xs text-gray-500 mt-0.5">{badge.description}</p>
         </div>
       ))}

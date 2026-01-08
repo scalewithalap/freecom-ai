@@ -12,9 +12,11 @@ import {
   Check,
   Loader2,
   AlertCircle,
+  Sparkles,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -122,7 +124,7 @@ export default function AffiliateApplyPage() {
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <div className="glass-content-card p-12">
-              <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto" />
+              <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto" />
             </div>
           </div>
         </main>
@@ -139,17 +141,17 @@ export default function AffiliateApplyPage() {
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
             <div className="glass-content-card p-12">
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
-                <AlertCircle className="w-8 h-8 text-[#1a1a1a]/30" />
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
+                <AlertCircle className="w-8 h-8 text-(--zh-body)/30" />
               </div>
-              <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
+              <h1 className="font-heading text-2xl font-bold text-zh-headline mb-2">
                 Sign in required
               </h1>
-              <p className="text-[#1a1a1a]/60 mb-6">
+              <p className="text-(--zh-body)/60 mb-6">
                 Please sign in to apply for the affiliate program.
               </p>
               <Link href="/login">
-                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
+                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   Sign In
                 </Button>
               </Link>
@@ -172,10 +174,10 @@ export default function AffiliateApplyPage() {
               <div className="w-16 h-16 bg-linear-to-br from-green-100 to-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Check className="w-8 h-8 text-green-600" />
               </div>
-              <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
+              <h1 className="font-heading text-2xl font-bold text-zh-headline mb-2">
                 Application Submitted!
               </h1>
-              <p className="text-[#1a1a1a]/60">
+              <p className="text-(--zh-body)/60">
                 We&apos;ll review your application and get back to you soon.
                 Redirecting to dashboard...
               </p>
@@ -192,26 +194,23 @@ export default function AffiliateApplyPage() {
       <Header />
       <main className="pt-24 pb-20 min-h-screen glass-page-section relative">
         <HeroOrbs />
-        <div className="relative z-10 max-w-2xl mx-auto px-4 py-8">
+        <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto py-8">
           {/* Back Link */}
           <Link
             href="/affiliate"
-            className="inline-flex items-center text-[#1a1a1a]/60 hover:text-[#CB0000] mb-8 transition-colors group text-sm"
+            className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-8 transition-colors group text-sm"
           >
             <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
             Back to Affiliate
           </Link>
 
           {/* Header */}
-          <div className="text-center mb-8">
-            <h1 className="font-heading text-3xl font-bold mb-4">
-              Apply to Join Our Affiliate Program
-            </h1>
-            <p className="text-gray-600">
-              Fill out the form below to apply. Applications are typically
-              reviewed within 1-2 business days.
-            </p>
-          </div>
+          <PageHeader
+            icon={Sparkles}
+            title="Apply to Join Our"
+            gradientTitle="Affiliate Program"
+            subtitle="Fill out the form below to apply. Applications are typically reviewed within 1-2 business days."
+          />
 
           {/* Benefits */}
           <div className="grid grid-cols-3 gap-4 mb-8">
@@ -339,7 +338,7 @@ export default function AffiliateApplyPage() {
                   I agree to the affiliate program{" "}
                   <Link
                     href="/legal/terms"
-                    className="text-[#CB0000] hover:underline"
+                    className="text-zh-primary hover:underline"
                   >
                     terms and conditions
                   </Link>
@@ -358,7 +357,7 @@ export default function AffiliateApplyPage() {
               {/* Submit */}
               <Button
                 type="submit"
-                className="w-full bg-[#CB0000] hover:bg-purple-600 text-white"
+                className="w-full bg-zh-primary hover:bg-purple-600 text-white"
                 disabled={loading}
               >
                 {loading ? (

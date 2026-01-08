@@ -104,8 +104,8 @@ export function SaveButton({
           iconSizes[size],
           "transition-all duration-200",
           saved
-            ? "text-[#CB0000] fill-[#CB0000]"
-            : "text-gray-400 hover:text-[#CB0000]",
+            ? "text-zh-primary fill-(--zh-primary)"
+            : "text-gray-400 hover:text-zh-primary",
           isAnimating && "scale-110"
         )}
       />

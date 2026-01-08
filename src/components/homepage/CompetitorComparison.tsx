@@ -114,15 +114,15 @@ export function CompetitorComparison() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#CB0000]/10 text-[#CB0000] text-sm font-semibold mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-zh-primary/10 text-zh-primary text-sm font-semibold mb-4">
             Why Choose Us
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#070707] mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
             The Zero Headache
             <br />
             <span className="gradient-text">Difference</span>
           </h2>
-          <p className="text-lg text-[#1a1a1a]/70">
+          <p className="text-lg text-(--zh-body)/70">
             See how we stack up against typical digital product marketplaces.
           </p>
         </motion.div>
@@ -136,11 +136,11 @@ export function CompetitorComparison() {
           variants={staggerContainer}
         >
           {/* Table Header */}
-          <div className="grid grid-cols-3 bg-linear-to-r from-[#070707] to-[#1a1a1a] text-white">
+          <div className="grid grid-cols-3 bg-linear-to-r from-zh-headline to-(--zh-body) text-white">
             <div className="p-4 md:p-6 font-semibold">Features</div>
-            <div className="p-4 md:p-6 text-center font-semibold bg-linear-to-b from-[#CB0000]/20 to-transparent">
+            <div className="p-4 md:p-6 text-center font-semibold bg-linear-to-b from-zh-primary/20 to-transparent">
               <div className="flex items-center justify-center gap-2">
-                <span className="text-[#CB0000] font-bold">ZERO</span>
+                <span className="text-zh-primary font-bold">ZERO</span>
                 <span>HEADACHE</span>
               </div>
             </div>
@@ -158,7 +158,7 @@ export function CompetitorComparison() {
                 index % 2 === 0 ? "bg-white" : "bg-gray-50/50"
               } border-b border-gray-100 last:border-0`}
             >
-              <div className="p-4 md:p-6 text-[#070707] font-medium">
+              <div className="p-4 md:p-6 text-zh-headline font-medium">
                 {row.category}
               </div>
               <div className="p-4 md:p-6 flex items-center justify-center bg-green-50/30">

@@ -401,7 +401,7 @@ export default function AdminAnnouncementsPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
       </div>
     );
   }
@@ -426,7 +426,7 @@ export default function AdminAnnouncementsPage() {
             onClick={() => setActiveTab("all")}
             className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
               activeTab === "all"
-                ? "bg-[#CB0000] text-white"
+                ? "bg-zh-primary text-white"
                 : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
             }`}
           >
@@ -443,7 +443,7 @@ export default function AdminAnnouncementsPage() {
                 onClick={() => setActiveTab(cat.value)}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2 ${
                   activeTab === cat.value
-                    ? "bg-[#CB0000] text-white"
+                    ? "bg-zh-primary text-white"
                     : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
                 }`}
               >
@@ -458,7 +458,7 @@ export default function AdminAnnouncementsPage() {
         <div className="flex justify-end gap-3 mb-6">
           <Button
             onClick={handleCreate}
-            className="bg-[#CB0000] hover:bg-[#a00000]"
+            className="bg-zh-primary hover:bg-[#a00000]"
           >
             <Plus className="w-4 h-4 mr-2" />
             New Announcement
@@ -471,7 +471,7 @@ export default function AdminAnnouncementsPage() {
             <MessageSquare className="w-4 h-4 mr-2" />
             View Replies
             {unreadRepliesCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#CB0000] text-white text-xs font-bold rounded-full flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-zh-primary text-white text-xs font-bold rounded-full flex items-center justify-center">
                 {unreadRepliesCount > 9 ? "9+" : unreadRepliesCount}
               </span>
             )}
@@ -503,7 +503,7 @@ export default function AdminAnnouncementsPage() {
                     !announcement.is_active
                       ? "border-gray-200 opacity-60"
                       : announcement.is_pinned
-                        ? "border-[#CB0000] shadow-md"
+                        ? "border-zh-primary shadow-md"
                         : "border-gray-100 hover:border-gray-200"
                   }`}
                 >
@@ -533,7 +533,7 @@ export default function AdminAnnouncementsPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         {announcement.is_pinned && (
-                          <Pin className="w-4 h-4 text-[#CB0000]" />
+                          <Pin className="w-4 h-4 text-zh-primary" />
                         )}
                         <h3 className="font-semibold text-gray-900 truncate">
                           {announcement.title}
@@ -572,7 +572,7 @@ export default function AdminAnnouncementsPage() {
                         onClick={() => handleTogglePinned(announcement)}
                         className={`p-2 rounded-lg transition-colors ${
                           announcement.is_pinned
-                            ? "bg-[#CB0000]/10 text-[#CB0000]"
+                            ? "bg-zh-primary/10 text-zh-primary"
                             : "hover:bg-gray-100 text-gray-400"
                         }`}
                         title={announcement.is_pinned ? "Unpin" : "Pin"}
@@ -811,7 +811,7 @@ export default function AdminAnnouncementsPage() {
               </Button>
               <Button
                 type="submit"
-                className="bg-[#CB0000] hover:bg-[#a00000]"
+                className="bg-zh-primary hover:bg-[#a00000]"
                 disabled={formLoading}
               >
                 {formLoading ? (
@@ -873,7 +873,7 @@ export default function AdminAnnouncementsPage() {
                             {reply.user_email}
                           </span>
                           {!reply.is_read_by_admin && (
-                            <Badge className="bg-[#CB0000] text-white text-xs">
+                            <Badge className="bg-zh-primary text-white text-xs">
                               New
                             </Badge>
                           )}
@@ -892,7 +892,7 @@ export default function AdminAnnouncementsPage() {
                         </p>
 
                         {reply.admin_response && (
-                          <div className="mt-3 p-3 bg-gray-50 rounded-lg border-l-4 border-[#CB0000]">
+                          <div className="mt-3 p-3 bg-gray-50 rounded-lg border-l-4 border-zh-primary">
                             <p className="text-xs text-gray-500 mb-1">
                               Admin Response ({reply.responded_by})
                             </p>

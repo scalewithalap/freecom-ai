@@ -96,12 +96,12 @@ export function BundleShowcase() {
             <Gift className="w-4 h-4" />
             Save More with Bundles
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#070707] mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
             Curated Bundles for
             <br />
             <span className="gradient-text">Maximum Value</span>
           </h2>
-          <p className="text-lg text-[#1a1a1a]/70">
+          <p className="text-lg text-(--zh-body)/70">
             Get more for less with our carefully curated product bundles.
             Designed to give you everything you need at unbeatable prices.
           </p>
@@ -110,7 +110,7 @@ export function BundleShowcase() {
         {/* Bundles Grid - 4 columns on desktop */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin" />
+            <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
           </div>
         ) : (
           <motion.div
@@ -144,7 +144,7 @@ export function BundleShowcase() {
             <Button
               variant="outline"
               size="lg"
-              className="border-2 border-[#070707] text-[#070707] hover:bg-[#070707] hover:text-white font-bold px-8 py-6 rounded-full group"
+              className="border-2 border-zh-headline text-zh-headline hover:bg-zh-headline hover:text-white font-bold px-8 py-6 rounded-full group"
             >
               View All Bundles
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

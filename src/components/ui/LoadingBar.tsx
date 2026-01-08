@@ -36,7 +36,7 @@ export function LoadingBar() {
   return (
     <div className="fixed top-0 left-0 right-0 z-100 h-1">
       <div
-        className="h-full bg-linear-to-r from-[#CB0000] via-purple-600 to-[#CB0000] transition-all duration-300 ease-out"
+        className="h-full bg-linear-to-r from-zh-primary via-purple-600 to-(--zh-primary) transition-all duration-300 ease-out"
         style={{
           width: `${progress}%`,
           boxShadow: "0 0 10px rgba(203, 0, 0, 0.5)",

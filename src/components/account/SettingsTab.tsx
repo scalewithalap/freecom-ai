@@ -145,7 +145,7 @@ export function SettingsTab() {
     return (
       <div className="bg-white rounded-xl p-12 border-gray-300 border">
         <div className="flex flex-col items-center justify-center">
-          <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mb-4" />
+          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mb-4" />
           <p className="text-gray-500">Loading settings...</p>
         </div>
       </div>
@@ -191,7 +191,7 @@ export function SettingsTab() {
           {/* Timezone Selector */}
           <div className="p-4 bg-gray-50 rounded-lg">
             <div className="flex flex-col gap-2">
-              <p className="font-medium text-[#070707]">Timezone</p>
+              <p className="font-medium text-zh-headline">Timezone</p>
               <p className="text-sm text-gray-500">
                 Select your local timezone for accurate date/time display
               </p>
@@ -251,7 +251,7 @@ export function SettingsTab() {
 
           {/* Date Format */}
           <div className="p-4 bg-gray-50 rounded-lg">
-            <p className="font-medium text-[#070707] mb-1">Date Format</p>
+            <p className="font-medium text-zh-headline mb-1">Date Format</p>
             <p className="text-sm text-gray-500 mb-3">
               Choose how dates appear across the site
             </p>
@@ -283,7 +283,7 @@ export function SettingsTab() {
 
           {/* Time Format */}
           <div className="p-4 bg-gray-50 rounded-lg">
-            <p className="font-medium text-[#070707] mb-1">Time Format</p>
+            <p className="font-medium text-zh-headline mb-1">Time Format</p>
             <p className="text-sm text-gray-500 mb-3">
               Choose 12-hour or 24-hour time display
             </p>
@@ -318,8 +318,8 @@ export function SettingsTab() {
       {/* Email Notifications */}
       <div className="bg-white rounded-xl p-6 border-gray-300 border">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-[#CB0000]/10 rounded-lg flex items-center justify-center">
-            <Bell className="w-5 h-5 text-[#CB0000]" />
+          <div className="w-10 h-10 bg-zh-primary/10 rounded-lg flex items-center justify-center">
+            <Bell className="w-5 h-5 text-zh-primary" />
           </div>
           <div>
             <h2 className="font-heading font-bold text-xl">
@@ -334,7 +334,7 @@ export function SettingsTab() {
         <div className="space-y-4">
           <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
             <div>
-              <p className="font-medium text-[#070707]">Order Updates</p>
+              <p className="font-medium text-zh-headline">Order Updates</p>
               <p className="text-sm text-gray-500">
                 Get notified about order confirmations and shipping updates
               </p>
@@ -348,7 +348,7 @@ export function SettingsTab() {
 
           <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
             <div>
-              <p className="font-medium text-[#070707]">Promotional Emails</p>
+              <p className="font-medium text-zh-headline">Promotional Emails</p>
               <p className="text-sm text-gray-500">
                 Receive exclusive offers and discount codes
               </p>
@@ -362,7 +362,7 @@ export function SettingsTab() {
 
           <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
             <div>
-              <p className="font-medium text-[#070707]">Newsletter</p>
+              <p className="font-medium text-zh-headline">Newsletter</p>
               <p className="text-sm text-gray-500">
                 Weekly tips, resources, and industry insights
               </p>
@@ -376,7 +376,7 @@ export function SettingsTab() {
 
           <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
             <div>
-              <p className="font-medium text-[#070707]">Product Releases</p>
+              <p className="font-medium text-zh-headline">Product Releases</p>
               <p className="text-sm text-gray-500">
                 Be the first to know about new product launches
               </p>
@@ -408,7 +408,7 @@ export function SettingsTab() {
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <p className="font-medium text-[#070707]">
+                <p className="font-medium text-zh-headline">
                   Two-Factor Authentication (Coming soon!)
                 </p>
                 {has2FA ? (

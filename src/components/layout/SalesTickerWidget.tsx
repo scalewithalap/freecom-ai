@@ -246,7 +246,7 @@ export function SalesTickerWidget() {
     >
       <div className="bg-white rounded-xl shadow-2xl border border-gray-100 p-4 max-w-sm relative overflow-hidden group">
         {/* Animated gradient border */}
-        <div className="absolute inset-0 bg-linear-to-r from-[#CB0000] via-purple-600 to-[#CB0000] opacity-10 rounded-xl" />
+        <div className="absolute inset-0 bg-linear-to-r from-zh-primary via-purple-600 to-(--zh-primary) opacity-10 rounded-xl" />
 
         {/* Clickable content wrapper */}
         <a
@@ -280,7 +280,7 @@ export function SalesTickerWidget() {
               />
             </div>
           ) : (
-            <div className="w-12 h-12 bg-linear-to-br from-[#CB0000] to-purple-600 rounded-lg flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 bg-linear-to-br from-zh-primary to-purple-600 rounded-lg flex items-center justify-center shrink-0">
               <ShoppingBag className="w-6 h-6 text-white" />
             </div>
           )}
@@ -289,12 +289,12 @@ export function SalesTickerWidget() {
           <div className="flex-1 min-w-0">
             <p className="text-sm text-gray-800 leading-snug">
               <span className="text-gray-500">Someone in</span>{" "}
-              <span className="font-semibold text-[#070707]">
+              <span className="font-semibold text-zh-headline">
                 {currentNotification.location}
               </span>{" "}
               <span className="text-gray-500">just purchased</span>
             </p>
-            <p className="font-bold text-[#CB0000] truncate mt-0.5 hover:underline">
+            <p className="font-bold text-zh-primary truncate mt-0.5 hover:underline">
               {currentNotification.product_name}
             </p>
             <p className="text-xs text-gray-400 mt-1">
@@ -306,7 +306,7 @@ export function SalesTickerWidget() {
         {/* Progress bar */}
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-100">
           <div
-            className="h-full bg-linear-to-r from-[#CB0000] to-purple-600 transition-all ease-linear"
+            className="h-full bg-linear-to-r from-zh-primary to-purple-600 transition-all ease-linear"
             style={{
               width: isAnimating ? "0%" : "100%",
               transitionDuration: isAnimating ? `${displayDuration}ms` : "0ms",

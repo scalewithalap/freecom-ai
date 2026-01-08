@@ -222,8 +222,8 @@ function SavedItemsTab() {
     return (
       <div className="glass-content-card p-12">
         <div className="flex flex-col items-center justify-center">
-          <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mb-4" />
-          <p className="text-[#1a1a1a]/60">Loading saved items...</p>
+          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mb-4" />
+          <p className="text-(--zh-body)/60">Loading saved items...</p>
         </div>
       </div>
     );
@@ -232,7 +232,7 @@ function SavedItemsTab() {
   return (
     <div className="glass-content-card p-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="font-heading font-bold text-xl text-[#070707]">
+        <h2 className="font-heading font-bold text-xl text-zh-headline">
           Saved Items
         </h2>
         {totalSavedCount > 0 && (
@@ -248,14 +248,14 @@ function SavedItemsTab() {
           <div className="w-16 h-16 rounded-full bg-linear-to-br from-pink-100 to-pink-50 flex items-center justify-center mx-auto mb-4">
             <Heart className="w-8 h-8 text-pink-300" />
           </div>
-          <h3 className="font-heading font-bold text-xl text-[#070707] mb-2">
+          <h3 className="font-heading font-bold text-xl text-zh-headline mb-2">
             No Saved Items
           </h3>
-          <p className="text-[#1a1a1a]/60 mb-6">
+          <p className="text-(--zh-body)/60 mb-6">
             Products and bundles you save will appear here for easy access.
           </p>
           <Link href="/shop">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-6">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-6">
               Browse Products
             </Button>
           </Link>
@@ -265,7 +265,7 @@ function SavedItemsTab() {
           {/* Bundles Section */}
           {bundles.length > 0 && (
             <div>
-              <h3 className="font-heading font-semibold text-lg text-[#070707] mb-4 flex items-center gap-2">
+              <h3 className="font-heading font-semibold text-lg text-zh-headline mb-4 flex items-center gap-2">
                 <Package className="w-5 h-5 text-purple-600" />
                 Saved Bundles ({bundles.length})
               </h3>
@@ -280,7 +280,7 @@ function SavedItemsTab() {
                       onClick={() => removeItem(bundle.id)}
                       className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-gray-200 flex items-center justify-center hover:bg-red-50 hover:border-red-300 transition-colors"
                     >
-                      <Heart className="w-4 h-4 text-[#CB0000] fill-[#CB0000]" />
+                      <Heart className="w-4 h-4 text-zh-primary fill-(--zh-primary)" />
                     </button>
 
                     {/* Bundle badge */}
@@ -317,7 +317,7 @@ function SavedItemsTab() {
                     {/* Content */}
                     <div className="p-4">
                       <Link href={`/bundles/${bundle.slug}`}>
-                        <h4 className="font-heading font-bold text-[#070707] group-hover:text-purple-600 transition-colors line-clamp-2 mb-2">
+                        <h4 className="font-heading font-bold text-zh-headline group-hover:text-purple-600 transition-colors line-clamp-2 mb-2">
                           {bundle.name}
                         </h4>
                       </Link>
@@ -326,7 +326,7 @@ function SavedItemsTab() {
                       </p>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="font-heading font-bold text-lg text-[#CB0000]">
+                          <span className="font-heading font-bold text-lg text-zh-primary">
                             ${bundle.price}
                           </span>
                           <span className="text-sm text-gray-400 line-through">
@@ -336,7 +336,7 @@ function SavedItemsTab() {
                         <Link href={`/bundles/${bundle.slug}`}>
                           <Button
                             size="sm"
-                            className="bg-[#CB0000] hover:bg-purple-600 text-white font-semibold"
+                            className="bg-zh-primary hover:bg-purple-600 text-white font-semibold"
                           >
                             View Bundle
                           </Button>
@@ -353,8 +353,8 @@ function SavedItemsTab() {
           {products.length > 0 && (
             <div>
               {bundles.length > 0 && (
-                <h3 className="font-heading font-semibold text-lg text-[#070707] mb-4 flex items-center gap-2">
-                  <ShoppingBag className="w-5 h-5 text-[#CB0000]" />
+                <h3 className="font-heading font-semibold text-lg text-zh-headline mb-4 flex items-center gap-2">
+                  <ShoppingBag className="w-5 h-5 text-zh-primary" />
                   Saved Products ({products.length})
                 </h3>
               )}
@@ -559,10 +559,10 @@ export default function AccountPage() {
             transition={{ duration: 0.5 }}
           >
             <div>
-              <h1 className="font-heading text-3xl font-bold text-[#070707]">
+              <h1 className="font-heading text-3xl font-bold text-zh-headline">
                 My Account
               </h1>
-              <p className="text-[#1a1a1a]/60 mt-1">
+              <p className="text-(--zh-body)/60 mt-1">
                 Welcome back,{" "}
                 {user?.firstName || user?.emailAddresses[0]?.emailAddress}
               </p>
@@ -570,7 +570,7 @@ export default function AccountPage() {
             <Button
               onClick={handleSignOut}
               variant="outline"
-              className="mt-4 md:mt-0 text-[#070707]/60 hover:text-[#CB0000] hover:border-[#CB0000] hover:bg-transparent rounded-full px-6"
+              className="mt-4 md:mt-0 text-zh-headline/60 hover:text-zh-primary hover:border-zh-primary hover:bg-transparent rounded-full px-6"
             >
               <LogOut className="w-4 h-4" />
               Sign out
@@ -582,28 +582,28 @@ export default function AccountPage() {
             <TabsList className="w-full justify-start glass-content-card mb-6 py-5 px-0 rounded-xl">
               <TabsTrigger
                 value="downloads"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
+                className="font-bold flex-1 data-[state=active]:bg-zh-primary data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <Download className="w-4 h-4 mr-1" />
                 Downloads
               </TabsTrigger>
               <TabsTrigger
                 value="orders"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
+                className="font-bold flex-1 data-[state=active]:bg-zh-primary data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <ShoppingBag className="w-4 h-4 mr-1" />
                 Orders
               </TabsTrigger>
               <TabsTrigger
                 value="subscription"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
+                className="font-bold flex-1 data-[state=active]:bg-zh-primary data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <CreditCard className="w-4 h-4 mr-1" />
                 Premium
               </TabsTrigger>
               <TabsTrigger
                 value="saved"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
+                className="font-bold flex-1 data-[state=active]:bg-zh-primary data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <Heart className="w-4 h-4 mr-1" />
                 Saved
@@ -611,14 +611,14 @@ export default function AccountPage() {
 
               <TabsTrigger
                 value="profile"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
+                className="font-bold flex-1 data-[state=active]:bg-zh-primary data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <User className="w-4 h-4 mr-1" />
                 Profile
               </TabsTrigger>
               <TabsTrigger
                 value="settings"
-                className="font-bold flex-1 data-[state=active]:bg-[#CB0000] data-[state=active]:text-white py-5 px-3 rounded-lg"
+                className="font-bold flex-1 data-[state=active]:bg-zh-primary data-[state=active]:text-white py-5 px-3 rounded-lg"
               >
                 <Settings className="w-4 h-4 mr-1" />
                 Settings
@@ -630,8 +630,8 @@ export default function AccountPage() {
               {purchasesLoading ? (
                 <div className="glass-content-card p-12">
                   <div className="flex flex-col items-center justify-center">
-                    <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mb-4" />
-                    <p className="text-[#1a1a1a]/60">
+                    <Loader2 className="w-12 h-12 text-zh-primary animate-spin mb-4" />
+                    <p className="text-(--zh-body)/60">
                       Loading your purchases...
                     </p>
                   </div>
@@ -643,23 +643,23 @@ export default function AccountPage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                       <div className="glass-feature-card p-5">
                         <div className="flex items-center gap-3 mb-2">
-                          <Package className="w-6 h-6 text-[#CB0000]" />
-                          <span className="text-[#070707] text-lg font-bold">
+                          <Package className="w-6 h-6 text-zh-primary" />
+                          <span className="text-zh-headline text-lg font-bold">
                             Products Purchased
                           </span>
                         </div>
-                        <p className="text-3xl font-bold font-heading text-[#070707]">
+                        <p className="text-3xl font-bold font-heading text-zh-headline">
                           {purchases.length}
                         </p>
                       </div>
                       <div className="glass-feature-card p-5">
                         <div className="flex items-center gap-3 mb-2">
-                          <CreditCard className="w-6 h-6 text-[#CB0000]" />
-                          <span className="text-[#070707] text-lg font-bold">
+                          <CreditCard className="w-6 h-6 text-zh-primary" />
+                          <span className="text-zh-headline text-lg font-bold">
                             Total Spent
                           </span>
                         </div>
-                        <p className="text-3xl font-bold font-heading text-[#070707]">
+                        <p className="text-3xl font-bold font-heading text-zh-headline">
                           $
                           {purchases
                             .reduce((sum, p) => sum + (p.price || 0), 0)
@@ -668,12 +668,12 @@ export default function AccountPage() {
                       </div>
                       <div className="glass-feature-card p-5">
                         <div className="flex items-center gap-3 mb-2">
-                          <Star className="w-6 h-6 text-[#CB0000]" />
-                          <span className="text-[#070707] text-lg font-bold">
+                          <Star className="w-6 h-6 text-zh-primary" />
+                          <span className="text-zh-headline text-lg font-bold">
                             Reviews Left
                           </span>
                         </div>
-                        <p className="text-3xl font-bold font-heading text-[#070707]">
+                        <p className="text-3xl font-bold font-heading text-zh-headline">
                           {reviewedProducts.size}
                         </p>
                       </div>
@@ -682,7 +682,7 @@ export default function AccountPage() {
 
                   <div className="glass-content-card p-6">
                     <div className="flex items-center justify-between mb-6">
-                      <h2 className="font-heading font-bold text-xl text-[#070707]">
+                      <h2 className="font-heading font-bold text-xl text-zh-headline">
                         Your Purchased Products
                       </h2>
                       {purchases.length > 0 && (
@@ -695,18 +695,18 @@ export default function AccountPage() {
 
                     {purchases.length === 0 ? (
                       <div className="text-center py-12">
-                        <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
-                          <Package className="w-8 h-8 text-[#1a1a1a]/30" />
+                        <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
+                          <Package className="w-8 h-8 text-(--zh-body)/30" />
                         </div>
-                        <h3 className="font-heading font-bold text-xl text-[#070707] mb-2">
+                        <h3 className="font-heading font-bold text-xl text-zh-headline mb-2">
                           No Purchases Yet
                         </h3>
-                        <p className="text-[#1a1a1a]/60 mb-6">
+                        <p className="text-(--zh-body)/60 mb-6">
                           Your purchased products will appear here for easy
                           access.
                         </p>
                         <Link href="/shop">
-                          <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-6">
+                          <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-6">
                             Browse Products
                           </Button>
                         </Link>
@@ -720,7 +720,7 @@ export default function AccountPage() {
                           >
                             <div className="flex items-center gap-4 flex-1 min-w-0">
                               {/* Product Image */}
-                              <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 shrink-0">
+                              <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-linear-to-br from-zh-primary/10 to-purple-600/10 shrink-0">
                                 {purchase.productImage ? (
                                   <Image
                                     src={purchase.productImage}
@@ -730,7 +730,7 @@ export default function AccountPage() {
                                   />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center">
-                                    <Package className="w-6 h-6 text-[#CB0000]" />
+                                    <Package className="w-6 h-6 text-zh-primary" />
                                   </div>
                                 )}
                               </div>
@@ -740,7 +740,7 @@ export default function AccountPage() {
                                   href={`/product/${purchase.productSlug}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="font-bold text-[#070707] hover:text-[#CB0000] transition-colors cursor-pointer block truncate"
+                                  className="font-bold text-zh-headline hover:text-zh-primary transition-colors cursor-pointer block truncate"
                                 >
                                   <h3>{purchase.productName}</h3>
                                 </a>
@@ -767,7 +767,7 @@ export default function AccountPage() {
                                   )
                                 }
                                 disabled={downloadingId === purchase.productId}
-                                className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold"
+                                className="bg-zh-primary hover:bg-purple-600 text-white font-bold"
                               >
                                 {downloadingId === purchase.productId ? (
                                   <Loader2 className="w-4 h-4 mr-0.5 animate-spin" />
@@ -828,13 +828,13 @@ export default function AccountPage() {
             {/* Profile Tab */}
             <TabsContent value="profile">
               <div className="glass-content-card p-6">
-                <h2 className="font-heading font-bold text-xl text-[#070707] mb-6">
+                <h2 className="font-heading font-bold text-xl text-zh-headline mb-6">
                   Profile Information
                 </h2>
 
                 <div className="space-y-6">
                   <div className="flex items-center gap-4 p-4 glass-feature-card">
-                    <div className="relative w-16 h-16 bg-linear-to-br from-[#CB0000] to-purple-600 rounded-full flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="relative w-16 h-16 bg-linear-to-br from-zh-primary to-purple-600 rounded-full flex items-center justify-center overflow-hidden shrink-0">
                       {user?.imageUrl ? (
                         <Image
                           src={user.imageUrl}
@@ -856,10 +856,10 @@ export default function AccountPage() {
                       )}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg text-[#070707]">
+                      <h3 className="font-semibold text-lg text-zh-headline">
                         {user?.firstName} {user?.lastName}
                       </h3>
-                      <p className="text-[#1a1a1a]/60">
+                      <p className="text-(--zh-body)/60">
                         {user?.emailAddresses[0]?.emailAddress}
                       </p>
                     </div>
@@ -867,10 +867,10 @@ export default function AccountPage() {
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="p-4 glass-feature-card">
-                      <p className="text-sm text-[#1a1a1a]/50 mb-1">
+                      <p className="text-sm text-(--zh-body)/50 mb-1">
                         Member Since
                       </p>
-                      <p className="font-medium text-[#070707]">
+                      <p className="font-medium text-zh-headline">
                         {user?.createdAt
                           ? new Date(user.createdAt).toLocaleDateString(
                               "en-US",
@@ -884,17 +884,17 @@ export default function AccountPage() {
                       </p>
                     </div>
                     <div className="p-4 glass-feature-card">
-                      <p className="text-sm text-[#1a1a1a]/50 mb-1">
+                      <p className="text-sm text-(--zh-body)/50 mb-1">
                         Products Owned
                       </p>
-                      <p className="font-medium text-[#070707]">
+                      <p className="font-medium text-zh-headline">
                         {purchases.length} products
                       </p>
                     </div>
                   </div>
 
                   <div className="pt-4 border-t border-gray-200/60">
-                    <h3 className="font-semibold text-[#070707] mb-4">
+                    <h3 className="font-semibold text-zh-headline mb-4">
                       Account Actions
                     </h3>
                     <div className="flex flex-wrap gap-4">

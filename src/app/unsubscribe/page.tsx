@@ -73,16 +73,16 @@ function UnsubscribeContent() {
           <div className="w-20 h-20 mx-auto bg-linear-to-br from-green-100 to-green-50 rounded-full flex items-center justify-center">
             <CheckCircle className="w-10 h-10 text-green-600" />
           </div>
-          <h1 className="font-heading text-3xl font-bold text-[#070707]">
+          <h1 className="font-heading text-3xl font-bold text-zh-headline">
             You&apos;ve Been Unsubscribed
           </h1>
-          <p className="text-[#1a1a1a]/60">
+          <p className="text-(--zh-body)/60">
             We&apos;re sorry to see you go! You won&apos;t receive any more
             marketing emails from us.
           </p>
-          <p className="text-sm text-[#1a1a1a]/50">
+          <p className="text-sm text-(--zh-body)/50">
             Changed your mind? You can always{" "}
-            <Link href="/subscribe" className="text-[#CB0000] hover:underline">
+            <Link href="/subscribe" className="text-zh-primary hover:underline">
               re-subscribe
             </Link>{" "}
             anytime.
@@ -90,7 +90,7 @@ function UnsubscribeContent() {
           <Link href="/">
             <Button
               variant="outline"
-              className="border-gray-200/60 hover:border-[#CB0000] hover:text-[#CB0000] rounded-full px-6"
+              className="border-gray-200/60 hover:border-zh-primary hover:text-zh-primary rounded-full px-6"
             >
               Return Home
               <ArrowRight className="w-4 h-4 ml-2" />
@@ -100,12 +100,12 @@ function UnsubscribeContent() {
       ) : (
         <div className="space-y-6">
           <div className="w-20 h-20 mx-auto bg-linear-to-br from-gray-100 to-gray-50 rounded-full flex items-center justify-center">
-            <MailX className="w-10 h-10 text-[#1a1a1a]/40" />
+            <MailX className="w-10 h-10 text-(--zh-body)/40" />
           </div>
-          <h1 className="font-heading text-3xl font-bold text-[#070707]">
+          <h1 className="font-heading text-3xl font-bold text-zh-headline">
             Unsubscribe
           </h1>
-          <p className="text-[#1a1a1a]/60">
+          <p className="text-(--zh-body)/60">
             We&apos;re sorry to see you go. Enter your email below to
             unsubscribe from our mailing list.
           </p>
@@ -117,7 +117,7 @@ function UnsubscribeContent() {
               value={enteredEmail}
               onChange={(e) => setEnteredEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 border border-gray-200/60 rounded-lg text-center bg-white/70 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-[#CB0000] focus:border-transparent"
+              className="w-full px-4 py-3 border border-gray-200/60 rounded-lg text-center bg-white/70 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-zh-primary focus:border-transparent"
             />
 
             {error && <p className="text-sm text-red-600">{error}</p>}
@@ -126,7 +126,7 @@ function UnsubscribeContent() {
               type="submit"
               disabled={isUnsubscribing || !enteredEmail}
               variant="outline"
-              className="w-full border-gray-200/60 hover:border-[#CB0000] hover:text-[#CB0000] rounded-full"
+              className="w-full border-gray-200/60 hover:border-zh-primary hover:text-zh-primary rounded-full"
             >
               {isUnsubscribing ? (
                 <>
@@ -139,7 +139,7 @@ function UnsubscribeContent() {
             </Button>
           </form>
 
-          <p className="text-xs text-[#1a1a1a]/40">
+          <p className="text-xs text-(--zh-body)/40">
             You can re-subscribe anytime from our website.
           </p>
         </div>
@@ -159,7 +159,7 @@ export default function UnsubscribePage() {
           <Suspense
             fallback={
               <div className="glass-content-card p-12 flex items-center justify-center">
-                <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+                <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
               </div>
             }
           >

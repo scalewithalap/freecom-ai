@@ -148,7 +148,7 @@ export default function AdminPromptsPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
+        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
       </div>
     );
   }
@@ -221,7 +221,7 @@ export default function AdminPromptsPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search prompts..."
-                  className="w-full pl-12 pr-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                  className="w-full pl-12 pr-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                 />
               </div>
 
@@ -229,7 +229,7 @@ export default function AdminPromptsPage() {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                className="px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat.id} value={cat.id}>
@@ -241,7 +241,7 @@ export default function AdminPromptsPage() {
 
             <Button
               onClick={() => setShowCreateModal(true)}
-              className="bg-[#CB0000] hover:bg-[#A00000] text-white"
+              className="bg-zh-primary hover:bg-[#A00000] text-white"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add Prompt
@@ -257,7 +257,7 @@ export default function AdminPromptsPage() {
               <p className="text-gray-500">No prompts found</p>
               <Button
                 onClick={() => setShowCreateModal(true)}
-                className="mt-4 bg-[#CB0000] hover:bg-[#A00000] text-white"
+                className="mt-4 bg-zh-primary hover:bg-[#A00000] text-white"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Create First Prompt
@@ -452,7 +452,7 @@ function PromptModal({
               onChange={(e) =>
                 setFormData({ ...formData, title: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
               required
             />
           </div>
@@ -468,7 +468,7 @@ function PromptModal({
                 setFormData({ ...formData, description: e.target.value })
               }
               placeholder="Brief description of what this prompt does"
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
             />
           </div>
 
@@ -482,7 +482,7 @@ function PromptModal({
                 onChange={(e) =>
                   setFormData({ ...formData, category: e.target.value })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
               >
                 {CATEGORIES.filter((c) => c.id !== "all").map((cat) => (
                   <option key={cat.id} value={cat.id}>
@@ -504,7 +504,7 @@ function PromptModal({
                     display_order: parseInt(e.target.value),
                   })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
               />
             </div>
           </div>
@@ -518,7 +518,7 @@ function PromptModal({
               value={tagsText}
               onChange={(e) => setTagsText(e.target.value)}
               placeholder="marketing, social media, viral"
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
             />
           </div>
 
@@ -531,7 +531,7 @@ function PromptModal({
               onChange={(e) =>
                 setFormData({ ...formData, prompt_text: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000] font-mono text-sm"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary font-mono text-sm"
               rows={10}
               placeholder="Enter the full prompt text with [PLACEHOLDERS] for user customization..."
               required
@@ -546,7 +546,7 @@ function PromptModal({
                 onChange={(e) =>
                   setFormData({ ...formData, is_premium: e.target.checked })
                 }
-                className="w-4 h-4 text-[#CB0000] rounded focus:ring-[#CB0000]"
+                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
               />
               <span className="text-sm text-gray-700">Premium Only</span>
             </label>
@@ -557,7 +557,7 @@ function PromptModal({
                 onChange={(e) =>
                   setFormData({ ...formData, is_active: e.target.checked })
                 }
-                className="w-4 h-4 text-[#CB0000] rounded focus:ring-[#CB0000]"
+                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
               />
               <span className="text-sm text-gray-700">Active</span>
             </label>
@@ -569,7 +569,7 @@ function PromptModal({
             </Button>
             <Button
               type="submit"
-              className="bg-[#CB0000] hover:bg-[#A00000] text-white"
+              className="bg-zh-primary hover:bg-[#A00000] text-white"
               disabled={isSaving}
             >
               {isSaving ? (

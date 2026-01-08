@@ -110,9 +110,9 @@ export function BundleCard({
       downloadUrl: "",
     });
 
-    toast.success(`${bundle.name} has been added to cart!`, {
-      description: `$${bundle.price.toFixed(2)}`,
-    });
+    toast.success(
+      `${bundle.name} ($${bundle.price.toFixed(2)}) has been added to cart.`
+    );
   };
 
   return (

@@ -138,7 +138,7 @@ function GiftRedeemContent() {
               <Check className="w-12 h-12 text-white" />
             </motion.div>
 
-            <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
+            <h1 className="font-heading text-3xl font-bold text-zh-headline mb-4">
               Gift Redeemed!
             </h1>
 
@@ -177,7 +177,7 @@ function GiftRedeemContent() {
                   )}
                 </div>
                 <div className="text-left">
-                  <h3 className="font-bold text-[#070707]">
+                  <h3 className="font-bold text-zh-headline">
                     {redemptionResult.product.name}
                   </h3>
                   <p className="text-sm text-gray-500">Added to your library</p>
@@ -188,7 +188,7 @@ function GiftRedeemContent() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button
                 asChild
-                className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8"
+                className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8"
               >
                 <Link href="/account">
                   <Download className="w-4 h-4 mr-2" />
@@ -210,7 +210,7 @@ function GiftRedeemContent() {
               <div className="w-20 h-20 rounded-full bg-linear-to-br from-purple-600 to-purple-500 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-500/30">
                 <Gift className="w-10 h-10 text-white" />
               </div>
-              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-3">
+              <h1 className="font-heading text-3xl font-bold text-zh-headline mb-3">
                 Redeem Your Gift
               </h1>
               <p className="text-gray-600">
@@ -232,7 +232,7 @@ function GiftRedeemContent() {
                 <Button
                   type="submit"
                   disabled={!giftCode.trim() || checking}
-                  className="bg-purple-600 hover:bg-[#CB0000] px-8 h-14"
+                  className="bg-purple-600 hover:bg-zh-primary px-8 h-14"
                 >
                   {checking ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
@@ -282,7 +282,7 @@ function GiftRedeemContent() {
                       )}
                     </div>
                     <div>
-                      <h3 className="font-bold text-[#070707]">
+                      <h3 className="font-bold text-zh-headline">
                         {giftInfo.productName}
                       </h3>
                       <p className="text-sm text-gray-500">Digital Product</p>
@@ -308,7 +308,7 @@ function GiftRedeemContent() {
                       <Button
                         onClick={handleRedeem}
                         disabled={loading}
-                        className="w-full bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-purple-600 hover:to-purple-500 text-white font-bold py-6 text-lg"
+                        className="w-full bg-linear-to-r from-zh-primary to-[#FF6B6B] hover:from-purple-600 hover:to-purple-500 text-white font-bold py-6 text-lg"
                       >
                         {loading ? (
                           <>
@@ -328,7 +328,7 @@ function GiftRedeemContent() {
                           Sign in to redeem your gift
                         </p>
                         <SignInButton mode="modal">
-                          <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-6">
+                          <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 py-6">
                             Sign In to Redeem
                           </Button>
                         </SignInButton>

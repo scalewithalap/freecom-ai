@@ -62,8 +62,8 @@ function CheckoutLoading() {
         <MinimalOrbs />
         <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
           <div className="glass-content-card p-12">
-            <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
-            <p className="text-[#1a1a1a]/70">Loading checkout...</p>
+            <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
+            <p className="text-(--zh-body)/70">Loading checkout...</p>
           </div>
         </div>
       </main>
@@ -403,17 +403,17 @@ function CheckoutContent() {
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
-                <ShoppingBag className="w-8 h-8 text-[#1a1a1a]/30" />
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
+                <ShoppingBag className="w-8 h-8 text-(--zh-body)/30" />
               </div>
-              <h1 className="font-heading text-2xl font-bold text-[#070707] mb-2">
+              <h1 className="font-heading text-2xl font-bold text-zh-headline mb-2">
                 Your cart is empty
               </h1>
-              <p className="text-[#1a1a1a]/60 mb-8">
+              <p className="text-(--zh-body)/60 mb-8">
                 Add some products to your cart before checking out.
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Browse Products
                   <Zap className="w-5 h-5 ml-2" />
                 </Button>
@@ -435,7 +435,7 @@ function CheckoutContent() {
           {/* Back Link */}
           <Link
             href="/cart"
-            className="inline-flex items-center text-[#1a1a1a]/60 hover:text-[#CB0000] mb-8 transition-colors group"
+            className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-8 transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
             Back to Cart
@@ -634,10 +634,10 @@ function CheckoutContent() {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
-                  <CreditCard className="w-5 h-5 text-[#CB0000]" />
+                <div className="w-10 h-10 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center">
+                  <CreditCard className="w-5 h-5 text-zh-primary" />
                 </div>
-                <h1 className="font-heading text-3xl font-bold text-[#070707]">
+                <h1 className="font-heading text-3xl font-bold text-zh-headline">
                   Secure Checkout
                 </h1>
               </div>
@@ -656,7 +656,7 @@ function CheckoutContent() {
                         downloads.
                       </p>
                       <Link href="/login?redirect_url=/checkout">
-                        <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+                        <Button className="bg-zh-primary hover:bg-purple-600 text-white">
                           Sign In to Continue
                         </Button>
                       </Link>
@@ -761,7 +761,7 @@ function CheckoutContent() {
 
                 {/* Paddle Payment UI */}
                 <div className="text-center py-4">
-                  <CreditCard className="w-12 h-12 text-[#CB0000] mx-auto mb-4" />
+                  <CreditCard className="w-12 h-12 text-zh-primary mx-auto mb-4" />
                   <h2 className="font-heading font-bold text-lg mb-2">
                     Secure Payment with Paddle
                   </h2>
@@ -785,7 +785,7 @@ function CheckoutContent() {
                   <Button
                     onClick={handlePaddleCheckout}
                     disabled={isProcessing}
-                    className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold py-4 text-lg disabled:opacity-50 transition-all duration-300"
+                    className="w-full bg-zh-primary hover:bg-purple-600 text-white font-bold py-4 text-lg disabled:opacity-50 transition-all duration-300"
                   >
                     {isProcessing ? (
                       <span className="flex items-center gap-2">
@@ -823,7 +823,7 @@ function CheckoutContent() {
                     <button
                       onClick={handleSaveCart}
                       disabled={savingCart}
-                      className="w-full flex items-center justify-center gap-2 text-sm text-gray-600 hover:text-[#CB0000] transition-colors py-2"
+                      className="w-full flex items-center justify-center gap-2 text-sm text-gray-600 hover:text-zh-primary transition-colors py-2"
                     >
                       {savingCart ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -870,14 +870,14 @@ function CheckoutContent() {
                   By completing this purchase, you agree to our{" "}
                   <Link
                     href="/legal/terms"
-                    className="text-[#CB0000] hover:underline"
+                    className="text-zh-primary hover:underline"
                   >
                     Terms of Service
                   </Link>{" "}
                   and{" "}
                   <Link
                     href="/legal/refund-policy"
-                    className="text-[#CB0000] hover:underline"
+                    className="text-zh-primary hover:underline"
                   >
                     Refund Policy
                   </Link>

@@ -388,7 +388,7 @@ export default function EditProductPage({
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin" />
+        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
       </div>
     );
   }
@@ -402,7 +402,7 @@ export default function EditProductPage({
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -426,7 +426,7 @@ export default function EditProductPage({
             </Button>
           </Link>
           <div>
-            <h1 className="font-heading text-3xl font-bold text-[#070707]">
+            <h1 className="font-heading text-3xl font-bold text-zh-headline">
               Edit Product
             </h1>
             <p className="text-gray-600">Update product details</p>
@@ -805,7 +805,7 @@ export default function EditProductPage({
 
                 <Button
                   type="submit"
-                  className="w-full bg-[#CB0000] hover:bg-purple-600 text-white"
+                  className="w-full bg-zh-primary hover:bg-purple-600 text-white"
                   disabled={saving}
                 >
                   {saving ? (

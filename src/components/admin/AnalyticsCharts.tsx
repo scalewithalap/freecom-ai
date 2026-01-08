@@ -421,7 +421,7 @@ export function PeriodSelector({ value, onChange }: PeriodSelectorProps) {
           onClick={() => onChange(period.id)}
           className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
             value === period.id
-              ? "bg-white text-[#CB0000] shadow-sm"
+              ? "bg-white text-zh-primary shadow-sm"
               : "text-gray-600 hover:text-gray-900"
           }`}
         >

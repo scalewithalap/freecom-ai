@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -165,44 +166,25 @@ export default function CartPage() {
         <HeroOrbs />
         <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Page Header */}
-          <motion.div
-            className="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-            initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.5 }}
+          <PageHeader
+            icon={ShoppingBag}
+            title="My"
+            gradientTitle="Cart"
+            subtitle={`${items.length} ${items.length === 1 ? "item" : "items"} ready for checkout`}
           >
-            <div className="glass-content-card max-w-[1440px] w-full mb-8 rounded-2xl">
-              <div className="p-8">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center">
-                        <ShoppingBag className="w-5 h-5 text-[#CB0000]" />
-                      </div>
-                      <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707]">
-                        My Cart
-                      </h1>
-                    </div>
-                    <p className="text-[#1a1a1a]/70 mt-1">
-                      {items.length} {items.length === 1 ? "item" : "items"}{" "}
-                      ready for checkout
-                    </p>
-                  </div>
-
-                  {items.length > 0 && (
-                    <Button
-                      variant="ghost"
-                      onClick={clearCart}
-                      className="text-[#1a1a1a]/50 hover:text-black"
-                    >
-                      <Trash2 className="w-5 h-5" />
-                      Clear Cart
-                    </Button>
-                  )}
-                </div>
+            {items.length > 0 && (
+              <div className="flex md:justify-end mt-4 md:mt-0">
+                <Button
+                  variant="ghost"
+                  onClick={clearCart}
+                  className="text-(--zh-body)/50 hover:text-black"
+                >
+                  <Trash2 className="w-5 h-5" />
+                  Clear Cart
+                </Button>
               </div>
-            </div>
-          </motion.div>
+            )}
+          </PageHeader>
 
           {items.length === 0 ? (
             <motion.div
@@ -211,18 +193,18 @@ export default function CartPage() {
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-                <ShoppingBag className="w-10 h-10 text-[#1a1a1a]/30" />
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
+                <ShoppingBag className="w-10 h-10 text-(--zh-body)/30" />
               </div>
-              <h2 className="font-heading text-2xl font-bold text-[#070707] mb-2">
+              <h2 className="font-heading text-2xl font-bold text-zh-headline mb-2">
                 Your cart is empty
               </h2>
-              <p className="text-[#1a1a1a]/60 mb-8 max-w-md mx-auto">
+              <p className="text-(--zh-body)/60 mb-8 max-w-md mx-auto">
                 Discover premium digital products designed to accelerate your
                 growth.
               </p>
               <Link href="/shop">
-                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Browse Products
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -273,7 +255,7 @@ export default function CartPage() {
                         <div>
                           <Link
                             href={`/product/${item.product.slug}`}
-                            className="font-heading font-bold text-lg text-[#070707] hover:text-[#CB0000] transition-colors"
+                            className="font-heading font-bold text-lg text-zh-headline hover:text-zh-primary transition-colors"
                           >
                             {item.product.name}
                           </Link>
@@ -294,7 +276,7 @@ export default function CartPage() {
                       </div>
 
                       <div className="flex items-center gap-3 mt-4">
-                        <span className="font-heading font-bold text-xl text-[#CB0000]">
+                        <span className="font-heading font-bold text-xl text-zh-primary">
                           ${item.product.price}
                         </span>
                         {item.product.originalPrice && (
@@ -323,7 +305,7 @@ export default function CartPage() {
                 {/* Continue Shopping */}
                 <Link
                   href="/shop"
-                  className="flex items-center text-[#1a1a1a]/60 hover:text-[#CB0000] transition-colors mt-4 group"
+                  className="flex items-center text-(--zh-body)/60 hover:text-zh-primary transition-colors mt-4 group"
                 >
                   <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
                   Continue Shopping
@@ -483,7 +465,7 @@ export default function CartPage() {
                   <Link
                     href={`/checkout${appliedDiscount ? `?discount=${appliedDiscount.code}` : ""}`}
                   >
-                    <Button className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold py-4 text-lg transition-all duration-300">
+                    <Button className="w-full bg-zh-primary hover:bg-purple-600 text-white font-bold py-4 text-lg transition-all duration-300">
                       Proceed to Checkout
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
@@ -491,11 +473,11 @@ export default function CartPage() {
 
                   {/* Trust Badges */}
                   <div className="flex items-center justify-center gap-6 mt-6 pt-6 border-t border-gray-200/60">
-                    <div className="flex items-center gap-1.5 text-[#1a1a1a]/50 text-xs">
+                    <div className="flex items-center gap-1.5 text-(--zh-body)/50 text-xs">
                       <Shield className="w-4 h-4" />
                       <span>Secure</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[#1a1a1a]/50 text-xs">
+                    <div className="flex items-center gap-1.5 text-(--zh-body)/50 text-xs">
                       <Zap className="w-4 h-4" />
                       <span>Instant Delivery</span>
                     </div>

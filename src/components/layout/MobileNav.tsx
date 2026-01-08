@@ -45,13 +45,13 @@ export function MobileNav() {
                 key={item.label}
                 onClick={openCart}
                 className={`flex flex-col items-center justify-center flex-1 h-full relative ${
-                  isActive ? "text-[#CB0000]" : "text-gray-500"
+                  isActive ? "text-zh-primary" : "text-gray-500"
                 }`}
               >
                 <div className="relative">
                   <item.icon className="w-5 h-5" />
                   {mounted && itemCount > 0 && (
-                    <span className="absolute -top-2 -right-2 w-4 h-4 bg-[#CB0000] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                    <span className="absolute -top-2 -right-2 w-4 h-4 bg-zh-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center">
                       {itemCount > 9 ? "9+" : itemCount}
                     </span>
                   )}
@@ -70,7 +70,7 @@ export function MobileNav() {
                 key={item.label}
                 href="/login"
                 className={`flex flex-col items-center justify-center flex-1 h-full ${
-                  pathname === "/login" ? "text-[#CB0000]" : "text-gray-500"
+                  pathname === "/login" ? "text-zh-primary" : "text-gray-500"
                 }`}
               >
                 <item.icon className="w-5 h-5" />
@@ -85,14 +85,14 @@ export function MobileNav() {
               href={item.href}
               className={`flex flex-col items-center justify-center flex-1 h-full transition-colors ${
                 isActive
-                  ? "text-[#CB0000]"
+                  ? "text-zh-primary"
                   : "text-gray-500 hover:text-gray-700"
               }`}
             >
               <item.icon className="w-5 h-5" />
               <span className="text-[10px] mt-1 font-medium">{item.label}</span>
               {isActive && (
-                <span className="absolute bottom-1 w-1 h-1 rounded-full bg-[#CB0000]" />
+                <span className="absolute bottom-1 w-1 h-1 rounded-full bg-zh-primary" />
               )}
             </Link>
           );

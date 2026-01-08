@@ -57,19 +57,19 @@ export function CartDrawer() {
         className="w-full sm:max-w-[480px] p-0 border-l border-white/10 bg-linear-to-b from-white via-white to-gray-50/80 backdrop-blur-xl flex flex-col overflow-hidden"
       >
         {/* Decorative gradient orbs */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-[#CB0000]/5 to-purple-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-purple-600/5 to-[#CB0000]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-zh-primary/5 to-purple-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-purple-600/5 to-(--zh-primary)/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
         {/* Header */}
         <SheetHeader className="relative px-6 pt-6 pb-4 border-b border-gray-100">
           <div className="flex items-center justify-between">
-            <SheetTitle className="font-heading text-2xl font-bold text-[#070707] flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#070707] to-[#333] flex items-center justify-center shadow-lg shadow-black/20">
+            <SheetTitle className="font-heading text-2xl font-bold text-zh-headline flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-zh-headline to-[#333] flex items-center justify-center shadow-lg shadow-black/20">
                 <ShoppingBag className="w-5 h-5 text-white" />
               </div>
               Your Cart
               {items.length > 0 && (
-                <span className="ml-1 px-2.5 py-0.5 bg-[#CB0000] text-white text-sm font-bold rounded-full">
+                <span className="ml-1 px-2.5 py-0.5 bg-zh-primary text-white text-sm font-bold rounded-full">
                   {items.length}
                 </span>
               )}
@@ -82,12 +82,12 @@ export function CartDrawer() {
           <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
             <div className="relative mb-8">
               {/* Animated rings */}
-              <div className="absolute inset-0 w-32 h-32 rounded-full bg-linear-to-r from-[#CB0000]/10 to-purple-600/10 animate-pulse" />
+              <div className="absolute inset-0 w-32 h-32 rounded-full bg-linear-to-r from-zh-primary/10 to-purple-600/10 animate-pulse" />
               <div className="relative w-32 h-32 rounded-full bg-linear-to-br from-gray-100 to-gray-50 flex items-center justify-center shadow-inner">
                 <ShoppingBag className="w-14 h-14 text-gray-300" />
               </div>
             </div>
-            <h3 className="font-heading text-2xl font-bold text-[#070707] mb-3">
+            <h3 className="font-heading text-2xl font-bold text-zh-headline mb-3">
               Your cart is empty
             </h3>
             <p className="text-gray-500 text-center mb-8 max-w-[280px]">
@@ -96,7 +96,7 @@ export function CartDrawer() {
             <Button
               onClick={closeCart}
               asChild
-              className="bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-semibold px-8 py-6 rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5"
+              className="bg-linear-to-r from-zh-primary to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-semibold px-8 py-6 rounded-2xl shadow-lg shadow-(--zh-primary)/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5"
             >
               <Link href="/shop">
                 <Sparkles className="w-5 h-5 mr-2" />
@@ -140,11 +140,11 @@ export function CartDrawer() {
 
                       {/* Product Info */}
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-semibold text-[#070707] truncate mb-1">
+                        <h4 className="font-semibold text-zh-headline truncate mb-1">
                           {item.product.name}
                         </h4>
                         <div className="flex items-center gap-2">
-                          <span className="text-lg font-bold text-[#CB0000]">
+                          <span className="text-lg font-bold text-zh-primary">
                             ${item.product.price}
                           </span>
                           {item.product.originalPrice && (
@@ -265,7 +265,7 @@ export function CartDrawer() {
               <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-gray-500">Subtotal</span>
-                  <span className="font-medium text-[#070707]">
+                  <span className="font-medium text-zh-headline">
                     ${(total + savings).toFixed(2)}
                   </span>
                 </div>
@@ -291,10 +291,10 @@ export function CartDrawer() {
                 )}
                 <div className="h-px bg-linear-to-r from-transparent via-gray-200 to-transparent" />
                 <div className="flex justify-between items-center">
-                  <span className="font-heading font-bold text-lg text-[#070707]">
+                  <span className="font-heading font-bold text-lg text-zh-headline">
                     Total
                   </span>
-                  <span className="font-heading font-bold text-2xl bg-linear-to-r from-[#CB0000] to-[#FF6B6B] bg-clip-text text-transparent">
+                  <span className="font-heading font-bold text-2xl bg-linear-to-r from-zh-primary to-[#FF6B6B] bg-clip-text text-transparent">
                     ${finalTotal.toFixed(2)}
                   </span>
                 </div>
@@ -319,7 +319,7 @@ export function CartDrawer() {
               {/* Checkout Button */}
               <Button
                 asChild
-                className="w-full bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-bold py-7 text-lg rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5 group"
+                className="w-full bg-linear-to-r from-zh-primary to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-bold py-7 text-lg rounded-2xl shadow-lg shadow-(--zh-primary)/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5 group"
               >
                 <Link href="/checkout" onClick={closeCart}>
                   <Check className="w-5 h-5 mr-2" />
@@ -331,7 +331,7 @@ export function CartDrawer() {
               {/* Continue Shopping */}
               <button
                 onClick={closeCart}
-                className="w-full py-3 text-center text-sm font-medium text-gray-500 hover:text-[#CB0000] transition-colors duration-200"
+                className="w-full py-3 text-center text-sm font-medium text-gray-500 hover:text-zh-primary transition-colors duration-200"
               >
                 Continue Shopping
               </button>

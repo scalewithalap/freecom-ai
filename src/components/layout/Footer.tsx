@@ -14,33 +14,43 @@ import { FooterNewsletterForm } from "@/components/email/FooterNewsletterForm";
 import Image from "next/image";
 
 // Footer Navigation Data
-const productLinks = [
+const shopLinks = [
   { href: "/shop", label: "All Products" },
-  { href: "/bundles", label: "Bundles" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/bundles", label: "Bundles", badge: "SAVE" },
+  { href: "/pricing", label: "Pricing Plans" },
   { href: "/shop?category=business", label: "Business" },
   { href: "/shop?category=ai", label: "AI & Tech" },
+  { href: "/gift", label: "Gift Cards" },
 ];
 
 const resourceLinks = [
   { href: "/blog", label: "Blog" },
+  { href: "/faq", label: "FAQ" },
   { href: "/blog?category=guides", label: "Guides" },
   { href: "/blog?category=templates", label: "Templates" },
   { href: "/blog?category=case-studies", label: "Case Studies" },
 ];
 
-const companyLinks = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/affiliate", label: "Affiliate Program" },
-  { href: "/blog", label: "Changelog", badge: "NEW" },
+const accountLinks = [
+  { href: "/login", label: "Sign In" },
+  { href: "/signup", label: "Create Account" },
+  { href: "/account", label: "My Account" },
+  { href: "/cart", label: "Shopping Cart" },
+  { href: "/account/downloads", label: "My Downloads" },
 ];
 
-const trustLinks = [
+const companyLinks = [
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" },
+  { href: "/affiliate", label: "Affiliate Program" },
+  { href: "/blog?category=changelog", label: "Changelog", badge: "NEW" },
+];
+
+const legalLinks = [
   { href: "/legal/privacy", label: "Privacy Policy" },
   { href: "/legal/terms", label: "Terms of Service" },
   { href: "/legal/refund-policy", label: "Refund Policy" },
-  { href: "/contact", label: "Cookie Preferences" },
+  { href: "/unsubscribe", label: "Unsubscribe" },
 ];
 
 const socialLinks = [
@@ -87,7 +97,7 @@ function FooterLink({
       <Link href={href} className="footer-link text-sm group">
         <span>{label}</span>
         {badge && (
-          <span className="ml-2 px-1.5 py-0.5 text-[10px] font-semibold bg-[#CB0000] text-white rounded">
+          <span className="ml-2 px-1.5 py-0.5 text-[10px] font-semibold bg-zh-primary text-white rounded">
             {badge}
           </span>
         )}
@@ -129,7 +139,7 @@ export function Footer() {
         <section className="relative z-10 py-20 md:py-28 border-b border-white/10 overflow-hidden">
           {/* Decorative Gradient Orbs */}
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#CB0000]/20 rounded-full blur-3xl" />
+            <div className="absolute top-0 left-1/4 w-96 h-96 bg-zh-primary/20 rounded-full blur-3xl" />
             <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
           </div>
 
@@ -177,18 +187,19 @@ export function Footer() {
         {/* ===== MIDDLE SECTION: The Grid ===== */}
         <section className="relative z-10">
           <div className="px-4 sm:px-6 lg:px-8 pb-8 pt-16 w-[95%] mx-auto max-w-[1440px]">
-            {/* Navigation Grid */}
+            {/* Navigation Grid - 5 Columns */}
             <motion.div
-              className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12"
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10"
               initial={shouldAnimate ? "hidden" : undefined}
               whileInView={shouldAnimate ? "visible" : undefined}
               viewport={{ once: true, amount: 0.1 }}
               variants={containerVariants}
             >
-              <FooterColumn title="Products" links={productLinks} />
+              <FooterColumn title="Shop" links={shopLinks} />
               <FooterColumn title="Resources" links={resourceLinks} />
+              <FooterColumn title="Account" links={accountLinks} />
               <FooterColumn title="Company" links={companyLinks} />
-              <FooterColumn title="Trust and Compliance" links={trustLinks} />
+              <FooterColumn title="Legal" links={legalLinks} />
             </motion.div>
 
             {/* Social & Status Row */}

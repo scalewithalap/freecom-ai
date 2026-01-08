@@ -188,7 +188,7 @@ function UserDropdown({ isCollapsed }: { isCollapsed: boolean }) {
             alt={userName}
             width={36}
             height={36}
-            className="w-9 h-9 rounded-full border-2 border-[#CB0000] object-cover ring-2 ring-white shadow-sm"
+            className="w-9 h-9 rounded-full border-2 border-zh-primary object-cover ring-2 ring-white shadow-sm"
           />
         ) : (
           <div className="w-9 h-9 bg-linear-to-br from-purple-100 to-blue-100 rounded-full flex items-center justify-center ring-2 ring-white shadow-sm">
@@ -236,7 +236,7 @@ function UserDropdown({ isCollapsed }: { isCollapsed: boolean }) {
                   alt={userName}
                   width={50}
                   height={50}
-                  className="w-10 h-10 rounded-full border-2 border-[#CB0000] object-cover ring-2 ring-white shadow-sm"
+                  className="w-10 h-10 rounded-full border-2 border-zh-primary object-cover ring-2 ring-white shadow-sm"
                 />
               ) : (
                 <div className="w-10 h-10 bg-linear-to-br from-purple-100 to-blue-100 rounded-full flex items-center justify-center ring-2 ring-white shadow-sm">
@@ -563,7 +563,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                     >
                       <ShoppingCart className="w-5 h-5" />
                       {cartItemCount > 0 && (
-                        <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center font-semibold justify-center text-[11px] bg-[#CB0000] border border-white">
+                        <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center font-semibold justify-center text-[11px] bg-zh-primary border border-white">
                           {cartItemCount}
                         </Badge>
                       )}
@@ -627,14 +627,14 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                   <PremiumTooltip description="Sign In" side="right" size="lg">
                     <Link
                       href="/sign-in"
-                      className="flex items-center justify-center w-10 h-10 bg-[#070707] text-white rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-black/20"
+                      className="flex items-center justify-center w-10 h-10 bg-zh-headline text-white rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-black/20"
                     >
                       <User className="w-5 h-5" />
                     </Link>
                   </PremiumTooltip>
                 ) : (
                   <Link href="/sign-in" className="block">
-                    <Button className="w-full bg-[#070707] hover:bg-gray-800 text-white font-medium h-11 rounded-xl shadow-lg shadow-black/10 hover:shadow-xl transition-all hover:-translate-y-0.5">
+                    <Button className="w-full bg-zh-headline hover:bg-gray-800 text-white font-medium h-11 rounded-xl shadow-lg shadow-black/10 hover:shadow-xl transition-all hover:-translate-y-0.5">
                       Sign In
                     </Button>
                   </Link>
@@ -662,7 +662,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
           <div className="md:hidden flex-none bg-white border-b border-gray-100 z-40 sticky top-0">
             <div className="flex items-center justify-between px-4 py-3">
               <Link href="/" className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-linear-to-br from-[#070707] to-[#333] rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-linear-to-br from-zh-headline to-[#333] rounded-lg flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <span className="font-bold text-gray-900">AI Studio</span>
@@ -752,7 +752,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                         href="/sign-in"
                         onClick={() => setMobileMenuOpen(false)}
                       >
-                        <Button className="w-full bg-[#070707] hover:bg-gray-800 text-white h-11 rounded-xl">
+                        <Button className="w-full bg-zh-headline hover:bg-gray-800 text-white h-11 rounded-xl">
                           Sign In
                         </Button>
                       </Link>

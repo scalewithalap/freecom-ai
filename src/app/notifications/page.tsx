@@ -38,8 +38,10 @@ import {
 } from "@/components/ui/dialog";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useDateTime } from "@/hooks/useDateTime";
 import { toast } from "sonner";
+import { HeroOrbs } from "@/components/shared/PageAnimations";
 
 interface Notification {
   id: string;
@@ -79,7 +81,7 @@ const NotificationIcon = ({ type }: { type: string }) => {
     case "promo":
       return <Gift className={`${iconClass} text-green-500`} />;
     case "download_ready":
-      return <Download className={`${iconClass} text-[#CB0000]`} />;
+      return <Download className={`${iconClass} text-zh-primary`} />;
     case "referral":
       return <Users className={`${iconClass} text-orange-500`} />;
     default:
@@ -97,7 +99,7 @@ const AnnouncementIcon = ({ category }: { category: string }) => {
     case "billing":
       return <CreditCard className={`${iconClass} text-green-500`} />;
     case "updates":
-      return <Megaphone className={`${iconClass} text-[#CB0000]`} />;
+      return <Megaphone className={`${iconClass} text-zh-primary`} />;
     case "maintenance":
       return <Wrench className={`${iconClass} text-amber-500`} />;
     default:
@@ -334,7 +336,7 @@ export default function NotificationsPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-linear-to-b from-rose-50 to-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
       </div>
     );
   }
@@ -342,42 +344,43 @@ export default function NotificationsPage() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-linear-to-b from-rose-50 to-white">
-        <div className="max-w-4xl mx-auto px-4 py-8">
+      <main className="min-h-screen pt-24 pb-20 glass-page-section relative">
+        <HeroOrbs />
+        <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto py-8">
           {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-4">
+          <PageHeader
+            icon={Bell}
+            title="Your"
+            gradientTitle="Notifications"
+            subtitle={
+              unreadCount > 0
+                ? `${unreadCount} unread notification${unreadCount > 1 ? "s" : ""}`
+                : "All caught up!"
+            }
+          >
+            <div className="flex items-center gap-3 mt-4 md:mt-0 md:justify-end">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => router.back()}
                 className="rounded-full"
               >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
               </Button>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900">
-                  Notifications
-                </h1>
-                <p className="text-sm text-gray-500">
-                  {unreadCount > 0
-                    ? `${unreadCount} unread notification${unreadCount > 1 ? "s" : ""}`
-                    : "All caught up!"}
-                </p>
-              </div>
+              {user && unreadCount > 0 && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleMarkAllRead}
+                  className="rounded-xl"
+                >
+                  <Check className="w-4 h-4 mr-2" />
+                  Mark all as read
+                </Button>
+              )}
             </div>
-            {user && unreadCount > 0 && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleMarkAllRead}
-                className="rounded-xl"
-              >
-                <Check className="w-4 h-4 mr-2" />
-                Mark all as read
-              </Button>
-            )}
-          </div>
+          </PageHeader>
 
           {/* Filter Tabs */}
           <div className="flex flex-wrap gap-2 mb-6">
@@ -394,7 +397,7 @@ export default function NotificationsPage() {
                 onClick={() => setActiveFilter(filter.value)}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                   activeFilter === filter.value
-                    ? "bg-[#CB0000] text-white"
+                    ? "bg-zh-primary text-white"
                     : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
                 }`}
               >
@@ -429,7 +432,7 @@ export default function NotificationsPage() {
                   key={`${item.itemType}-${item.id}`}
                   className={`bg-white rounded-2xl border p-6 transition-all hover:shadow-md ${
                     !item.is_read
-                      ? "border-[#CB0000]/20 shadow-sm"
+                      ? "border-zh-primary/20 shadow-sm"
                       : "border-gray-100"
                   }`}
                 >
@@ -437,7 +440,7 @@ export default function NotificationsPage() {
                     {/* Icon */}
                     <div
                       className={`shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${
-                        !item.is_read ? "bg-[#CB0000]/10" : "bg-gray-100"
+                        !item.is_read ? "bg-zh-primary/10" : "bg-gray-100"
                       }`}
                     >
                       {item.itemType === "announcement" ? (
@@ -455,7 +458,7 @@ export default function NotificationsPage() {
                         <div className="flex items-center gap-2 flex-wrap">
                           {item.itemType === "announcement" &&
                             (item as Announcement).is_pinned && (
-                              <Pin className="w-4 h-4 text-[#CB0000]" />
+                              <Pin className="w-4 h-4 text-zh-primary" />
                             )}
                           <h3
                             className={`font-semibold ${
@@ -465,7 +468,7 @@ export default function NotificationsPage() {
                             {item.title}
                           </h3>
                           {!item.is_read && (
-                            <Badge className="bg-[#CB0000] text-white text-xs">
+                            <Badge className="bg-zh-primary text-white text-xs">
                               New
                             </Badge>
                           )}
@@ -524,7 +527,7 @@ export default function NotificationsPage() {
                               variant="ghost"
                               size="sm"
                               onClick={() => handleMarkRead(item)}
-                              className="text-[#CB0000] hover:text-[#a00000] h-8"
+                              className="text-zh-primary hover:text-[#a00000] h-8"
                             >
                               View Details →
                             </Button>
@@ -584,7 +587,7 @@ export default function NotificationsPage() {
               <Button
                 onClick={handleSubmitReply}
                 disabled={replyLoading || !replyContent.trim()}
-                className="bg-[#CB0000] hover:bg-[#a00000]"
+                className="bg-zh-primary hover:bg-[#a00000]"
               >
                 {replyLoading ? (
                   <>
@@ -601,7 +604,7 @@ export default function NotificationsPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-      </div>
+      </main>
       <Footer />
     </>
   );

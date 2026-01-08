@@ -212,7 +212,7 @@ export default function ReviewModerationPage() {
               <ArrowLeft className="w-5 h-5 text-gray-600" />
             </Link>
             <div>
-              <h1 className="font-heading text-2xl font-bold text-[#070707]">
+              <h1 className="font-heading text-2xl font-bold text-zh-headline">
                 Review Moderation
               </h1>
               <p className="text-gray-600">
@@ -240,7 +240,7 @@ export default function ReviewModerationPage() {
                 onClick={() => setFilter(f)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   filter === f
-                    ? "bg-[#CB0000] text-white"
+                    ? "bg-zh-primary text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -282,7 +282,7 @@ export default function ReviewModerationPage() {
         ) : reviews.length === 0 ? (
           <div className="bg-white rounded-xl p-12 text-center">
             <Check className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-[#070707] mb-2">
+            <h2 className="text-xl font-bold text-zh-headline mb-2">
               All Caught Up!
             </h2>
             <p className="text-gray-600">
@@ -297,7 +297,7 @@ export default function ReviewModerationPage() {
             <div className="bg-white rounded-xl px-4 py-3 flex items-center gap-4">
               <button
                 onClick={toggleSelectAll}
-                className="text-gray-500 hover:text-[#CB0000]"
+                className="text-gray-500 hover:text-zh-primary"
               >
                 {selectedReviews.size === reviews.length ? (
                   <CheckSquare className="w-5 h-5" />
@@ -322,10 +322,10 @@ export default function ReviewModerationPage() {
                   {/* Checkbox */}
                   <button
                     onClick={() => toggleSelect(review.id)}
-                    className="mt-1 text-gray-500 hover:text-[#CB0000]"
+                    className="mt-1 text-gray-500 hover:text-zh-primary"
                   >
                     {selectedReviews.has(review.id) ? (
-                      <CheckSquare className="w-5 h-5 text-[#CB0000]" />
+                      <CheckSquare className="w-5 h-5 text-zh-primary" />
                     ) : (
                       <Square className="w-5 h-5" />
                     )}
@@ -336,7 +336,7 @@ export default function ReviewModerationPage() {
                     <div className="flex items-start justify-between mb-2">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="font-semibold text-[#070707]">
+                          <span className="font-semibold text-zh-headline">
                             {review.user_name}
                           </span>
                           {review.is_verified_purchase && (
@@ -368,7 +368,7 @@ export default function ReviewModerationPage() {
                       </p>
                     )}
 
-                    <h4 className="font-medium text-[#070707] mb-1">
+                    <h4 className="font-medium text-zh-headline mb-1">
                       {review.title}
                     </h4>
                     <p className="text-gray-600 text-sm mb-4">
@@ -377,7 +377,7 @@ export default function ReviewModerationPage() {
 
                     {/* Admin Response */}
                     {review.admin_response && (
-                      <div className="bg-gray-50 rounded-lg p-4 mb-4 border-l-4 border-[#CB0000]">
+                      <div className="bg-gray-50 rounded-lg p-4 mb-4 border-l-4 border-zh-primary">
                         <p className="text-xs text-gray-500 mb-1">
                           Admin Response:
                         </p>

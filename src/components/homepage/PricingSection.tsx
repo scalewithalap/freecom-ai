@@ -123,12 +123,12 @@ export function PricingSection() {
             <Crown className="w-4 h-4" />
             Simple Pricing
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#070707] mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
             Choose Your Path to
             <br />
             <span className="gradient-text">Success</span>
           </h2>
-          <p className="text-lg text-[#1a1a1a]/70">
+          <p className="text-lg text-(--zh-body)/70">
             Start free or unlock premium benefits with a subscription. Cancel
             anytime.
           </p>
@@ -139,7 +139,7 @@ export function PricingSection() {
               onClick={() => setBillingCycle("monthly")}
               className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${
                 billingCycle === "monthly"
-                  ? "bg-white text-[#070707] shadow-sm"
+                  ? "bg-white text-zh-headline shadow-sm"
                   : "text-gray-500 hover:text-gray-700"
               }`}
             >
@@ -149,7 +149,7 @@ export function PricingSection() {
               onClick={() => setBillingCycle("yearly")}
               className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all flex items-center gap-2 ${
                 billingCycle === "yearly"
-                  ? "bg-white text-[#070707] shadow-sm"
+                  ? "bg-white text-zh-headline shadow-sm"
                   : "text-gray-500 hover:text-gray-700"
               }`}
             >
@@ -164,7 +164,7 @@ export function PricingSection() {
         {/* Pricing Cards */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin" />
+            <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
           </div>
         ) : (
           <motion.div
@@ -185,7 +185,7 @@ export function PricingSection() {
                     <Zap className="w-6 h-6 text-gray-600" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-bold text-xl text-[#070707]">
+                    <h3 className="font-heading font-bold text-xl text-zh-headline">
                       Free
                     </h3>
                     <p className="text-sm text-gray-500">
@@ -195,7 +195,7 @@ export function PricingSection() {
                 </div>
 
                 <div className="flex items-baseline gap-2 mb-6">
-                  <span className="font-heading text-5xl font-bold text-[#070707]">
+                  <span className="font-heading text-5xl font-bold text-zh-headline">
                     $0
                   </span>
                   <span className="text-gray-500">/forever</span>
@@ -204,7 +204,7 @@ export function PricingSection() {
                 <Link href="/shop">
                   <Button
                     variant="outline"
-                    className="w-full border-gray-300 text-[#070707] hover:bg-gray-50 font-bold text-lg py-6 rounded-xl mb-6"
+                    className="w-full border-gray-300 text-zh-headline hover:bg-gray-50 font-bold text-lg py-6 rounded-xl mb-6"
                   >
                     Browse Products
                     <ArrowRight className="w-5 h-5 ml-2" />
@@ -253,7 +253,7 @@ export function PricingSection() {
                       <Crown className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-bold text-xl text-[#070707]">
+                      <h3 className="font-heading font-bold text-xl text-zh-headline">
                         Premium
                       </h3>
                       <p className="text-sm text-gray-500">
@@ -265,7 +265,7 @@ export function PricingSection() {
                   </div>
 
                   <div className="flex items-baseline gap-2 mb-2">
-                    <span className="font-heading text-5xl font-bold text-[#070707]">
+                    <span className="font-heading text-5xl font-bold text-zh-headline">
                       ${currentPlan.price}
                     </span>
                     <span className="text-gray-500">
@@ -287,7 +287,7 @@ export function PricingSection() {
                   <Button
                     onClick={() => handleSubscribe(currentPlan)}
                     disabled={subscribing}
-                    className="w-full bg-[#CB0000] hover:bg-purple-600 text-white font-bold text-lg py-6 rounded-xl mb-6"
+                    className="w-full bg-zh-primary hover:bg-purple-600 text-white font-bold text-lg py-6 rounded-xl mb-6"
                   >
                     {subscribing ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
@@ -356,7 +356,7 @@ export function PricingSection() {
         >
           <Link
             href="/pricing"
-            className="text-purple-600 hover:text-[#CB0000] font-semibold inline-flex items-center gap-2 transition-colors"
+            className="text-purple-600 hover:text-zh-primary font-semibold inline-flex items-center gap-2 transition-colors"
           >
             View full pricing details
             <ArrowRight className="w-4 h-4" />

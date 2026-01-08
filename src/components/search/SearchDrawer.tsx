@@ -151,14 +151,14 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
         className="w-full sm:max-w-[480px] p-0 border-l border-white/10 bg-linear-to-b from-white via-white to-gray-50/80 backdrop-blur-xl flex flex-col overflow-hidden"
       >
         {/* Decorative gradient orbs */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-[#CB0000]/5 to-purple-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-purple-600/5 to-[#CB0000]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-zh-primary/5 to-purple-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-purple-600/5 to-(--zh-primary)/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
         {/* Header */}
         <SheetHeader className="relative px-6 pt-6 pb-4">
           <div className="flex items-center justify-between">
-            <SheetTitle className="font-heading text-2xl font-bold text-[#070707] flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#CB0000] to-[#FF6B6B] flex items-center justify-center shadow-lg shadow-[#CB0000]/20">
+            <SheetTitle className="font-heading text-2xl font-bold text-zh-headline flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-zh-primary to-[#FF6B6B] flex items-center justify-center shadow-lg shadow-(--zh-primary)/20">
                 <Search className="w-5 h-5 text-white" />
               </div>
               Search
@@ -169,16 +169,16 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
         {/* Search Input */}
         <div className="relative px-6 py-4">
           <form onSubmit={(e) => e.preventDefault()} className="relative group">
-            <div className="absolute inset-0 bg-linear-to-r from-[#CB0000]/20 to-purple-600/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-500" />
-            <div className="relative bg-white rounded-2xl shadow-lg shadow-black/5 border border-gray-100 overflow-hidden transition-all duration-300 group-focus-within:shadow-xl group-focus-within:shadow-[#CB0000]/10 group-focus-within:border-[#CB0000]/20">
-              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#CB0000] transition-colors duration-300" />
+            <div className="absolute inset-0 bg-linear-to-r from-zh-primary/20 to-purple-600/20 rounded-2xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-500" />
+            <div className="relative bg-white rounded-2xl shadow-lg shadow-black/5 border border-gray-100 overflow-hidden transition-all duration-300 group-focus-within:shadow-xl group-focus-within:shadow-(--zh-primary)/10 group-focus-within:border-zh-primary/20">
+              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-zh-primary transition-colors duration-300" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={handleInputChange}
                 placeholder="Search products, bundles, articles..."
-                className="w-full pl-14 pr-14 py-5 bg-transparent text-base font-medium text-[#070707] placeholder:text-gray-400 focus:outline-none"
+                className="w-full pl-14 pr-14 py-5 bg-transparent text-base font-medium text-zh-headline placeholder:text-gray-400 focus:outline-none"
               />
               {query && (
                 <button
@@ -203,12 +203,12 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
             <div className="flex flex-col items-center justify-center py-16">
               <div className="relative">
                 <div
-                  className="w-16 h-16 rounded-full bg-linear-to-r from-[#CB0000] to-purple-600 animate-spin"
+                  className="w-16 h-16 rounded-full bg-linear-to-r from-zh-primary to-purple-600 animate-spin"
                   style={{ animationDuration: "1.5s" }}
                 >
                   <div className="absolute inset-1 bg-white rounded-full" />
                 </div>
-                <Loader2 className="absolute inset-0 m-auto w-6 h-6 text-[#CB0000]" />
+                <Loader2 className="absolute inset-0 m-auto w-6 h-6 text-zh-primary" />
               </div>
               <p className="mt-4 text-gray-500 font-medium">Searching...</p>
             </div>
@@ -222,7 +222,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
               {results.products.length > 0 && (
                 <div>
                   <div className="flex items-center gap-2 mb-3">
-                    <Package className="w-4 h-4 text-[#CB0000]" />
+                    <Package className="w-4 h-4 text-zh-primary" />
                     <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                       Products ({results.products.length})
                     </span>
@@ -234,7 +234,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                         onClick={() =>
                           handleResultClick(`/product/${product.slug}`)
                         }
-                        className="w-full group relative bg-white rounded-xl p-3 border border-gray-100 hover:border-[#CB0000]/20 shadow-sm hover:shadow-lg transition-all duration-200 text-left"
+                        className="w-full group relative bg-white rounded-xl p-3 border border-gray-100 hover:border-zh-primary/20 shadow-sm hover:shadow-lg transition-all duration-200 text-left"
                       >
                         <div className="flex items-center gap-3">
                           <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-gray-100 shrink-0">
@@ -252,11 +252,11 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium text-[#070707] truncate group-hover:text-[#CB0000] transition-colors">
+                            <p className="font-medium text-zh-headline truncate group-hover:text-zh-primary transition-colors">
                               {product.name}
                             </p>
                             <div className="flex items-center gap-2 mt-0.5">
-                              <span className="text-sm font-bold text-[#CB0000]">
+                              <span className="text-sm font-bold text-zh-primary">
                                 ${product.price}
                               </span>
                               {product.category_label && (
@@ -266,7 +266,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                               )}
                             </div>
                           </div>
-                          <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#CB0000] transition-colors" />
+                          <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-zh-primary transition-colors" />
                         </div>
                       </button>
                     ))}
@@ -308,7 +308,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium text-[#070707] truncate group-hover:text-purple-600 transition-colors">
+                            <p className="font-medium text-zh-headline truncate group-hover:text-purple-600 transition-colors">
                               {bundle.name}
                             </p>
                             <div className="flex items-center gap-2 mt-0.5">
@@ -360,7 +360,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium text-[#070707] truncate group-hover:text-blue-600 transition-colors">
+                            <p className="font-medium text-zh-headline truncate group-hover:text-blue-600 transition-colors">
                               {post.title}
                             </p>
                             {post.category && (
@@ -383,7 +383,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                   router.push(`/search?q=${encodeURIComponent(query)}`);
                   onClose();
                 }}
-                className="w-full mt-6 bg-linear-to-r from-[#CB0000] to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-semibold py-6 rounded-2xl shadow-lg shadow-[#CB0000]/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5"
+                className="w-full mt-6 bg-linear-to-r from-zh-primary to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-semibold py-6 rounded-2xl shadow-lg shadow-(--zh-primary)/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5"
               >
                 View all results
                 <ArrowRight className="w-5 h-5 ml-2" />
@@ -394,7 +394,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
               <div className="w-20 h-20 rounded-full bg-linear-to-br from-gray-100 to-gray-50 flex items-center justify-center mb-6 shadow-inner">
                 <Package className="w-10 h-10 text-gray-300" />
               </div>
-              <h3 className="font-heading font-bold text-xl text-[#070707] mb-2">
+              <h3 className="font-heading font-bold text-xl text-zh-headline mb-2">
                 No results found
               </h3>
               <p className="text-gray-500 mb-6 max-w-[250px]">
@@ -404,7 +404,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
               <Link href="/shop" onClick={onClose}>
                 <Button
                   variant="outline"
-                  className="rounded-full border-2 hover:border-[#CB0000] hover:text-[#CB0000]"
+                  className="rounded-full border-2 hover:border-zh-primary hover:text-zh-primary"
                 >
                   Browse all products
                 </Button>
@@ -430,7 +430,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                           setQuery(term);
                           performSearch(term);
                         }}
-                        className="px-4 py-2.5 bg-white border border-gray-200 hover:border-[#CB0000]/30 rounded-xl text-sm font-medium text-gray-700 hover:text-[#CB0000] shadow-sm hover:shadow-md transition-all duration-200"
+                        className="px-4 py-2.5 bg-white border border-gray-200 hover:border-zh-primary/30 rounded-xl text-sm font-medium text-gray-700 hover:text-zh-primary shadow-sm hover:shadow-md transition-all duration-200"
                       >
                         {term}
                       </button>
@@ -442,7 +442,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
               {/* Popular Searches */}
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <TrendingUp className="w-4 h-4 text-[#CB0000]" />
+                  <TrendingUp className="w-4 h-4 text-zh-primary" />
                   <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
                     Trending
                   </span>
@@ -455,7 +455,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                         setQuery(term);
                         performSearch(term);
                       }}
-                      className="group px-4 py-2.5 bg-linear-to-r from-gray-50 to-white border border-gray-100 hover:from-[#CB0000]/5 hover:to-purple-600/5 hover:border-[#CB0000]/20 rounded-xl text-sm font-medium text-gray-600 hover:text-[#CB0000] shadow-sm hover:shadow-md transition-all duration-200"
+                      className="group px-4 py-2.5 bg-linear-to-r from-gray-50 to-white border border-gray-100 hover:from-zh-primary/5 hover:to-purple-600/5 hover:border-zh-primary/20 rounded-xl text-sm font-medium text-gray-600 hover:text-zh-primary shadow-sm hover:shadow-md transition-all duration-200"
                     >
                       <span className="flex items-center gap-2">
                         <Sparkles className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -467,7 +467,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
               </div>
 
               {/* Quick Links */}
-              <div className="p-5 bg-linear-to-br from-[#070707] to-[#1A1A1A] rounded-2xl">
+              <div className="p-5 bg-linear-to-br from-zh-headline to-(--zh-body) rounded-2xl">
                 <h4 className="font-semibold text-white mb-3 flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#F5A623]" />
                   Quick Access
@@ -498,7 +498,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
         <div className="relative px-6 py-4 bg-linear-to-t from-gray-50 to-transparent">
           <button
             onClick={onClose}
-            className="w-full py-3 text-center text-sm font-medium text-gray-500 hover:text-[#CB0000] transition-colors duration-200"
+            className="w-full py-3 text-center text-sm font-medium text-gray-500 hover:text-zh-primary transition-colors duration-200"
           >
             Press ESC or click here to close
           </button>

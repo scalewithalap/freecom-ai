@@ -293,7 +293,7 @@ export function AdminSidebar() {
                       <div
                         className={`flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md transition-all duration-200 relative group ${
                           itemIsActive
-                            ? "bg-[#CB0000] text-white shadow-sm font-bold"
+                            ? "bg-zh-primary text-white shadow-sm font-bold"
                             : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 font-semibold"
                         } ${isCollapsed ? "justify-center px-2" : ""}`}
                       >
@@ -358,7 +358,7 @@ export function AdminSidebar() {
             <PremiumTooltip description="Log out" side="right" size="lg">
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors justify-center"
+                className="w-full flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md text-zh-primary hover:bg-red-100 transition-colors justify-center"
               >
                 <LogOut className="w-5 h-5 shrink-0" />
               </button>
@@ -367,7 +367,7 @@ export function AdminSidebar() {
           {!isCollapsed && (
             <button
               onClick={handleLogout}
-              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-[#CB0000] hover:bg-red-100 transition-colors"
+              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-zh-primary hover:bg-red-100 transition-colors"
             >
               <LogOut className="w-5 h-5 shrink-0" />
               <span className="text-[15px] font-semibold">Log out</span>

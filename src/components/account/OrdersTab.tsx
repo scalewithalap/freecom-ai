@@ -223,7 +223,7 @@ export function OrdersTab({
     return (
       <div className="bg-white rounded-xl p-6 border-gray-300 border">
         <div className="flex flex-col items-center justify-center py-12">
-          <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mb-4" />
+          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mb-4" />
           <p className="text-gray-500">Loading orders...</p>
         </div>
       </div>
@@ -254,7 +254,7 @@ export function OrdersTab({
                   onClick={() => handleDateFilterChange(filter)}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                     dateFilter === filter
-                      ? "bg-white text-[#070707] shadow-sm"
+                      ? "bg-white text-zh-headline shadow-sm"
                       : "text-gray-600 hover:text-gray-900"
                   }`}
                 >
@@ -300,7 +300,7 @@ export function OrdersTab({
             Your order history will appear here after your first purchase.
           </p>
           <Link href="/shop">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Start Shopping
             </Button>
           </Link>
@@ -333,7 +333,7 @@ export function OrdersTab({
                 <div className="bg-gray-50 px-5 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div>
-                      <p className="font-semibold text-[#070707]">
+                      <p className="font-semibold text-zh-headline">
                         Order #{orderId}
                       </p>
                       <p className="text-sm text-gray-500 flex items-center gap-1">
@@ -347,7 +347,7 @@ export function OrdersTab({
                       <Badge className="bg-green-100 text-green-700 border-0 font-semibold">
                         Completed
                       </Badge>
-                      <p className="text-sm font-semibold text-[#070707] mt-1">
+                      <p className="text-sm font-semibold text-zh-headline mt-1">
                         ${total.toFixed(2)}
                       </p>
                     </div>
@@ -375,7 +375,7 @@ export function OrdersTab({
                           <Package className="w-5 h-5 text-gray-400" />
                         </div>
                         <div>
-                          <p className="font-medium text-[#070707]">
+                          <p className="font-medium text-zh-headline">
                             {item.productName}
                           </p>
                           <p className="text-sm text-gray-500">
@@ -394,7 +394,7 @@ export function OrdersTab({
                           )
                         }
                         disabled={downloadingId === item.productId}
-                        className="text-[#CB0000] hover:text-purple-600 hover:bg-transparent"
+                        className="text-zh-primary hover:text-purple-600 hover:bg-transparent"
                       >
                         {downloadingId === item.productId ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

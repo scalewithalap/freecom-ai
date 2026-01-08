@@ -309,7 +309,7 @@ export default function AdminCampaignsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
       </div>
     );
   }
@@ -323,7 +323,7 @@ export default function AdminCampaignsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -344,7 +344,7 @@ export default function AdminCampaignsPage() {
           actions={
             <Button
               onClick={openCreateModal}
-              className="bg-[#CB0000] hover:bg-[#a00000]"
+              className="bg-zh-primary hover:bg-[#a00000]"
             >
               <Plus className="w-4 h-4 mr-2" />
               New Campaign
@@ -570,7 +570,7 @@ export default function AdminCampaignsPage() {
                             campaign_type: e.target.value,
                           })
                         }
-                        className="text-[#CB0000]"
+                        className="text-zh-primary"
                       />
                       <span>One-time</span>
                     </label>
@@ -586,7 +586,7 @@ export default function AdminCampaignsPage() {
                             campaign_type: e.target.value,
                           })
                         }
-                        className="text-[#CB0000]"
+                        className="text-zh-primary"
                       />
                       <span className="flex items-center gap-1">
                         <FlaskConical className="w-4 h-4" />
@@ -607,7 +607,7 @@ export default function AdminCampaignsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                     placeholder="e.g., Black Friday Sale"
                   />
                 </div>
@@ -623,7 +623,7 @@ export default function AdminCampaignsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, subject: e.target.value })
                     }
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                     placeholder="e.g., 🎉 50% OFF Everything!"
                   />
                 </div>
@@ -696,7 +696,7 @@ export default function AdminCampaignsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, preview_text: e.target.value })
                     }
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                     placeholder="Text shown in email preview"
                   />
                 </div>
@@ -719,7 +719,7 @@ export default function AdminCampaignsPage() {
                         }}
                         className={`px-3 py-1.5 rounded-full text-sm font-medium transition ${
                           formData.segment_tags.includes(tag)
-                            ? "bg-[#CB0000] text-white"
+                            ? "bg-zh-primary text-white"
                             : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                         }`}
                       >
@@ -745,7 +745,7 @@ export default function AdminCampaignsPage() {
                       setFormData({ ...formData, html_content: e.target.value })
                     }
                     rows={8}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                     placeholder="<html>...</html>"
                   />
                   <p className="text-xs text-gray-500 mt-1">
@@ -767,7 +767,7 @@ export default function AdminCampaignsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, scheduled_at: e.target.value })
                     }
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                   />
                 </div>
               </div>
@@ -779,7 +779,7 @@ export default function AdminCampaignsPage() {
                 <Button
                   onClick={handleSave}
                   disabled={saving || !formData.name || !formData.subject}
-                  className="bg-[#CB0000] hover:bg-[#a00000]"
+                  className="bg-zh-primary hover:bg-[#a00000]"
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />
@@ -818,7 +818,7 @@ export default function AdminCampaignsPage() {
                   type="text"
                   value={testEmails}
                   onChange={(e) => setTestEmails(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                   placeholder="email1@example.com, email2@example.com"
                 />
                 <p className="text-xs text-gray-500 mt-1">

@@ -71,16 +71,16 @@ export function ProductCard({
       return;
     }
     addItem(product);
-    toast.success(`${product.name} has been added to cart!`, {
-      description: `$${product.price.toFixed(2)}`,
-    });
+    toast.success(
+      `${product.name} ($${product.price.toFixed(2)}) has been added to cart.`
+    );
   };
 
   return (
     <Link href={`/product/${product.slug}`} className="group block">
       <div
         className={`
-        bg-white rounded-2xl border border-gray-100 overflow-hidden
+        bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden
         transition-all duration-300 hover:-translate-y-2 hover:shadow-xl
         ${variant === "featured" ? "h-full" : ""}
       `}
@@ -163,24 +163,30 @@ export function ProductCard({
           </p>
 
           {/* Rating */}
-          {rating !== null && reviewCount !== null && reviewCount > 0 && (
+          {rating !== null && (
             <div className="flex items-center gap-1.5 mb-2.5">
+              {rating > 0 && (
+                <Badge className="bg-zh-primary text-white border-0 flex items-center gap-1">
+                  <Star className="w-3 h-3 fill-current" />
+                  {rating.toFixed(0)}
+                </Badge>
+              )}
               <div className="flex items-center gap-0.5">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
                     className={`w-4 h-4 ${
                       star <= Math.round(rating)
-                        ? "text-yellow-400 fill-yellow-400"
-                        : "text-yellow-400"
+                        ? "text-yellow-500 fill-yellow-400"
+                        : "text-yellow-500"
                     }`}
                   />
                 ))}
               </div>
-              <span className="font-semibold text-gray-700">
-                {rating.toFixed(1)}
+
+              <span className="text-gray-500 text-sm">
+                ({reviewCount == 0 ? "No reviews" : `${reviewCount} reviews`})
               </span>
-              <span className="text-gray-500">({reviewCount} reviews)</span>
             </div>
           )}
 

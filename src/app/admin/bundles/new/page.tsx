@@ -271,7 +271,7 @@ export default function BundleEditor() {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-[#CB0000] animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading...</p>
         </div>
       </div>
@@ -290,7 +290,7 @@ export default function BundleEditor() {
             You do not have permission to access this page.
           </p>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -307,12 +307,12 @@ export default function BundleEditor() {
         <div className="mb-8">
           <Link
             href="/admin/bundles"
-            className="inline-flex items-center text-gray-600 hover:text-[#CB0000] mb-4"
+            className="inline-flex items-center text-gray-600 hover:text-zh-primary mb-4"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Bundles
           </Link>
-          <h1 className="font-heading text-3xl font-bold text-[#070707]">
+          <h1 className="font-heading text-3xl font-bold text-zh-headline">
             {isEditing ? "Edit Bundle" : "Create Bundle"}
           </h1>
         </div>
@@ -428,14 +428,14 @@ export default function BundleEditor() {
                           onClick={() => toggleProduct(product.id)}
                           className={`flex items-center gap-4 p-4 rounded-lg border-2 transition-all text-left ${
                             isSelected
-                              ? "border-[#CB0000] bg-red-50"
+                              ? "border-zh-primary bg-red-50"
                               : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
                           <div
                             className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${
                               isSelected
-                                ? "bg-[#CB0000] text-white"
+                                ? "bg-zh-primary text-white"
                                 : "bg-gray-100"
                             }`}
                           >
@@ -457,7 +457,7 @@ export default function BundleEditor() {
                             )}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-semibold text-[#070707] truncate">
+                            <p className="font-semibold text-zh-headline truncate">
                               {product.name}
                             </p>
                             <p className="text-sm text-gray-500">
@@ -582,7 +582,7 @@ export default function BundleEditor() {
                     </button>
                   </div>
                 ) : (
-                  <label className="block border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-[#CB0000] transition-colors">
+                  <label className="block border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-zh-primary transition-colors">
                     <input
                       type="file"
                       accept="image/*"
@@ -612,7 +612,7 @@ export default function BundleEditor() {
                     variant="outline"
                     size="sm"
                     onClick={addFaqItem}
-                    className="text-[#CB0000] border-[#CB0000] hover:bg-[#CB0000] hover:text-white"
+                    className="text-zh-primary border-zh-primary hover:bg-zh-primary hover:text-white"
                   >
                     <Plus className="w-4 h-4 mr-1" />
                     Add FAQ
@@ -664,7 +664,7 @@ export default function BundleEditor() {
                               updateFaqItem(index, "answer", e.target.value)
                             }
                             rows={3}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#CB0000] focus:border-transparent"
+                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zh-primary focus:border-transparent"
                             placeholder="Enter the answer..."
                           />
                         </div>
@@ -689,7 +689,7 @@ export default function BundleEditor() {
                           is_active: e.target.checked,
                         })
                       }
-                      className="w-5 h-5 rounded border-gray-300 text-[#CB0000] focus:ring-[#CB0000]"
+                      className="w-5 h-5 rounded border-gray-300 text-zh-primary focus:ring-zh-primary"
                     />
                     <span className="font-medium">
                       Active (visible on site)
@@ -706,7 +706,7 @@ export default function BundleEditor() {
                           featured: e.target.checked,
                         })
                       }
-                      className="w-5 h-5 rounded border-gray-300 text-[#CB0000] focus:ring-[#CB0000]"
+                      className="w-5 h-5 rounded border-gray-300 text-zh-primary focus:ring-zh-primary"
                     />
                     <span className="font-medium">Featured bundle</span>
                   </label>
@@ -721,7 +721,7 @@ export default function BundleEditor() {
                           bestseller: e.target.checked,
                         })
                       }
-                      className="w-5 h-5 rounded border-gray-300 text-[#CB0000] focus:ring-[#CB0000]"
+                      className="w-5 h-5 rounded border-gray-300 text-zh-primary focus:ring-zh-primary"
                     />
                     <span className="font-medium">Bestseller badge</span>
                   </label>
@@ -736,7 +736,7 @@ export default function BundleEditor() {
                           is_subscriber_exclusive: e.target.checked,
                         })
                       }
-                      className="w-5 h-5 rounded border-gray-300 text-[#CB0000] focus:ring-[#CB0000]"
+                      className="w-5 h-5 rounded border-gray-300 text-zh-primary focus:ring-zh-primary"
                     />
                     <div className="flex items-center gap-1.5">
                       <Crown className="w-4 h-4 text-purple-600" />
@@ -762,7 +762,7 @@ export default function BundleEditor() {
                 </Link>
                 <Button
                   type="submit"
-                  className="flex-1 bg-[#CB0000] hover:bg-purple-600 text-white"
+                  className="flex-1 bg-zh-primary hover:bg-purple-600 text-white"
                   disabled={saving}
                 >
                   {saving ? (

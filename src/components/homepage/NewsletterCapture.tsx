@@ -64,12 +64,12 @@ export function NewsletterCapture() {
 
   return (
     <section
-      className="py-20 md:py-28 bg-linear-to-br from-[#070707] via-gray-900 to-[#070707] relative overflow-hidden"
+      className="py-20 md:py-28 bg-linear-to-br from-zh-headline via-gray-900 to-(--zh-headline) relative overflow-hidden"
       aria-label="Newsletter signup"
     >
       {/* Decorative Gradient Orbs */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#CB0000]/20 rounded-full blur-3xl" />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-zh-primary/20 rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
       </div>
 
@@ -91,7 +91,7 @@ export function NewsletterCapture() {
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
             Get 10% Off Your
             <br />
-            <span className="bg-linear-to-r from-[#CB0000] to-[#FF6B6B] bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-zh-primary to-[#FF6B6B] bg-clip-text text-transparent">
               First Purchase
             </span>
           </h2>
@@ -126,7 +126,7 @@ export function NewsletterCapture() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full pl-12 pr-4 py-4 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-[#CB0000]/50 focus:border-transparent transition-all"
+                  className="w-full pl-12 pr-4 py-4 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-zh-primary/50 focus:border-transparent transition-all"
                   required
                   aria-label="Email address"
                 />
@@ -134,7 +134,7 @@ export function NewsletterCapture() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto bg-[#CB0000] hover:bg-purple-600 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 disabled:opacity-50"
+                className="w-full sm:w-auto bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />

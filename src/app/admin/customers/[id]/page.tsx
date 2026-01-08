@@ -98,7 +98,7 @@ export default function CustomerDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
       </div>
     );
   }
@@ -182,7 +182,7 @@ export default function CustomerDetailPage() {
                 />
               </div>
             ) : (
-              <div className="w-20 h-20 bg-linear-to-br from-[#CB0000] to-purple-600 rounded-full flex items-center justify-center">
+              <div className="w-20 h-20 bg-linear-to-br from-zh-primary to-purple-600 rounded-full flex items-center justify-center">
                 <span className="text-white text-2xl font-bold">
                   {(
                     customer.first_name?.[0] || customer.email[0]
@@ -191,7 +191,7 @@ export default function CustomerDetailPage() {
               </div>
             )}
             <div className="flex-1">
-              <h1 className="font-heading text-2xl font-bold text-[#070707]">
+              <h1 className="font-heading text-2xl font-bold text-zh-headline">
                 {customerName}
               </h1>
               <p className="text-gray-600">{customer.email}</p>
@@ -220,7 +220,7 @@ export default function CustomerDetailPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Total Orders</p>
-                  <p className="font-heading text-2xl font-bold text-[#070707]">
+                  <p className="font-heading text-2xl font-bold text-zh-headline">
                     {stats.totalOrders}
                   </p>
                 </div>
@@ -262,7 +262,7 @@ export default function CustomerDetailPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Last Order</p>
-                  <p className="font-heading text-lg font-bold text-[#070707]">
+                  <p className="font-heading text-lg font-bold text-zh-headline">
                     {stats.lastOrder ? formatDate(stats.lastOrder) : "—"}
                   </p>
                 </div>
@@ -277,7 +277,7 @@ export default function CustomerDetailPage() {
         {/* Orders Table */}
         <div className="bg-white rounded-xl shadow-sm overflow-hidden">
           <div className="p-6 border-b border-gray-100">
-            <h2 className="font-heading text-lg font-bold text-[#070707]">
+            <h2 className="font-heading text-lg font-bold text-zh-headline">
               Order History
             </h2>
           </div>
@@ -314,7 +314,7 @@ export default function CustomerDetailPage() {
                   orders.map((order) => (
                     <tr key={order.id} className="hover:bg-gray-50">
                       <td className="py-4 px-6">
-                        <span className="font-mono text-sm font-medium text-[#070707]">
+                        <span className="font-mono text-sm font-medium text-zh-headline">
                           {order.order_id}
                         </span>
                       </td>

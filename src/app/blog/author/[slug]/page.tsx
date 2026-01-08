@@ -90,7 +90,7 @@ export default function AuthorPage({
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
             <div className="glass-content-card p-12">
-              <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+              <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
             </div>
           </div>
         </main>
@@ -107,17 +107,17 @@ export default function AuthorPage({
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
             <div className="glass-content-card p-12 text-center">
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
-                <User className="w-8 h-8 text-[#1a1a1a]/30" />
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
+                <User className="w-8 h-8 text-(--zh-body)/30" />
               </div>
-              <h1 className="font-heading text-3xl font-bold text-[#070707] mb-4">
+              <h1 className="font-heading text-3xl font-bold text-zh-headline mb-4">
                 Author Not Found
               </h1>
-              <p className="text-[#1a1a1a]/60 mb-6">
+              <p className="text-(--zh-body)/60 mb-6">
                 The author you&apos;re looking for doesn&apos;t exist.
               </p>
               <Link href="/blog">
-                <Button className="bg-[#CB0000] hover:bg-purple-600 text-white font-bold rounded-full px-8">
+                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back to Blog
                 </Button>
@@ -140,7 +140,7 @@ export default function AuthorPage({
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
               href="/blog"
-              className="inline-flex items-center text-[#1a1a1a]/60 hover:text-[#CB0000] mb-8 transition-colors group text-sm"
+              className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-8 transition-colors group text-sm"
             >
               <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
               Back to Blog
@@ -154,7 +154,7 @@ export default function AuthorPage({
             >
               <div className="flex flex-col md:flex-row items-start gap-8">
                 {/* Avatar */}
-                <div className="relative w-32 h-32 rounded-2xl overflow-hidden bg-linear-to-br from-[#CB0000]/10 to-purple-600/10 shrink-0 flex items-center justify-center">
+                <div className="relative w-32 h-32 rounded-2xl overflow-hidden bg-linear-to-br from-zh-primary/10 to-purple-600/10 shrink-0 flex items-center justify-center">
                   {author.avatar_url ? (
                     <Image
                       src={author.avatar_url}
@@ -163,17 +163,17 @@ export default function AuthorPage({
                       className="object-cover"
                     />
                   ) : (
-                    <User className="w-16 h-16 text-[#1a1a1a]/30" />
+                    <User className="w-16 h-16 text-(--zh-body)/30" />
                   )}
                 </div>
 
                 {/* Info */}
                 <div className="flex-1">
-                  <h1 className="font-heading text-3xl md:text-4xl font-bold text-[#070707] mb-3">
+                  <h1 className="font-heading text-3xl md:text-4xl font-bold text-zh-headline mb-3">
                     {author.name}
                   </h1>
                   {author.bio && (
-                    <p className="text-[#1a1a1a]/70 text-lg leading-relaxed mb-4">
+                    <p className="text-(--zh-body)/70 text-lg leading-relaxed mb-4">
                       {author.bio}
                     </p>
                   )}
@@ -183,7 +183,7 @@ export default function AuthorPage({
                         href={author.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1a1a1a]/40 hover:text-[#CB0000] transition-colors"
+                        className="text-(--zh-body)/40 hover:text-zh-primary transition-colors"
                         title="Website"
                       >
                         <Globe className="w-5 h-5" />
@@ -194,7 +194,7 @@ export default function AuthorPage({
                         href={`https://twitter.com/${author.twitter.replace("@", "")}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1a1a1a]/40 hover:text-[#1DA1F2] transition-colors"
+                        className="text-(--zh-body)/40 hover:text-[#1DA1F2] transition-colors"
                         title="Twitter"
                       >
                         <Twitter className="w-5 h-5" />
@@ -205,7 +205,7 @@ export default function AuthorPage({
                         href={`https://linkedin.com/in/${author.linkedin}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1a1a1a]/40 hover:text-[#0A66C2] transition-colors"
+                        className="text-(--zh-body)/40 hover:text-[#0A66C2] transition-colors"
                         title="LinkedIn"
                       >
                         <Linkedin className="w-5 h-5" />
@@ -220,14 +220,14 @@ export default function AuthorPage({
 
         {/* Author's Posts */}
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <h2 className="font-heading font-bold text-2xl text-[#070707] mb-8">
+          <h2 className="font-heading font-bold text-2xl text-zh-headline mb-8">
             {posts.length} Article{posts.length !== 1 ? "s" : ""} by{" "}
             {author.name}
           </h2>
 
           {posts.length === 0 ? (
             <div className="glass-content-card p-12 text-center">
-              <p className="text-[#1a1a1a]/60 text-lg">
+              <p className="text-(--zh-body)/60 text-lg">
                 No articles published yet.
               </p>
             </div>
@@ -263,20 +263,20 @@ export default function AuthorPage({
                           >
                             {post.category || "General"}
                           </Badge>
-                          <span className="text-xs text-[#1a1a1a]/50 flex items-center gap-1">
+                          <span className="text-xs text-(--zh-body)/50 flex items-center gap-1">
                             <Clock className="w-3 h-3" />
                             {post.reading_time ||
                               calculateReadTime(post.excerpt)}{" "}
                             min read
                           </span>
                         </div>
-                        <h3 className="font-heading font-semibold text-lg text-[#070707] mb-2 group-hover:text-[#CB0000] transition-colors">
+                        <h3 className="font-heading font-semibold text-lg text-zh-headline mb-2 group-hover:text-zh-primary transition-colors">
                           {post.title}
                         </h3>
-                        <p className="text-[#1a1a1a]/60 text-sm line-clamp-2 mb-2">
+                        <p className="text-(--zh-body)/60 text-sm line-clamp-2 mb-2">
                           {post.excerpt}
                         </p>
-                        <span className="text-[#CB0000] text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        <span className="text-zh-primary text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
                           Read More
                           <ArrowRight className="w-4 h-4" />
                         </span>

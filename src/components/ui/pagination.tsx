@@ -88,7 +88,7 @@ export function Pagination({
                 onClick={() => onPageChange(page)}
                 className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors ${
                   currentPage === page
-                    ? "bg-[#CB0000] text-white"
+                    ? "bg-zh-primary text-white"
                     : "text-gray-600 hover:bg-gray-100"
                 }`}
               >
@@ -133,7 +133,7 @@ export function PageSizeSelector({
       <select
         value={pageSize}
         onChange={(e) => onPageSizeChange(parseInt(e.target.value))}
-        className="px-2 py-1 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#CB0000]"
+        className="px-2 py-1 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zh-primary"
       >
         {options.map((opt) => (
           <option key={opt} value={opt}>

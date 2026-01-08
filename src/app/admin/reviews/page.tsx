@@ -183,7 +183,9 @@ export default function AdminReviewsPage() {
           <div className="grid grid-cols-5 gap-4 mb-8">
             <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Total Reviews</p>
-              <p className="text-2xl font-bold text-[#070707]">{stats.total}</p>
+              <p className="text-2xl font-bold text-zh-headline">
+                {stats.total}
+              </p>
             </div>
             <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
               <p className="text-sm text-gray-500">Approved</p>
@@ -207,7 +209,7 @@ export default function AdminReviewsPage() {
               <p className="text-sm text-gray-500">Avg. Rating</p>
               <div className="flex items-center gap-1">
                 <Star className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                <p className="text-2xl font-bold text-[#070707]">
+                <p className="text-2xl font-bold text-zh-headline">
                   {stats.avgRating}
                 </p>
               </div>
@@ -259,7 +261,7 @@ export default function AdminReviewsPage() {
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 text-[#CB0000] animate-spin" />
+                <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
               </div>
             ) : filteredReviews.length === 0 ? (
               <div className="text-center py-12">
@@ -277,7 +279,7 @@ export default function AdminReviewsPage() {
                   >
                     <div className="flex items-start gap-4">
                       {/* Avatar */}
-                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-[#CB0000] to-purple-600 flex items-center justify-center shrink-0">
+                      <div className="relative w-10 h-10 rounded-full overflow-hidden bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center shrink-0">
                         {review.user_avatar ? (
                           <Image
                             src={review.user_avatar}
@@ -295,7 +297,7 @@ export default function AdminReviewsPage() {
                       {/* Content */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="font-semibold text-[#070707]">
+                          <span className="font-semibold text-zh-headline">
                             {review.user_name}
                           </span>
                           {review.is_verified_purchase && (
@@ -332,7 +334,7 @@ export default function AdminReviewsPage() {
                           </span>
                         </div>
 
-                        <h4 className="font-medium text-[#070707] mb-1">
+                        <h4 className="font-medium text-zh-headline mb-1">
                           {review.title}
                         </h4>
                         <p className="text-gray-600 text-sm line-clamp-2">

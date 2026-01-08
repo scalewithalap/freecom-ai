@@ -280,7 +280,7 @@ export default function AdminDripCampaignsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#CB0000]" />
+        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
       </div>
     );
   }
@@ -294,7 +294,7 @@ export default function AdminDripCampaignsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-[#CB0000] hover:bg-purple-600 text-white">
+            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -315,7 +315,7 @@ export default function AdminDripCampaignsPage() {
           actions={
             <Button
               onClick={openCreateModal}
-              className="bg-[#CB0000] hover:bg-[#a00000]"
+              className="bg-zh-primary hover:bg-[#a00000]"
             >
               <Plus className="w-4 h-4 mr-2" />
               New Drip Campaign
@@ -538,7 +538,7 @@ export default function AdminDripCampaignsPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#CB0000]/20 focus:border-[#CB0000]"
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
                       placeholder="e.g., Welcome Series"
                     />
                   </div>
@@ -738,7 +738,7 @@ export default function AdminDripCampaignsPage() {
                     !formData.name ||
                     formData.steps.some((s) => !s.subject)
                   }
-                  className="bg-[#CB0000] hover:bg-[#a00000]"
+                  className="bg-zh-primary hover:bg-[#a00000]"
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />

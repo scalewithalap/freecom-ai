@@ -157,10 +157,10 @@ export function ReviewCard({
   // Admin response component
   const AdminResponse = () =>
     review.admin_response ? (
-      <div className="mt-4 ml-8 p-4 bg-gray-50 rounded-lg border-l-4 border-[#CB0000]">
+      <div className="mt-4 ml-8 p-4 bg-gray-50 rounded-lg border-l-4 border-zh-primary">
         <div className="flex items-center gap-2 mb-2">
-          <MessageSquare className="w-4 h-4 text-[#CB0000]" />
-          <span className="font-semibold text-sm text-[#070707]">
+          <MessageSquare className="w-4 h-4 text-zh-primary" />
+          <span className="font-semibold text-sm text-zh-headline">
             Response from Zero Headache
           </span>
           {review.admin_response_date && (
@@ -177,7 +177,7 @@ export function ReviewCard({
     return (
       <div className="bg-linear-to-br from-white to-purple-50/30 rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
         <div className="flex items-start gap-4">
-          <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 bg-linear-to-br from-[#CB0000] to-purple-600">
+          <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 bg-linear-to-br from-zh-primary to-purple-600">
             {review.user_avatar ? (
               <Image
                 src={review.user_avatar}
@@ -193,7 +193,7 @@ export function ReviewCard({
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <span className="font-semibold text-[#070707]">
+              <span className="font-semibold text-zh-headline">
                 {review.user_name}
               </span>
               {review.is_verified_purchase && (
@@ -216,12 +216,12 @@ export function ReviewCard({
           <div className="mt-3 inline-flex items-center gap-1.5 text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
             <Package className="w-3 h-3" />
             Review for:{" "}
-            <span className="font-medium text-[#070707]">
+            <span className="font-medium text-zh-headline">
               {review.product_name}
             </span>
           </div>
         )}
-        <h4 className="font-semibold text-[#070707] mt-4 mb-2">
+        <h4 className="font-semibold text-zh-headline mt-4 mb-2">
           {review.title}
         </h4>
         <p className="text-gray-600 text-sm leading-relaxed">
@@ -237,7 +237,7 @@ export function ReviewCard({
   return (
     <div className="border-b border-gray-100 pb-6 last:border-0">
       <div className="flex items-start gap-4">
-        <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-linear-to-br from-[#CB0000] to-purple-600">
+        <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-linear-to-br from-zh-primary to-purple-600">
           {review.user_avatar ? (
             <Image
               src={review.user_avatar}
@@ -254,7 +254,7 @@ export function ReviewCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between gap-2 mb-1">
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-[#070707]">
+              <span className="font-semibold text-zh-headline">
                 {review.user_name}
               </span>
               {review.is_verified_purchase && (
@@ -277,12 +277,12 @@ export function ReviewCard({
             <div className="mt-1 inline-flex items-center gap-1.5 text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
               <Package className="w-3 h-3" />
               Review for:{" "}
-              <span className="font-medium text-[#070707]">
+              <span className="font-medium text-zh-headline">
                 {review.product_name}
               </span>
             </div>
           )}
-          <h4 className="font-medium text-[#070707] mt-3 mb-1">
+          <h4 className="font-medium text-zh-headline mt-3 mb-1">
             {review.title}
           </h4>
           <p className="text-gray-600 text-sm leading-relaxed">

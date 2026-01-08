@@ -140,7 +140,7 @@ export function VersionHistory({
               <History className="w-5 h-5 text-purple-600" />
             </div>
             <div className="text-left">
-              <h3 className="font-bold text-[#070707]">Version History</h3>
+              <h3 className="font-bold text-zh-headline">Version History</h3>
               <p className="text-sm text-gray-500">
                 {versions.length} version{versions.length !== 1 ? "s" : ""} •
                 Current: v
@@ -180,14 +180,14 @@ export function VersionHistory({
                         version.is_current
                           ? "bg-purple-600 border-purple-600"
                           : version.is_major_update
-                            ? "bg-[#CB0000] border-[#CB0000]"
+                            ? "bg-zh-primary border-zh-primary"
                             : "bg-white border-gray-300"
                       }`}
                     />
 
                     <div className="ml-4">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-[#070707]">
+                        <span className="font-bold text-zh-headline">
                           v{version.version_number}
                         </span>
                         {version.version_label && (
@@ -201,7 +201,7 @@ export function VersionHistory({
                           </Badge>
                         )}
                         {version.is_major_update && !version.is_current && (
-                          <Badge className="bg-[#CB0000] text-white border-0 text-xs">
+                          <Badge className="bg-zh-primary text-white border-0 text-xs">
                             <Star className="w-3 h-3 mr-1" />
                             Major Update
                           </Badge>
