@@ -252,6 +252,26 @@
     width: 100%;
   }
 
+  /* Clerk */
+  .cl-footer {
+    display: none !important;
+  }
+  .cl-cardBox {
+    width: 430px !important;
+  }
+  .cl-socialButtons {
+    height: 40px !important;
+  }
+  .cl-form {
+    gap: 15px !important;
+  }
+  .cl-formFieldLabel {
+    margin-left: 0.25rem !important;
+    text-transform: capitalize !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+  }
+
   /* Dark Section */
   .section-dark {
     background-color: var(--zh-dark-bg);

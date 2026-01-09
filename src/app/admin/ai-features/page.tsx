@@ -78,8 +78,8 @@ export default function AIFeaturesPage() {
 
   const fetchFeatures = useCallback(async () => {
     try {
-      // Use public API for reading (doesn't require admin auth)
-      const res = await fetch("/api/ai/features");
+      // Use admin API to fetch ALL features (including inactive ones)
+      const res = await fetch("/api/admin/ai/features");
       if (res.ok) {
         const data = await res.json();
         setFeatures(data.features || []);

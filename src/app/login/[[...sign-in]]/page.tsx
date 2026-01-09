@@ -1,90 +1,95 @@
 import Link from "next/link";
 import { SignIn } from "@clerk/nextjs";
+import Image from "next/image";
 
 export default function LoginPage() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center p-4 overflow-hidden bg-[#f8fafc]">
-      {/* Animated Gradient Orbs Background */}
-      <div className="orbs-container fixed inset-0 z-0 select-none">
-        <div className="gradient-orb orb-lg gradient-orb-pink orb-top-left animate-orb-drift-slow opacity-60" />
-        <div className="gradient-orb orb-xl gradient-orb-sky orb-bottom-right animate-orb-drift opacity-60" />
-        <div className="gradient-orb orb-md gradient-orb-mint orb-center-right animate-orb-drift-fast opacity-50" />
-        <div className="glass-surface absolute inset-0 bg-white/40 backdrop-blur-[100px]" />
-      </div>
+    <div className="flex min-h-screen w-full bg-white">
+      {/* LEFT COLUMN - FORM */}
+      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 sm:px-12 xl:px-24 py-10 bg-white relative z-10">
+        <div className="w-full max-w-[560px] justify-center flex flex-col items-center">
+          {/* Logo */}
+          <Link href="/" className="inline-block mb-5">
+            <Image
+              src="/logo.png"
+              alt="Zero Headache"
+              width={250}
+              height={0}
+              className="w-40"
+            />
+          </Link>
 
-      <div className="relative z-10 w-full max-w-md animate-scale-in">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="block text-center mb-8 hover:scale-105 transition-transform duration-300"
-        >
-          <span className="font-heading text-3xl font-black tracking-tight">
-            <span className="text-zh-primary drop-shadow-sm">ZERO</span>
-            <span className="text-zh-headline drop-shadow-sm"> HEADACHE</span>
-          </span>
-        </Link>
+          {/* Clerk Form */}
+          <SignIn
+            appearance={{
+              layout: {
+                shimmer: true,
+                socialButtonsPlacement: "top",
+                socialButtonsVariant: "blockButton",
+              },
+              variables: {
+                colorPrimary: "#CB0000",
+                colorText: "#070707",
+                fontFamily: "Manrope, sans-serif",
+                borderRadius: "0.5rem",
+              },
+            }}
+            routing="path"
+            path="/login"
+            signUpUrl="/signup"
+          />
 
-        {/* Glass Card Container */}
-        <div className="glass-card-strong p-8 md:p-10 rounded-3xl">
-          <div className="text-center mb-8">
-            <h1 className="font-heading text-3xl font-bold bg-linear-to-br from-zh-headline to-gray-600 bg-clip-text text-transparent mb-3">
-              Welcome back, Visionary.
-            </h1>
-            <p className="text-gray-600 font-medium">
-              Resume your journey to absolute clarity.
+          <div className="mt-8 text-center">
+            <p className="text-base text-gray-500">
+              Don't have an account?{" "}
+              <Link
+                href="/signup"
+                className="text-zh-primary hover:text-zh-primary-hover font-bold transition-colors"
+              >
+                Create account.
+              </Link>
             </p>
           </div>
-
-          <div className="flex justify-center">
-            <SignIn
-              appearance={{
-                elements: {
-                  rootBox: "w-full",
-                  card: "shadow-none bg-transparent p-0",
-                  headerTitle: "hidden",
-                  headerSubtitle: "hidden",
-                  formButtonPrimary:
-                    "btn-primary w-full !bg-zh-primary hover:!bg-zh-primary-hover !shadow-lg hover:!shadow-xl !transition-all !duration-300 !text-base !font-bold !py-3 !rounded-xl",
-                  formFieldInput:
-                    "glass-surface !bg-white/50 !border-gray-200 focus:!border-zh-primary focus:!ring-zh-primary !rounded-xl !py-3 !text-base transition-all duration-300 hover:!bg-white/80",
-                  formFieldLabel:
-                    "!text-zh-headline !font-bold !text-sm !mb-1.5",
-                  footerActionLink:
-                    "text-zh-primary hover:text-zh-primary-hover font-bold transition-colors",
-                  socialButtonsBlockButton:
-                    "glass-surface !bg-white/60 hover:!bg-white !border-gray-200 !text-zh-headline !font-semibold !rounded-xl !h-12 border transition-all duration-300 hover:!shadow-md hover:!border-gray-300",
-                  dividerLine: "bg-gray-200",
-                  dividerText: "text-gray-400 font-medium bg-transparent",
-                  formFieldAction:
-                    "text-zh-primary hover:text-zh-primary-hover font-bold transition-colors",
-                  identityPreviewText: "text-zh-headline font-semibold",
-                  identityPreviewEditButton:
-                    "text-zh-primary hover:text-zh-primary-hover font-bold",
-                },
-                variables: {
-                  colorPrimary: "#CB0000",
-                  colorText: "#070707",
-                  fontFamily: "Manrope, sans-serif",
-                  borderRadius: "0.75rem",
-                },
-              }}
-              routing="path"
-              path="/login"
-              signUpUrl="/signup"
-            />
-          </div>
         </div>
+      </div>
 
-        <div
-          className="mt-8 text-center animate-fade-in"
-          style={{ animationDelay: "0.2s" }}
-        >
-          <p className="text-sm text-gray-500 font-medium">
-            Secured by{" "}
-            <span className="text-zh-primary font-bold">
-              Zero Headache Defense
-            </span>
-          </p>
+      {/* RIGHT COLUMN - BRAND VISUAL */}
+      <div className="hidden lg:flex lg:w-1/2 relative bg-[#050505] overflow-hidden items-center justify-center pt-3">
+        {/* Ambient Gradients - Deep Red & Purple */}
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-zh-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4" />
+
+        {/* Abstract Geometric Overlay */}
+        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10" />
+
+        {/* Glass Container & Illustration */}
+        <div className="relative z-10 w-full max-w-xl animate-fade-in flex flex-col items-center">
+          {/* 3D Illustration Container - Glassmorphism */}
+          <div className="relative w-full aspect-square mb-5 group">
+            <div className="absolute inset-0 bg-linear-to-br from-zh-primary to-purple-600 opacity-20 blur-2xl rounded-full group-hover:opacity-30 transition-opacity duration-700" />
+            <div className="relative w-full h-full glass-card-strong rounded-3xl overflow-hidden shadow-2xl p-1">
+              {/* Inner Image Container */}
+              <div className="w-full h-full relative rounded-2xl overflow-hidden bg-black/40">
+                <Image
+                  src="/images/brand_3d_illustration.png"
+                  alt="Zero Headache Visionary"
+                  fill
+                  priority
+                  className="object-cover hover:scale-105 transition-transform duration-700 ease-out"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Brand Copy */}
+          <div className="text-center">
+            <h2 className="text-3xl font-bold text-white leading-tight">
+              Execute Smarter & Grow Faster.
+            </h2>
+            <p className="text-gray-400 text-lg mx-auto leading-relaxed">
+              Welcome back. Just focus on the work, we'll handle the rest.
+            </p>
+          </div>
         </div>
       </div>
     </div>
