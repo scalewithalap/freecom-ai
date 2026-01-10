@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Target, Zap, Shield, Users, Sparkles } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { HeroSection } from "@/components/layout/HeroSection";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import {
   HeroOrbs,
@@ -55,14 +55,12 @@ export default function AboutPage() {
       <main className="pb-20 glass-page-section relative min-h-screen">
         <HeroOrbs />
 
-        {/* Hero Section */}
-        <HeroSection
+        {/* Page Header */}
+        <PageHeader
           icon={Sparkles}
           title="The Zero Headache"
           gradientTitle="Doctrine"
           subtitle="We exist to eliminate the gap between what you know and what you do. No more information overload. No more analysis paralysis. Just execution."
-          variant="centered"
-          size="md"
         />
 
         {/* Mission Section */}
