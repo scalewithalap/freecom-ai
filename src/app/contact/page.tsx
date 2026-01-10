@@ -13,11 +13,11 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MinimalOrbs, HeroOrbs } from "@/components/shared/PageAnimations";
+import { MinimalOrbs } from "@/components/shared/PageAnimations";
 
 const categories = [
   { value: "general", label: "General Inquiry" },
@@ -102,14 +102,31 @@ export default function ContactPage() {
     <>
       <Header />
       <main className="pb-20 glass-page-section relative min-h-screen">
-        <HeroOrbs />
-
-        {/* Page Header */}
-        <PageHeader
-          icon={Mail}
+        {/* Internal Hero Section */}
+        <InternalHeroSection
+          badge={{ icon: Mail, text: "Contact Us" }}
           title="Get in"
           gradientTitle="Touch"
-          subtitle="Have a question or need support? We're here to help. Send us a message and we'll respond within 24-48 hours."
+          description="Have a question or need support? We're here to help. Send us a message and we'll respond within 24-48 hours."
+          floatingElements={[
+            {
+              content: <Mail className="w-12 h-12 text-blue-400/30" />,
+              position: "top-20 left-[10%]",
+              delay: 0,
+            },
+            {
+              content: (
+                <MessageSquare className="w-16 h-16 text-purple-400/30" />
+              ),
+              position: "bottom-20 right-[5%]",
+              delay: 1,
+            },
+            {
+              content: <Send className="w-8 h-8 text-pink-400/30" />,
+              position: "top-40 right-[20%]",
+              delay: 0.5,
+            },
+          ]}
         />
 
         <section className="glass-page-section py-12 relative">

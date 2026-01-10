@@ -61,12 +61,12 @@ export default function AboutPage() {
           title={
             <>
               The Zero Headache{" "}
-              <span className="inline-flex items-center justify-center w-12 h-12 align-middle mx-2 bg-linear-to-br from-blue-500 to-purple-600 rounded-xl shadow-lg rotate-3">
+              <span className="inline-flex items-center justify-center w-12 h-12 align-middle mx-2 bg-linear-to-br from-zh-primary to-zh-primary-hover rounded-xl shadow-lg rotate-3">
                 <Target className="w-6 h-6 text-white" />
-              </span>{" "}
-              Doctrine
+              </span>
             </>
           }
+          gradientTitle="Doctrine"
           description="We exist to eliminate the gap between what you know and what you do. No more information overload. No more analysis paralysis. Just execution."
           primaryCta={{
             text: "Explore Products",
@@ -83,7 +83,7 @@ export default function AboutPage() {
                   <Zap className="w-8 h-8 text-blue-600" />
                 </div>
               ),
-              position: "top-[15%] left-[10%]",
+              position: "top-[25%] left-[12%]",
               delay: 0,
               duration: 5,
             },
@@ -93,7 +93,7 @@ export default function AboutPage() {
                   <Shield className="w-6 h-6 text-purple-600" />
                 </div>
               ),
-              position: "bottom-[20%] right-[15%]",
+              position: "bottom-[20%] right-[12%]",
               delay: 1.5,
               duration: 7,
             },

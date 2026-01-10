@@ -1,12 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { RotateCcw, ArrowLeft, AlertTriangle } from "lucide-react";
-import Link from "next/link";
+import { RotateCcw, AlertTriangle, DollarSign, RefreshCw } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
+import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
+import { MinimalOrbs } from "@/components/shared/PageAnimations";
 
 export default function RefundPolicyPage() {
   const prefersReducedMotion = useReducedMotion();
@@ -16,25 +15,30 @@ export default function RefundPolicyPage() {
     <>
       <Header />
       <main className="pb-20">
-        {/* Hero Header */}
-        <section className="glass-hero-section py-8 relative">
-          <HeroOrbs />
-          <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
-            <Link
-              href="/"
-              className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-6 transition-colors group text-sm"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
-            <PageHeader
-              icon={RotateCcw}
-              title="Refund"
-              gradientTitle="Policy"
-              subtitle="Last updated: December 17, 2024"
-            />
-          </div>
-        </section>
+        {/* Internal Hero Section */}
+        <InternalHeroSection
+          badge={{ icon: RotateCcw, text: "Legal" }}
+          title="Refund"
+          gradientTitle="Policy"
+          description="Last updated: December 17, 2024"
+          floatingElements={[
+            {
+              content: <RotateCcw className="w-12 h-12 text-orange-400/20" />,
+              position: "top-24 left-[12%]",
+              delay: 0,
+            },
+            {
+              content: <DollarSign className="w-10 h-10 text-green-400/20" />,
+              position: "bottom-16 right-[10%]",
+              delay: 1,
+            },
+            {
+              content: <RefreshCw className="w-8 h-8 text-blue-400/20" />,
+              position: "top-32 right-[20%]",
+              delay: 0.5,
+            },
+          ]}
+        />
 
         {/* Content */}
         <section className="glass-page-section py-12 relative">

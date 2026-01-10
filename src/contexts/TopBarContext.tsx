@@ -16,25 +16,20 @@ interface TopBarContextType {
 
 const TopBarContext = createContext<TopBarContextType | undefined>(undefined);
 
-const TOPBAR_DISMISSED_KEY = "zh_topbar_dismissed";
-
 export function TopBarProvider({ children }: { children: ReactNode }) {
   const [isTopBarVisible, setIsTopBarVisible] = useState(true);
 
-  // Check localStorage on mount
+  // Default to true, no persistence
   useEffect(() => {
-    const isDismissed = localStorage.getItem(TOPBAR_DISMISSED_KEY) === "true";
-    setIsTopBarVisible(!isDismissed);
+    setIsTopBarVisible(true);
   }, []);
 
   const dismissTopBar = () => {
     setIsTopBarVisible(false);
-    localStorage.setItem(TOPBAR_DISMISSED_KEY, "true");
   };
 
   const resetTopBar = () => {
     setIsTopBarVisible(true);
-    localStorage.removeItem(TOPBAR_DISMISSED_KEY);
   };
 
   return (

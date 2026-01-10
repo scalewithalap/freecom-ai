@@ -5,7 +5,6 @@ import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  ArrowLeft,
   DollarSign,
   Clock,
   Wallet,
@@ -16,13 +15,13 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
+import { MinimalOrbs } from "@/components/shared/PageAnimations";
 
 export default function AffiliateApplyPage() {
   const { user, isLoaded } = useUser();
@@ -73,6 +72,12 @@ export default function AffiliateApplyPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    // Redirect guests to login
+    if (!user) {
+      router.push("/login?redirect=/affiliate/apply");
+      return;
+    }
 
     if (!formData.agreedToTerms) {
       setError("You must agree to the affiliate terms and conditions");
@@ -133,35 +138,8 @@ export default function AffiliateApplyPage() {
     );
   }
 
-  if (!user) {
-    return (
-      <>
-        <Header />
-        <main className="pb-20 min-h-screen glass-page-section relative">
-          <MinimalOrbs />
-          <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
-            <div className="glass-content-card p-12">
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
-                <AlertCircle className="w-8 h-8 text-(--zh-body)/30" />
-              </div>
-              <h1 className="font-heading text-2xl font-bold text-zh-headline mb-2">
-                Sign in required
-              </h1>
-              <p className="text-(--zh-body)/60 mb-6">
-                Please sign in to apply for the affiliate program.
-              </p>
-              <Link href="/login">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-8">
-                  Sign In
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
-  }
+  // Guests can view the form but need to sign in to submit
+  const isGuest = !user;
 
   if (success) {
     return (
@@ -193,25 +171,33 @@ export default function AffiliateApplyPage() {
     <>
       <Header />
       <main className="pb-20 min-h-screen glass-page-section relative">
-        <HeroOrbs />
-        <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto py-8">
-          {/* Back Link */}
-          <Link
-            href="/affiliate"
-            className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-8 transition-colors group text-sm"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-            Back to Affiliate
-          </Link>
+        {/* Internal Hero Section */}
+        <InternalHeroSection
+          badge={{ icon: Sparkles, text: "Affiliate Program" }}
+          title="Apply to Join Our"
+          gradientTitle="Affiliate Program"
+          description="Fill out the form below to apply. Applications are typically reviewed within 1-2 business days."
+          floatingElements={[
+            {
+              content: <Sparkles className="w-12 h-12 text-yellow-400/30" />,
+              position: "top-10 left-[12%]",
+              delay: 0,
+            },
+            {
+              content: <Wallet className="w-10 h-10 text-purple-400/30" />,
+              position: "bottom-20 right-[10%]",
+              delay: 1.5,
+            },
+            {
+              content: <DollarSign className="w-14 h-14 text-green-400/30" />,
+              position: "top-32 right-[25%]",
+              delay: 0.5,
+            },
+          ]}
+        />
 
-          {/* Header */}
-          <PageHeader
-            icon={Sparkles}
-            title="Apply to Join Our"
-            gradientTitle="Affiliate Program"
-            subtitle="Fill out the form below to apply. Applications are typically reviewed within 1-2 business days."
-          />
-
+        {/* Form Content */}
+        <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
           {/* Benefits */}
           <div className="grid grid-cols-3 gap-4 mb-8">
             <div className="bg-white p-4 rounded-lg text-center shadow-sm">
@@ -227,6 +213,22 @@ export default function AffiliateApplyPage() {
               <p className="font-semibold text-sm">$50 Min Payout</p>
             </div>
           </div>
+
+          {/* Guest Sign-in Notice */}
+          {isGuest && (
+            <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl">
+              <p className="text-amber-800 text-sm">
+                <strong>Note:</strong> You'll need to{" "}
+                <Link
+                  href="/login?redirect=/affiliate/apply"
+                  className="text-zh-primary hover:underline font-semibold"
+                >
+                  sign in
+                </Link>{" "}
+                to submit your application.
+              </p>
+            </div>
+          )}
 
           {/* Form */}
           <div className="bg-white rounded-xl p-6 shadow-sm">
@@ -254,9 +256,8 @@ export default function AffiliateApplyPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    placeholder="john@example.com"
+                    placeholder="john.doe@example.com"
                     required
-                    defaultValue={user?.emailAddresses[0]?.emailAddress || ""}
                   />
                 </div>
               </div>

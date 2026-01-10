@@ -1,12 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { FileText, ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import { FileText, Scale, BookOpen } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
+import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
+import { MinimalOrbs } from "@/components/shared/PageAnimations";
 
 export default function TermsPage() {
   const prefersReducedMotion = useReducedMotion();
@@ -16,25 +15,30 @@ export default function TermsPage() {
     <>
       <Header />
       <main className="pb-20">
-        {/* Hero Header */}
-        <section className="glass-hero-section py-8 relative">
-          <HeroOrbs />
-          <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
-            <Link
-              href="/"
-              className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-6 transition-colors group text-sm"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
-            <PageHeader
-              icon={FileText}
-              title="Terms of"
-              gradientTitle="Service"
-              subtitle="Last updated: December 17, 2024"
-            />
-          </div>
-        </section>
+        {/* Internal Hero Section */}
+        <InternalHeroSection
+          badge={{ icon: FileText, text: "Legal" }}
+          title="Terms of"
+          gradientTitle="Service"
+          description="Last updated: December 17, 2024"
+          floatingElements={[
+            {
+              content: <FileText className="w-12 h-12 text-gray-400/20" />,
+              position: "top-20 left-[10%]",
+              delay: 0,
+            },
+            {
+              content: <Scale className="w-14 h-14 text-indigo-400/20" />,
+              position: "bottom-20 right-[15%]",
+              delay: 1,
+            },
+            {
+              content: <BookOpen className="w-8 h-8 text-blue-400/20" />,
+              position: "top-40 right-[25%]",
+              delay: 0.5,
+            },
+          ]}
+        />
 
         {/* Content */}
         <section className="glass-page-section py-12 relative">

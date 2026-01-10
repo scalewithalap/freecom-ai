@@ -16,12 +16,11 @@ import {
 import { toast } from "sonner";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { Button } from "@/components/ui/button";
 import { usePaddle } from "@/components/providers/paddle-provider";
 import { useUser } from "@clerk/nextjs";
 import {
-  HeroOrbs,
   staggerContainer,
   cardReveal,
 } from "@/components/shared/PageAnimations";
@@ -229,12 +228,29 @@ function PricingPageContent() {
     <>
       <Header />
       <main className="pb-10 min-h-screen glass-page-section">
-        <HeroOrbs />
-        <PageHeader
-          icon={DollarSign}
+        {/* Internal Hero Section */}
+        <InternalHeroSection
+          badge={{ icon: DollarSign, text: "Pricing Plans" }}
           title="Simple & Transparent"
           gradientTitle="Pricing"
-          subtitle="AI-powered tools, exclusive store discounts, and premium content — all in one subscription. Choose the plan that helps you grow & be the best."
+          description="AI-powered tools, exclusive store discounts, and premium content — all in one subscription. Choose the plan that helps you grow & be the best."
+          floatingElements={[
+            {
+              content: <DollarSign className="w-14 h-14 text-green-400/30" />,
+              position: "top-24 left-[8%]",
+              delay: 0,
+            },
+            {
+              content: <Percent className="w-10 h-10 text-purple-400/30" />,
+              position: "bottom-12 right-[12%]",
+              delay: 1.2,
+            },
+            {
+              content: <Sparkles className="w-12 h-12 text-yellow-400/30" />,
+              position: "top-32 right-[20%]",
+              delay: 0.5,
+            },
+          ]}
         />
 
         {/* Pricing Cards */}

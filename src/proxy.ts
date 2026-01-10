@@ -2,11 +2,11 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
 // Define protected routes that require authentication
+// Note: /affiliate is NOT protected - page handles its own auth logic to allow guest viewing
 const isProtectedRoute = createRouteMatcher([
   "/account(.*)",
   "/checkout(.*)",
   "/admin(.*)",
-  "/affiliate(.*)",
 ]);
 
 /**

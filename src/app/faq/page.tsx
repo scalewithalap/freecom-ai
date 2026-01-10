@@ -16,9 +16,8 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import {
-  HeroOrbs,
   staggerContainer,
   cardReveal,
 } from "@/components/shared/PageAnimations";
@@ -123,19 +122,29 @@ export default function FAQPage() {
     <>
       <Header />
       <main className="pb-10 min-h-screen glass-page-section">
-        {/* Gradient Orbs Background */}
-        <HeroOrbs />
-
-        {/* Page Header */}
-        <PageHeader
-          icon={HelpCircle}
+        {/* Internal Hero Section */}
+        <InternalHeroSection
+          badge={{ icon: HelpCircle, text: "Help Center" }}
           title="Frequently Asked"
           gradientTitle="Questions"
-          subtitle="Find answers to common questions about our products, subscriptions, AI tools, and more."
-          showSearch={true}
-          searchPlaceholder="Search questions..."
-          searchValue={searchQuery}
-          onSearchChange={setSearchQuery}
+          description="Find answers to common questions about our products, subscriptions, AI tools, and more."
+          floatingElements={[
+            {
+              content: <HelpCircle className="w-12 h-12 text-blue-400/30" />,
+              position: "top-20 right-[15%]",
+              delay: 0,
+            },
+            {
+              content: <Info className="w-10 h-10 text-purple-400/30" />,
+              position: "bottom-32 left-[10%]",
+              delay: 1,
+            },
+            {
+              content: <Sparkles className="w-8 h-8 text-indigo-300/30" />,
+              position: "top-40 left-[25%]",
+              delay: 0.5,
+            },
+          ]}
         />
 
         {/* Category Tabs */}

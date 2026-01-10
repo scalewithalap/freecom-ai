@@ -1,12 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Shield, ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import { Shield, Lock, Eye } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
+import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
+import { MinimalOrbs } from "@/components/shared/PageAnimations";
 
 export default function PrivacyPage() {
   const prefersReducedMotion = useReducedMotion();
@@ -16,25 +15,30 @@ export default function PrivacyPage() {
     <>
       <Header />
       <main className="pb-20">
-        {/* Hero Header */}
-        <section className="glass-hero-section py-8 relative">
-          <HeroOrbs />
-          <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
-            <Link
-              href="/"
-              className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-6 transition-colors group text-sm"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
-            <PageHeader
-              icon={Shield}
-              title="Privacy"
-              gradientTitle="Policy"
-              subtitle="Last updated: December 17, 2024"
-            />
-          </div>
-        </section>
+        {/* Internal Hero Section */}
+        <InternalHeroSection
+          badge={{ icon: Shield, text: "Legal" }}
+          title="Privacy"
+          gradientTitle="Policy"
+          description="Last updated: December 17, 2024"
+          floatingElements={[
+            {
+              content: <Shield className="w-14 h-14 text-blue-400/20" />,
+              position: "top-20 right-[10%]",
+              delay: 0,
+            },
+            {
+              content: <Lock className="w-10 h-10 text-purple-400/20" />,
+              position: "bottom-10 left-[8%]",
+              delay: 1,
+            },
+            {
+              content: <Eye className="w-8 h-8 text-indigo-400/20" />,
+              position: "top-32 left-[15%]",
+              delay: 0.5,
+            },
+          ]}
+        />
 
         {/* Content */}
         <section className="glass-page-section py-12 relative">

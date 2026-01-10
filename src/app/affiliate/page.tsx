@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import {
   DollarSign,
@@ -13,7 +13,6 @@ import {
   ExternalLink,
   Loader2,
   AlertCircle,
-  ArrowRight,
   Clock,
   Wallet,
   Share2,
@@ -88,12 +87,6 @@ interface Affiliate {
   payout_method: string;
   min_payout_threshold: string;
   pending_balance: string;
-}
-
-interface ProgramSettings {
-  commission_rate: number;
-  cookie_duration_days: number;
-  min_payout_threshold: number;
 }
 
 // Mini Bar Chart Component for Earnings Visualization
@@ -172,35 +165,27 @@ function ProgressRing({
 
 export default function AffiliateDashboard() {
   const { user, isLoaded } = useUser();
+  const router = useRouter();
   const [affiliate, setAffiliate] = useState<Affiliate | null>(null);
   const [stats, setStats] = useState<AffiliateStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [payoutLoading, setPayoutLoading] = useState(false);
   const [payoutDialogOpen, setPayoutDialogOpen] = useState(false);
-  const [programSettings, setProgramSettings] = useState<ProgramSettings>({
-    commission_rate: 10,
-    cookie_duration_days: 30,
-    min_payout_threshold: 50,
-  });
   const prefersReducedMotion = useReducedMotion();
   const shouldAnimate = !prefersReducedMotion;
 
   useEffect(() => {
     if (!isLoaded) return;
 
+    // Guests don't need to fetch affiliate data - redirect will happen after loading
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
     const fetchAffiliateData = async () => {
       try {
-        try {
-          const settingsRes = await fetch("/api/affiliate/settings");
-          if (settingsRes.ok) {
-            const settingsData = await settingsRes.json();
-            setProgramSettings(settingsData);
-          }
-        } catch {
-          // Use defaults
-        }
-
         const affiliateRes = await fetch("/api/affiliate");
         const affiliateData = await affiliateRes.json();
 
@@ -227,7 +212,7 @@ export default function AffiliateDashboard() {
     };
 
     fetchAffiliateData();
-  }, [isLoaded]);
+  }, [isLoaded, user]);
 
   const copyReferralLink = () => {
     if (stats?.referralLink) {
@@ -278,7 +263,7 @@ export default function AffiliateDashboard() {
                 <div className="absolute inset-0 rounded-full bg-linear-to-r from-zh-primary/20 to-purple-600/20 blur-xl" />
               </div>
               <p className="text-(--zh-body)/60 font-medium">
-                Loading your dashboard...
+                Loading your affiliate dashboard...
               </p>
             </motion.div>
           </div>
@@ -288,33 +273,26 @@ export default function AffiliateDashboard() {
     );
   }
 
-  // Not Logged In
+  // Not Logged In - Redirect to apply page
   if (!user) {
+    router.push("/affiliate/apply");
     return (
       <>
         <Header />
         <main className="pb-20 min-h-screen glass-page-section relative">
           <MinimalOrbs />
-          <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
+          <div className="relative z-10 max-w-6xl mx-auto px-4 py-16 text-center">
             <motion.div
-              initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-              className="glass-content-card p-12"
+              initial={shouldAnimate ? { opacity: 0, scale: 0.9 } : undefined}
+              animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
+              className="glass-content-card p-12 max-w-md mx-auto"
             >
-              <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-                <AlertCircle className="w-10 h-10 text-zh-primary" />
+              <div className="relative w-16 h-16 mx-auto mb-4">
+                <Loader2 className="w-16 h-16 text-zh-primary animate-spin" />
               </div>
-              <h1 className="font-heading text-2xl font-bold text-zh-headline mb-3">
-                Sign in required
-              </h1>
-              <p className="text-(--zh-body)/60 mb-8">
-                Please sign in to access your affiliate dashboard.
+              <p className="text-(--zh-body)/60 font-medium">
+                Redirecting to affiliate application...
               </p>
-              <Link href="/login">
-                <Button className="bg-linear-to-r from-zh-primary to-purple-600 hover:opacity-90 text-white font-bold rounded-full px-8 shadow-lg">
-                  Sign In <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </Link>
             </motion.div>
           </div>
         </main>
@@ -323,111 +301,25 @@ export default function AffiliateDashboard() {
     );
   }
 
-  // Not an Affiliate - Premium Join Page
+  // Not an Affiliate - Redirect to apply page
   if (!affiliate) {
+    router.push("/affiliate/apply");
     return (
       <>
         <Header />
-        <main className="pb-20 min-h-screen glass-page-section relative overflow-hidden">
-          <HeroOrbs />
-          <div className="relative z-10 max-w-4xl mx-auto px-4 py-16">
+        <main className="pb-20 min-h-screen glass-page-section relative">
+          <MinimalOrbs />
+          <div className="relative z-10 max-w-6xl mx-auto px-4 py-16 text-center">
             <motion.div
-              initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
-              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-linear-to-r from-zh-primary/10 to-purple-600/10 rounded-full text-sm font-medium text-zh-primary mb-6">
-                <Sparkles className="w-4 h-4" />
-                Start Earning Today
-              </div>
-              <h1 className="font-heading text-4xl md:text-5xl font-bold text-zh-headline mb-4">
-                Join Our{" "}
-                <span className="bg-linear-to-r from-zh-primary to-purple-600 bg-clip-text text-transparent">
-                  Affiliate Program
-                </span>
-              </h1>
-              <p className="text-lg text-(--zh-body)/60 max-w-2xl mx-auto">
-                Earn {programSettings.commission_rate}% commission on every sale
-                you refer. Share your unique link and start building passive
-                income.
-              </p>
-            </motion.div>
-
-            {/* Feature Cards */}
-            <div className="grid md:grid-cols-3 gap-6 mb-12">
-              {[
-                {
-                  icon: DollarSign,
-                  title: `${programSettings.commission_rate}% Commission`,
-                  desc: "Industry-leading rates on every sale",
-                  color: "from-green-500/20 to-emerald-500/20",
-                  iconColor: "text-green-600",
-                },
-                {
-                  icon: Clock,
-                  title: `${programSettings.cookie_duration_days}-Day Cookie`,
-                  desc: "Extended attribution window",
-                  color: "from-blue-500/20 to-cyan-500/20",
-                  iconColor: "text-blue-600",
-                },
-                {
-                  icon: Wallet,
-                  title: `$${programSettings.min_payout_threshold} Minimum`,
-                  desc: "Low payout threshold",
-                  color: "from-purple-500/20 to-pink-500/20",
-                  iconColor: "text-purple-600",
-                },
-              ].map((feature, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-                  animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-                  transition={{ delay: idx * 0.1, duration: 0.5 }}
-                  className="relative group"
-                >
-                  <div
-                    className="absolute inset-0 bg-linear-to-r opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl blur-xl"
-                    style={{
-                      background: `linear-gradient(135deg, var(--tw-gradient-stops))`,
-                    }}
-                  />
-                  <div className="relative bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-gray-200/60 hover:border-zh-primary/30 transition-all duration-300 hover:-translate-y-1">
-                    <div
-                      className={`w-14 h-14 rounded-xl bg-linear-to-br ${feature.color} flex items-center justify-center mb-4`}
-                    >
-                      <feature.icon
-                        className={`w-7 h-7 ${feature.iconColor}`}
-                      />
-                    </div>
-                    <h3 className="font-heading font-bold text-lg text-zh-headline mb-2">
-                      {feature.title}
-                    </h3>
-                    <p className="text-sm text-(--zh-body)/60">
-                      {feature.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* CTA */}
-            <motion.div
-              initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
+              initial={shouldAnimate ? { opacity: 0, scale: 0.9 } : undefined}
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
-              transition={{ delay: 0.4 }}
-              className="text-center"
+              className="glass-content-card p-12 max-w-md mx-auto"
             >
-              <Link href="/affiliate/apply">
-                <Button
-                  size="lg"
-                  className="bg-linear-to-r from-zh-primary to-purple-600 hover:opacity-90 text-white font-bold rounded-full px-10 py-6 text-lg shadow-2xl shadow-(--zh-primary)/25"
-                >
-                  Apply Now <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </Link>
-              <p className="text-sm text-gray-500 mt-4">
-                Takes less than 2 minutes to apply
+              <div className="relative w-16 h-16 mx-auto mb-4">
+                <Loader2 className="w-16 h-16 text-zh-primary animate-spin" />
+              </div>
+              <p className="text-(--zh-body)/60 font-medium">
+                Redirecting to affiliate application...
               </p>
             </motion.div>
           </div>

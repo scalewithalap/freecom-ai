@@ -38,7 +38,7 @@ export function ScrollToTop() {
           exit={{ opacity: 0, scale: 0.8 }}
           transition={{ duration: 0.2 }}
           onClick={scrollToTop}
-          className="fixed bottom-35 right-4.5 md:bottom-25 md:right-8.25 z-40 w-10 h-10 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full shadow-lg flex items-center justify-center text-gray-700 hover:bg-gray-100 hover:text-[#6900FF] transition-colors"
+          className="fixed bottom-35 right-4.5 md:bottom-25 md:right-8 z-40 w-10 h-10 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full shadow-lg flex items-center justify-center text-gray-700 hover:bg-gray-100 hover:text-[#6900FF] transition-colors"
           aria-label="Scroll to top"
         >
           <ArrowBigUpDash className="w-5 h-5" />

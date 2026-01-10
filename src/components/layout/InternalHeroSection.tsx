@@ -217,7 +217,7 @@ export function InternalHeroSection({
       {/* Top padding to account for fixed header */}
       <div
         className={`relative z-10 w-[95%] max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-300 ${
-          isTopBarVisible ? "pt-40 pb-20" : "pt-32 pb-16"
+          isTopBarVisible ? "pt-50 pb-20" : "pt-35 pb-20"
         } ${isSplitLayout ? "md:pt-36 md:pb-24" : ""}`}
       >
         <div
@@ -296,11 +296,11 @@ export function InternalHeroSection({
                     <Button
                       size="lg"
                       variant="ghost"
-                      className="text-gray-700 hover:text-zh-headline border-2 border-gray-400 hover:border-zh-headline font-semibold text-lg px-8 py-4 h-auto rounded-xl hover:bg-gray-50 transition-all duration-300"
+                      className="text-gray-700 hover:text-zh-headline border-2 border-gray-400 hover:border-zh-headline font-semibold text-lg px-8 py-4 h-auto rounded-xl hover:bg-gray-50 transition-all duration-300 hover:-translate-y-1"
                     >
                       {secondaryCta.text}
                       {secondaryCta.icon && (
-                        <secondaryCta.icon className="w-5 h-5 ml-2" />
+                        <secondaryCta.icon className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                       )}
                     </Button>
                   </Link>
