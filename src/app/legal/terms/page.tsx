@@ -1,147 +1,138 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { FileText, Scale, BookOpen } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
 
-export default function TermsPage() {
-  const prefersReducedMotion = useReducedMotion();
-  const shouldAnimate = !prefersReducedMotion;
+const TermsContent = () => (
+  <div className="prose prose-slate prose-lg max-w-none">
+    <p className="lead">
+      Please read these Terms of Service ("Terms") carefully before using the
+      Zero Headache website and services.
+    </p>
 
+    <h3>1. Acceptance of Terms</h3>
+    <p>
+      By accessing or using our service, you agree to be bound by these Terms.
+      If you disagree with any part of the terms, then you may not access the
+      service.
+    </p>
+
+    <h3>2. Accounts</h3>
+    <p>
+      When you create an account with us, you must provide us information that
+      is accurate, complete, and current at all times. Failure to do so
+      constitutes a breach of the Terms, which may result in immediate
+      termination of your account on our service.
+    </p>
+
+    <h3>3. Intellectual Property</h3>
+    <p>
+      The service and its original content, features, and functionality are and
+      will remain the exclusive property of Zero Headache and its licensors. The
+      service is protected by copyright, trademark, and other laws.
+    </p>
+
+    <h3>4. Links To Other Web Sites</h3>
+    <p>
+      Our service may contain links to third-party web sites or services that
+      are not owned or controlled by Zero Headache.
+    </p>
+    <p>
+      Zero Headache has no control over, and assumes no responsibility for, the
+      content, privacy policies, or practices of any third-party web sites or
+      services. You further acknowledge and agree that Zero Headache shall not
+      be responsible or liable, directly or indirectly, for any damage or loss
+      caused or alleged to be caused by or in connection with use of or reliance
+      on any such content, goods or services available on or through any such
+      web sites or services.
+    </p>
+
+    <h3>5. Termination</h3>
+    <p>
+      We may terminate or suspend access to our service immediately, without
+      prior notice or liability, for any reason whatsoever, including without
+      limitation if you breach the Terms.
+    </p>
+
+    <h3>6. Limitation of Liability</h3>
+    <p>
+      In no event shall Zero Headache, nor its directors, employees, partners,
+      agents, suppliers, or affiliates, be liable for any indirect, incidental,
+      special, consequential or punitive damages, including without limitation,
+      loss of profits, data, use, goodwill, or other intangible losses,
+      resulting from (i) your access to or use of or inability to access or use
+      the service; (ii) any conduct or content of any third party on the
+      service; (iii) any content obtained from the service; and (iv)
+      unauthorized access, use or alteration of your transmissions or content,
+      whether based on warranty, contract, tort (including negligence) or any
+      other legal theory, whether or not we have been informed of the
+      possibility of such damage, and even if a remedy set forth herein is found
+      to have failed of its essential purpose.
+    </p>
+
+    <h3>7. Disclaimer</h3>
+    <p>
+      Your use of the service is at your sole risk. The service is provided on
+      an "AS IS" and "AS AVAILABLE" basis. The service is provided without
+      warranties of any kind, whether express or implied, including, but not
+      limited to, implied warranties of merchantability, fitness for a
+      particular purpose, non-infringement or course of performance.
+    </p>
+
+    <h3>8. Governing Law</h3>
+    <p>
+      These Terms shall be governed and construed in accordance with the laws of
+      California, United States, without regard to its conflict of law
+      provisions.
+    </p>
+
+    <h3>9. Changes</h3>
+    <p>
+      We reserve the right, at our sole discretion, to modify or replace these
+      Terms at any time. If a revision is material we will try to provide at
+      least 30 days notice prior to any new terms taking effect. What
+      constitutes a material change will be determined at our sole discretion.
+    </p>
+
+    <h3>10. Contact Us</h3>
+    <p>If you have any questions about these Terms, please contact us.</p>
+  </div>
+);
+
+export default function TermsPage() {
   return (
     <>
       <Header />
-      <main className="pb-20">
-        {/* Internal Hero Section */}
+      <main className="pb-20 min-h-screen glass-page-section relative">
+        <MinimalOrbs />
+
         <InternalHeroSection
           badge={{ icon: FileText, text: "Legal" }}
           title="Terms of"
           gradientTitle="Service"
-          description="Last updated: December 17, 2024"
+          description="The rules of the road for using Zero Headache services."
           floatingElements={[
             {
-              content: <FileText className="w-12 h-12 text-gray-400/20" />,
-              position: "top-20 left-[10%]",
+              content: <FileText className="w-14 h-14 text-purple-500/30" />,
+              position: "top-20 right-[15%]",
               delay: 0,
-            },
-            {
-              content: <Scale className="w-14 h-14 text-indigo-400/20" />,
-              position: "bottom-20 right-[15%]",
-              delay: 1,
-            },
-            {
-              content: <BookOpen className="w-8 h-8 text-blue-400/20" />,
-              position: "top-40 right-[25%]",
-              delay: 0.5,
             },
           ]}
         />
 
-        {/* Content */}
-        <section className="glass-page-section py-12 relative">
-          <MinimalOrbs />
-          <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
-            <motion.div
-              className="glass-content-card p-8 md:p-12"
-              initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-              animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <div
-                className="prose prose-lg max-w-none text-(--zh-body)/80
-                prose-headings:font-heading prose-headings:text-zh-headline
-                prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-4
-                prose-a:text-zh-primary prose-a:no-underline hover:prose-a:underline
-                prose-strong:text-zh-headline
-                prose-ul:list-disc prose-ul:ml-6
-                prose-li:mb-2"
-              >
-                <h2>1. Acceptance of Terms</h2>
-                <p>
-                  By accessing or using Zero Headache (&ldquo;we,&rdquo;
-                  &ldquo;our,&rdquo; or &ldquo;us&rdquo;), you agree to be bound
-                  by these Terms of Service. If you do not agree to these terms,
-                  do not use our services.
-                </p>
-
-                <h2>2. Products and Services</h2>
-                <p>
-                  Zero Headache sells digital products including ebooks,
-                  templates, courses, and other downloadable materials. All
-                  products are delivered electronically.
-                </p>
-
-                <h2>3. License Grant</h2>
-                <p>
-                  Upon purchase, you are granted a non-exclusive,
-                  non-transferable license to use the purchased digital products
-                  for personal or business use. You may not:
-                </p>
-                <ul>
-                  <li>Resell, redistribute, or share products with others</li>
-                  <li>Claim ownership or authorship of our products</li>
-                  <li>Use products to create competing products</li>
-                  <li>Remove any branding or attribution from products</li>
-                </ul>
-
-                <h2>4. Payment Terms</h2>
-                <p>
-                  All prices are listed in USD. Payment is processed securely
-                  through Paddle. By making a purchase, you represent that you
-                  have the right to use the payment method provided.
-                </p>
-
-                <h2>5. Intellectual Property</h2>
-                <p>
-                  All content, including text, graphics, logos, and digital
-                  products, is the property of Zero Headache and is protected by
-                  copyright and other intellectual property laws.
-                </p>
-
-                <h2>6. User Accounts</h2>
-                <p>
-                  You are responsible for maintaining the confidentiality of
-                  your account credentials and for all activities that occur
-                  under your account.
-                </p>
-
-                <h2>7. Limitation of Liability</h2>
-                <p>
-                  To the maximum extent permitted by law, Zero Headache shall
-                  not be liable for any indirect, incidental, special,
-                  consequential, or punitive damages resulting from your use of
-                  our products or services.
-                </p>
-
-                <h2>8. Disclaimer</h2>
-                <p>
-                  Our products are provided for educational and informational
-                  purposes only. Results may vary and depend on individual
-                  effort, business conditions, and other factors. We do not
-                  guarantee specific outcomes.
-                </p>
-
-                <h2>9. Changes to Terms</h2>
-                <p>
-                  We reserve the right to modify these terms at any time.
-                  Continued use of our services after changes constitutes
-                  acceptance of the modified terms.
-                </p>
-
-                <h2>10. Contact</h2>
-                <p>
-                  For questions about these Terms of Service, contact us at{" "}
-                  <a href="mailto:contact@zeroheadache.co">
-                    contact@zeroheadache.co
-                  </a>
-                </p>
-              </div>
-            </motion.div>
+        <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto pb-20">
+          <div className="max-w-4xl mx-auto glass-content-card p-10 md:p-16">
+            <div className="mb-8 pb-8 border-b border-gray-100">
+              <p className="text-sm text-gray-500 uppercase tracking-widest font-semibold">
+                Last Updated: January 2026
+              </p>
+            </div>
+            <TermsContent />
           </div>
-        </section>
+        </div>
       </main>
       <Footer />
     </>

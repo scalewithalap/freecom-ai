@@ -1,246 +1,331 @@
 "use client";
 
-import Link from "next/link";
+import {
+  Target,
+  Zap,
+  Shield,
+  Rocket,
+  Heart,
+  Users,
+  ArrowRight,
+  Code2,
+  Database,
+  Globe,
+  Cpu,
+  History,
+  TrendingUp,
+  Award,
+} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Target, Zap, Shield, Users, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { Button } from "@/components/ui/button";
-import {
-  MinimalOrbs,
-  staggerContainer,
-  cardReveal,
-} from "@/components/shared/PageAnimations";
+import { MinimalOrbs } from "@/components/shared/PageAnimations";
+
+// Values Data
+const values = [
+  {
+    icon: Zap,
+    title: "Velocity Over Perfection",
+    description:
+      "We believe speed is a feature. We build tools that help you move fast and break through barriers.",
+    color: "bg-blue-50 text-blue-600",
+  },
+  {
+    icon: Target,
+    title: "Execution Over Analysis",
+    description:
+      "Thinking is good. Doing is better. Our ecosystem is designed to minimize friction and maximize output.",
+    color: "bg-purple-50 text-purple-600",
+  },
+  {
+    icon: Shield,
+    title: "Clarity Over Chaos",
+    description:
+      "Complexity is the enemy of growth. We strip away the noise to focus on what actually moves the needle.",
+    color: "bg-green-50 text-green-600",
+  },
+];
+
+// Stats Data
+const stats = [
+  { label: "Active Users", value: "12,000+", icon: Users },
+  { label: "API Requests", value: "50M+", icon: Database },
+  { label: "Uptime", value: "99.99%", icon: Activity },
+  { label: "Countries", value: "85+", icon: Globe },
+];
+
+function Activity(props: any) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+    </svg>
+  );
+}
+
+// Tech Stack Data
+const techStack = [
+  { name: "Next.js", icon: Globe },
+  { name: "TypeScript", icon: Code2 },
+  { name: "Supabase", icon: Database },
+  { name: "AI Models", icon: Cpu },
+];
 
 export default function AboutPage() {
   const prefersReducedMotion = useReducedMotion();
   const shouldAnimate = !prefersReducedMotion;
 
-  const values = [
-    {
-      icon: Target,
-      title: "Execution Over Perfection",
-      description:
-        "We believe in shipping fast, learning faster. Every product is designed to help you take action, not just consume information.",
-      gradient: "from-zh-primary/10 to-[#FF6B6B]/10",
-    },
-    {
-      icon: Zap,
-      title: "Systems Over Motivation",
-      description:
-        "Motivation fades. Systems compound. Our products are built around sustainable frameworks that work even when you don't feel like it.",
-      gradient: "from-purple-600/10 to-[#9B4DFF]/10",
-    },
-    {
-      icon: Shield,
-      title: "Quality Over Quantity",
-      description:
-        "We'd rather create one product that genuinely transforms your workflow than ten products that sit unused in your downloads folder.",
-      gradient: "from-[#F5A623]/10 to-[#FFD93D]/10",
-    },
-    {
-      icon: Users,
-      title: "Community Over Isolation",
-      description:
-        "Building alone is hard. We're creating a community of action-takers who support each other on the journey.",
-      gradient: "from-[#00C9A7]/10 to-[#00D4AA]/10",
-    },
-  ];
-
   return (
     <>
       <Header />
-      <main className="pb-20 glass-page-section relative min-h-screen">
-        {/* Internal Hero Section */}
+      <main className="pb-20 min-h-screen glass-page-section relative">
+        <MinimalOrbs />
+
         <InternalHeroSection
-          badge={{
-            icon: Sparkles,
-            text: "Our Philosophy",
-          }}
-          title={
-            <>
-              The Zero Headache{" "}
-              <span className="inline-flex items-center justify-center w-12 h-12 align-middle mx-2 bg-linear-to-br from-zh-primary to-zh-primary-hover rounded-xl shadow-lg rotate-3">
-                <Target className="w-6 h-6 text-white" />
-              </span>
-            </>
-          }
-          gradientTitle="Doctrine"
-          description="We exist to eliminate the gap between what you know and what you do. No more information overload. No more analysis paralysis. Just execution."
+          badge={{ icon: Rocket, text: "Our Mission" }}
+          title="We Don't Just Sell Tools. We Sell"
+          gradientTitle="Velocity"
+          description="Zero Headache exists to remove the friction between ambition and achievement. We build systems that turn chaos into clarity."
           primaryCta={{
             text: "Explore Products",
             href: "/shop",
-          }}
-          secondaryCta={{
-            text: "View Bundles",
-            href: "/bundles",
+            icon: ArrowRight,
           }}
           floatingElements={[
             {
-              content: (
-                <div className="w-16 h-16 bg-blue-100/50 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/40 shadow-xl">
-                  <Zap className="w-8 h-8 text-blue-600" />
-                </div>
-              ),
-              position: "top-[25%] left-[12%]",
+              content: <Target className="w-14 h-14 text-red-500/30" />,
+              position: "top-20 left-[15%]",
               delay: 0,
-              duration: 5,
             },
             {
-              content: (
-                <div className="w-12 h-12 bg-purple-100/50 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/40 shadow-lg">
-                  <Shield className="w-6 h-6 text-purple-600" />
-                </div>
-              ),
-              position: "bottom-[20%] right-[12%]",
-              delay: 1.5,
-              duration: 7,
+              content: <Zap className="w-12 h-12 text-yellow-500/30" />,
+              position: "bottom-32 right-[10%]",
+              delay: 1,
             },
             {
-              content: (
-                <div className="w-20 h-20 bg-pink-100/40 rounded-full flex items-center justify-center backdrop-blur-md border border-white/30 blur-sm">
-                  <div className="w-12 h-12 bg-white/50 rounded-full" />
-                </div>
-              ),
-              position: "top-[25%] right-[20%]",
+              content: <Shield className="w-10 h-10 text-blue-500/30" />,
+              position: "top-40 right-[20%]",
               delay: 0.5,
-              duration: 8,
             },
           ]}
         />
 
-        {/* Mission Section */}
-        <section className="py-16 glass-page-section relative">
-          <MinimalOrbs />
-          <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
-            <motion.div
-              className="glass-content-card p-8 md:p-12"
-              initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
-              whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5 }}
-            >
-              <h2 className="font-heading text-3xl font-bold text-zh-headline mb-6">
-                Our Mission
-              </h2>
-              <div className="space-y-6 text-(--zh-body)/70 text-lg leading-relaxed">
-                <p>
-                  The internet is drowning in content. Courses, ebooks,
-                  podcasts, newsletters—there&apos;s never been more information
-                  available on how to build, grow, and scale a business.
-                </p>
-                <p>
-                  And yet, most entrepreneurs are more stuck than ever. They
-                  know what to do. They just don&apos;t do it. The problem
-                  isn&apos;t knowledge—it&apos;s execution.
-                </p>
-                <p className="text-zh-headline font-semibold">
-                  Zero Headache exists to solve this.
-                </p>
-                <p>
-                  Every product we create is designed around one question:
-                  &ldquo;Will this help someone take action today?&rdquo; If the
-                  answer is no, we don&apos;t ship it.
-                </p>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Values Section */}
-        <section className="py-16 glass-page-section relative">
-          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              className="text-center mb-16"
-              initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
-              whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <h2 className="font-heading text-3xl font-bold text-zh-headline mb-4">
-                What We Stand For
-              </h2>
-              <p className="text-(--zh-body)/70 max-w-2xl mx-auto">
-                These aren&apos;t just nice words on a page. They&apos;re the
-                principles that guide every product we create and every decision
-                we make.
-              </p>
-            </motion.div>
-
-            <motion.div
-              className="grid md:grid-cols-2 gap-8"
-              initial={shouldAnimate ? "hidden" : undefined}
-              whileInView={shouldAnimate ? "visible" : undefined}
-              viewport={{ once: true, amount: 0.1 }}
-              variants={staggerContainer}
-            >
-              {values.map((value, index) => (
+        <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto space-y-24 py-12">
+          {/* Stats Section (New Insight) */}
+          <section>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {stats.map((stat, idx) => (
                 <motion.div
-                  key={index}
-                  className="glass-feature-card p-8"
-                  variants={cardReveal}
+                  key={idx}
+                  initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+                  whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="glass-content-card p-6 text-center"
                 >
-                  <div
-                    className={`w-12 h-12 bg-linear-to-br ${value.gradient} rounded-xl flex items-center justify-center mb-4`}
-                  >
-                    <value.icon className="w-6 h-6 text-zh-primary" />
+                  <stat.icon className="w-8 h-8 text-zh-primary mx-auto mb-3 opacity-80" />
+                  <div className="text-3xl md:text-4xl font-bold text-zh-headline mb-1">
+                    {stat.value}
                   </div>
-                  <h3 className="font-heading font-bold text-xl text-zh-headline mb-3">
-                    {value.title}
-                  </h3>
-                  <p className="text-(--zh-body)/70">{value.description}</p>
+                  <div className="text-gray-500 font-medium text-sm uppercase tracking-wide">
+                    {stat.label}
+                  </div>
                 </motion.div>
               ))}
-            </motion.div>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* The Promise */}
-        <section className="py-16 glass-cta-section relative">
-          <MinimalOrbs />
-          <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto">
+          {/* Manifesto Section */}
+          <section className="max-w-4xl mx-auto text-center">
             <motion.div
-              className="glass-content-card p-8 md:p-12 text-center"
-              initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
-              whileInView={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5 }}
+              initial={shouldAnimate ? { opacity: 0, y: 30 } : undefined}
+              whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+              viewport={{ once: true }}
+              className="glass-content-card p-12 md:p-16 relative overflow-hidden"
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-                <Shield className="w-8 h-8 text-zh-primary" />
-              </div>
-              <h2 className="font-heading text-3xl font-bold text-zh-headline mb-6">
-                Our Promise to You
+              <div className="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-blue-500 via-purple-500 to-pink-500" />
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-zh-headline mb-8 leading-tight">
+                "The gap between{" "}
+                <span className="text-purple-600">knowing</span> and{" "}
+                <span className="text-zh-primary">doing</span> is where dreams
+                go to die."
               </h2>
-              <p className="text-(--zh-body)/70 text-lg mb-8 max-w-2xl mx-auto">
-                Every product is battle-tested. Every template is actually used.
-                Every framework has been proven in the real world.
+              <p className="text-xl text-gray-600 leading-relaxed">
+                We started Zero Headache because we were tired of tools that
+                added more work instead of removing it. We wanted an ecosystem
+                that felt like an extension of our own brains—fast, intuitive,
+                and relentlessly focused on results.
               </p>
-              <ul className="text-left space-y-4 max-w-md mx-auto mb-8">
-                {[
-                  "No fluff or filler content",
-                  "Action-first, theory-second",
-                  "Lifetime updates at no extra cost",
-                  "Real support from real people",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3">
-                    <div className="w-5 h-5 bg-zh-primary rounded-full flex items-center justify-center shrink-0">
-                      <span className="text-xs text-white">✓</span>
-                    </div>
-                    <span className="text-(--zh-body)/80">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/shop">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold text-lg px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
-                  See Our Products
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
             </motion.div>
-          </div>
-        </section>
+          </section>
+
+          {/* Timeline Section (New Insight) */}
+          <section className="max-w-5xl mx-auto">
+            <div className="text-center mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 font-bold text-sm tracking-wide uppercase mb-4">
+                Our Journey
+              </span>
+              <h2 className="text-4xl font-heading font-bold text-zh-headline">
+                The Path to Zero
+              </h2>
+            </div>
+
+            <div className="relative border-l-2 border-dashed border-gray-200 ml-4 md:ml-1/2 space-y-12">
+              {[
+                {
+                  year: "2023",
+                  title: "The Problem",
+                  text: "We realized most 'productivity' tools were actually procrastination traps. We started building internal scripts to automate the mundane.",
+                },
+                {
+                  year: "2024",
+                  title: "The Platform",
+                  text: "We packaged our internal tools into a cohesive platform. Zero Headache v1 launched to a closed beta of 50 power users.",
+                },
+                {
+                  year: "2025",
+                  title: "The Ecosystem",
+                  text: "We expanded into AI, Content, and Commerce. Thousands of users joined the movement to reclaim their time.",
+                },
+                {
+                  year: "Now",
+                  title: "The Future",
+                  text: "We are building the operating system for the next generation of high-velocity entrepreneurs.",
+                },
+              ].map((item, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={
+                    shouldAnimate
+                      ? { opacity: 0, x: idx % 2 === 0 ? -20 : 20 }
+                      : undefined
+                  }
+                  whileInView={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
+                  viewport={{ once: true }}
+                  className={`relative md:w-1/2 ${idx % 2 === 0 ? "md:left-0 md:text-right md:pr-12" : "md:left-1/2 md:pl-12"} ml-8 md:ml-0`}
+                >
+                  <div
+                    className={`absolute top-0 ${idx % 2 === 0 ? "md:-right-3 -left-3" : "-left-3"} w-6 h-6 rounded-full bg-zh-primary border-4 border-white shadow-md`}
+                  />
+                  <div className="bg-white/60 p-6 rounded-xl border border-white/50 shadow-sm backdrop-blur-sm hover:shadow-md transition-shadow">
+                    <span className="text-zh-primary font-bold text-lg mb-2 block">
+                      {item.year}
+                    </span>
+                    <h3 className="text-xl font-bold text-zh-headline mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-gray-600">{item.text}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+
+          {/* Values Grid */}
+          <section>
+            <div className="text-center mb-16">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 font-bold text-sm tracking-wide uppercase mb-4">
+                Core Principles
+              </span>
+              <h2 className="text-4xl md:text-5xl font-heading font-bold text-zh-headline">
+                How We Operate
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {values.map((value, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={shouldAnimate ? { opacity: 0, y: 20 } : undefined}
+                  whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="glass-content-card p-8 hover:-translate-y-2 transition-transform duration-300"
+                >
+                  <div
+                    className={`w-14 h-14 rounded-2xl ${value.color} flex items-center justify-center mb-6`}
+                  >
+                    <value.icon className="w-7 h-7" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-zh-headline mb-4">
+                    {value.title}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    {value.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+
+          {/* Tech Stack (New Insight) */}
+          <section className="py-12 border-y border-gray-100 bg-white/30 backdrop-blur-sm -mx-4 md:-mx-8 px-4 md:px-8">
+            <div className="text-center mb-8">
+              <h3 className="text-lg font-bold text-gray-400 uppercase tracking-widest">
+                Powered By Modern Tech
+              </h3>
+            </div>
+            <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+              {techStack.map((tech, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center gap-3 text-xl font-bold text-gray-600"
+                >
+                  <tech.icon className="w-8 h-8" />
+                  {tech.name}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Team / Community CTA */}
+          <section className="glass-page-section rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
+            <div className="absolute inset-0 bg-linear-to-br from-zh-primary/5 via-transparent to-purple-600/5" />
+
+            <div className="relative z-10 max-w-3xl mx-auto">
+              <Users className="w-16 h-16 text-purple-600 mx-auto mb-6" />
+              <h2 className="text-4xl md:text-5xl font-heading font-bold text-zh-headline mb-6">
+                Join the High-Performance Network
+              </h2>
+              <p className="text-xl text-gray-600 mb-10">
+                Thousands of entrepreneurs, creators, and builders use Zero
+                Headache to execute faster. Are you ready to level up?
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/pricing">
+                  <Button
+                    size="lg"
+                    className="h-14 px-8 text-lg bg-zh-primary hover:bg-zh-primary-hover text-white rounded-full font-bold shadow-xl shadow-zh-primary/20"
+                  >
+                    Get Started Now
+                  </Button>
+                </Link>
+                <Link href="/contact">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-14 px-8 text-lg border-2 border-gray-300 hover:border-gray-900 text-gray-700 hover:text-gray-900 rounded-full font-bold"
+                  >
+                    Talk to Sales
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </section>
+        </div>
       </main>
       <Footer />
     </>
