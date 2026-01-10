@@ -107,7 +107,7 @@ const TIER_CONFIG: Record<
 
 const TAG_COLORS: Record<string, { color: string; bgColor: string }> = {
   vip: { color: "text-amber-700", bgColor: "bg-amber-100" },
-  "high-spender": { color: "text-purple-700", bgColor: "bg-purple-100" },
+  "high-spender": { color: "text-purple-600", bgColor: "bg-purple-100" },
   loyal: { color: "text-blue-700", bgColor: "bg-blue-100" },
   repeat: { color: "text-green-700", bgColor: "bg-green-100" },
   new: { color: "text-cyan-700", bgColor: "bg-cyan-100" },

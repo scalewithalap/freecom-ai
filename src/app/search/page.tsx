@@ -313,7 +313,7 @@ function SearchContent() {
                           )}
                         </div>
                         <div className="p-5 flex-1">
-                          <span className="inline-block text-xs px-2 py-1 bg-purple-200 text-purple-700 rounded-full font-medium mb-2">
+                          <span className="inline-block text-xs px-2 py-1 bg-purple-200 text-purple-600 rounded-full font-medium mb-2">
                             Bundle
                           </span>
                           <h3 className="font-heading font-bold text-zh-headline group-hover:text-purple-600 transition-colors mb-2">

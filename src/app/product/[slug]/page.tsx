@@ -785,7 +785,7 @@ export default function ProductPage({
           </div>
           {isLocked ? (
             <Link href="/pricing" className="flex-1">
-              <Button className="w-full py-3 font-bold bg-purple-600 hover:bg-purple-700 text-white">
+              <Button className="w-full py-3 font-bold bg-purple-600 hover:bg-purple-600 text-white">
                 <Crown className="w-4 h-4 mr-2" />
                 Upgrade to Premium
               </Button>

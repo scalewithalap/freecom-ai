@@ -6,7 +6,7 @@ export default function SignupPage() {
   return (
     <div className="flex min-h-screen w-full bg-white">
       {/* LEFT COLUMN - FORM */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-[#050505] overflow-hidden items-center justify-center pt-3">
+      <div className="hidden lg:flex lg:w-1/2 relative bg-[#050505] overflow-hidden items-center justify-center">
         {/* Ambient Gradients - Deep Red & Purple */}
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-zh-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4" />
@@ -16,8 +16,18 @@ export default function SignupPage() {
 
         {/* Glass Container & Illustration */}
         <div className="relative z-10 w-full max-w-xl animate-fade-in flex flex-col items-center">
+          {/* Brand Copy */}
+          <div className="text-center">
+            <h2 className="text-3xl font-bold text-white leading-tight">
+              Stop Worrying & Start Building.
+            </h2>
+            <p className="text-gray-400 text-lg mx-auto leading-relaxed">
+              Join 5000+ founders & entrepreneurs who chose clarity over chaos.
+            </p>
+          </div>
+
           {/* 3D Illustration Container - Glassmorphism */}
-          <div className="relative w-full aspect-square mb-5 group">
+          <div className="relative w-full aspect-square mt-3 group">
             <div className="absolute inset-0 bg-linear-to-br from-zh-primary to-purple-600 opacity-20 blur-2xl rounded-full group-hover:opacity-30 transition-opacity duration-700" />
             <div className="relative w-full h-full glass-card-strong rounded-3xl overflow-hidden shadow-2xl p-1">
               {/* Inner Image Container */}
@@ -32,21 +42,11 @@ export default function SignupPage() {
               </div>
             </div>
           </div>
-
-          {/* Brand Copy */}
-          <div className="text-center">
-            <h2 className="text-3xl font-bold text-white leading-tight">
-              Stop Worrying & Start Building.
-            </h2>
-            <p className="text-gray-400 text-lg mx-auto leading-relaxed">
-              Join 5000+ founders & entrepreneurs who chose clarity over chaos.
-            </p>
-          </div>
         </div>
       </div>
 
       {/* RIGHT COLUMN - BRAND VISUAL */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 sm:px-12 xl:px-24 py-10 bg-white relative z-10">
+      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 sm:px-12 xl:px-24 bg-white relative z-10">
         <div className="w-full max-w-[560px] justify-center flex flex-col items-center">
           {/* Logo */}
           <Link href="/" className="inline-block mb-5">

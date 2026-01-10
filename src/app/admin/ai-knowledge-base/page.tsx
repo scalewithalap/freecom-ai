@@ -148,7 +148,7 @@ export default function KnowledgeBasePage() {
               setEditingEntry(null);
               setShowModal(true);
             }}
-            className="bg-purple-600 hover:bg-purple-700 text-white rounded-xl"
+            className="bg-purple-600 hover:bg-purple-600 text-white rounded-xl"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Entry
@@ -473,7 +473,7 @@ function EntryModal({ entry, onSave, onClose }: EntryModalProps) {
             <Button
               type="submit"
               disabled={isSaving}
-              className="bg-purple-600 hover:bg-purple-700 text-white rounded-xl"
+              className="bg-purple-600 hover:bg-purple-600 text-white rounded-xl"
             >
               {isSaving ? (
                 <>

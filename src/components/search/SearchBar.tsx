@@ -204,7 +204,7 @@ export function SearchBar({
                         <span
                           className={`text-xs px-1.5 py-0.5 rounded ${
                             result.type === "bundle"
-                              ? "bg-purple-100 text-purple-700"
+                              ? "bg-purple-100 text-purple-600"
                               : "bg-gray-100 text-gray-600"
                           }`}
                         >

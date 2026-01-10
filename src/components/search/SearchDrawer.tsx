@@ -315,7 +315,7 @@ export function SearchDrawer({ isOpen, onClose }: SearchDrawerProps) {
                               <span className="text-sm font-bold text-purple-600">
                                 ${bundle.price}
                               </span>
-                              <span className="text-xs px-2 py-0.5 bg-purple-200 text-purple-700 rounded-full font-medium">
+                              <span className="text-xs px-2 py-0.5 bg-purple-200 text-purple-600 rounded-full font-medium">
                                 Bundle
                               </span>
                             </div>

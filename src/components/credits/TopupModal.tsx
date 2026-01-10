@@ -241,7 +241,7 @@ export function TopupModal({
               <Button
                 onClick={handlePurchase}
                 disabled={!selectedPack || isPurchasing}
-                className="w-full bg-linear-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white rounded-xl py-3"
+                className="w-full bg-linear-to-r from-purple-600 to-blue-600 hover:from-purple-600 hover:to-blue-700 text-white rounded-xl py-3"
               >
                 {isPurchasing ? (
                   <>

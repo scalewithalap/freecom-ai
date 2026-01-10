@@ -336,7 +336,7 @@ export default function OrderDetailPage() {
                             )}
                             <div className="flex items-center gap-2 mt-2 capitalize">
                               {item.product?.category && (
-                                <Badge className="bg-purple-100 text-purple-700 border-0 text-xs">
+                                <Badge className="bg-purple-100 text-purple-600 border-0 text-xs">
                                   {item.product.category}
                                 </Badge>
                               )}

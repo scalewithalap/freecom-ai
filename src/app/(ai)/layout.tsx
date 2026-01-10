@@ -200,7 +200,7 @@ function UserDropdown({ isCollapsed }: { isCollapsed: boolean }) {
 
       {!isCollapsed && (
         <div className="text-left flex-1 min-w-0">
-          <p className="text-sm font-semibold text-gray-900 truncate group-hover:text-purple-700 transition-colors">
+          <p className="text-sm font-semibold text-gray-900 truncate group-hover:text-purple-600 transition-colors">
             {userName}
           </p>
           <p className="text-xs text-gray-500 truncate">Free Plan</p>
@@ -714,7 +714,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                         onClick={() => setMobileMenuOpen(false)}
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                           isActive
-                            ? "bg-purple-50 text-purple-700 border border-purple-100"
+                            ? "bg-purple-50 text-purple-600 border border-purple-100"
                             : "text-gray-600 hover:bg-gray-50"
                         }`}
                       >

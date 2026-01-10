@@ -295,7 +295,7 @@ export default function ContentStudioPage() {
                         }}
                         className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors ${
                           type.key === contentType
-                            ? "bg-purple-50 text-purple-700"
+                            ? "bg-purple-50 text-purple-600"
                             : ""
                         }`}
                       >
@@ -363,7 +363,7 @@ export default function ContentStudioPage() {
           <Button
             onClick={handleGenerate}
             disabled={!topic.trim() || isGenerating || !canGenerate}
-            className="w-full bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl py-3"
+            className="w-full bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white rounded-xl py-3"
           >
             {isGenerating ? (
               <>

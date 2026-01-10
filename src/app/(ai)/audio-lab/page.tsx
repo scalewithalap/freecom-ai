@@ -48,7 +48,7 @@ const MOODS = [
   {
     id: "melancholic",
     name: "Melancholic",
-    color: "bg-purple-100 text-purple-700",
+    color: "bg-purple-100 text-purple-600",
   },
   {
     id: "energetic",

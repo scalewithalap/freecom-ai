@@ -445,7 +445,7 @@ export default function AdminDiscountsPage() {
                             {status.text}
                           </span>
                           {discount.first_purchase_only && (
-                            <span className="inline-flex ml-1 px-2 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">
+                            <span className="inline-flex ml-1 px-2 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-600">
                               1st Order
                             </span>
                           )}

@@ -63,7 +63,7 @@ export function UpgradePrompt({
         </span>
         <Link
           href="/pricing"
-          className="text-purple-600 hover:text-purple-700 font-medium flex items-center gap-1"
+          className="text-purple-600 hover:text-purple-600 font-medium flex items-center gap-1"
         >
           Upgrade to {upgrade.nextTierLabel}
           <ArrowRight className="w-3 h-3" />
@@ -144,7 +144,7 @@ export function UpgradePrompt({
             <Link
               href="/pricing"
               onClick={onUpgradeClick}
-              className="px-4 py-2 bg-linear-to-r from-purple-600 to-blue-600 text-white font-medium rounded-xl hover:from-purple-700 hover:to-blue-700 transition-colors flex items-center gap-2"
+              className="px-4 py-2 bg-linear-to-r from-purple-600 to-blue-600 text-white font-medium rounded-xl hover:from-purple-600 hover:to-blue-700 transition-colors flex items-center gap-2"
             >
               Upgrade to {upgrade.nextTierLabel}
               <ArrowRight className="w-4 h-4" />

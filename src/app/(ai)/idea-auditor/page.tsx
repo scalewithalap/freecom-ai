@@ -315,7 +315,7 @@ export default function IdeaAuditorPage() {
       <div className="max-w-5xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 rounded-full text-purple-700 text-sm font-medium mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 rounded-full text-purple-600 text-sm font-medium mb-4">
             <Sparkles className="w-4 h-4" />
             AI-Powered Analysis
           </div>
@@ -422,7 +422,7 @@ export default function IdeaAuditorPage() {
                 disabled={
                   isAnalyzing || !hasCredits || !ideaTitle || !ideaDescription
                 }
-                className="w-full h-12 bg-purple-600 hover:bg-purple-700 text-white font-semibold"
+                className="w-full h-12 bg-purple-600 hover:bg-purple-600 text-white font-semibold"
               >
                 {isAnalyzing ? (
                   <>

@@ -148,7 +148,7 @@ export function CreditMeter({
         {showTopupButton && onTopupClick && (
           <button
             onClick={onTopupClick}
-            className="flex items-center gap-2 px-4 py-2 bg-linear-to-r from-purple-600 to-blue-600 text-white text-sm font-medium rounded-xl hover:from-purple-700 hover:to-blue-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-linear-to-r from-purple-600 to-blue-600 text-white text-sm font-medium rounded-xl hover:from-purple-600 hover:to-blue-700 transition-colors"
           >
             <Zap className="w-4 h-4" />
             Get More Credits

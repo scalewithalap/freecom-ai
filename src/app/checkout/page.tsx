@@ -696,7 +696,7 @@ function CheckoutContent() {
                   {/* Gift Recipient Form */}
                   {isGift && (
                     <div className="mt-4 p-4 bg-purple-50/50 rounded-xl border border-purple-100 space-y-4">
-                      <div className="flex items-center gap-2 text-purple-700 mb-2">
+                      <div className="flex items-center gap-2 text-purple-600 mb-2">
                         <Heart className="w-4 h-4 fill-purple-400" />
                         <span className="text-sm font-medium">
                           Gift Details

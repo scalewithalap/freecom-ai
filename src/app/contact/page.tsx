@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { HeroSection } from "@/components/layout/HeroSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -104,12 +104,14 @@ export default function ContactPage() {
       <main className="pb-20 glass-page-section relative min-h-screen">
         <HeroOrbs />
 
-        {/* Page Header */}
-        <PageHeader
+        {/* Hero Section */}
+        <HeroSection
           icon={Mail}
           title="Get in"
           gradientTitle="Touch"
           subtitle="Have a question or need support? We're here to help. Send us a message and we'll respond within 24-48 hours."
+          variant="centered"
+          size="md"
         />
 
         <section className="glass-page-section py-12 relative">

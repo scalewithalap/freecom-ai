@@ -892,7 +892,7 @@ export default function AdminFAQsPage() {
                     disabled={
                       submitting || !categoryForm.name || !categoryForm.slug
                     }
-                    className="bg-purple-600 hover:bg-purple-700 text-white"
+                    className="bg-purple-600 hover:bg-purple-600 text-white"
                   >
                     {submitting ? (
                       <>

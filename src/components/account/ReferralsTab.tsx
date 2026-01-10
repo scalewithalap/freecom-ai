@@ -126,7 +126,7 @@ export function ReferralsTab() {
       pending: "bg-yellow-100 text-yellow-700",
       signed_up: "bg-blue-100 text-blue-700",
       purchased: "bg-green-100 text-green-700",
-      rewarded: "bg-purple-100 text-purple-700",
+      rewarded: "bg-purple-100 text-purple-600",
     };
 
     const labels = {

@@ -196,7 +196,7 @@ function StickyBundleAddToCart({
             </div>
             {isLocked ? (
               <Link href="/pricing">
-                <Button className="px-6 font-bold bg-purple-600 hover:bg-purple-700 text-white">
+                <Button className="px-6 font-bold bg-purple-600 hover:bg-purple-600 text-white">
                   <Crown className="w-4 h-4 mr-2" />
                   Upgrade to Premium
                 </Button>
@@ -631,7 +631,7 @@ export default function BundleDetailPage({
                       This bundle is exclusive to premium subscribers
                     </p>
                     <Link href="/pricing">
-                      <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-6 text-lg">
+                      <Button className="w-full bg-purple-600 hover:bg-purple-600 text-white font-bold py-6 text-lg">
                         <Crown className="w-5 h-5 mr-2" />
                         Upgrade to Premium
                       </Button>

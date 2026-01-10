@@ -203,7 +203,7 @@ export function CartDrawer() {
                     <Gift className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="font-bold text-purple-700">
+                    <p className="font-bold text-purple-600">
                       {volumeDiscount.tier.label}:{" "}
                       {volumeDiscount.discountPercent}% OFF!
                     </p>

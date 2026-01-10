@@ -263,13 +263,17 @@
     height: 40px !important;
   }
   .cl-form {
-    gap: 15px !important;
+    gap: 20px !important;
   }
   .cl-formFieldLabel {
     margin-left: 0.25rem !important;
     text-transform: capitalize !important;
     font-size: 0.9rem !important;
     font-weight: 700 !important;
+  }
+  .cl-card {
+    padding: calc(var(--clerk-spacing, 1rem) * 1.5)
+      calc(var(--clerk-spacing, 1rem) * 2.5) !important;
   }
 
   /* Dark Section */

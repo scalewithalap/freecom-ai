@@ -257,7 +257,7 @@ export default function AIToolsPage() {
       case "starter":
         return {
           label: "Starter+",
-          className: "bg-purple-100 text-purple-700",
+          className: "bg-purple-100 text-purple-600",
         };
       case "pro":
         return { label: "Pro+", className: "bg-blue-100 text-blue-700" };
@@ -280,7 +280,7 @@ export default function AIToolsPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-600 rounded-full text-sm font-medium mb-6">
               <Sparkles className="w-4 h-4" />
               AI-Powered Business Tools
             </div>

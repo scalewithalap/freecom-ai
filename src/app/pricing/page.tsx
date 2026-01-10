@@ -3,9 +3,6 @@
 import { useState, useEffect, Suspense } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  Crown,
-  Zap,
-  ArrowRight,
   Loader2,
   Sparkles,
   Percent,
@@ -15,7 +12,6 @@ import {
   Bot,
   DollarSign,
   UserStar,
-  TicketPercent,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Header } from "@/components/layout/Header";
@@ -30,25 +26,12 @@ import {
   cardReveal,
 } from "@/components/shared/PageAnimations";
 import { FAQSection } from "@/components/faq/FAQSection";
-
-interface SubscriptionPlan {
-  id: string;
-  name: string;
-  slug: string;
-  description: string;
-  price: number;
-  billingInterval: "month" | "year";
-  tierSlug: string;
-  monthlyCredits: number;
-  storeDiscountPercent: number;
-  hasPrioritySupport: boolean;
-  hasEarlyAccess: boolean;
-  hasExclusiveAccess: boolean;
-  hasPremiumProducts: boolean;
-  isPopular: boolean;
-  features: string[];
-  paddlePriceId: string | null;
-}
+import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
+import {
+  PricingCard,
+  SubscriptionPlan,
+  PlanFeature,
+} from "@/components/pricing/PricingCard";
 
 interface CreditPack {
   id: string;
@@ -60,39 +43,6 @@ interface CreditPack {
   isPopular: boolean;
   paddlePriceId: string | null;
 }
-
-const TIER_CONFIG: Record<
-  string,
-  {
-    icon: typeof Zap;
-    gradient: string;
-    bgLight: string;
-    textColor: string;
-    borderColor: string;
-  }
-> = {
-  starter: {
-    icon: Zap,
-    gradient: "from-zh-primary to-(--zh-primary)",
-    bgLight: "bg-zh-primary/5",
-    textColor: "text-zh-primary",
-    borderColor: "border-zh-primary/20",
-  },
-  pro: {
-    icon: Sparkles,
-    gradient: "from-[#9810fa] to-(--zh-primary)",
-    bgLight: "bg-[#9810fa]/5",
-    textColor: "text-[#9810fa]",
-    borderColor: "border-[#9810fa]/20",
-  },
-  elite: {
-    icon: Crown,
-    gradient: "from-zh-primary to-(--zh-primary)",
-    bgLight: "bg-zh-primary/5",
-    textColor: "text-zh-primary",
-    borderColor: "border-zh-primary/20",
-  },
-};
 
 interface AIFeature {
   id: string;
@@ -121,21 +71,18 @@ function PricingPageContent() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // Fetch unified subscription plans
         const plansRes = await fetch("/api/subscription/plans?ai=true");
         if (plansRes.ok) {
           const data = await plansRes.json();
           setPlans(data.plans || []);
         }
 
-        // Fetch credit packs
         const packsRes = await fetch("/api/credits/topup");
         if (packsRes.ok) {
           const data = await packsRes.json();
           setCreditPacks(data.packs || []);
         }
 
-        // Fetch AI features for dynamic listing
         const featuresRes = await fetch("/api/ai/features");
         if (featuresRes.ok) {
           const data = await featuresRes.json();
@@ -151,7 +98,7 @@ function PricingPageContent() {
     fetchData();
   }, []);
 
-  // Fetch affiliate referral code from cookie (for commission tracking)
+  // Fetch affiliate referral code from cookie
   useEffect(() => {
     const fetchAffiliateCode = async () => {
       try {
@@ -163,7 +110,7 @@ function PricingPageContent() {
           }
         }
       } catch {
-        // Ignore errors - affiliate tracking is optional
+        // Ignore errors
       }
     };
     fetchAffiliateCode();
@@ -189,19 +136,15 @@ function PricingPageContent() {
   };
 
   // Get core features for a plan
-  const getCoreFeatures = (plan: SubscriptionPlan) => {
-    const baseFeatures = [
-      {
-        icon: Bot,
-        label: `${plan.monthlyCredits} AI credits/month`,
-      },
+  const getCoreFeatures = (plan: SubscriptionPlan): PlanFeature[] => {
+    const baseFeatures: PlanFeature[] = [
+      { icon: Bot, label: `${plan.monthlyCredits} AI credits/month` },
       {
         icon: Percent,
         label: `Extra ${plan.storeDiscountPercent}% Discount on Purchases`,
       },
     ];
 
-    // Add dynamic AI tools from Supabase (exclude support_chat - available for everyone)
     const aiToolFeatures = aiFeatures
       .filter((feature) => feature.feature_key !== "support_chat")
       .map((feature) => ({
@@ -209,19 +152,10 @@ function PricingPageContent() {
         label: `Access to ${feature.name}`,
       }));
 
-    const additionalFeatures = [
-      {
-        icon: Flame,
-        label: `Unlock premium products & bundles`,
-      },
-      {
-        icon: PackagePlus,
-        label: `Early access to new releases`,
-      },
-      {
-        icon: UserStar,
-        label: `Priority customer support`,
-      },
+    const additionalFeatures: PlanFeature[] = [
+      { icon: Flame, label: `Unlock premium products & bundles` },
+      { icon: PackagePlus, label: `Early access to new releases` },
+      { icon: UserStar, label: `Priority customer support` },
     ];
 
     return [...baseFeatures, ...aiToolFeatures, ...additionalFeatures];
@@ -295,9 +229,7 @@ function PricingPageContent() {
     <>
       <Header />
       <main className="pb-10 min-h-screen glass-page-section">
-        {/* Gradient Orbs Background */}
         <HeroOrbs />
-        {/* Page Header */}
         <PageHeader
           icon={DollarSign}
           title="Simple & Transparent"
@@ -308,33 +240,13 @@ function PricingPageContent() {
         {/* Pricing Cards */}
         <section className="max-w-[1440px] mx-auto w-[95%] px-5 pt-1 pb-4">
           {/* Billing Toggle */}
-          <div className="flex justify-end mb-6 px-13">
-            <div className="inline-flex items-center gap-2 p-1 bg-gray-100 rounded-full w-full max-w-fit">
-              <button
-                onClick={() => setBillingCycle("monthly")}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
-                  billingCycle === "monthly"
-                    ? "bg-white text-gray-900 shadow-sm font-semibold"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setBillingCycle("yearly")}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
-                  billingCycle === "yearly"
-                    ? "bg-white text-gray-900 shadow-sm font-semibold"
-                    : "text-gray-600 hover:text-gray-900"
-                }`}
-              >
-                Yearly
-                <span className="px-2.5 py-1 bg-zh-primary text-white text-xs rounded-full">
-                  Save 50%
-                </span>
-              </button>
-            </div>
-          </div>
+          <BillingIntervalToggle
+            billingCycle={billingCycle}
+            onToggle={setBillingCycle}
+            savingsLabel="Save 50%"
+            className="justify-end mb-6 px-13"
+          />
+
           <div className="container mx-auto">
             {loading ? (
               <div className="flex items-center justify-center py-20">
@@ -354,127 +266,24 @@ function PricingPageContent() {
                 animate="visible"
                 className="grid md:grid-cols-3 gap-10 mx-auto max-w-[92%]"
               >
-                {filteredPlans.map((plan, index) => {
-                  const config =
-                    TIER_CONFIG[plan.tierSlug] || TIER_CONFIG.starter;
-                  const coreFeatures = getCoreFeatures(plan);
-                  const Icon = config.icon;
-                  const savings = getAnnualSavings(plan.tierSlug);
-                  const monthlyPrice =
-                    billingCycle === "yearly"
-                      ? Math.round(plan.price / 12)
-                      : plan.price;
-                  const isMiddleCard = index === 1;
-
-                  return (
-                    <motion.div
-                      key={plan.id}
-                      variants={shouldAnimate ? cardReveal : undefined}
-                      className={`relative bg-white rounded-2xl border-2 overflow-hidden transition-all hover:shadow-xl ${
-                        plan.isPopular || isMiddleCard
-                          ? "border-purple-400 shadow-lg ring-2 ring-purple-100"
-                          : "border-gray-200"
-                      } ${isMiddleCard ? "-mt-8 mb-8" : ""}`}
-                    >
-                      {/* Popular Badge */}
-                      {plan.isPopular && (
-                        <div className="absolute top-0 right-0 px-4 py-1 bg-linear-to-r from-purple-600 to-pink-500 text-white text-xs font-bold rounded-bl-xl">
-                          MOST POPULAR
-                        </div>
-                      )}
-
-                      {/* Header */}
-                      <div className={`p-6 ${config.bgLight}`}>
-                        <div className="flex items-center gap-3 mb-4">
-                          <div
-                            className={`w-12 h-12 rounded-xl bg-linear-to-br ${config.gradient} flex items-center justify-center text-white`}
-                          >
-                            <Icon className="w-6 h-6" />
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <h3 className="text-2xl font-bold text-gray-900">
-                                {plan.name}
-                              </h3>
-                              {billingCycle === "yearly" && savings > 0 && (
-                                <p className="flex items-center text-md px-2.5 py-1 bg-zh-primary/50 text-black text-xs font-bold rounded-full">
-                                  <TicketPercent className="w-5 h-5 mr-1" />
-                                  <span>Save ${savings.toFixed(0)}/year</span>
-                                </p>
-                              )}
-                            </div>
-                            <p className="text-sm text-gray-600">
-                              {plan.description}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Price */}
-                        <div className="mb-4 pt-1.5">
-                          <div className="flex items-baseline gap-1">
-                            <span className="text-5xl font-black text-gray-900">
-                              ${monthlyPrice}
-                            </span>
-                            <span className="text-gray-600 font-medium">
-                              /month
-                            </span>
-                          </div>
-                          {billingCycle === "yearly" && (
-                            <p className="text-lg text-gray-600 mt-1.5">
-                              Billed at ${plan.price}/year
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Benefits Highlights */}
-                      <div className="p-6 border-t border-gray-100">
-                        {/* Core Features with Icons */}
-                        <div className="space-y-4">
-                          {coreFeatures.map((feature, i) => {
-                            const Icon = feature.icon;
-                            return (
-                              <div
-                                key={i}
-                                className="pb-4 flex items-center gap-3 text-sm border-b border-gray-200"
-                              >
-                                <div
-                                  className={`w-10 h-10 rounded-lg ${config.bgLight} flex items-center justify-center`}
-                                >
-                                  <Icon
-                                    className={`w-5 h-5 ${config.textColor}`}
-                                  />
-                                </div>
-                                <span className="font-semibold text-gray-800 text-[16px]">
-                                  {feature.label}
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {/* CTA Button */}
-                        <Button
-                          onClick={() => handleSubscribe(plan)}
-                          disabled={subscribing === plan.id}
-                          className={`w-full h-12 font-semibold text-white bg-linear-to-r ${config.gradient} hover:opacity-90 transition-opacity`}
-                        >
-                          {subscribing === plan.id ? (
-                            <>
-                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                              Processing...
-                            </>
-                          ) : (
-                            <>
-                              Get Started
-                              <ArrowRight className="w-4 h-4 ml-2" />
-                            </>
-                          )}
-                        </Button>
-                      </div>
-                    </motion.div>
-                  );
-                })}
+                {filteredPlans.map((plan, index) => (
+                  <motion.div
+                    key={plan.id}
+                    variants={shouldAnimate ? cardReveal : undefined}
+                  >
+                    <PricingCard
+                      plan={plan}
+                      billingCycle={billingCycle}
+                      isProcessing={subscribing === plan.id}
+                      onSubscribe={handleSubscribe}
+                      variant="full"
+                      isMiddleCard={index === 1}
+                      annualSavings={getAnnualSavings(plan.tierSlug || "")}
+                      coreFeatures={getCoreFeatures(plan)}
+                      ctaLabel="Get Started"
+                    />
+                  </motion.div>
+                ))}
               </motion.div>
             )}
           </div>
@@ -510,7 +319,7 @@ function PricingPageContent() {
                     }`}
                   >
                     {pack.isPopular && (
-                      <span className="inline-block px-3 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full mb-4">
+                      <span className="inline-block px-3 py-1 bg-purple-100 text-purple-600 text-xs font-bold rounded-full mb-4">
                         BEST VALUE
                       </span>
                     )}

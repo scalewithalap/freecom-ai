@@ -199,7 +199,7 @@ export default function OrderDetailsPage() {
 
         <div className="container max-w-4xl mx-auto px-4 relative z-10">
           {/* Back Button */}
-          <Link href="/account?tab=orders">
+          <Link href="/account/orders">
             <Button variant="ghost" className="mb-6 -ml-2">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Orders

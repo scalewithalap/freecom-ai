@@ -268,7 +268,7 @@ export default function VirtualStudioPage() {
                 <p className="text-gray-600 mb-6">{upgradeReason}</p>
                 <div className="flex gap-3">
                   <Link href="/pricing" className="flex-1">
-                    <Button className="w-full bg-linear-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white">
+                    <Button className="w-full bg-linear-to-r from-purple-600 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white">
                       View Plans
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
@@ -392,7 +392,7 @@ export default function VirtualStudioPage() {
             <Button
               onClick={handleGenerate}
               disabled={isGenerating || !prompt.trim() || !hasCredits}
-              className="w-full h-14 rounded-xl bg-linear-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white font-semibold text-lg shadow-lg"
+              className="w-full h-14 rounded-xl bg-linear-to-r from-purple-600 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold text-lg shadow-lg"
             >
               {isGenerating ? (
                 <>

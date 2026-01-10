@@ -446,7 +446,7 @@ export default function ContentTypesPage() {
               <h3 className="font-semibold text-purple-900 mb-1">
                 About Content Types
               </h3>
-              <p className="text-sm text-purple-700">
+              <p className="text-sm text-purple-600">
                 Content types define the templates available in AI Content
                 Studio. Each type has a system prompt that instructs the AI on
                 how to generate content. New content types added here will

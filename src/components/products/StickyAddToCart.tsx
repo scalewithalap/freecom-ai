@@ -97,7 +97,7 @@ export function StickyAddToCart({
             {/* Add to Cart Button or Premium Lock */}
             {isLocked ? (
               <Link href="/pricing">
-                <Button className="px-6 font-bold bg-purple-600 hover:bg-purple-700 text-white">
+                <Button className="px-6 font-bold bg-purple-600 hover:bg-purple-600 text-white">
                   <Crown className="w-4 h-4 mr-2" />
                   Upgrade to Premium
                 </Button>

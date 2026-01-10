@@ -249,7 +249,7 @@ export function CrossSellWidget({
                     </h3>
                   </Link>
                   {isExclusive && (
-                    <Badge className="bg-purple-100 text-purple-700 border-0 text-xs shrink-0">
+                    <Badge className="bg-purple-100 text-purple-600 border-0 text-xs shrink-0">
                       <Crown className="w-3 h-3 mr-1" />
                       Premium
                     </Badge>
@@ -274,7 +274,7 @@ export function CrossSellWidget({
                 <Link href="/pricing">
                   <Button
                     size="sm"
-                    className="shrink-0 bg-purple-600 hover:bg-purple-700"
+                    className="shrink-0 bg-purple-600 hover:bg-purple-600"
                   >
                     <Lock className="w-4 h-4" />
                     Premium Only

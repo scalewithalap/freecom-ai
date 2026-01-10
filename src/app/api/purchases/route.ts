@@ -71,21 +71,38 @@ export async function GET() {
             .eq("id", purchase.order_id)
             .single();
 
-          // Get product info for image, slug, and description
+          // Get product info (current name, image, slug, description, category, format)
 
           const { data: product } = await (supabase as any)
             .from("products")
-            .select("slug, image_url, short_description")
+            .select(
+              "name, slug, image_url, short_description, category, category_label, format, format_label"
+            )
             .eq("id", purchase.product_id)
+            .single();
+
+          // Check if this is part of a bundle purchase
+          const { data: bundleItem } = await (supabase as any)
+            .from("bundle_products")
+            .select("bundle_id, bundles(name, slug)")
+            .eq("product_id", purchase.product_id)
             .single();
 
           return {
             id: purchase.id,
             productId: purchase.product_id,
-            productName: orderItem?.product_name || "Product",
+            productName: product?.name || "Product",
             productSlug: product?.slug || "",
             productImage: product?.image_url || "",
             productDescription: product?.short_description || "",
+            productCategory: product?.category || "",
+            productCategoryLabel:
+              product?.category_label || product?.category || "",
+            productFormat: product?.format || "",
+            productFormatLabel: product?.format_label || product?.format || "",
+            bundleId: bundleItem?.bundle_id || null,
+            bundleName: bundleItem?.bundles?.name || null,
+            bundleSlug: bundleItem?.bundles?.slug || null,
             downloadUrl: orderItem?.download_url || "",
             price: orderItem?.price || 0,
             orderId: order?.order_id || "",
@@ -112,20 +129,42 @@ export async function GET() {
       .order("created_at", { ascending: false });
 
     if (orders && orders.length > 0) {
-      const purchaseData = orders.flatMap((order: Record<string, unknown>) => {
-        const items = (order.order_items as Record<string, unknown>[]) || [];
-        return items.map((item) => ({
-          id: `${order.id}-${item.product_id}`,
-          productId: item.product_id,
-          productName: item.product_name || "Product",
-          downloadUrl: item.download_url || "",
-          price: item.price || 0,
-          orderId: order.order_id,
-          orderStatus: order.status,
-          purchasedAt: order.created_at,
-          downloadedAt: null,
-        }));
-      });
+      const purchaseData = await Promise.all(
+        orders.flatMap((order: Record<string, unknown>) => {
+          const items = (order.order_items as Record<string, unknown>[]) || [];
+          return items.map(async (item) => {
+            // Fetch current product info
+            const { data: product } = await (supabase as any)
+              .from("products")
+              .select(
+                "name, slug, image_url, short_description, category, category_label, format, format_label"
+              )
+              .eq("id", item.product_id)
+              .single();
+
+            return {
+              id: `${order.id}-${item.product_id}`,
+              productId: item.product_id,
+              productName: product?.name || "Product",
+              productSlug: product?.slug || "",
+              productImage: product?.image_url || "",
+              productDescription: product?.short_description || "",
+              productCategory: product?.category || "",
+              productCategoryLabel:
+                product?.category_label || product?.category || "",
+              productFormat: product?.format || "",
+              productFormatLabel:
+                product?.format_label || product?.format || "",
+              downloadUrl: item.download_url || "",
+              price: item.price || 0,
+              orderId: order.order_id,
+              orderStatus: order.status,
+              purchasedAt: order.created_at,
+              downloadedAt: null,
+            };
+          });
+        })
+      );
 
       return NextResponse.json({
         success: true,

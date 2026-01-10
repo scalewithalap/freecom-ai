@@ -48,7 +48,7 @@ const TIER_COLORS: Record<
   { bg: string; text: string; icon: React.ElementType }
 > = {
   starter: { bg: "bg-blue-50", text: "text-blue-700", icon: Zap },
-  pro: { bg: "bg-purple-50", text: "text-purple-700", icon: Sparkles },
+  pro: { bg: "bg-purple-50", text: "text-purple-600", icon: Sparkles },
   elite: { bg: "bg-amber-50", text: "text-amber-700", icon: Crown },
 };
 

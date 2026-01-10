@@ -285,7 +285,7 @@ export default function AdminBundles() {
                                 </span>
                               )}
                               {bundle.is_subscriber_exclusive && (
-                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-medium">
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-purple-100 text-purple-600 rounded text-xs font-medium">
                                   <Crown className="w-3 h-3" />
                                   Premium
                                 </span>

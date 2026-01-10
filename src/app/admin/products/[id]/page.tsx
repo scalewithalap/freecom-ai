@@ -795,7 +795,7 @@ export default function EditProductPage({
                       }
                       className="w-4 h-4 rounded border-purple-500 accent-purple-600"
                     />
-                    <span className="text-purple-700 font-medium">
+                    <span className="text-purple-600 font-medium">
                       ⭐ Premium Only (Subscribers)
                     </span>
                   </label>

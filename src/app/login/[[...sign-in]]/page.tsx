@@ -6,7 +6,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen w-full bg-white">
       {/* LEFT COLUMN - FORM */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 sm:px-12 xl:px-24 py-10 bg-white relative z-10">
+      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 sm:px-12 xl:px-24 bg-white relative z-10">
         <div className="w-full max-w-[560px] justify-center flex flex-col items-center">
           {/* Logo */}
           <Link href="/" className="inline-block mb-5">
@@ -64,8 +64,17 @@ export default function LoginPage() {
 
         {/* Glass Container & Illustration */}
         <div className="relative z-10 w-full max-w-xl animate-fade-in flex flex-col items-center">
+          {/* Brand Copy */}
+          <div className="text-center">
+            <h2 className="text-3xl font-bold text-white leading-tight">
+              Execute Smarter & Grow Faster.
+            </h2>
+            <p className="text-gray-400 text-lg mx-auto leading-relaxed">
+              Welcome back. Just focus on the work, we'll handle the rest.
+            </p>
+          </div>
           {/* 3D Illustration Container - Glassmorphism */}
-          <div className="relative w-full aspect-square mb-5 group">
+          <div className="relative w-full aspect-square mt-3 group">
             <div className="absolute inset-0 bg-linear-to-br from-zh-primary to-purple-600 opacity-20 blur-2xl rounded-full group-hover:opacity-30 transition-opacity duration-700" />
             <div className="relative w-full h-full glass-card-strong rounded-3xl overflow-hidden shadow-2xl p-1">
               {/* Inner Image Container */}
@@ -79,16 +88,6 @@ export default function LoginPage() {
                 />
               </div>
             </div>
-          </div>
-
-          {/* Brand Copy */}
-          <div className="text-center">
-            <h2 className="text-3xl font-bold text-white leading-tight">
-              Execute Smarter & Grow Faster.
-            </h2>
-            <p className="text-gray-400 text-lg mx-auto leading-relaxed">
-              Welcome back. Just focus on the work, we'll handle the rest.
-            </p>
           </div>
         </div>
       </div>
