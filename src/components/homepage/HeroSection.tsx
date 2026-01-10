@@ -119,7 +119,7 @@ export function HeroSection() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-(--zh-headline) text-zh-headline hover:bg-zh-headline hover:text-white font-semibold text-lg px-8 py-3 rounded-full transition-all duration-300"
+                className="border-2 border-zh-headline text-zh-headline hover:bg-zh-headline hover:text-white font-semibold text-lg px-8 py-3 rounded-full transition-all duration-300"
               >
                 Explore Bundles
                 <BoxesIcon className="w-5 h-5" />

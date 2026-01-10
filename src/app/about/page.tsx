@@ -5,10 +5,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Target, Zap, Shield, Users, Sparkles } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
+import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { Button } from "@/components/ui/button";
 import {
-  HeroOrbs,
   MinimalOrbs,
   staggerContainer,
   cardReveal,
@@ -53,14 +52,62 @@ export default function AboutPage() {
     <>
       <Header />
       <main className="pb-20 glass-page-section relative min-h-screen">
-        <HeroOrbs />
-
-        {/* Page Header */}
-        <PageHeader
-          icon={Sparkles}
-          title="The Zero Headache"
-          gradientTitle="Doctrine"
-          subtitle="We exist to eliminate the gap between what you know and what you do. No more information overload. No more analysis paralysis. Just execution."
+        {/* Internal Hero Section */}
+        <InternalHeroSection
+          badge={{
+            icon: Sparkles,
+            text: "Our Philosophy",
+          }}
+          title={
+            <>
+              The Zero Headache{" "}
+              <span className="inline-flex items-center justify-center w-12 h-12 align-middle mx-2 bg-linear-to-br from-blue-500 to-purple-600 rounded-xl shadow-lg rotate-3">
+                <Target className="w-6 h-6 text-white" />
+              </span>{" "}
+              Doctrine
+            </>
+          }
+          description="We exist to eliminate the gap between what you know and what you do. No more information overload. No more analysis paralysis. Just execution."
+          primaryCta={{
+            text: "Explore Products",
+            href: "/shop",
+          }}
+          secondaryCta={{
+            text: "View Bundles",
+            href: "/bundles",
+          }}
+          floatingElements={[
+            {
+              content: (
+                <div className="w-16 h-16 bg-blue-100/50 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/40 shadow-xl">
+                  <Zap className="w-8 h-8 text-blue-600" />
+                </div>
+              ),
+              position: "top-[15%] left-[10%]",
+              delay: 0,
+              duration: 5,
+            },
+            {
+              content: (
+                <div className="w-12 h-12 bg-purple-100/50 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/40 shadow-lg">
+                  <Shield className="w-6 h-6 text-purple-600" />
+                </div>
+              ),
+              position: "bottom-[20%] right-[15%]",
+              delay: 1.5,
+              duration: 7,
+            },
+            {
+              content: (
+                <div className="w-20 h-20 bg-pink-100/40 rounded-full flex items-center justify-center backdrop-blur-md border border-white/30 blur-sm">
+                  <div className="w-12 h-12 bg-white/50 rounded-full" />
+                </div>
+              ),
+              position: "top-[25%] right-[20%]",
+              delay: 0.5,
+              duration: 8,
+            },
+          ]}
         />
 
         {/* Mission Section */}
