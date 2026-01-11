@@ -5,16 +5,12 @@ import {
   Zap,
   Shield,
   Rocket,
-  Heart,
   Users,
   ArrowRight,
   Code2,
   Database,
   Globe,
   Cpu,
-  History,
-  TrendingUp,
-  Award,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";

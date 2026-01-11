@@ -178,7 +178,7 @@ Common policies:
           role: "model",
           parts: [
             {
-              text: "I understand. I'm the AI Customer Success Concierge for ZeroHeadache. I'll help customers with their questions, provide guidance on products and AI tools, and escalate to human support when appropriate. I'll always include a confidence score with my responses. How can I help you today?",
+              text: "I understand. I'm the AI Customer Success Concierge for Zero Headache. I'll help customers with their questions, provide guidance on products and AI tools, and escalate to human support when appropriate. I'll always include a confidence score with my responses. How can I help you today?",
             },
           ],
         },
