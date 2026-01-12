@@ -17,6 +17,7 @@ import {
   Img,
 } from "@react-email/components";
 import { emailConfig } from "../email-urls";
+import { siteConfig } from "@/lib/site-config";
 
 interface CartItem {
   name: string;
@@ -44,7 +45,7 @@ export function AbandonedCartEmail({
     <Html>
       <Head />
       <Preview>
-        You left something behind! Complete your purchase at Zero Headache
+        You left something behind! Complete your purchase at {siteConfig.name}
       </Preview>
       <Body style={main}>
         <Container style={container}>

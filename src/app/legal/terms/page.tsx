@@ -5,12 +5,13 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
+import { siteConfig } from "@/lib/site-config";
 
 const TermsContent = () => (
   <div className="prose prose-slate prose-lg max-w-none">
     <p className="lead">
       Please read these Terms of Service ("Terms") carefully before using the
-      Zero Headache website and services.
+      {siteConfig.name} website and services.
     </p>
 
     <h3>1. Acceptance of Terms</h3>
@@ -31,23 +32,24 @@ const TermsContent = () => (
     <h3>3. Intellectual Property</h3>
     <p>
       The service and its original content, features, and functionality are and
-      will remain the exclusive property of Zero Headache and its licensors. The
-      service is protected by copyright, trademark, and other laws.
+      will remain the exclusive property of {siteConfig.legalName} and its
+      licensors. The service is protected by copyright, trademark, and other
+      laws.
     </p>
 
     <h3>4. Links To Other Web Sites</h3>
     <p>
       Our service may contain links to third-party web sites or services that
-      are not owned or controlled by Zero Headache.
+      are not owned or controlled by {siteConfig.legalName}.
     </p>
     <p>
-      Zero Headache has no control over, and assumes no responsibility for, the
-      content, privacy policies, or practices of any third-party web sites or
-      services. You further acknowledge and agree that Zero Headache shall not
-      be responsible or liable, directly or indirectly, for any damage or loss
-      caused or alleged to be caused by or in connection with use of or reliance
-      on any such content, goods or services available on or through any such
-      web sites or services.
+      {siteConfig.legalName} has no control over, and assumes no responsibility
+      for, the content, privacy policies, or practices of any third-party web
+      sites or services. You further acknowledge and agree that{" "}
+      {siteConfig.legalName} shall not be responsible or liable, directly or
+      indirectly, for any damage or loss caused or alleged to be caused by or in
+      connection with use of or reliance on any such content, goods or services
+      available on or through any such web sites or services.
     </p>
 
     <h3>5. Termination</h3>
@@ -59,12 +61,12 @@ const TermsContent = () => (
 
     <h3>6. Limitation of Liability</h3>
     <p>
-      In no event shall Zero Headache, nor its directors, employees, partners,
-      agents, suppliers, or affiliates, be liable for any indirect, incidental,
-      special, consequential or punitive damages, including without limitation,
-      loss of profits, data, use, goodwill, or other intangible losses,
-      resulting from (i) your access to or use of or inability to access or use
-      the service; (ii) any conduct or content of any third party on the
+      In no event shall {siteConfig.legalName}, nor its directors, employees,
+      partners, agents, suppliers, or affiliates, be liable for any indirect,
+      incidental, special, consequential or punitive damages, including without
+      limitation, loss of profits, data, use, goodwill, or other intangible
+      losses, resulting from (i) your access to or use of or inability to access
+      or use the service; (ii) any conduct or content of any third party on the
       service; (iii) any content obtained from the service; and (iv)
       unauthorized access, use or alteration of your transmissions or content,
       whether based on warranty, contract, tort (including negligence) or any
@@ -113,7 +115,7 @@ export default function TermsPage() {
           badge={{ icon: FileText, text: "Legal" }}
           title="Terms of"
           gradientTitle="Service"
-          description="The rules of the road for using Zero Headache services."
+          description={`The rules of the road for using ${siteConfig.name} services.`}
           floatingElements={[
             {
               content: <FileText className="w-14 h-14 text-purple-500/30" />,

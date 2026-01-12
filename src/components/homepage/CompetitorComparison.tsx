@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, X } from "lucide-react";
 import { staggerContainer, fadeInUp } from "./AnimationVariants";
+import { siteConfig } from "@/lib/site-config";
 
 interface ComparisonRow {
   category: string;
@@ -118,7 +119,7 @@ export function CompetitorComparison() {
             Why Choose Us
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
-            The Zero Headache
+            The {siteConfig.name}
             <br />
             <span className="gradient-text">Difference</span>
           </h2>
@@ -136,7 +137,7 @@ export function CompetitorComparison() {
           variants={staggerContainer}
         >
           {/* Table Header */}
-          <div className="grid grid-cols-3 bg-linear-to-r from-zh-headline to-(--zh-body) text-white">
+          <div className="grid grid-cols-3 bg-linear-to-r from-zh-headline to-zh-body text-white">
             <div className="p-4 md:p-6 font-semibold">Features</div>
             <div className="p-4 md:p-6 text-center font-semibold bg-linear-to-b from-zh-primary/20 to-transparent">
               <div className="flex items-center justify-center gap-2">

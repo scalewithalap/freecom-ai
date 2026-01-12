@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import webpush from "web-push";
+import { siteConfig } from "@/lib/site-config";
 
 // Configure web-push with VAPID keys
 // These should be generated once and stored in environment variables
@@ -10,7 +11,7 @@ const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY || "";
 
 if (vapidPublicKey && vapidPrivateKey) {
   webpush.setVapidDetails(
-    "mailto:contact@zeroheadache.co",
+    `mailto:${siteConfig.email.support}`,
     vapidPublicKey,
     vapidPrivateKey
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SignIn } from "@clerk/nextjs";
 import Image from "next/image";
+import { siteConfig } from "@/lib/site-config";
 
 export default function LoginPage() {
   return (
@@ -12,7 +13,7 @@ export default function LoginPage() {
           <Link href="/" className="inline-block mb-5">
             <Image
               src="/logo.png"
-              alt="Zero Headache"
+              alt={siteConfig.name}
               width={250}
               height={0}
               className="w-40"
@@ -81,7 +82,7 @@ export default function LoginPage() {
               <div className="w-full h-full relative rounded-2xl overflow-hidden bg-black/40">
                 <Image
                   src="/images/brand_3d_illustration.png"
-                  alt="Zero Headache Visionary"
+                  alt={`${siteConfig.name} Visionary`}
                   fill
                   priority
                   className="object-cover hover:scale-105 transition-transform duration-700 ease-out"

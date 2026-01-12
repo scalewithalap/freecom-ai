@@ -15,6 +15,7 @@ const supabase = createClient(
 );
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
+const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Digital Store";
 
 interface ProductLayoutProps {
   children: React.ReactNode;
@@ -59,12 +60,12 @@ export async function generateMetadata({
 
     if (!product) {
       return {
-        title: "Product Not Found | Zero Headache",
+        title: `Product Not Found | ${SITE_NAME}`,
         description: "The product you're looking for doesn't exist.",
       };
     }
 
-    const title = `${product.name} | Zero Headache`;
+    const title = `${product.name} | ${SITE_NAME}`;
     const description =
       product.short_description ||
       product.description?.substring(0, 160) ||
@@ -84,7 +85,7 @@ export async function generateMetadata({
         "entrepreneur",
         "business tools",
       ].filter(Boolean),
-      authors: [{ name: "Zero Headache" }],
+      authors: [{ name: SITE_NAME }],
       openGraph: {
         title,
         description,
@@ -98,7 +99,7 @@ export async function generateMetadata({
             alt: product.name,
           },
         ],
-        siteName: "Zero Headache",
+        siteName: SITE_NAME,
       },
       twitter: {
         card: "summary_large_image",
@@ -112,7 +113,7 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: "Product | Zero Headache",
+      title: `Product | ${SITE_NAME}`,
       description: "Premium digital products for entrepreneurs.",
     };
   }

@@ -19,6 +19,7 @@ import { Footer } from "@/components/layout/Footer";
 import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { Button } from "@/components/ui/button";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
+import { siteConfig } from "@/lib/site-config";
 
 // Values Data
 const values = [
@@ -94,7 +95,7 @@ export default function AboutPage() {
           badge={{ icon: Rocket, text: "Our Mission" }}
           title="We Don't Just Sell Tools. We Sell"
           gradientTitle="Velocity"
-          description="Zero Headache exists to remove the friction between ambition and achievement. We build systems that turn chaos into clarity."
+          description={`${siteConfig.name} exists to remove the friction between ambition and achievement. We build systems that turn chaos into clarity.`}
           primaryCta={{
             text: "Explore Products",
             href: "/shop",
@@ -160,7 +161,7 @@ export default function AboutPage() {
                 go to die."
               </h2>
               <p className="text-xl text-gray-600 leading-relaxed">
-                We started Zero Headache because we were tired of tools that
+                We started {siteConfig.name} because we were tired of tools that
                 added more work instead of removing it. We wanted an ecosystem
                 that felt like an extension of our own brains—fast, intuitive,
                 and relentlessly focused on results.
@@ -189,7 +190,7 @@ export default function AboutPage() {
                 {
                   year: "2024",
                   title: "The Platform",
-                  text: "We packaged our internal tools into a cohesive platform. Zero Headache v1 launched to a closed beta of 50 power users.",
+                  text: `We packaged our internal tools into a cohesive platform. ${siteConfig.name} v1 launched to a closed beta of 50 power users.`,
                 },
                 {
                   year: "2025",

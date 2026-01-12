@@ -133,7 +133,7 @@ self.addEventListener("push", function (event) {
   };
 
   event.waitUntil(
-    self.registration.showNotification(data.title || "Zero Headache", options)
+    self.registration.showNotification(data.title || "Default Title", options)
   );
 });
 

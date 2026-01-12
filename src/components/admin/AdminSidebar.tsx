@@ -45,6 +45,7 @@ import {
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
+import { siteConfig } from "@/lib/site-config";
 
 // Navigation structure with groups
 const navGroups = [
@@ -246,7 +247,7 @@ export function AdminSidebar() {
               <Link href="/admin/">
                 <Image
                   src="/Logo.png"
-                  alt="Zero Headache"
+                  alt={siteConfig.name}
                   width={512}
                   height={0}
                   className="h-12 w-auto"

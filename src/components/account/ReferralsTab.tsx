@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useDateTime } from "@/hooks/useDateTime";
+import { siteConfig } from "@/lib/site-config";
 
 interface Referral {
   id: string;
@@ -108,7 +109,7 @@ export function ReferralsTab() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Get 10% off at Zero Headache",
+          title: `Get ${discountPercent}% off at ${siteConfig.name}`,
           text: `Use my referral link to get ${discountPercent}% off your first purchase!`,
           url: referralLink,
         });

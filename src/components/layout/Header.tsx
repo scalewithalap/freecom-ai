@@ -36,6 +36,7 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { SearchDrawer } from "@/components/search/SearchDrawer";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { HeaderTopBar } from "./HeaderTopBar";
+import { siteConfig } from "@/lib/site-config";
 
 // Icon mapping for dynamic AI tools from database
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -429,15 +430,17 @@ export function Header() {
               <Link href="/" className="shrink-0 z-10 flex items-center gap-2">
                 <Image
                   src="/Logo.png"
-                  alt="Zero Headache"
+                  alt={siteConfig.name}
                   width={200}
                   height={0}
                   className="h-8 sm:h-10 w-auto"
                   priority
                 />
-                <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-zh-primary to-purple-600 text-white rounded-full">
-                  Beta
-                </span>
+                {siteConfig.features.showBetaBadge && (
+                  <span className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-zh-primary to-purple-600 text-white rounded-full">
+                    Beta
+                  </span>
+                )}
               </Link>
 
               {/* Desktop Navigation - Centered */}

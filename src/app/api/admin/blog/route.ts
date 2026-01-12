@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { logAdminAction } from "@/lib/admin/audit-log";
+import { siteConfig } from "@/lib/site-config";
 
 // GET /api/admin/blog - List all blog posts (admin view)
 export async function GET(req: NextRequest) {
@@ -102,7 +103,7 @@ export async function POST(req: NextRequest) {
         (categories && categories.length > 0 ? categories[0] : "General"),
       categories: categories || [],
       tags: tags || [],
-      author: author || "Zero Headache",
+      author: author || siteConfig.name,
       author_id: author_id || null,
       is_published: is_published || false,
       is_featured: is_featured || false,

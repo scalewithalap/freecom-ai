@@ -32,6 +32,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { siteConfig } from "@/lib/site-config";
 
 interface BlogFormData {
   title: string;
@@ -57,7 +58,7 @@ const defaultFormData: BlogFormData = {
   featured_image: "",
   category: "",
   tags: [],
-  author: "Zero Headache",
+  author: siteConfig.name,
   is_published: false,
   is_featured: false,
   meta_title: "",
@@ -129,7 +130,7 @@ export default function EditBlogPost({
             featured_image: p.featured_image || "",
             category: p.category || "",
             tags: p.tags || [],
-            author: p.author || "Zero Headache",
+            author: p.author || siteConfig.name,
             is_published: p.is_published || false,
             is_featured: p.is_featured || false,
             meta_title: p.meta_title || "",

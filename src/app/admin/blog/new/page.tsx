@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
+import { siteConfig } from "@/lib/site-config";
 
 interface Author {
   id: string;
@@ -55,7 +56,7 @@ const defaultFormData: BlogFormData = {
   category: "",
   categories: [],
   tags: [],
-  author: "Zero Headache",
+  author: siteConfig.name,
   author_id: "",
   is_published: false,
   is_featured: false,

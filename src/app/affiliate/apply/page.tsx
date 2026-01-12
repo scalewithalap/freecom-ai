@@ -28,11 +28,12 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
+import { siteConfig } from "@/lib/site-config";
 
 // Testimonials Data
 const testimonials = [
   {
-    text: "Zero Headache converted better than any other tool I promoted this year. The product actually solves a problem.",
+    text: `${siteConfig.name} converted better than any other tool I promoted this year. The product actually solves a problem.`,
     author: "Alex Hormozi (Not really)",
     role: "Content Creator",
   },
@@ -523,7 +524,7 @@ export default function AffiliateApplyPage() {
                           application_note: e.target.value,
                         })
                       }
-                      placeholder="Tell us how you plan to promote Zero Headache..."
+                      placeholder={`Tell us how you plan to promote ${siteConfig.name}...`}
                       rows={4}
                       className="bg-white/50 resize-none"
                     />

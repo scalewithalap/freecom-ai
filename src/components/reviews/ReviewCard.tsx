@@ -12,6 +12,7 @@ import {
   ThumbsDown,
   MessageSquare,
 } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export interface Review {
   id: string;
@@ -161,7 +162,7 @@ export function ReviewCard({
         <div className="flex items-center gap-2 mb-2">
           <MessageSquare className="w-4 h-4 text-zh-primary" />
           <span className="font-semibold text-sm text-zh-headline">
-            Response from Zero Headache
+            {siteConfig.branding.reviewResponseFrom}
           </span>
           {review.admin_response_date && (
             <span className="text-xs text-gray-400">

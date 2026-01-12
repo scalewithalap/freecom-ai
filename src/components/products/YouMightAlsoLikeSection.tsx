@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Sparkles, ArrowRight, Loader2 } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { Product } from "@/lib/data/products";
+import { siteConfig } from "@/lib/site-config";
 
 interface YouMightAlsoLikeProps {
   currentProductId: string;
@@ -109,7 +110,7 @@ export function YouMightAlsoLikeSection({
               You Might Also Like
             </h2>
             <p className="text-sm text-gray-500">
-              Similar products from Zero Headache you'll love.
+              Similar products from {siteConfig.name} you'll love.
             </p>
           </div>
         </div>

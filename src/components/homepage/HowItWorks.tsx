@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Search, ShoppingCart, Download, Rocket } from "lucide-react";
 import { staggerContainer, fadeInUp } from "./AnimationVariants";
+import { siteConfig } from "@/lib/site-config";
 
 interface Step {
   number: string;
@@ -87,8 +88,8 @@ export function HowItWorks() {
             <span className="gradient-text">Four Simple Steps</span>
           </h2>
           <p className="text-lg text-(--zh-body)/70">
-            Getting started with Zero Headache is quick and easy. Here&apos;s
-            how to unlock your potential.
+            Getting started with {siteConfig.name} is quick and easy.
+            Here&apos;s how to unlock your potential.
           </p>
         </motion.div>
 

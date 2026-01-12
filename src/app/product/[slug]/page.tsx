@@ -48,6 +48,7 @@ import {
   BreadcrumbSchema,
   FAQSchema,
 } from "@/components/seo/StructuredData";
+import { siteConfig } from "@/lib/site-config";
 
 // Save for Later button component
 function SaveForLaterButton({ productId }: { productId: string }) {
@@ -64,7 +65,7 @@ function SaveForLaterButton({ productId }: { productId: string }) {
           : "border-gray-300 text-gray-600 hover:border-zh-primary hover:text-zh-primary"
       }`}
     >
-      <Heart className={`w-5 h-5 mr-2 ${saved ? "fill-(--zh-primary)" : ""}`} />
+      <Heart className={`w-5 h-5 mr-2 ${saved ? "fill-zh-primary" : ""}`} />
       {saved ? "Saved to Wishlist" : "Save for Later"}
     </Button>
   );
@@ -462,7 +463,7 @@ export default function ProductPage({
                       Premium Only Product
                     </h3>
                     <p className="text-gray-600 mb-4">
-                      This product is exclusive to Zero Headache Premium
+                      This product is exclusive to {siteConfig.name} Premium
                       subscribers.
                     </p>
                     <Link href="/pricing">

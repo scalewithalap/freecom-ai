@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Mail, Loader2, CheckCircle, Bell } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
 
 export function NewsletterSidebar() {
   const [email, setEmail] = useState("");
@@ -57,7 +58,7 @@ export function NewsletterSidebar() {
   return (
     <div className="glass-content-card p-6 w-full">
       <h3 className="font-heading font-bold text-lg text-zh-headline mb-2">
-        Subscribe to the Zero Headache Newsletter.
+        Subscribe to the {siteConfig.name} Newsletter.
       </h3>
       <p className="text-sm text-(--zh-body)/60 mb-4">
         Stay informed with expert analysis, industry trends, and actionable

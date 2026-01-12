@@ -25,6 +25,13 @@ import { DateTimeProvider } from "@/hooks/useDateTime";
 import { TopBarProvider } from "@/contexts/TopBarContext";
 import "./globals.css";
 
+// NOTE: For white-label customization, update these values
+// via environment variables (see env.example for full list)
+const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Digital Store";
+const SITE_DESCRIPTION =
+  process.env.NEXT_PUBLIC_SITE_DESCRIPTION ||
+  "Digital products and resources for entrepreneurs who want to eliminate complexity and focus on what matters.";
+
 const manrope = Manrope({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
@@ -40,9 +47,8 @@ const host_grotesk = Host_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Zero Headache - Worry Less. Execute Smarter. Grow Faster.",
-  description:
-    "Digital products and resources for entrepreneurs who want to eliminate complexity and focus on what matters. Ebooks, templates, and systems for business growth.",
+  title: `${SITE_NAME} - Worry Less. Execute Smarter. Grow Faster.`,
+  description: SITE_DESCRIPTION,
   keywords: [
     "digital products",
     "entrepreneur",
@@ -52,7 +58,7 @@ export const metadata: Metadata = {
     "productivity",
     "AI tools",
   ],
-  authors: [{ name: "Zero Headache" }],
+  authors: [{ name: SITE_NAME }],
   manifest: "/manifest.json",
   icons: {
     icon: "/Siteicon.png",
@@ -60,9 +66,8 @@ export const metadata: Metadata = {
     apple: "/Siteicon.png",
   },
   openGraph: {
-    title: "Zero Headache - Worry Less. Execute Smarter. Grow Faster.",
-    description:
-      "Digital products and resources for entrepreneurs who want to eliminate complexity.",
+    title: `${SITE_NAME} - Worry Less. Execute Smarter. Grow Faster.`,
+    description: SITE_DESCRIPTION,
     type: "website",
   },
 };
@@ -86,7 +91,7 @@ export default function RootLayout({
             name="apple-mobile-web-app-status-bar-style"
             content="default"
           />
-          <meta name="apple-mobile-web-app-title" content="Zero Headache" />
+          <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
           <link rel="apple-touch-icon" href="/icon-192x192.png" />
           {/* Paddle.js for payment processing */}
           <Script

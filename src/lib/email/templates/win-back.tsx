@@ -12,6 +12,7 @@ import {
   Img,
   Preview,
 } from "@react-email/components";
+import { siteConfig } from "@/lib/site-config";
 
 interface WinBackEmailProps {
   recipientName?: string;
@@ -29,7 +30,7 @@ interface WinBackEmailProps {
   }[];
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const baseUrl = siteConfig.url;
 
 export function WinBackEmail({
   recipientName,
@@ -49,8 +50,8 @@ export function WinBackEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src={`${baseUrl}/logo.png`}
-              alt="Zero Headache"
+              src={siteConfig.assets.logo}
+              alt={siteConfig.name}
               width="150"
               height="40"
               style={logo}
@@ -73,7 +74,8 @@ export function WinBackEmail({
 
             <Text style={paragraph}>
               We've added new features, improved performance, and listened to
-              feedback from members like you to make Zero Headache even better.
+              feedback from members like you to make {siteConfig.name} even
+              better.
             </Text>
 
             {/* Special Offer */}
@@ -142,7 +144,7 @@ export function WinBackEmail({
               we can do to improve your experience, just reply to this email.
             </Text>
 
-            <Text style={signatureText}>— The Zero Headache Team</Text>
+            <Text style={signatureText}>— {siteConfig.teamName}</Text>
           </Section>
 
           <Hr style={divider} />
@@ -151,7 +153,7 @@ export function WinBackEmail({
           <Section style={footer}>
             <Text style={footerText}>
               You're receiving this because you were previously a subscriber at
-              Zero Headache.
+              {siteConfig.name}.
             </Text>
             <Text style={footerLinks}>
               <a href={`${baseUrl}/unsubscribe`} style={link}>

@@ -7,6 +7,7 @@
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
 import { render } from "@react-email/render";
 import { createClient } from "@supabase/supabase-js";
+import { siteConfig } from "@/lib/site-config";
 
 // Initialize AWS SES client
 const sesClient = new SESClient({
@@ -23,10 +24,10 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 );
 
-// Email configuration
+// Email configuration - uses centralized siteConfig
 export const EMAIL_CONFIG = {
-  from: process.env.EMAIL_FROM || "Zero Headache <contact@zeroheadache.co>",
-  replyTo: "contact@zeroheadache.co",
+  from: siteConfig.email.from,
+  replyTo: siteConfig.email.replyTo,
 };
 
 // Email types for tracking
@@ -360,7 +361,7 @@ export async function sendAdminAlert({
         </div>
         ${detailsHtml ? `<div style="margin-top: 20px;">${detailsHtml}</div>` : ""}
         <p style="color: #9ca3af; font-size: 12px; margin-top: 20px;">
-          This is an automated alert from Zero Headache Admin System.
+          This is an automated alert from ${siteConfig.name} Admin System.
         </p>
       </div>
     `;

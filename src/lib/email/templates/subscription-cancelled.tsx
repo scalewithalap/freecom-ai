@@ -15,12 +15,13 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { siteConfig } from "@/lib/site-config";
 
 interface SubscriptionCancelledEmailProps {
   customerName?: string;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const baseUrl = siteConfig.url;
 
 export function SubscriptionCancelledEmail({
   customerName,
@@ -31,7 +32,7 @@ export function SubscriptionCancelledEmail({
     <Html>
       <Head />
       <Preview>
-        Your Zero Headache Premium subscription has been cancelled
+        Your {siteConfig.name} Premium subscription has been cancelled
       </Preview>
       <Body style={main}>
         <Container style={container}>
@@ -40,7 +41,7 @@ export function SubscriptionCancelledEmail({
           <Text style={paragraph}>Hey {name},</Text>
 
           <Text style={paragraph}>
-            We&apos;re sorry to see you go! Your Zero Headache Premium
+            We&apos;re sorry to see you go! Your {siteConfig.name} Premium
             subscription has been cancelled as requested.
           </Text>
 
@@ -79,7 +80,7 @@ export function SubscriptionCancelledEmail({
           <Text style={footer}>
             Best,
             <br />
-            The Zero Headache Team
+            {siteConfig.teamName}
           </Text>
 
           <Hr style={hr} />

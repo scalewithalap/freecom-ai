@@ -3,6 +3,7 @@ import { verifyAdmin } from "@/lib/admin/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { sendEmail } from "@/lib/email";
 import { logAdminAction } from "@/lib/admin/audit-log";
+import { siteConfig } from "@/lib/site-config";
 
 // POST /api/admin/abandoned-carts/[cartId]/send-recovery - Send recovery email
 export async function POST(
@@ -75,7 +76,7 @@ export async function POST(
           <a href="${process.env.NEXT_PUBLIC_APP_URL}/cart" style="display: inline-block; background: #CB0000; color: white; padding: 16px 40px; border-radius: 8px; text-decoration: none; font-weight: bold;">Complete Your Order</a>
         </div>
         <p style="text-align: center; color: #999; font-size: 12px; margin-top: 30px;">
-          This is a reminder email from Zero Headache.
+          This is a reminder email from ${siteConfig.name}.
         </p>
       </div>
     `;

@@ -17,6 +17,8 @@ import { Breadcrumb } from "@/components/blog/Breadcrumb";
 import { BlogPostContent } from "@/app/blog/[slug]/BlogPostContent";
 import { HeroOrbs } from "@/components/shared/PageAnimations";
 
+const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Digital Store";
+
 // ============================================
 // TYPES
 // ============================================
@@ -208,12 +210,12 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: "Blog Post Not Found | Zero Headache",
+      title: `Blog Post Not Found | ${SITE_NAME}`,
     };
   }
 
   return {
-    title: post.meta_title || `${post.title} | Zero Headache Blog`,
+    title: post.meta_title || `${post.title} | ${SITE_NAME} Blog`,
     description: post.meta_description || post.excerpt || undefined,
     openGraph: {
       title: post.meta_title || post.title,
@@ -372,7 +374,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {post.author ? (
                   <Image
                     src="/Zero-Headache-Avatar.png"
-                    alt="Zero Headache"
+                    alt={SITE_NAME}
                     width={48}
                     height={48}
                     className="rounded-full"

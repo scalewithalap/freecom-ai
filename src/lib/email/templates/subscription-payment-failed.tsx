@@ -15,13 +15,14 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { siteConfig } from "@/lib/site-config";
 
 interface SubscriptionPaymentFailedEmailProps {
   customerName?: string;
   gracePeriodEndsAt?: string;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const baseUrl = siteConfig.url;
 
 export function SubscriptionPaymentFailedEmail({
   customerName,
@@ -49,16 +50,16 @@ export function SubscriptionPaymentFailedEmail({
     <Html>
       <Head />
       <Preview>
-        Action required: Your payment failed - update your payment method
+        Action required: Your payment failed - update your payment method!
       </Preview>
       <Body style={main}>
         <Container style={container}>
           <Heading style={heading}>⚠️ Payment Failed</Heading>
 
-          <Text style={paragraph}>Hey {name},</Text>
+          <Text style={paragraph}>Dear {name},</Text>
 
           <Text style={paragraph}>
-            We tried to charge your payment method for your Zero Headache
+            We tried to charge your payment method for your {siteConfig.name}
             Premium subscription, but the payment failed.
           </Text>
 
@@ -98,7 +99,7 @@ export function SubscriptionPaymentFailedEmail({
           <Text style={footer}>
             Best,
             <br />
-            The Zero Headache Team
+            {siteConfig.teamName}
           </Text>
 
           <Hr style={hr} />

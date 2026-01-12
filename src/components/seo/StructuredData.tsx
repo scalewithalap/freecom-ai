@@ -6,10 +6,11 @@
  */
 
 import Script from "next/script";
+import { siteConfig, getActiveSocialLinks } from "@/lib/site-config";
 
-// Site configuration for consistent data
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
-const SITE_NAME = "Zero Headache";
+// Site configuration from centralized config
+const SITE_URL = siteConfig.url;
+const SITE_NAME = siteConfig.name;
 
 /**
  * Organization Schema
@@ -25,12 +26,8 @@ interface OrganizationSchemaProps {
 export function OrganizationSchema({
   name = SITE_NAME,
   url = SITE_URL,
-  logo = `${SITE_URL}/Logo.png`,
-  sameAs = [
-    "https://www.facebook.com/zeroheadache.co",
-    "https://www.instagram.com/zeroheadache.co",
-    "https://www.threads.com/@zeroheadache.co",
-  ],
+  logo = siteConfig.assets.logo,
+  sameAs = getActiveSocialLinks().map((link) => link.url),
 }: OrganizationSchemaProps = {}) {
   const schema = {
     "@context": "https://schema.org",
@@ -47,7 +44,7 @@ export function OrganizationSchema({
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      email: "contact@zeroheadache.co",
+      email: siteConfig.email.support,
       availableLanguage: "English",
     },
   };
@@ -71,8 +68,7 @@ export function WebSiteSchema() {
     "@type": "WebSite",
     name: SITE_NAME,
     url: SITE_URL,
-    description:
-      "Digital products and resources for entrepreneurs who want to eliminate complexity and focus on what matters.",
+    description: siteConfig.description,
     potentialAction: {
       "@type": "SearchAction",
       target: {

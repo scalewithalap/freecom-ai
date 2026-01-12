@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
+import { siteConfig } from "@/lib/site-config";
 
 const RefundContent = () => (
   <div className="prose prose-slate prose-lg max-w-none">
@@ -72,8 +73,8 @@ const RefundContent = () => (
     <h3>4. Contact Support</h3>
     <p>
       If you feel that your purchase qualifies for a refund, please contact our
-      support team at contact@zeroheadache.co. Please include your order number
-      and a detailed explanation of why you are requesting a refund.
+      support team at {siteConfig.email.support}. Please include your order
+      number and a detailed explanation of why you are requesting a refund.
     </p>
   </div>
 );

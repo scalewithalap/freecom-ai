@@ -13,6 +13,7 @@ import {
   cardReveal,
 } from "@/components/shared/PageAnimations";
 import { ArticleCard } from "@/components/blog/ArticleCard";
+import { siteConfig } from "@/lib/site-config";
 
 interface BlogPost {
   id: string;
@@ -99,7 +100,7 @@ export default function BlogPage() {
         {/* Page Header */}
         <PageHeader
           icon={BookOpen}
-          title="Zero Headache"
+          title={siteConfig.name}
           gradientTitle="Blog"
           subtitle="Actionable insights on building, launching, and scaling digital products."
           badge={{

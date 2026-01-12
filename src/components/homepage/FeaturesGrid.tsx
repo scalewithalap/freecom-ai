@@ -14,6 +14,7 @@ import {
   Rocket,
 } from "lucide-react";
 import { staggerContainer, cardReveal } from "./AnimationVariants";
+import { siteConfig } from "@/lib/site-config";
 
 interface Feature {
   icon: typeof Download;
@@ -110,7 +111,7 @@ export function FeaturesGrid() {
           transition={{ duration: 0.5 }}
         >
           <span className="inline-block px-4 py-1.5 rounded-full bg-zh-primary/10 text-zh-primary text-sm font-semibold mb-4">
-            Why Zero Headache?
+            Why {siteConfig.name}?
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
             Everything You Need to

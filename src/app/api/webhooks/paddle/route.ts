@@ -1229,11 +1229,12 @@ export async function POST(request: NextRequest) {
       // Send welcome email
       if (customer.email) {
         try {
+          const { siteConfig } = await import("@/lib/site-config");
           const { SubscriptionWelcomeEmail } =
             await import("../../../../lib/email/templates/subscription-welcome");
           await sendEmail({
             to: customer.email,
-            subject: "Welcome to Zero Headache Premium! 🎉",
+            subject: `Welcome to ${siteConfig.name} Premium! 🎉`,
             react: SubscriptionWelcomeEmail({
               customerName: "Premium Member",
             }),
@@ -1383,12 +1384,12 @@ export async function POST(request: NextRequest) {
         const customerEmail = subscription.customers?.email;
         if (customerEmail) {
           try {
+            const { siteConfig } = await import("@/lib/site-config");
             const { SubscriptionCancelledEmail } =
               await import("../../../../lib/email/templates/subscription-cancelled");
             await sendEmail({
               to: customerEmail,
-              subject:
-                "Your Zero Headache Premium subscription has been cancelled",
+              subject: `Your ${siteConfig.name} Premium subscription has been cancelled`,
               react: SubscriptionCancelledEmail({
                 customerName: "Member",
               }),

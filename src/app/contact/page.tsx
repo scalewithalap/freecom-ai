@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
+import { siteConfig } from "@/lib/site-config";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -170,10 +171,10 @@ export default function ContactPage() {
                         For technical issues and general questions.
                       </p>
                       <a
-                        href="mailto:contact@zeroheadache.co"
+                        href={`mailto:${siteConfig.email.support}`}
                         className="text-zh-primary hover:underline font-medium"
                       >
-                        contact@zeroheadache.co
+                        {siteConfig.email.support}
                       </a>
                     </div>
                   </div>
@@ -190,10 +191,10 @@ export default function ContactPage() {
                         For enterprise inquiries and business proposals.
                       </p>
                       <a
-                        href="mailto:sales@zeroheadache.co"
+                        href={`mailto:${siteConfig.email.sales}`}
                         className="text-zh-primary hover:underline font-medium"
                       >
-                        sales@zeroheadache.co
+                        {siteConfig.email.sales}
                       </a>
                     </div>
                   </div>
@@ -228,7 +229,7 @@ export default function ContactPage() {
                   </h3>
                 </div>
                 <p className="text-gray-600 leading-relaxed mb-6">
-                  Zero Headache Inc.
+                  {siteConfig.legalName}
                   <br />
                   123 Innovation Drive, Suite 400
                   <br />

@@ -14,6 +14,7 @@ const supabase = createClient(
 );
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
+const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Digital Store";
 
 interface BlogPageProps {
   params: Promise<{ slug: string }>;
@@ -55,21 +56,21 @@ export async function generateMetadata({
 
     if (!post) {
       return {
-        title: "Blog Post Not Found | Zero Headache",
+        title: `Blog Post Not Found | ${SITE_NAME}`,
         description: "The blog post you're looking for doesn't exist.",
       };
     }
 
     // Use meta_title/meta_description if available, otherwise fallback
-    const title = post.meta_title || `${post.title} | Zero Headache Blog`;
+    const title = post.meta_title || `${post.title} | ${SITE_NAME} Blog`;
     const description =
       post.meta_description ||
       post.excerpt ||
-      `Read ${post.title} on the Zero Headache blog.`;
+      `Read ${post.title} on the ${SITE_NAME} blog.`;
     const imageUrl = post.featured_image?.startsWith("http")
       ? post.featured_image
       : `${SITE_URL}${post.featured_image || "/Siteicon.png"}`;
-    const authorName = post.blog_authors?.name || "Zero Headache";
+    const authorName = post.blog_authors?.name || SITE_NAME;
 
     return {
       title,
@@ -97,7 +98,7 @@ export async function generateMetadata({
             alt: post.title,
           },
         ],
-        siteName: "Zero Headache",
+        siteName: SITE_NAME,
       },
       twitter: {
         card: "summary_large_image",
@@ -111,7 +112,7 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: "Blog | Zero Headache",
+      title: `Blog | ${SITE_NAME}`,
       description: "Insights and resources for entrepreneurs.",
     };
   }

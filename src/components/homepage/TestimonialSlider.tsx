@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { siteConfig } from "@/lib/site-config";
 
 interface Testimonial {
   id: string;
@@ -36,8 +37,7 @@ const fallbackTestimonials: Testimonial[] = [
     avatar: null,
     rating: 5,
     title: "Game Changer",
-    quote:
-      "The templates and systems I got from Zero Headache have completely transformed how I run my business. I'm saving 10+ hours every week.",
+    quote: `The templates and systems I got from this store have completely transformed how I run my business. I'm saving 10+ hours every week.`,
     isVerified: true,
     productName: "Business System Bundle",
     productSlug: "",
@@ -75,8 +75,7 @@ const fallbackTestimonials: Testimonial[] = [
     avatar: null,
     rating: 5,
     title: "Incredibly Helpful",
-    quote:
-      "Zero Headache has become my go-to resource for business tools. The quality is consistently excellent across all products.",
+    quote: `This has become my go-to resource for business tools. The quality is consistently excellent across all products.`,
     isVerified: true,
     productName: "Prompt Engineering Pro",
     productSlug: "",
@@ -101,8 +100,7 @@ const fallbackTestimonials: Testimonial[] = [
     avatar: null,
     rating: 5,
     title: "Life Changing",
-    quote:
-      "My productivity has doubled since implementing these systems. Can't recommend Zero Headache enough!",
+    quote: `My productivity has doubled since implementing these systems. Can't recommend this platform enough!`,
     isVerified: true,
     productName: "Atomic Execution",
     productSlug: "",
@@ -224,7 +222,7 @@ export function TestimonialSlider() {
             Our mission is to drive progress & enhance the lives of our
             customers by delivering superior products & services that exceed
             expectations. See what our customers say about their experience with
-            Zero Headache products.
+            {siteConfig.name} products.
           </p>
         </motion.div>
 

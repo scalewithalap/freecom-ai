@@ -8,6 +8,7 @@ import { Calendar, ArrowRight, Clock, BookOpen, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { staggerContainer, cardReveal } from "./AnimationVariants";
+import { siteConfig } from "@/lib/site-config";
 
 interface BlogPost {
   slug: string;
@@ -34,7 +35,7 @@ const fallbackPosts: BlogPost[] = [
     category: "Productivity",
     reading_time: 7,
     published_at: new Date().toISOString(),
-    author: { name: "Zero Headache Team", avatar: null },
+    author: { name: `${siteConfig.teamName}`, avatar: null },
   },
   {
     slug: "scaling-digital-business",
@@ -45,7 +46,7 @@ const fallbackPosts: BlogPost[] = [
     category: "Growth",
     reading_time: 9,
     published_at: new Date().toISOString(),
-    author: { name: "Zero Headache Team", avatar: null },
+    author: { name: `${siteConfig.teamName}`, avatar: null },
   },
   {
     slug: "automation-tools-solopreneurs",
@@ -56,7 +57,7 @@ const fallbackPosts: BlogPost[] = [
     category: "Tools",
     reading_time: 6,
     published_at: new Date().toISOString(),
-    author: { name: "Zero Headache Team", avatar: null },
+    author: { name: `${siteConfig.teamName}`, avatar: null },
   },
 ];
 
@@ -221,7 +222,7 @@ export function BlogHighlights() {
             <Button
               variant="outline"
               size="lg"
-              className="border-2 border-(--zh-headline) text-zh-headline hover:bg-zh-headline hover:text-white font-bold px-8 py-6 rounded-full group"
+              className="border-2 border-zh-headline text-zh-headline hover:bg-zh-headline hover:text-white font-bold px-8 py-6 rounded-full group"
             >
               View All Posts
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { FooterNewsletterForm } from "@/components/email/FooterNewsletterForm";
 import Image from "next/image";
+import { siteConfig } from "@/lib/site-config";
 
 // Footer Navigation Data
 const shopLinks = [
@@ -128,7 +129,6 @@ function FooterColumn({
 }
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
   const prefersReducedMotion = useReducedMotion();
   const shouldAnimate = !prefersReducedMotion;
 
@@ -212,7 +212,7 @@ export function Footer() {
             >
               {/* Left Side: Copyright */}
               <p className="text-white/40">
-                Copyright {currentYear} © Zero Headache. Execute or die trying.
+                {siteConfig.copyright.text} {siteConfig.copyright.tagline}
               </p>
               {/* Right Side: Social Icons */}
               <div className="flex flex-row gap-4">
@@ -254,7 +254,7 @@ export function Footer() {
               ease: [0.16, 1, 0.3, 1],
             }}
           >
-            ZERO HEADACHE
+            {siteConfig.name.toUpperCase()}
           </motion.span>
         </div>
       </div>

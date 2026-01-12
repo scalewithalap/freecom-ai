@@ -15,7 +15,7 @@ const supabase = createClient(
 );
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zeroheadache.co";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
 
   // Static pages with their priorities
   const staticPages: MetadataRoute.Sitemap = [

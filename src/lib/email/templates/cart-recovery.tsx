@@ -13,6 +13,7 @@ import {
   Text,
 } from "@react-email/components";
 import * as React from "react";
+import { siteConfig } from "@/lib/site-config";
 
 interface CartRecoveryEmailProps {
   customerEmail: string;
@@ -46,7 +47,7 @@ export function CartRecoveryEmail({
     last_chance: "Complete your purchase before your cart expires",
   };
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const baseUrl = siteConfig.url;
 
   return (
     <Html>
@@ -57,8 +58,8 @@ export function CartRecoveryEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src={`${baseUrl}/logo.png`}
-              alt="Zero Headache"
+              src={siteConfig.assets.logo}
+              alt={siteConfig.name}
               width="150"
               style={logo}
             />
@@ -70,8 +71,9 @@ export function CartRecoveryEmail({
 
             {emailType === "saved" && (
               <Text style={paragraph}>
-                Hi there! We&apos;ve saved your cart at Zero Headache. You can
-                return anytime to complete your purchase using the link below.
+                Hi there! We&apos;ve saved your cart at {siteConfig.name}. You
+                can return anytime to complete your purchase using the link
+                below.
               </Text>
             )}
 
@@ -133,7 +135,7 @@ export function CartRecoveryEmail({
           <Section style={footer}>
             <Text style={footerText}>
               You&apos;re receiving this email because a cart was saved for{" "}
-              {customerEmail} at Zero Headache.
+              {customerEmail} at {siteConfig.name}.
             </Text>
             <Text style={footerText}>
               <Link href={`${baseUrl}`} style={footerLink}>

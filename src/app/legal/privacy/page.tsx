@@ -5,12 +5,13 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { InternalHeroSection } from "@/components/layout/InternalHeroSection";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
+import { siteConfig } from "@/lib/site-config";
 
 // Privacy content - keeping it hardcoded but properly styled
 const PrivacyContent = () => (
   <div className="prose prose-slate prose-lg max-w-none">
     <p className="lead">
-      At Zero Headache, we are committed to protecting your privacy. This
+      At {siteConfig.name}, we are committed to protecting your privacy. This
       Privacy Policy explains how we collect, use, and safeguard your
       information when you visit our website or use our services.
     </p>
@@ -77,7 +78,7 @@ const PrivacyContent = () => (
     <h3>8. Contact Us</h3>
     <p>
       If you have any questions about this Privacy Policy, please contact us at
-      privacy@zeroheadache.co.
+      {siteConfig.email.privacy}.
     </p>
   </div>
 );

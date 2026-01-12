@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { siteConfig } from "@/lib/site-config";
 
 // GET /api/testimonials - Get featured/approved reviews for public display
 export async function GET() {
@@ -53,7 +54,7 @@ export async function GET() {
         title: review.title,
         quote: review.content,
         isVerified: review.is_verified_purchase,
-        productName: review.products?.name || "Zero Headache Product",
+        productName: review.products?.name || `${siteConfig.name} Product`,
         productSlug: review.products?.slug || "",
         createdAt: review.created_at,
       })

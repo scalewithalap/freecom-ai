@@ -18,6 +18,7 @@ import {
   Row,
   Column,
 } from "@react-email/components";
+import { siteConfig } from "@/lib/site-config";
 
 type OrderStatus = "refunded" | "cancelled" | "completed" | "pending";
 
@@ -87,7 +88,7 @@ export function OrderStatusEmail({
     }
   };
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const baseUrl = siteConfig.url;
 
   return (
     <Html>
@@ -153,8 +154,8 @@ export function OrderStatusEmail({
           <Hr style={hr} />
 
           <Text style={footer}>
-            Thank you for being a Zero Headache customer!
-            <br />— The Zero Headache Team
+            Thank you for being a {siteConfig.name} customer!
+            <br />— {siteConfig.teamName}
           </Text>
 
           <Text style={footerLinks}>

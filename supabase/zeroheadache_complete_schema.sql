@@ -1,5 +1,5 @@
 -- ============================================================================
--- ZERO HEADACHE E-COMMERCE DATABASE - COMPLETE SCHEMA
+-- Supabase Database - COMPLETE SCHEMA
 -- ============================================================================
 -- Version: 1.0 (Production-Ready with Security & Performance Optimizations)
 -- Generated: 2026-01-02
@@ -356,7 +356,7 @@ CREATE TABLE IF NOT EXISTS blog_posts (
   featured_image TEXT,
   category TEXT,
   category_id UUID REFERENCES blog_categories(id),
-  author TEXT DEFAULT 'Zero Headache',
+  author TEXT DEFAULT 'Default Author',
   author_id UUID REFERENCES blog_authors(id),
   tags TEXT[] DEFAULT '{}',
   reading_time_minutes INTEGER DEFAULT 5,

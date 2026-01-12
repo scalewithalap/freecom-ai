@@ -41,6 +41,7 @@ import { SearchDrawer } from "@/components/search/SearchDrawer";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { siteConfig } from "@/lib/site-config";
 
 import { type LucideIcon } from "lucide-react";
 
@@ -415,7 +416,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                 <Link href="/" className="flex items-center gap-2.5">
                   <Image
                     src="/Logo.png"
-                    alt="Zero Headache"
+                    alt={siteConfig.name}
                     width={200}
                     height={0}
                     className="h-8 sm:h-10 w-auto object-contain"
@@ -431,7 +432,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                 >
                   <Image
                     src="/icon-512x512.png"
-                    alt="Zero Headache"
+                    alt={siteConfig.name}
                     width={40}
                     height={40}
                     className="w-10 h-10 object-contain rounded-xl"

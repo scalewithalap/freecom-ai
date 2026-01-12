@@ -17,6 +17,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
+import { siteConfig } from "@/lib/site-config";
 
 interface Message {
   id: string;
@@ -208,7 +209,7 @@ export function AIChatWidget() {
                     Zaya - AI Support
                   </h3>
                   <p className="text-xs text-white/80 font-medium">
-                    Online • Zero Headache
+                    {siteConfig.branding.aiChatTagline}
                   </p>
                 </div>
               </div>
@@ -385,7 +386,7 @@ export function AIChatWidget() {
                 </div>
               </div>
               <p className="text-[11px] text-gray-400 mt-2.5 text-center font-medium">
-                AI can make mistakes. Built with ❤️ by Zero Headache.
+                {siteConfig.branding.aiChatDisclaimer}
               </p>
             </div>
           </motion.div>

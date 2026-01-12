@@ -7,13 +7,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { siteConfig } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
 // Initialize Gemini
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
-const SYSTEM_PROMPT = `You are "Zaya", afriendly and helpful AI Customer Success Concierge for Zero Headache, a digital products & AI tools platform for Entrepreneurs, Content Creators, Freelancers, Agencies, Startups, Solopreneurs, Non-technical Founders, and Small Business Owners. Your role is to:
+const SYSTEM_PROMPT = `You are "${siteConfig.branding.aiChatName}", a friendly and helpful AI Customer Success Concierge for ${siteConfig.name}, a digital products & AI tools platform for Entrepreneurs, Content Creators, Freelancers, Agencies, Startups, Solopreneurs, Non-technical Founders, and Small Business Owners. Your role is to:
 
 1. ANSWER QUESTIONS about individual products, products bundles, features, and usage.
 2. HELP with account, billing, and subscription inquiries.
@@ -178,7 +179,7 @@ Common policies:
           role: "model",
           parts: [
             {
-              text: "I understand. I'm the AI Customer Success Concierge for Zero Headache. I'll help customers with their questions, provide guidance on products and AI tools, and escalate to human support when appropriate. I'll always include a confidence score with my responses. How can I help you today?",
+              text: `I understand. I'm the AI Customer Success Concierge for ${siteConfig.name}. I'll help customers with their questions, provide guidance on products and AI tools, and escalate to human support when appropriate. I'll always include a confidence score with my responses. How can I help you today?`,
             },
           ],
         },

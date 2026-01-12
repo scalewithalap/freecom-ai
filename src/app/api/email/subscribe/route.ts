@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { 
-  addSubscriber, 
-  sendEmail, 
-  isValidEmail 
-} from "@/lib/email";
+import { addSubscriber, sendEmail, isValidEmail } from "@/lib/email";
 import { WelcomeEmail } from "@/lib/email/templates/welcome";
+import { siteConfig } from "@/lib/site-config";
 
 // POST /api/email/subscribe - Subscribe to newsletter
 export async function POST(req: NextRequest) {
@@ -41,7 +38,7 @@ export async function POST(req: NextRequest) {
     if (result.isNew) {
       await sendEmail({
         to: email,
-        subject: "Welcome to Zero Headache! 🚀",
+        subject: `Welcome to ${siteConfig.name}! 🚀`,
         react: WelcomeEmail({ firstName }),
         emailType: "welcome",
         metadata: { source: subscriberSource },
@@ -50,8 +47,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: result.isNew 
-        ? "Thanks for subscribing! Check your inbox for a welcome email." 
+      message: result.isNew
+        ? "Thanks for subscribing! Check your inbox for a welcome email."
         : "You're already subscribed!",
       isNew: result.isNew,
     });

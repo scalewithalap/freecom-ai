@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Users, TrendingUp, Star } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 interface CustomerCountProps {
   variant?: "default" | "compact" | "banner";
@@ -68,8 +69,8 @@ export function CustomerCount({
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-sm">
           <TrendingUp className="w-4 h-4" />
           <span>
-            Join <strong>{formatCount(count)}</strong> designers & creators who
-            trust Zero Headache
+            Join <strong>{formatCount(count)}</strong> designers & creators who{" "}
+            {siteConfig.branding.customerTrustText}
           </span>
         </div>
       </div>

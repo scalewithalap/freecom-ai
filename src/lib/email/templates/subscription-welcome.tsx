@@ -15,12 +15,13 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { siteConfig } from "@/lib/site-config";
 
 interface SubscriptionWelcomeEmailProps {
   customerName?: string;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const baseUrl = siteConfig.url;
 
 export function SubscriptionWelcomeEmail({
   customerName,
@@ -31,7 +32,7 @@ export function SubscriptionWelcomeEmail({
     <Html>
       <Head />
       <Preview>
-        Welcome to Zero Headache Premium! Your exclusive benefits are now
+        Welcome to {siteConfig.name} Premium! Your exclusive benefits are now
         active.
       </Preview>
       <Body style={main}>
@@ -41,7 +42,7 @@ export function SubscriptionWelcomeEmail({
           <Text style={paragraph}>Hey {name},</Text>
 
           <Text style={paragraph}>
-            Thank you for becoming a Zero Headache Premium member! Your
+            Thank you for becoming a {siteConfig.name} Premium member! Your
             subscription is now active and you have access to all the exclusive
             benefits.
           </Text>
@@ -84,7 +85,7 @@ export function SubscriptionWelcomeEmail({
           <Text style={footer}>
             Best,
             <br />
-            The Zero Headache Team
+            {siteConfig.teamName}
           </Text>
 
           <Hr style={hr} />

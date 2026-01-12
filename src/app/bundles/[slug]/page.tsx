@@ -47,6 +47,7 @@ import { RecentlyViewedSection } from "@/components/products/RecentlyViewedSecti
 import { sanitizeRichContent } from "@/lib/sanitize";
 import { HeroOrbs, MinimalOrbs } from "@/components/shared/PageAnimations";
 import { useSubscriptionOptional } from "@/lib/subscription/subscription-context";
+import { siteConfig } from "@/lib/site-config";
 
 // Bundle type
 interface BundleProduct {
@@ -98,7 +99,7 @@ function SaveForLaterButton({ bundleId }: { bundleId: string }) {
           : "border-gray-300 text-gray-600 hover:border-zh-primary hover:text-zh-primary"
       }`}
     >
-      <Heart className={`w-5 h-5 mr-2 ${saved ? "fill-(--zh-primary)" : ""}`} />
+      <Heart className={`w-5 h-5 mr-2 ${saved ? "fill-zh-primary" : ""}`} />
       {saved ? "Saved to Wishlist" : "Save for Later"}
     </Button>
   );
@@ -863,7 +864,7 @@ export default function BundleDetailPage({
                       You Might Also Like
                     </h2>
                     <p className="text-sm text-gray-500">
-                      Similar bundles from Zero Headache you'll love.
+                      Similar bundles from {siteConfig.name} you'll love.
                     </p>
                   </div>
                 </div>

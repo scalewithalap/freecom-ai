@@ -4,6 +4,7 @@ import { sendEmail } from "@/lib/email";
 import { CartRecoveryEmail } from "@/lib/email/templates/cart-recovery";
 import { render } from "@react-email/render";
 import { v4 as uuidv4 } from "uuid";
+import { siteConfig } from "@/lib/site-config";
 
 // POST /api/cart/save - Save cart for later with email recovery
 export async function POST(req: NextRequest) {
@@ -81,7 +82,7 @@ export async function POST(req: NextRequest) {
 
       await sendEmail({
         to: email,
-        subject: "Your Cart Has Been Saved - Zero Headache",
+        subject: `Your Cart Has Been Saved - ${siteConfig.name}`,
         html: emailHtml,
         emailType: "abandoned_cart",
       });

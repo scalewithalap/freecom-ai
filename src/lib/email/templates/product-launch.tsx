@@ -12,6 +12,7 @@ import {
   Img,
   Preview,
 } from "@react-email/components";
+import { siteConfig } from "@/lib/site-config";
 
 interface ProductLaunchEmailProps {
   productName: string;
@@ -27,7 +28,7 @@ interface ProductLaunchEmailProps {
   recipientName?: string;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const baseUrl = siteConfig.url;
 
 export function ProductLaunchEmail({
   productName,
@@ -47,8 +48,8 @@ export function ProductLaunchEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src={`${baseUrl}/logo.png`}
-              alt="Zero Headache"
+              src={siteConfig.assets.logo}
+              alt={siteConfig.name}
               width="150"
               height="40"
               style={logo}
@@ -110,7 +111,8 @@ export function ProductLaunchEmail({
           {/* Footer */}
           <Section style={footer}>
             <Text style={footerText}>
-              You're receiving this because you're subscribed to Zero Headache
+              You're receiving this because you're subscribed to{" "}
+              {siteConfig.name}
               updates.
             </Text>
             <Text style={footerLinks}>

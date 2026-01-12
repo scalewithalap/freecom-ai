@@ -9,6 +9,7 @@ import {
   accordionContent,
 } from "./AnimationVariants";
 import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
 
 interface FAQ {
   id: string;
@@ -80,7 +81,7 @@ export function FAQSection() {
             <span className="gradient-text">Questions</span>
           </h2>
           <p className="text-lg text-(--zh-body)/70">
-            Everything you need to know about Zero Headache products and
+            Everything you need to know about {siteConfig.name} products and
             services.
           </p>
         </motion.div>

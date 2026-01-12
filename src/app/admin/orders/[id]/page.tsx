@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { useDateTime } from "@/hooks/useDateTime";
+import { siteConfig } from "@/lib/site-config";
 
 interface Product {
   id: string;
@@ -625,8 +626,8 @@ export default function OrderDetailPage() {
                             `${window.location.origin}/product/${item.product?.slug}`
                         )
                         .join("\n");
-                      const subject = `Your Products from Zero Headache - Order ${order.order_id}`;
-                      const body = `Hi ${order.customer.first_name || "there"},\n\nHere are the links to your purchased products:\n\n${productLinks}\n\nThank you for your purchase!\n\nZero Headache Team`;
+                      const subject = `Your Products from ${siteConfig.name} - Order ${order.order_id}`;
+                      const body = `Hi ${order.customer.first_name || "there"},\n\nHere are the links to your purchased products:\n\n${productLinks}\n\nThank you for your purchase!\n\n${siteConfig.teamName}`;
                       window.location.href = `mailto:${order.customer.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
                       setEmailSent(true);
                       setSendingEmail(false);

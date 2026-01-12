@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { logAdminAction } from "@/lib/admin/audit-log";
+import { siteConfig } from "@/lib/site-config";
 
 // POST /api/admin/reviews/[id]/respond - Add admin response to a review
 export async function POST(
@@ -46,7 +47,7 @@ export async function POST(
       user_id: review.user_id,
       type: "review_reply",
       title: "Response to Your Review",
-      message: `Zero Headache team responded to your review: "${response.slice(0, 100)}${response.length > 100 ? "..." : ""}"`,
+      message: `${siteConfig.teamName} responded to your review: "${response.slice(0, 100)}${response.length > 100 ? "..." : ""}"`,
       link: `/products/${review.product_id}#reviews`,
     });
 

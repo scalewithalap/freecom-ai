@@ -12,6 +12,7 @@ import {
   Img,
   Preview,
 } from "@react-email/components";
+import { siteConfig } from "@/lib/site-config";
 
 interface ReengagementEmailProps {
   recipientName?: string;
@@ -26,7 +27,7 @@ interface ReengagementEmailProps {
   discountPercent?: number;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const baseUrl = siteConfig.url;
 
 export function ReengagementEmail({
   recipientName,
@@ -44,8 +45,8 @@ export function ReengagementEmail({
           {/* Header */}
           <Section style={header}>
             <Img
-              src={`${baseUrl}/logo.png`}
-              alt="Zero Headache"
+              src={siteConfig.assets.logo}
+              alt={siteConfig.name}
               width="150"
               height="40"
               style={logo}
@@ -104,8 +105,8 @@ export function ReengagementEmail({
           {/* Footer */}
           <Section style={footer}>
             <Text style={footerText}>
-              You're receiving this because you made a purchase at Zero
-              Headache.
+              You're receiving this because you made a purchase at{" "}
+              {siteConfig.name}.
             </Text>
             <Text style={footerLinks}>
               <a href={`${baseUrl}/unsubscribe`} style={link}>
