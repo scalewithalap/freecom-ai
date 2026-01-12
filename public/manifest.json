@@ -1,7 +1,7 @@
 {
-  "name": "Zero Headache",
-  "short_name": "Zero Headache",
-  "description": "Premium digital products for designers & entrepreneurs",
+  "name": "Unistack",
+  "short_name": "Unistack",
+  "description": "The Production-Ready Stack for AI, Commerce, and Subscriptions.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -30,7 +30,7 @@
       "label": "Home Screen"
     }
   ],
-  "categories": ["business", "productivity", "design"],
+  "categories": ["ai saas", "ecommerce", "subscriptions"],
   "shortcuts": [
     {
       "name": "Shop Products",

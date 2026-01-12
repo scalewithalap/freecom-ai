@@ -8,49 +8,49 @@ import { siteConfig } from "@/lib/site-config";
 
 interface ComparisonRow {
   category: string;
-  zeroHeadache: string | boolean;
+  ourBrand: string | boolean;
   competitors: string | boolean;
 }
 
 const comparisonData: ComparisonRow[] = [
   {
     category: "Instant Digital Delivery",
-    zeroHeadache: true,
+    ourBrand: true,
     competitors: "Often delayed",
   },
   {
     category: "Premium Quality Content",
-    zeroHeadache: true,
+    ourBrand: true,
     competitors: "Varies widely",
   },
   {
     category: "Expert-Curated Products",
-    zeroHeadache: true,
+    ourBrand: true,
     competitors: "Mixed quality",
   },
   {
     category: "Regular Updates Included",
-    zeroHeadache: true,
+    ourBrand: true,
     competitors: false,
   },
   {
     category: "14-Day Money-Back Guarantee",
-    zeroHeadache: true,
+    ourBrand: true,
     competitors: "Rarely offered",
   },
   {
     category: "Priority Support",
-    zeroHeadache: "24hr response",
+    ourBrand: "24hr response",
     competitors: "3-5 days",
   },
   {
     category: "Subscriber Discounts",
-    zeroHeadache: "10% on everything",
+    ourBrand: "10% on everything",
     competitors: false,
   },
   {
     category: "Community Access",
-    zeroHeadache: true,
+    ourBrand: true,
     competitors: "Extra cost",
   },
 ];
@@ -65,18 +65,18 @@ export function CompetitorComparison() {
 
   const shouldAnimate = isMounted && !prefersReducedMotion;
 
-  const renderValue = (value: string | boolean, isZeroHeadache: boolean) => {
+  const renderValue = (value: string | boolean, isOurBrand: boolean) => {
     if (typeof value === "boolean") {
       return value ? (
         <div
           className={`w-8 h-8 rounded-full flex items-center justify-center ${
-            isZeroHeadache ? "bg-green-100" : "bg-gray-100"
+            isOurBrand ? "bg-green-100" : "bg-gray-100"
           }`}
         >
           {value ? (
             <Check
               className={`w-5 h-5 ${
-                isZeroHeadache ? "text-green-600" : "text-gray-400"
+                isOurBrand ? "text-green-600" : "text-gray-400"
               }`}
             />
           ) : (
@@ -93,7 +93,7 @@ export function CompetitorComparison() {
     return (
       <span
         className={`text-sm font-medium ${
-          isZeroHeadache ? "text-green-700" : "text-gray-500"
+          isOurBrand ? "text-green-700" : "text-gray-500"
         }`}
       >
         {value}
@@ -140,10 +140,9 @@ export function CompetitorComparison() {
           <div className="grid grid-cols-3 bg-linear-to-r from-zh-headline to-zh-body text-white">
             <div className="p-4 md:p-6 font-semibold">Features</div>
             <div className="p-4 md:p-6 text-center font-semibold bg-linear-to-b from-zh-primary/20 to-transparent">
-              <div className="flex items-center justify-center gap-2">
-                <span className="text-zh-primary font-bold">ZERO</span>
-                <span>HEADACHE</span>
-              </div>
+              <span className="text-zh-primary font-bold">
+                {siteConfig.name}
+              </span>
             </div>
             <div className="p-4 md:p-6 text-center font-semibold text-white/70">
               Others
@@ -163,7 +162,7 @@ export function CompetitorComparison() {
                 {row.category}
               </div>
               <div className="p-4 md:p-6 flex items-center justify-center bg-green-50/30">
-                {renderValue(row.zeroHeadache, true)}
+                {renderValue(row.ourBrand, true)}
               </div>
               <div className="p-4 md:p-6 flex items-center justify-center">
                 {renderValue(row.competitors, false)}

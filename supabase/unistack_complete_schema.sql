@@ -747,91 +747,6 @@ CREATE TABLE IF NOT EXISTS subscription_events (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Site settings (for Setup Wizard and Admin Branding Panel)
-CREATE TABLE IF NOT EXISTS site_settings (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  key TEXT UNIQUE NOT NULL,
-  value TEXT,
-  category TEXT NOT NULL DEFAULT 'general',
-  label TEXT,
-  description TEXT,
-  is_public BOOLEAN DEFAULT false,
-  input_type TEXT DEFAULT 'text',
-  display_order INTEGER DEFAULT 0,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- Indexes for site_settings
-CREATE INDEX IF NOT EXISTS idx_site_settings_category ON site_settings(category);
-CREATE INDEX IF NOT EXISTS idx_site_settings_key ON site_settings(key);
-CREATE INDEX IF NOT EXISTS idx_site_settings_public ON site_settings(is_public) WHERE is_public = true;
-
--- RLS for site_settings
-ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
-
--- Single SELECT policy: public settings for anyone, all settings for service role
-CREATE POLICY "site_settings_select_policy"
-  ON site_settings FOR SELECT
-  USING (
-    is_public = true 
-    OR (SELECT auth.role()) = 'service_role'
-  );
-
--- Service role only for INSERT/UPDATE/DELETE
-CREATE POLICY "site_settings_modify_policy"
-  ON site_settings FOR ALL
-  USING ((SELECT auth.role()) = 'service_role')
-  WITH CHECK ((SELECT auth.role()) = 'service_role');
-
--- Trigger for site_settings updated_at (with security best practices)
-CREATE OR REPLACE FUNCTION update_site_settings_updated_at()
-RETURNS TRIGGER
-LANGUAGE plpgsql
-SECURITY INVOKER
-SET search_path = public
-AS $$
-BEGIN
-  NEW.updated_at = now();
-  RETURN NEW;
-END;
-$$;
-
-CREATE TRIGGER site_settings_updated_at
-  BEFORE UPDATE ON site_settings
-  FOR EACH ROW
-  EXECUTE FUNCTION update_site_settings_updated_at();
-
--- Seed site_settings with branding fields
-INSERT INTO site_settings (key, value, category, label, description, is_public, input_type, display_order) VALUES
-  ('setup_complete', 'false', 'system', 'Setup Complete', 'Whether initial setup has been completed', false, 'boolean', 0),
-  ('site_name', NULL, 'identity', 'Site Name', 'The name of your store', true, 'text', 1),
-  ('site_tagline', NULL, 'identity', 'Tagline', 'A short slogan for your brand', true, 'text', 2),
-  ('site_description', NULL, 'identity', 'Site Description', 'SEO description for your site', true, 'textarea', 3),
-  ('legal_name', NULL, 'identity', 'Legal Entity Name', 'Legal business name for copyright', true, 'text', 4),
-  ('team_name', NULL, 'identity', 'Team Name', 'Name used in email signatures', true, 'text', 5),
-  ('email_support', NULL, 'emails', 'Support Email', 'Email for customer support', false, 'email', 1),
-  ('email_sales', NULL, 'emails', 'Sales Email', 'Email for sales inquiries', false, 'email', 2),
-  ('email_privacy', NULL, 'emails', 'Privacy Email', 'Email for privacy requests', false, 'email', 3),
-  ('email_from_name', NULL, 'emails', 'Email From Name', 'Display name in sent emails', false, 'text', 4),
-  ('email_reply_to', NULL, 'emails', 'Reply-To Email', 'Default reply-to address', false, 'email', 5),
-  ('admin_emails', NULL, 'emails', 'Admin Emails', 'Comma-separated admin emails', false, 'textarea', 6),
-  ('social_facebook', NULL, 'social', 'Facebook', 'Facebook page URL', true, 'url', 1),
-  ('social_instagram', NULL, 'social', 'Instagram', 'Instagram profile URL', true, 'url', 2),
-  ('social_twitter', NULL, 'social', 'Twitter/X', 'Twitter/X profile URL', true, 'url', 3),
-  ('social_linkedin', NULL, 'social', 'LinkedIn', 'LinkedIn company URL', true, 'url', 4),
-  ('social_youtube', NULL, 'social', 'YouTube', 'YouTube channel URL', true, 'url', 5),
-  ('social_tiktok', NULL, 'social', 'TikTok', 'TikTok profile URL', true, 'url', 6),
-  ('social_discord', NULL, 'social', 'Discord', 'Discord server invite URL', true, 'url', 7),
-  ('social_threads', NULL, 'social', 'Threads', 'Threads profile URL', true, 'url', 8),
-  ('seo_keywords', NULL, 'seo', 'SEO Keywords', 'Comma-separated keywords', true, 'textarea', 1),
-  ('seo_author', NULL, 'seo', 'Site Author', 'Default author name', true, 'text', 2),
-  ('show_beta_badge', 'false', 'features', 'Show Beta Badge', 'Display beta badge in header', true, 'boolean', 1),
-  ('show_newsletter', 'true', 'features', 'Show Newsletter', 'Display newsletter section', true, 'boolean', 2),
-  ('primary_color', '#CB0000', 'appearance', 'Primary Color', 'Main brand color (hex)', true, 'color', 1),
-  ('logo_url', NULL, 'appearance', 'Logo URL', 'URL to your logo image', true, 'url', 2)
-ON CONFLICT (key) DO NOTHING;
-
 -- ============================================================================
 -- SECTION 10: SUPPORT CHAT SYSTEM
 -- ============================================================================
@@ -1309,7 +1224,6 @@ ALTER TABLE affiliate_coupons ENABLE ROW LEVEL SECURITY;
 ALTER TABLE subscription_plans ENABLE ROW LEVEL SECURITY;
 ALTER TABLE subscriptions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE subscription_events ENABLE ROW LEVEL SECURITY;
-ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE support_conversations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE support_messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE support_attachments ENABLE ROW LEVEL SECURITY;
@@ -1374,7 +1288,6 @@ CREATE POLICY "service_manage_affiliate_coupons" ON affiliate_coupons FOR ALL US
 CREATE POLICY "service_manage_subscription_plans" ON subscription_plans FOR ALL USING ((SELECT auth.role()) = 'service_role');
 CREATE POLICY "service_manage_subscriptions" ON subscriptions FOR ALL USING ((SELECT auth.role()) = 'service_role');
 CREATE POLICY "service_manage_subscription_events" ON subscription_events FOR ALL USING ((SELECT auth.role()) = 'service_role');
-CREATE POLICY "service_manage_site_settings" ON site_settings FOR ALL USING ((SELECT auth.role()) = 'service_role');
 CREATE POLICY "service_manage_support_conversations" ON support_conversations FOR ALL USING ((SELECT auth.role()) = 'service_role');
 CREATE POLICY "service_manage_support_messages" ON support_messages FOR ALL USING ((SELECT auth.role()) = 'service_role');
 CREATE POLICY "service_manage_support_attachments" ON support_attachments FOR ALL USING ((SELECT auth.role()) = 'service_role');
@@ -1408,7 +1321,6 @@ CREATE POLICY "public_read_blog_categories" ON blog_categories FOR SELECT USING 
 CREATE POLICY "public_read_cms" ON cms_content FOR SELECT USING (true);
 CREATE POLICY "public_read_formats" ON product_formats FOR SELECT USING (is_active = true);
 CREATE POLICY "public_read_subscription_plans" ON subscription_plans FOR SELECT USING (is_active = true);
-CREATE POLICY "public_read_site_settings" ON site_settings FOR SELECT USING (true);
 CREATE POLICY "public_read_discounts" ON discount_codes FOR SELECT USING (is_active = true);
 CREATE POLICY "public_read_versions" ON product_versions FOR SELECT USING (true);
 CREATE POLICY "public_read_wishlists" ON shareable_wishlists FOR SELECT USING (is_public = true);
@@ -1659,15 +1571,8 @@ WHERE s.status IN ('active', 'trialing', 'past_due');
 
 -- Default admin emails (UPDATE THESE!)
 INSERT INTO admin_emails (email) VALUES 
-  ('scalewithalap@gmail.com'),
-  ('alap@zeroheadache.co')
+  ('admin@mystore.com')
 ON CONFLICT (email) DO NOTHING;
-
--- Default site settings
-INSERT INTO site_settings (key, value) VALUES 
-  ('subscriber_discount_percent', '{"value": 10}'::jsonb),
-  ('subscriber_discount_stackable', '{"value": true}'::jsonb)
-ON CONFLICT (key) DO NOTHING;
 
 -- Default subscription plans
 INSERT INTO subscription_plans (name, slug, description, price, billing_interval, discount_percent, is_popular, features) VALUES
@@ -1698,20 +1603,6 @@ INSERT INTO cms_content (key, content_type, value) VALUES
   ('hero_headline', 'text', '{"text": "Digital Products for Ambitious Minds"}'::jsonb),
   ('hero_subheadline', 'text', '{"text": "Premium resources to accelerate your journey to success."}'::jsonb),
   ('hero_cta_text', 'text', '{"text": "Explore Products"}'::jsonb)
-ON CONFLICT (key) DO NOTHING;
-
--- Download settings
-CREATE TABLE IF NOT EXISTS site_settings (
-  key TEXT PRIMARY KEY,
-  value JSONB NOT NULL,
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-INSERT INTO site_settings (key, value) VALUES
-  ('download_expiry_days', '{"value": 365}'::jsonb),
-  ('affiliate_commission_rate', '{"value": 10}'::jsonb),
-  ('affiliate_cookie_duration_days', '{"value": 30}'::jsonb),
-  ('affiliate_min_payout_threshold', '{"value": 50}'::jsonb)
 ON CONFLICT (key) DO NOTHING;
 
 -- ============================================================================
@@ -2849,7 +2740,7 @@ FROM (VALUES
    'Our individual licenses are for personal use. If you need team access, please check our bundle offerings or contact us for team/enterprise licensing options.', FALSE),
   
   (8, 'How do I get support if I need help?', 
-   'You can reach our support team through the Contact page or by emailing contact@zeroheadache.co. Free users typically receive responses within 48-72 hours, while Premium subscribers get priority support with responses within 24 hours.', FALSE)
+   'You can reach our support team through the Contact page or by emailing us. Free users typically receive responses within 48-72 hours, while Premium subscribers get priority support with responses within 24 hours.', FALSE)
 ) AS v(row_number, question, answer, is_featured)
 ON CONFLICT DO NOTHING;
 
