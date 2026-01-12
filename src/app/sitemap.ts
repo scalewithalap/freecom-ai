@@ -7,6 +7,7 @@
 
 import { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
+import { siteConfig } from "@/lib/site-config";
 
 // Initialize Supabase client for sitemap generation
 const supabase = createClient(
@@ -15,7 +16,7 @@ const supabase = createClient(
 );
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+  const baseUrl = siteConfig.url;
 
   // Static pages with their priorities
   const staticPages: MetadataRoute.Sitemap = [

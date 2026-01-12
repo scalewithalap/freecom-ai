@@ -16,8 +16,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Breadcrumb } from "@/components/blog/Breadcrumb";
 import { BlogPostContent } from "@/app/blog/[slug]/BlogPostContent";
 import { HeroOrbs } from "@/components/shared/PageAnimations";
-
-const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Digital Store";
+import { siteConfig } from "@/lib/site-config";
 
 // ============================================
 // TYPES
@@ -210,12 +209,12 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: `Blog Post Not Found | ${SITE_NAME}`,
+      title: `Blog Post Not Found | ${siteConfig.name}`,
     };
   }
 
   return {
-    title: post.meta_title || `${post.title} | ${SITE_NAME} Blog`,
+    title: post.meta_title || `${post.title} | ${siteConfig.name} Blog`,
     description: post.meta_description || post.excerpt || undefined,
     openGraph: {
       title: post.meta_title || post.title,
@@ -374,7 +373,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {post.author ? (
                   <Image
                     src="/Zero-Headache-Avatar.png"
-                    alt={SITE_NAME}
+                    alt={siteConfig.name}
                     width={48}
                     height={48}
                     className="rounded-full"

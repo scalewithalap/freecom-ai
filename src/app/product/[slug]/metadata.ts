@@ -6,6 +6,7 @@
 
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
+import { siteConfig } from "@/lib/site-config";
 
 // Initialize Supabase client for metadata generation
 const supabase = createClient(
@@ -14,7 +15,6 @@ const supabase = createClient(
 );
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
-const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Digital Store";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -58,12 +58,12 @@ export async function generateMetadata({
 
     if (!product) {
       return {
-        title: `Product Not Found | ${SITE_NAME}`,
+        title: `Product Not Found | ${siteConfig.name}`,
         description: "The product you're looking for doesn't exist.",
       };
     }
 
-    const title = `${product.name} | ${SITE_NAME}`;
+    const title = `${product.name} | ${siteConfig.name}`;
     const description =
       product.short_description ||
       product.description?.substring(0, 160) ||
@@ -83,7 +83,7 @@ export async function generateMetadata({
         "entrepreneur",
         "business tools",
       ].filter(Boolean),
-      authors: [{ name: SITE_NAME }],
+      authors: [{ name: siteConfig.name }],
       openGraph: {
         title,
         description,
@@ -97,7 +97,7 @@ export async function generateMetadata({
             alt: product.name,
           },
         ],
-        siteName: SITE_NAME,
+        siteName: siteConfig.name,
       },
       twitter: {
         card: "summary_large_image",
@@ -111,7 +111,7 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: `Product | ${SITE_NAME}`,
+      title: `Product | ${siteConfig.name}`,
       description: "Premium digital products for entrepreneurs.",
     };
   }

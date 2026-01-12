@@ -747,14 +747,90 @@ CREATE TABLE IF NOT EXISTS subscription_events (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Site settings
+-- Site settings (for Setup Wizard and Admin Branding Panel)
 CREATE TABLE IF NOT EXISTS site_settings (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   key TEXT UNIQUE NOT NULL,
-  value JSONB NOT NULL,
+  value TEXT,
+  category TEXT NOT NULL DEFAULT 'general',
+  label TEXT,
+  description TEXT,
+  is_public BOOLEAN DEFAULT false,
+  input_type TEXT DEFAULT 'text',
+  display_order INTEGER DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Indexes for site_settings
+CREATE INDEX IF NOT EXISTS idx_site_settings_category ON site_settings(category);
+CREATE INDEX IF NOT EXISTS idx_site_settings_key ON site_settings(key);
+CREATE INDEX IF NOT EXISTS idx_site_settings_public ON site_settings(is_public) WHERE is_public = true;
+
+-- RLS for site_settings
+ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
+
+-- Single SELECT policy: public settings for anyone, all settings for service role
+CREATE POLICY "site_settings_select_policy"
+  ON site_settings FOR SELECT
+  USING (
+    is_public = true 
+    OR (SELECT auth.role()) = 'service_role'
+  );
+
+-- Service role only for INSERT/UPDATE/DELETE
+CREATE POLICY "site_settings_modify_policy"
+  ON site_settings FOR ALL
+  USING ((SELECT auth.role()) = 'service_role')
+  WITH CHECK ((SELECT auth.role()) = 'service_role');
+
+-- Trigger for site_settings updated_at (with security best practices)
+CREATE OR REPLACE FUNCTION update_site_settings_updated_at()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = public
+AS $$
+BEGIN
+  NEW.updated_at = now();
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER site_settings_updated_at
+  BEFORE UPDATE ON site_settings
+  FOR EACH ROW
+  EXECUTE FUNCTION update_site_settings_updated_at();
+
+-- Seed site_settings with branding fields
+INSERT INTO site_settings (key, value, category, label, description, is_public, input_type, display_order) VALUES
+  ('setup_complete', 'false', 'system', 'Setup Complete', 'Whether initial setup has been completed', false, 'boolean', 0),
+  ('site_name', NULL, 'identity', 'Site Name', 'The name of your store', true, 'text', 1),
+  ('site_tagline', NULL, 'identity', 'Tagline', 'A short slogan for your brand', true, 'text', 2),
+  ('site_description', NULL, 'identity', 'Site Description', 'SEO description for your site', true, 'textarea', 3),
+  ('legal_name', NULL, 'identity', 'Legal Entity Name', 'Legal business name for copyright', true, 'text', 4),
+  ('team_name', NULL, 'identity', 'Team Name', 'Name used in email signatures', true, 'text', 5),
+  ('email_support', NULL, 'emails', 'Support Email', 'Email for customer support', false, 'email', 1),
+  ('email_sales', NULL, 'emails', 'Sales Email', 'Email for sales inquiries', false, 'email', 2),
+  ('email_privacy', NULL, 'emails', 'Privacy Email', 'Email for privacy requests', false, 'email', 3),
+  ('email_from_name', NULL, 'emails', 'Email From Name', 'Display name in sent emails', false, 'text', 4),
+  ('email_reply_to', NULL, 'emails', 'Reply-To Email', 'Default reply-to address', false, 'email', 5),
+  ('admin_emails', NULL, 'emails', 'Admin Emails', 'Comma-separated admin emails', false, 'textarea', 6),
+  ('social_facebook', NULL, 'social', 'Facebook', 'Facebook page URL', true, 'url', 1),
+  ('social_instagram', NULL, 'social', 'Instagram', 'Instagram profile URL', true, 'url', 2),
+  ('social_twitter', NULL, 'social', 'Twitter/X', 'Twitter/X profile URL', true, 'url', 3),
+  ('social_linkedin', NULL, 'social', 'LinkedIn', 'LinkedIn company URL', true, 'url', 4),
+  ('social_youtube', NULL, 'social', 'YouTube', 'YouTube channel URL', true, 'url', 5),
+  ('social_tiktok', NULL, 'social', 'TikTok', 'TikTok profile URL', true, 'url', 6),
+  ('social_discord', NULL, 'social', 'Discord', 'Discord server invite URL', true, 'url', 7),
+  ('social_threads', NULL, 'social', 'Threads', 'Threads profile URL', true, 'url', 8),
+  ('seo_keywords', NULL, 'seo', 'SEO Keywords', 'Comma-separated keywords', true, 'textarea', 1),
+  ('seo_author', NULL, 'seo', 'Site Author', 'Default author name', true, 'text', 2),
+  ('show_beta_badge', 'false', 'features', 'Show Beta Badge', 'Display beta badge in header', true, 'boolean', 1),
+  ('show_newsletter', 'true', 'features', 'Show Newsletter', 'Display newsletter section', true, 'boolean', 2),
+  ('primary_color', '#CB0000', 'appearance', 'Primary Color', 'Main brand color (hex)', true, 'color', 1),
+  ('logo_url', NULL, 'appearance', 'Logo URL', 'URL to your logo image', true, 'url', 2)
+ON CONFLICT (key) DO NOTHING;
 
 -- ============================================================================
 -- SECTION 10: SUPPORT CHAT SYSTEM

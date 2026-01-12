@@ -71,7 +71,7 @@ export default function SignupPage() {
               variables: {
                 colorPrimary: "#CB0000",
                 colorText: "#070707",
-                fontFamily: "Manrope, sans-serif",
+                fontFamily: "var(--font-body), sans-serif",
                 borderRadius: "0.5rem",
               },
             }}

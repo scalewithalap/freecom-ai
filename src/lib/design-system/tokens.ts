@@ -41,8 +41,8 @@ export const colors = {
 // ============================================
 
 export const typography = {
-  fontSans: "var(--font-sans)", // Manrope
-  fontHeading: "var(--font-heading)", // Host Grotesk
+  fontBody: "var(--font-body)", // Body Font
+  fontHeading: "var(--font-heading)", // Heading Font
 
   // Font Sizes (matching globals.css)
   sizes: {

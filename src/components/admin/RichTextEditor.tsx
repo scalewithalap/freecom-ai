@@ -365,7 +365,7 @@ export function RichTextEditor({
         .rich-text-editor .ProseMirror h1,
         .rich-text-editor .ProseMirror h2,
         .rich-text-editor .ProseMirror h3 {
-          font-family: var(--font-host-grotesk), sans-serif;
+          font-family: var(--font-heading), sans-serif;
           font-weight: 700;
           color: #070707;
           line-height: 1.3;

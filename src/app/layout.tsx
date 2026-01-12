@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Manrope, Host_Grotesk } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "sonner";
 import { PaddleProvider } from "@/components/providers/paddle-provider";
+import { GoogleFontsLoader } from "@/components/providers/GoogleFontsLoader";
 import { NewsletterPopup } from "@/components/email/NewsletterPopup";
 import { SalesTickerWidget } from "@/components/layout/SalesTickerWidget";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -23,42 +23,14 @@ import {
 } from "@/components/pwa";
 import { DateTimeProvider } from "@/hooks/useDateTime";
 import { TopBarProvider } from "@/contexts/TopBarContext";
+import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-// NOTE: For white-label customization, update these values
-// via environment variables (see env.example for full list)
-const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Digital Store";
-const SITE_DESCRIPTION =
-  process.env.NEXT_PUBLIC_SITE_DESCRIPTION ||
-  "Digital products and resources for entrepreneurs who want to eliminate complexity and focus on what matters.";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const host_grotesk = Host_Grotesk({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-host-grotesk",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: `${SITE_NAME} - Worry Less. Execute Smarter. Grow Faster.`,
-  description: SITE_DESCRIPTION,
-  keywords: [
-    "digital products",
-    "entrepreneur",
-    "ebooks",
-    "templates",
-    "business",
-    "productivity",
-    "AI tools",
-  ],
-  authors: [{ name: SITE_NAME }],
+  title: `${siteConfig.name} - ${siteConfig.tagline}`,
+  description: siteConfig.description,
+  keywords: siteConfig.seo.keywords.split(", "),
+  authors: [{ name: siteConfig.name }],
   manifest: "/manifest.json",
   icons: {
     icon: "/Siteicon.png",
@@ -66,8 +38,8 @@ export const metadata: Metadata = {
     apple: "/Siteicon.png",
   },
   openGraph: {
-    title: `${SITE_NAME} - Worry Less. Execute Smarter. Grow Faster.`,
-    description: SITE_DESCRIPTION,
+    title: `${siteConfig.name} - ${siteConfig.tagline}`,
+    description: siteConfig.description,
     type: "website",
   },
 };
@@ -79,11 +51,10 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html
-        lang="en"
-        className={`${manrope.variable} ${host_grotesk.variable}`}
-      >
+      <html lang="en">
         <head>
+          {/* Dynamic Font Loading */}
+          <GoogleFontsLoader />
           {/* PWA Meta Tags */}
           <meta name="theme-color" content="#CB0000" />
           <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -91,7 +62,7 @@ export default function RootLayout({
             name="apple-mobile-web-app-status-bar-style"
             content="default"
           />
-          <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+          <meta name="apple-mobile-web-app-title" content={siteConfig.name} />
           <link rel="apple-touch-icon" href="/icon-192x192.png" />
           {/* Paddle.js for payment processing */}
           <Script
@@ -127,7 +98,7 @@ export default function RootLayout({
             toastOptions={{
               duration: 4000,
               style: {
-                fontFamily: "var(--font-manrope)",
+                fontFamily: "var(--font-body)",
               },
             }}
           />

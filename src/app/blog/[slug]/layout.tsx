@@ -7,6 +7,7 @@
 
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
+import { siteConfig } from "@/lib/site-config";
 
 // Initialize Supabase client for metadata generation
 const supabase = createClient(
@@ -15,7 +16,6 @@ const supabase = createClient(
 );
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
-const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Digital Store";
 
 interface BlogLayoutProps {
   children: React.ReactNode;
@@ -60,20 +60,20 @@ export async function generateMetadata({
 
     if (!post) {
       return {
-        title: `Blog Post Not Found | ${SITE_NAME}`,
+        title: `Blog Post Not Found | ${siteConfig.name}`,
         description: "The blog post you're looking for doesn't exist.",
       };
     }
 
-    const title = post.meta_title || `${post.title} | ${SITE_NAME} Blog`;
+    const title = post.meta_title || `${post.title} | ${siteConfig.name} Blog`;
     const description =
       post.meta_description ||
       post.excerpt ||
-      `Read ${post.title} on the ${SITE_NAME} blog.`;
+      `Read ${post.title} on the ${siteConfig.name} blog.`;
     const imageUrl = post.featured_image?.startsWith("http")
       ? post.featured_image
       : `${SITE_URL}${post.featured_image || "/Siteicon.png"}`;
-    const authorName = post.blog_authors?.name || SITE_NAME;
+    const authorName = post.blog_authors?.name || siteConfig.name;
 
     return {
       title,
@@ -101,7 +101,7 @@ export async function generateMetadata({
             alt: post.title,
           },
         ],
-        siteName: SITE_NAME,
+        siteName: siteConfig.name,
       },
       twitter: {
         card: "summary_large_image",
@@ -115,7 +115,7 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: `Blog | ${SITE_NAME}`,
+      title: `Blog | ${siteConfig.name}`,
       description: "Insights and resources for entrepreneurs.",
     };
   }
