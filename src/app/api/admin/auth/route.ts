@@ -14,5 +14,7 @@ export async function GET() {
   return NextResponse.json({
     isAdmin: adminContext.isAdmin,
     email: adminContext.email,
+    role: adminContext.role,
+    permissions: adminContext.permissions,
   });
 }

@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Users, Shield } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 
@@ -163,6 +164,37 @@ export default function AdminSettings() {
         <AdminHeader title="Settings" subtitle="Admin and system settings" />
 
         <div className="space-y-6">
+          {/* Team & Roles Management Links */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link href="/admin/settings/team" className="block group">
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-100 transition-colors">
+                    <Users className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-gray-900 group-hover:text-blue-600 transition-colors">Team Members</h3>
+                    <p className="text-sm text-gray-500">Manage admin access and invitations</p>
+                  </div>
+                </div>
+              </div>
+            </Link>
+
+            <Link href="/admin/settings/roles" className="block group">
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 group-hover:bg-purple-100 transition-colors">
+                    <Shield className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-gray-900 group-hover:text-purple-600 transition-colors">Role Manager</h3>
+                    <p className="text-sm text-gray-500">Configure permissions and access levels</p>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </div>
+
           {/* Branding & Currency Settings */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3 mb-6">
