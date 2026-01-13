@@ -5,6 +5,7 @@ import { CheckCircle, XCircle, Database, AlertTriangle, ArrowRight, ShieldCheck,
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
@@ -28,7 +29,8 @@ export default function InstallPage() {
   const [branding, setBranding] = useState({
     siteName: "My SaaS",
     primaryColor: "#cb0000",
-    description: "Launch your SaaS in minutes."
+    description: "Launch your SaaS in minutes.",
+    currency: "USD"
   });
   const [isSavingBranding, setIsSavingBranding] = useState(false);
 
@@ -282,6 +284,25 @@ export default function InstallPage() {
                       value={branding.description}
                       onChange={(e) => setBranding({...branding, description: e.target.value})}
                     />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="currency">Store Currency</Label>
+                    <Select
+                      value={branding.currency}
+                      onValueChange={(val) => setBranding({...branding, currency: val})}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select Currency" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="USD">USD ($)</SelectItem>
+                        <SelectItem value="EUR">EUR (€)</SelectItem>
+                        <SelectItem value="GBP">GBP (£)</SelectItem>
+                        <SelectItem value="INR">INR (₹)</SelectItem>
+                        <SelectItem value="CAD">CAD ($)</SelectItem>
+                        <SelectItem value="AUD">AUD ($)</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
 

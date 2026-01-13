@@ -26,6 +26,7 @@ import {
   type ProductPerformance,
   type FunnelStage,
 } from "@/components/admin/AnalyticsCharts";
+import { useCurrency, formatPrice } from "@/lib/currency";
 
 interface AnalyticsSummary {
   totalRevenue: number;
@@ -71,6 +72,7 @@ export default function AnalyticsDashboard() {
   const [previousData, setPreviousData] = useState<AnalyticsSummary | null>(
     null
   );
+  const currency = useCurrency();
 
   const fetchAnalytics = async (selectedPeriod: string, isRefresh = false) => {
     try {
@@ -134,6 +136,63 @@ export default function AnalyticsDashboard() {
     fetchAnalytics(period, true);
   };
 
+  // Summary stat cards with trend indicators
+  const summaryCards = [
+    {
+      title: "Total Revenue",
+      value: formatPrice(data?.summary.totalRevenue || 0, currency),
+      icon: DollarSign,
+      color: "bg-linear-to-br from-green-400 to-green-600",
+      trend: previousData
+        ? (((data?.summary.totalRevenue || 0) - previousData.totalRevenue) /
+            (previousData.totalRevenue || 1)) *
+          100
+        : null,
+    },
+    {
+      title: "Total Orders",
+      value: data?.summary.totalOrders || 0,
+      icon: ShoppingBag,
+      color: "bg-linear-to-br from-blue-400 to-blue-600",
+      trend: previousData
+        ? (((data?.summary.totalOrders || 0) - previousData.totalOrders) /
+            (previousData.totalOrders || 1)) *
+          100
+        : null,
+    },
+    {
+      title: "Avg. Order Value",
+      value: formatPrice(data?.summary.averageOrderValue || 0, currency),
+      icon: TrendingUp,
+      color: "bg-linear-to-br from-purple-400 to-purple-600",
+      trend: previousData
+        ? (((data?.summary.averageOrderValue || 0) -
+            previousData.averageOrderValue) /
+            (previousData.averageOrderValue || 1)) *
+          100
+        : null,
+    },
+    {
+      title: "Total Customers",
+      value: data?.summary.totalCustomers || 0,
+      icon: Users,
+      color: "bg-linear-to-br from-orange-400 to-orange-600",
+      trend: previousData
+        ? (((data?.summary.totalCustomers || 0) - previousData.totalCustomers) /
+            (previousData.totalCustomers || 1)) *
+          100
+        : null,
+    },
+  ];
+
+  const hasData = (data?.summary.totalOrders || 0) > 0;
+
+  // Cohort State
+  const [cohorts, setCohorts] = useState<any[]>([]);
+  useEffect(() => {
+    fetch('/api/admin/analytics/cohorts').then(r => r.json()).then(d => setCohorts(d.cohorts || []));
+  }, []);
+
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
@@ -165,60 +224,6 @@ export default function AnalyticsDashboard() {
       </div>
     );
   }
-
-  // Summary stat cards with trend indicators
-  const summaryCards = [
-    {
-      title: "Total Revenue",
-      value: `$${(data?.summary.totalRevenue || 0).toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      })}`,
-      icon: DollarSign,
-      color: "bg-linear-to-br from-green-400 to-green-600",
-      trend: previousData
-        ? (((data?.summary.totalRevenue || 0) - previousData.totalRevenue) /
-            (previousData.totalRevenue || 1)) *
-          100
-        : null,
-    },
-    {
-      title: "Total Orders",
-      value: data?.summary.totalOrders || 0,
-      icon: ShoppingBag,
-      color: "bg-linear-to-br from-blue-400 to-blue-600",
-      trend: previousData
-        ? (((data?.summary.totalOrders || 0) - previousData.totalOrders) /
-            (previousData.totalOrders || 1)) *
-          100
-        : null,
-    },
-    {
-      title: "Avg. Order Value",
-      value: `$${(data?.summary.averageOrderValue || 0).toFixed(2)}`,
-      icon: TrendingUp,
-      color: "bg-linear-to-br from-purple-400 to-purple-600",
-      trend: previousData
-        ? (((data?.summary.averageOrderValue || 0) -
-            previousData.averageOrderValue) /
-            (previousData.averageOrderValue || 1)) *
-          100
-        : null,
-    },
-    {
-      title: "Total Customers",
-      value: data?.summary.totalCustomers || 0,
-      icon: Users,
-      color: "bg-linear-to-br from-orange-400 to-orange-600",
-      trend: previousData
-        ? (((data?.summary.totalCustomers || 0) - previousData.totalCustomers) /
-            (previousData.totalCustomers || 1)) *
-          100
-        : null,
-    },
-  ];
-
-  const hasData = (data?.summary.totalOrders || 0) > 0;
 
   return (
     <div className="min-h-screen bg-[#FAFAFA]">
@@ -363,7 +368,7 @@ export default function AnalyticsDashboard() {
                                   {product.quantity}
                                 </td>
                                 <td className="py-2 text-right text-green-600">
-                                  ${product.revenue.toLocaleString()}
+                                  {formatPrice(product.revenue, currency)}
                                 </td>
                               </tr>
                             ))}
@@ -518,7 +523,7 @@ export default function AnalyticsDashboard() {
                               </span>
                             </td>
                             <td className="py-3 text-right font-mono">
-                              ${product.price.toFixed(2)}
+                              {formatPrice(product.price, currency)}
                             </td>
                             <td className="py-3 text-center">
                               <span className="text-xs text-gray-600 bg-gray-100 px-2 py-1 rounded">
@@ -542,6 +547,54 @@ export default function AnalyticsDashboard() {
                   </div>
                 </div>
               )}
+
+            {/* Cohort Analysis */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mt-8 overflow-x-auto">
+              <div className="mb-6">
+                <h2 className="font-heading font-bold text-xl">Cohort Retention</h2>
+                <p className="text-gray-500 text-sm">Percentage of customers returning to purchase in subsequent months</p>
+              </div>
+              <table className="w-full min-w-[600px] text-sm">
+                <thead>
+                  <tr>
+                    <th className="text-left font-medium text-gray-500 pb-4">Cohort</th>
+                    <th className="text-left font-medium text-gray-500 pb-4">Size</th>
+                    {[...Array(6)].map((_, i) => (
+                      <th key={i} className="text-center font-medium text-gray-500 pb-4">M+{i}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {cohorts.slice(0, 8).map((cohort) => (
+                    <tr key={cohort.month} className="border-b last:border-0 border-gray-50">
+                      <td className="py-3 font-medium">{cohort.month}</td>
+                      <td className="py-3 text-gray-500">{cohort.size}</td>
+                      {[...Array(6)].map((_, i) => {
+                        const count = cohort.retention[i] || 0;
+                        const pct = cohort.size > 0 ? Math.round((count / cohort.size) * 100) : 0;
+                        const bgIntensity = Math.min(pct, 100) / 100;
+                        return (
+                          <td key={i} className="py-3 text-center">
+                            <div
+                              className="mx-auto w-10 h-8 flex items-center justify-center rounded text-xs"
+                              style={{
+                                backgroundColor: `rgba(203, 0, 0, ${bgIntensity * 0.8})`, // Brand color
+                                color: pct > 50 ? 'white' : 'black'
+                              }}
+                            >
+                              {pct > 0 ? `${pct}%` : '-'}
+                            </div>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                  {cohorts.length === 0 && (
+                    <tr><td colSpan={8} className="text-center py-8 text-gray-400">No cohort data available yet</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
           </>
         )}
       </main>

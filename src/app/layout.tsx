@@ -25,6 +25,7 @@ import { DateTimeProvider } from "@/hooks/useDateTime";
 import { TopBarProvider } from "@/contexts/TopBarContext";
 import { siteConfig } from "@/lib/site-config";
 import { getSystemSettings } from "@/lib/dynamic-config";
+import { CurrencyProvider } from "@/components/providers/CurrencyProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -52,7 +53,18 @@ export default async function RootLayout({
 }>) {
   // Fetch dynamic settings from DB
   const settings = await getSystemSettings();
-  const { branding } = settings;
+  const { branding, currency } = settings;
+
+  // Sanitize color to prevent XSS
+  const safePrimaryColor = /^#[0-9A-F]{6}$/i.test(branding.primaryColor)
+    ? branding.primaryColor
+    : "#cb0000";
+  const safeHoverColor = /^#[0-9A-F]{6}$/i.test(branding.primaryColorHover)
+    ? branding.primaryColorHover
+    : "#9810fa";
+  const safeAccentColor = /^#[0-9A-F]{6}$/i.test(branding.accentColor)
+    ? branding.accentColor
+    : "#f5a623";
 
   return (
     <ClerkProvider>
@@ -61,11 +73,11 @@ export default async function RootLayout({
           {/* Dynamic Branding Injection */}
           <style dangerouslySetInnerHTML={{ __html: `
             :root {
-              --zh-primary: ${branding.primaryColor} !important;
-              --zh-primary-hover: ${branding.primaryColorHover} !important;
-              --zh-accent: ${branding.accentColor} !important;
-              --primary: ${branding.primaryColor} !important;
-              --ring: ${branding.primaryColor} !important;
+              --zh-primary: ${safePrimaryColor} !important;
+              --zh-primary-hover: ${safeHoverColor} !important;
+              --zh-accent: ${safeAccentColor} !important;
+              --primary: ${safePrimaryColor} !important;
+              --ring: ${safePrimaryColor} !important;
             }
           `}} />
 
@@ -91,11 +103,13 @@ export default async function RootLayout({
           <OrganizationSchema />
           <WebSiteSchema />
           <LoadingBarWrapper />
-          <DateTimeProvider>
-            <TopBarProvider>
-              <PaddleProvider>{children}</PaddleProvider>
-            </TopBarProvider>
-          </DateTimeProvider>
+          <CurrencyProvider currency={currency}>
+            <DateTimeProvider>
+              <TopBarProvider>
+                <PaddleProvider>{children}</PaddleProvider>
+              </TopBarProvider>
+            </DateTimeProvider>
+          </CurrencyProvider>
           <MobileNav />
           <NewsletterPopup delay={10000} />
           <SalesTickerWidget />
