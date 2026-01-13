@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Product } from "@/lib/data/products";
 import { useCartStore } from "@/lib/store/cart-store";
 import { SaveButton } from "@/components/products/SaveButton";
+import { useCurrency, formatPrice } from "@/lib/currency";
 
 interface ProductCardProps {
   product: Product;
@@ -34,6 +35,7 @@ export function ProductCard({
   isSubscriber = false,
 }: ProductCardProps) {
   const { addItem, isInCart } = useCartStore();
+  const currency = useCurrency();
   const inCart = isInCart(product.id);
   const discount = product.originalPrice
     ? Math.round((1 - product.price / product.originalPrice) * 100)
@@ -72,7 +74,7 @@ export function ProductCard({
     }
     addItem(product);
     toast.success(
-      `${product.name} ($${product.price.toFixed(2)}) has been added to cart.`
+      `${product.name} (${formatPrice(product.price, currency)}) has been added to cart.`
     );
   };
 
@@ -193,11 +195,11 @@ export function ProductCard({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="font-heading font-bold text-2xl text-zh-primary">
-                ${product.price}
+                {formatPrice(product.price, currency)}
               </span>
               {product.originalPrice && (
                 <span className="text-md text-gray-500 line-through">
-                  ${product.originalPrice}
+                  {formatPrice(product.originalPrice, currency)}
                 </span>
               )}
             </div>
@@ -205,7 +207,7 @@ export function ProductCard({
             {discount > 0 && (
               <div className="flex items-center gap-1 text-green-600 text-sm font-medium">
                 <TrendingUp className="w-4 h-4" />
-                Save ${product.originalPrice! - product.price}
+                Save {formatPrice(product.originalPrice! - product.price, currency)}
               </div>
             )}
           </div>

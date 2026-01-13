@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Loader2, AlertCircle, Trash2, RefreshCw, Check } from "lucide-react";
+import { Loader2, AlertCircle, Trash2, RefreshCw, Check, Palette, DollarSign, Save } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Users, Shield } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 
@@ -17,6 +20,16 @@ export default function AdminSettings() {
   const [cacheCleared, setCacheCleared] = useState(false);
   const [devModeEnabled, setDevModeEnabled] = useState(false);
   const [lastCacheCleared, setLastCacheCleared] = useState<string | null>(null);
+
+  // Branding & Config State
+  const [branding, setBranding] = useState({
+    primaryColor: "#cb0000",
+    primaryColorHover: "#9810fa",
+    accentColor: "#f5a623",
+    logoUrl: "/Logo.png"
+  });
+  const [currencyCode, setCurrencyCode] = useState("USD");
+  const [savingConfig, setSavingConfig] = useState(false);
 
   useEffect(() => {
     async function checkAdmin() {
@@ -53,6 +66,30 @@ export default function AdminSettings() {
 
     checkAdmin();
   }, []);
+
+  const handleSaveConfig = async () => {
+    setSavingConfig(true);
+    try {
+        const res = await fetch("/api/admin/settings/update", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                branding,
+                currency: currencyCode
+            })
+        });
+
+        if (res.ok) {
+            toast.success("Settings updated! Refresh to see changes.");
+        } else {
+            toast.error("Failed to update settings");
+        }
+    } catch (e) {
+        toast.error("Error saving settings");
+    } finally {
+        setSavingConfig(false);
+    }
+  };
 
   const handleClearCache = async () => {
     setClearingCache(true);
@@ -127,6 +164,90 @@ export default function AdminSettings() {
         <AdminHeader title="Settings" subtitle="Admin and system settings" />
 
         <div className="space-y-6">
+          {/* Team & Roles Management Links */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link href="/admin/settings/team" className="block group">
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-100 transition-colors">
+                    <Users className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-gray-900 group-hover:text-blue-600 transition-colors">Team Members</h3>
+                    <p className="text-sm text-gray-500">Manage admin access and invitations</p>
+                  </div>
+                </div>
+              </div>
+            </Link>
+
+            <Link href="/admin/settings/roles" className="block group">
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 group-hover:bg-purple-100 transition-colors">
+                    <Shield className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-gray-900 group-hover:text-purple-600 transition-colors">Role Manager</h3>
+                    <p className="text-sm text-gray-500">Configure permissions and access levels</p>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          {/* Branding & Currency Settings */}
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+            <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+                    <Palette className="w-5 h-5 text-blue-600" />
+                </div>
+                <div>
+                    <h2 className="font-heading font-bold text-xl">Branding & Localization</h2>
+                    <p className="text-gray-500 text-sm">Customize the look and feel of your store</p>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="space-y-2">
+                    <Label>Primary Color</Label>
+                    <div className="flex gap-2">
+                        <Input
+                            type="color"
+                            className="w-12 p-1 h-10"
+                            value={branding.primaryColor}
+                            onChange={(e) => setBranding({...branding, primaryColor: e.target.value})}
+                        />
+                        <Input
+                            value={branding.primaryColor}
+                            onChange={(e) => setBranding({...branding, primaryColor: e.target.value})}
+                        />
+                    </div>
+                </div>
+                <div className="space-y-2">
+                    <Label>Store Currency</Label>
+                    <Select value={currencyCode} onValueChange={setCurrencyCode}>
+                        <SelectTrigger>
+                            <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="USD">USD ($)</SelectItem>
+                            <SelectItem value="EUR">EUR (€)</SelectItem>
+                            <SelectItem value="GBP">GBP (£)</SelectItem>
+                            <SelectItem value="INR">INR (₹)</SelectItem>
+                            <SelectItem value="CAD">CAD ($)</SelectItem>
+                            <SelectItem value="AUD">AUD ($)</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
+            <div className="flex justify-end">
+                <Button onClick={handleSaveConfig} disabled={savingConfig} className="bg-zh-primary text-white">
+                    {savingConfig ? <Loader2 className="w-4 h-4 animate-spin mr-2"/> : <Save className="w-4 h-4 mr-2"/>}
+                    Save Changes
+                </Button>
+            </div>
+          </div>
+
           {/* Cache Management */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-3 mb-4">

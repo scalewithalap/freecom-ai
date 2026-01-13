@@ -24,6 +24,8 @@ import {
 import { DateTimeProvider } from "@/hooks/useDateTime";
 import { TopBarProvider } from "@/contexts/TopBarContext";
 import { siteConfig } from "@/lib/site-config";
+import { getSystemSettings } from "@/lib/dynamic-config";
+import { CurrencyProvider } from "@/components/providers/CurrencyProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -44,19 +46,45 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Fetch dynamic settings from DB
+  const settings = await getSystemSettings();
+  const { branding, currency } = settings;
+
+  // Sanitize color to prevent XSS
+  const safePrimaryColor = /^#[0-9A-F]{6}$/i.test(branding.primaryColor)
+    ? branding.primaryColor
+    : "#cb0000";
+  const safeHoverColor = /^#[0-9A-F]{6}$/i.test(branding.primaryColorHover)
+    ? branding.primaryColorHover
+    : "#9810fa";
+  const safeAccentColor = /^#[0-9A-F]{6}$/i.test(branding.accentColor)
+    ? branding.accentColor
+    : "#f5a623";
+
   return (
     <ClerkProvider>
       <html lang="en">
         <head>
+          {/* Dynamic Branding Injection */}
+          <style dangerouslySetInnerHTML={{ __html: `
+            :root {
+              --zh-primary: ${safePrimaryColor} !important;
+              --zh-primary-hover: ${safeHoverColor} !important;
+              --zh-accent: ${safeAccentColor} !important;
+              --primary: ${safePrimaryColor} !important;
+              --ring: ${safePrimaryColor} !important;
+            }
+          `}} />
+
           {/* Dynamic Font Loading */}
           <GoogleFontsLoader />
           {/* PWA Meta Tags */}
-          <meta name="theme-color" content="#CB0000" />
+          <meta name="theme-color" content={branding.primaryColor} />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta
             name="apple-mobile-web-app-status-bar-style"
@@ -75,11 +103,13 @@ export default function RootLayout({
           <OrganizationSchema />
           <WebSiteSchema />
           <LoadingBarWrapper />
-          <DateTimeProvider>
-            <TopBarProvider>
-              <PaddleProvider>{children}</PaddleProvider>
-            </TopBarProvider>
-          </DateTimeProvider>
+          <CurrencyProvider currency={currency}>
+            <DateTimeProvider>
+              <TopBarProvider>
+                <PaddleProvider>{children}</PaddleProvider>
+              </TopBarProvider>
+            </DateTimeProvider>
+          </CurrencyProvider>
           <MobileNav />
           <NewsletterPopup delay={10000} />
           <SalesTickerWidget />

@@ -177,6 +177,22 @@ export function AdminSidebar() {
     return false;
   });
   const { signOut } = useClerk();
+  const [permissions, setPermissions] = useState<string[]>([]);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/admin/auth').then(r => r.json()).then(d => {
+        if(d.isAdmin) {
+            setIsAdmin(true);
+            if (d.permissions) {
+                setPermissions(d.permissions);
+            } else {
+                // Legacy or Super Admin without explicit permission array means ALL
+                setPermissions(["*"]);
+            }
+        }
+    });
+  }, []);
 
   const isActive = (href: string) => {
     if (href === "/admin") {
@@ -284,6 +300,21 @@ export function AdminSidebar() {
               {/* Group Items */}
               <div>
                 {group.items.map((item) => {
+                  // Permission Check
+                  // Simple mapping:
+                  // /admin/settings -> settings.manage
+                  // /admin/orders -> orders.view
+                  // /admin/team -> team.manage
+                  // If permissions includes '*', allow all.
+
+                  if (!permissions.includes("*")) {
+                      if (item.href.includes("settings") && !permissions.includes("settings.manage")) return null;
+                      if (item.href.includes("orders") && !permissions.includes("orders.view") && !permissions.includes("orders.manage")) return null;
+                      if (item.href.includes("products") && !permissions.includes("products.manage")) return null;
+                      if (item.href.includes("team") && !permissions.includes("team.manage")) return null;
+                      // Add more mappings as needed or implement a robust permission map
+                  }
+
                   const itemIsActive = isActive(item.href);
                   const NavLink = (
                     <Link

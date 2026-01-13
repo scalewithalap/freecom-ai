@@ -49,6 +49,7 @@
     "motion": "^12.23.26",
     "nanoid": "^5.1.6",
     "next": "^16.1.1",
+    "pg": "^8.16.3",
     "react": "19.2.1",
     "react-datepicker": "^9.1.0",
     "react-dom": "19.2.1",
@@ -62,6 +63,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.16.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/uuid": "^10.0.0",
