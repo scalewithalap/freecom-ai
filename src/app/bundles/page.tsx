@@ -248,7 +248,7 @@ export default function BundlesPage() {
               onClick={() => setSortBy(option.id as SortOption)}
               className={`w-full flex gap-2 items-center font-medium px-3 py-2 rounded-lg text-[15px] transition-colors ${
                 sortBy === option.id
-                  ? "bg-zh-primary text-white"
+                  ? "bg-us-primary text-white"
                   : "text-gray-800 hover:bg-gray-100"
               }`}
             >
@@ -274,11 +274,11 @@ export default function BundlesPage() {
             className="w-full"
           />
           <div className="flex items-center justify-between text-sm">
-            <span className="font-medium text-zh-headline">
+            <span className="font-medium text-us-headline">
               ${priceRange[0]}
             </span>
             <span className="text-gray-400">to</span>
-            <span className="font-medium text-zh-headline">
+            <span className="font-medium text-us-headline">
               ${priceRange[1]}
             </span>
           </div>
@@ -290,7 +290,7 @@ export default function BundlesPage() {
         <Button
           variant="outline"
           onClick={clearFilters}
-          className="w-full border-zh-primary text-zh-primary hover:bg-zh-primary hover:text-white"
+          className="w-full border-us-primary text-us-primary hover:bg-us-primary hover:text-white"
         >
           <X className="w-4 h-4 mr-2" />
           Clear All Filters
@@ -307,8 +307,8 @@ export default function BundlesPage() {
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center py-32">
             <div className="glass-content-card p-12 text-center">
-              <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
-              <p className="text-(--zh-body)/60">Loading bundles...</p>
+              <Loader2 className="w-12 h-12 text-us-primary animate-spin mx-auto mb-4" />
+              <p className="text-(--us-body)/60">Loading bundles...</p>
             </div>
           </div>
         </main>
@@ -325,18 +325,18 @@ export default function BundlesPage() {
           <MinimalOrbs />
           <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
             <div className="glass-content-card p-12 max-w-md mx-auto">
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-                <Package className="w-10 h-10 text-(--zh-body)/30" />
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
+                <Package className="w-10 h-10 text-(--us-body)/30" />
               </div>
-              <h1 className="font-heading text-3xl font-bold text-zh-headline mb-4">
+              <h1 className="font-heading text-3xl font-bold text-us-headline mb-4">
                 Bundles Coming Soon!
               </h1>
-              <p className="text-(--zh-body)/60 mb-8">
+              <p className="text-(--us-body)/60 mb-8">
                 We're crafting exclusive bundles. Check back soon for massive
                 savings!
               </p>
               <Link href="/shop">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-8 py-6 text-lg group">
+                <Button className="bg-us-primary hover:bg-purple-600 text-white font-bold rounded-full px-8 py-6 text-lg group">
                   Browse Products
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -383,7 +383,7 @@ export default function BundlesPage() {
                   <SlidersHorizontal className="w-4 h-4" />
                   Filters
                   {hasActiveFilters && (
-                    <span className="w-2 h-2 bg-zh-primary rounded-full" />
+                    <span className="w-2 h-2 bg-us-primary rounded-full" />
                   )}
                 </Button>
               </SheetTrigger>
@@ -404,7 +404,7 @@ export default function BundlesPage() {
             <aside className="hidden lg:block w-[290px] shrink-0">
               <div className="sticky top-28 bg-white rounded-xl p-5 shadow-sm border">
                 <h2 className="font-heading font-bold text-lg mb-4 flex items-center gap-2">
-                  <SlidersHorizontal className="w-5 h-5 text-zh-primary" />
+                  <SlidersHorizontal className="w-5 h-5 text-us-primary" />
                   Filters
                 </h2>
                 {filtersContent}
@@ -418,11 +418,11 @@ export default function BundlesPage() {
                 <div className="flex items-center gap-4">
                   <p className="text-sm text-gray-700">
                     Showing{" "}
-                    <span className="font-semibold text-zh-headline">
+                    <span className="font-semibold text-us-headline">
                       {paginatedBundles.length}
                     </span>{" "}
                     of{" "}
-                    <span className="font-semibold text-zh-headline">
+                    <span className="font-semibold text-us-headline">
                       {filteredBundles.length}
                     </span>{" "}
                     {filteredBundles.length === 1 ? "bundle" : "bundles"}
@@ -430,7 +430,7 @@ export default function BundlesPage() {
                   {hasActiveFilters && (
                     <button
                       onClick={clearFilters}
-                      className="text-sm text-zh-primary hover:underline flex items-center gap-1"
+                      className="text-sm text-us-primary hover:underline flex items-center gap-1"
                     >
                       <X className="w-3 h-3" />
                       Clear filters
@@ -465,7 +465,7 @@ export default function BundlesPage() {
                   <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Package className="w-10 h-10 text-gray-400" />
                   </div>
-                  <h3 className="font-heading font-bold text-2xl text-zh-headline mb-3">
+                  <h3 className="font-heading font-bold text-2xl text-us-headline mb-3">
                     No bundles found!
                   </h3>
                   <p className="text-gray-600 mb-6 max-w-md mx-auto">
@@ -473,7 +473,7 @@ export default function BundlesPage() {
                   </p>
                   <Button
                     onClick={clearFilters}
-                    className="bg-zh-primary hover:bg-purple-600 text-white"
+                    className="bg-us-primary hover:bg-purple-600 text-white"
                   >
                     Clear Filters
                   </Button>
@@ -508,11 +508,11 @@ export default function BundlesPage() {
           <div className="shadow-sm max-w-[1440px] mx-auto w-[95%] glass-cta-section rounded-3xl p-8 md:p-12 border border-gray-200/60">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="max-w-[80%]">
-                <h3 className="font-heading text-2xl md:text-3xl font-bold text-zh-headline mb-2">
+                <h3 className="font-heading text-2xl md:text-3xl font-bold text-us-headline mb-2">
                   Looking for{" "}
                   <span className="gradient-text">Individual Products?</span>
                 </h3>
-                <p className="text-(--zh-body)/70 text-lg font-medium mb-1">
+                <p className="text-(--us-body)/70 text-lg font-medium mb-1">
                   Browse our complete collection of standalone digital products.
                 </p>
               </div>
@@ -520,7 +520,7 @@ export default function BundlesPage() {
               <Link href="/shop">
                 <Button
                   size="lg"
-                  className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 group"
+                  className="bg-us-primary hover:bg-purple-600 text-white font-bold px-8 group"
                 >
                   Browse Products
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

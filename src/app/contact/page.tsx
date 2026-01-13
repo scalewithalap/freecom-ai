@@ -94,7 +94,7 @@ export default function ContactPage() {
           {/* Before You Ask (New Insight) */}
           <section className="max-w-5xl mx-auto">
             <div className="text-center mb-10">
-              <h2 className="text-2xl font-bold text-zh-headline">
+              <h2 className="text-2xl font-bold text-us-headline">
                 Check These First
               </h2>
               <p className="text-gray-600">
@@ -136,7 +136,7 @@ export default function ContactPage() {
                     <item.icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-zh-headline group-hover:text-zh-primary transition-colors">
+                    <h3 className="font-bold text-us-headline group-hover:text-us-primary transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-sm text-gray-500">{item.text}</p>
@@ -155,7 +155,7 @@ export default function ContactPage() {
                 viewport={{ once: true }}
                 className="glass-content-card p-8"
               >
-                <h2 className="text-2xl font-heading font-bold text-zh-headline mb-6">
+                <h2 className="text-2xl font-heading font-bold text-us-headline mb-6">
                   Contact Channels
                 </h2>
                 <div className="space-y-6">
@@ -164,7 +164,7 @@ export default function ContactPage() {
                       <Mail className="w-5 h-5 text-blue-600" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-zh-headline">
+                      <h3 className="font-semibold text-us-headline">
                         General Support
                       </h3>
                       <p className="text-gray-600 mb-1">
@@ -172,7 +172,7 @@ export default function ContactPage() {
                       </p>
                       <a
                         href={`mailto:${siteConfig.email.support}`}
-                        className="text-zh-primary hover:underline font-medium"
+                        className="text-us-primary hover:underline font-medium"
                       >
                         {siteConfig.email.support}
                       </a>
@@ -184,7 +184,7 @@ export default function ContactPage() {
                       <MessageSquare className="w-5 h-5 text-purple-600" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-zh-headline">
+                      <h3 className="font-semibold text-us-headline">
                         Sales & Partnerships
                       </h3>
                       <p className="text-gray-600 mb-1">
@@ -192,7 +192,7 @@ export default function ContactPage() {
                       </p>
                       <a
                         href={`mailto:${siteConfig.email.sales}`}
-                        className="text-zh-primary hover:underline font-medium"
+                        className="text-us-primary hover:underline font-medium"
                       >
                         {siteConfig.email.sales}
                       </a>
@@ -204,7 +204,7 @@ export default function ContactPage() {
                       <Clock className="w-5 h-5 text-green-600" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-zh-headline">
+                      <h3 className="font-semibold text-us-headline">
                         Response Time
                       </h3>
                       <p className="text-gray-600">
@@ -220,11 +220,11 @@ export default function ContactPage() {
                 whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="glass-content-card p-8 bg-linear-to-br from-zh-primary/5 to-purple-600/5 border-zh-primary/10"
+                className="glass-content-card p-8 bg-linear-to-br from-us-primary/5 to-purple-600/5 border-us-primary/10"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <MapPin className="w-6 h-6 text-zh-primary" />
-                  <h3 className="font-bold text-xl text-zh-headline">
+                  <MapPin className="w-6 h-6 text-us-primary" />
+                  <h3 className="font-bold text-xl text-us-headline">
                     Global Headquarters
                   </h3>
                 </div>
@@ -251,7 +251,7 @@ export default function ContactPage() {
               className="glass-content-card p-8 lg:p-10 sticky top-24"
             >
               <div className="mb-8">
-                <h2 className="text-3xl font-heading font-bold text-zh-headline mb-2">
+                <h2 className="text-3xl font-heading font-bold text-us-headline mb-2">
                   Send us a Message
                 </h2>
                 <p className="text-gray-600">
@@ -346,7 +346,7 @@ export default function ContactPage() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-zh-primary hover:bg-purple-600 text-white font-bold py-6 text-lg rounded-xl transition-all duration-300 shadow-lg hover:shadow-zh-primary/25"
+                    className="w-full bg-us-primary hover:bg-purple-600 text-white font-bold py-6 text-lg rounded-xl transition-all duration-300 shadow-lg hover:shadow-us-primary/25"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (

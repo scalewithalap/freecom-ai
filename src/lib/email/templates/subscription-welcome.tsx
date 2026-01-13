@@ -19,14 +19,18 @@ import { siteConfig } from "@/lib/site-config";
 
 interface SubscriptionWelcomeEmailProps {
   customerName?: string;
+  primaryColor?: string;
 }
 
 const baseUrl = siteConfig.url;
 
 export function SubscriptionWelcomeEmail({
   customerName,
+  primaryColor = "#CB0000",
 }: SubscriptionWelcomeEmailProps) {
   const name = customerName || "Premium Member";
+  const buttonStyle = { ...button, backgroundColor: primaryColor };
+  const linkStyle = { ...link, color: primaryColor };
 
   return (
     <Html>
@@ -65,7 +69,7 @@ export function SubscriptionWelcomeEmail({
           </Text>
 
           <Section style={buttonContainer}>
-            <Button style={button} href={`${baseUrl}/shop`}>
+            <Button style={buttonStyle} href={`${baseUrl}/shop`}>
               Start Shopping with Your Extra Discount
             </Button>
           </Section>
@@ -91,11 +95,11 @@ export function SubscriptionWelcomeEmail({
           <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href={`${baseUrl}`} style={link}>
+            <Link href={`${baseUrl}`} style={linkStyle}>
               Website
             </Link>
             {" | "}
-            <Link href={`${baseUrl}/account`} style={link}>
+            <Link href={`${baseUrl}/account`} style={linkStyle}>
               Manage Subscription
             </Link>
           </Text>

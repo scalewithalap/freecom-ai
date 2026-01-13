@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { addSubscriber, sendEmail, isValidEmail } from "@/lib/email";
 import { WelcomeEmail } from "@/lib/email/templates/welcome";
 import { siteConfig } from "@/lib/site-config";
+import { getSystemSettings } from "@/lib/dynamic-config";
 
 // POST /api/email/subscribe - Subscribe to newsletter
 export async function POST(req: NextRequest) {
@@ -36,10 +37,14 @@ export async function POST(req: NextRequest) {
 
     // Send welcome email if new subscriber
     if (result.isNew) {
+      const settings = await getSystemSettings();
       await sendEmail({
         to: email,
         subject: `Welcome to ${siteConfig.name}! 🚀`,
-        react: WelcomeEmail({ firstName }),
+        react: WelcomeEmail({
+          firstName,
+          primaryColor: settings.branding.primaryColor,
+        }),
         emailType: "welcome",
         metadata: { source: subscriberSource },
       });

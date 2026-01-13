@@ -237,7 +237,7 @@ export function InternalHeroSection({
             {/* Badge */}
             {badge && (
               <motion.div variants={fadeInUp} className="mb-8">
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-zh-primary-hover/1 border border-zh-primary-hover/10 text-zh-primary-hover rounded-full text-md font-semibold shadow-sm backdrop-blur-sm">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-us-secondary/1 border border-us-secondary/10 text-us-secondary rounded-full text-md font-semibold shadow-sm backdrop-blur-sm">
                   {badge.icon && <badge.icon className="w-3.5 h-3.5" />}
                   {badge.text}
                 </span>
@@ -247,7 +247,7 @@ export function InternalHeroSection({
             {/* Headline */}
             <motion.h1
               variants={fadeInUp}
-              className="font-heading font-bold text-zh-headline leading-[1.1] mb-8 tracking-tight max-w-4xl mx-auto"
+              className="font-heading font-bold text-us-headline leading-[1.1] mb-8 tracking-tight max-w-4xl mx-auto"
             >
               <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
                 {title}
@@ -280,7 +280,7 @@ export function InternalHeroSection({
                   <Link href={primaryCta.href}>
                     <Button
                       size="lg"
-                      className="bg-zh-primary hover:bg-zh-primary-hover border-2 border-zh-primary hover:border-zh-primary-hover text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                      className="bg-us-primary hover:bg-us-secondary border-2 border-us-primary hover:border-us-secondary text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                     >
                       {primaryCta.text}
                       {primaryCta.icon ? (
@@ -296,7 +296,7 @@ export function InternalHeroSection({
                     <Button
                       size="lg"
                       variant="ghost"
-                      className="text-gray-700 hover:text-zh-headline border-2 border-gray-400 hover:border-zh-headline font-semibold text-lg px-8 py-4 h-auto rounded-xl hover:bg-gray-50 transition-all duration-300 hover:-translate-y-1"
+                      className="text-gray-700 hover:text-us-headline border-2 border-gray-400 hover:border-us-headline font-semibold text-lg px-8 py-4 h-auto rounded-xl hover:bg-gray-50 transition-all duration-300 hover:-translate-y-1"
                     >
                       {secondaryCta.text}
                       {secondaryCta.icon && (
@@ -340,7 +340,7 @@ export function InternalHeroSection({
             variants={scaleIn}
           >
             <div className="relative hero-float-image group">
-              <div className="absolute -inset-1 bg-linear-to-r from-zh-primary to-zh-primary-hover rounded-3xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+              <div className="absolute -inset-1 bg-linear-to-r from-us-primary to-us-secondary rounded-3xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
               <Image
                 src={image.src}
                 alt={image.alt}

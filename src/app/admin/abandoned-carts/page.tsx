@@ -128,7 +128,7 @@ export default function AbandonedCartsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -209,7 +209,7 @@ export default function AbandonedCartsPage() {
               onClick={() => setFilter(f)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 filter === f
-                  ? "bg-zh-primary text-white"
+                  ? "bg-us-primary text-white"
                   : "bg-white text-gray-600 hover:bg-gray-100"
               }`}
             >
@@ -269,7 +269,7 @@ export default function AbandonedCartsPage() {
                       <td className="py-4 px-6">
                         <div className="text-sm">
                           {(cart.cart_items || []).length} item(s)
-                          <button className="ml-2 text-xs text-zh-primary hover:underline">
+                          <button className="ml-2 text-xs text-us-primary hover:underline">
                             <Eye className="w-3 h-3 inline" />
                           </button>
                         </div>

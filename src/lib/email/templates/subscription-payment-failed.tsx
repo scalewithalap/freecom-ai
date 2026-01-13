@@ -20,6 +20,7 @@ import { siteConfig } from "@/lib/site-config";
 interface SubscriptionPaymentFailedEmailProps {
   customerName?: string;
   gracePeriodEndsAt?: string;
+  primaryColor?: string;
 }
 
 const baseUrl = siteConfig.url;
@@ -27,8 +28,12 @@ const baseUrl = siteConfig.url;
 export function SubscriptionPaymentFailedEmail({
   customerName,
   gracePeriodEndsAt,
+  primaryColor = "#CB0000",
 }: SubscriptionPaymentFailedEmailProps) {
   const name = customerName || "Member";
+  const buttonStyle = { ...button, backgroundColor: primaryColor };
+  const headingStyle = { ...heading, color: primaryColor };
+  const linkStyle = { ...link, color: primaryColor };
 
   let gracePeriodDate = "7 days";
   if (gracePeriodEndsAt) {
@@ -54,7 +59,7 @@ export function SubscriptionPaymentFailedEmail({
       </Preview>
       <Body style={main}>
         <Container style={container}>
-          <Heading style={heading}>⚠️ Payment Failed</Heading>
+          <Heading style={headingStyle}>⚠️ Payment Failed</Heading>
 
           <Text style={paragraph}>Dear {name},</Text>
 
@@ -74,7 +79,7 @@ export function SubscriptionPaymentFailedEmail({
           </Text>
 
           <Section style={buttonContainer}>
-            <Button style={button} href={`${baseUrl}/account`}>
+            <Button style={buttonStyle} href={`${baseUrl}/account`}>
               Update Payment Method
             </Button>
           </Section>
@@ -105,11 +110,11 @@ export function SubscriptionPaymentFailedEmail({
           <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href={`${baseUrl}`} style={link}>
+            <Link href={`${baseUrl}`} style={linkStyle}>
               Website
             </Link>
             {" | "}
-            <Link href={`${baseUrl}/account`} style={link}>
+            <Link href={`${baseUrl}/account`} style={linkStyle}>
               Manage Subscription
             </Link>
           </Text>

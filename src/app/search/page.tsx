@@ -130,7 +130,7 @@ function SearchContent() {
           {/* Back Link */}
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 text-gray-500 hover:text-zh-primary mb-6 transition-colors"
+            className="inline-flex items-center gap-2 text-gray-500 hover:text-us-primary mb-6 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Shop
@@ -157,7 +157,7 @@ function SearchContent() {
                 />
                 <Button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-6 rounded-xl bg-zh-primary hover:bg-purple-600 font-bold"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 px-6 rounded-xl bg-us-primary hover:bg-purple-600 font-bold"
                 >
                   Search
                 </Button>
@@ -185,7 +185,7 @@ function SearchContent() {
           {/* Loading State */}
           {loading && (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-10 h-10 text-zh-primary animate-spin" />
+              <Loader2 className="w-10 h-10 text-us-primary animate-spin" />
             </div>
           )}
 
@@ -199,14 +199,14 @@ function SearchContent() {
               <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-6">
                 <Package className="w-10 h-10 text-gray-300" />
               </div>
-              <h2 className="font-heading text-xl font-bold text-zh-headline mb-2">
+              <h2 className="font-heading text-xl font-bold text-us-headline mb-2">
                 No results found
               </h2>
               <p className="text-gray-500 mb-6">
                 Try different keywords or browse our products
               </p>
               <Link href="/shop">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-8">
+                <Button className="bg-us-primary hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   Browse All Products
                 </Button>
               </Link>
@@ -224,10 +224,10 @@ function SearchContent() {
                   transition={{ delay: 0.1 }}
                 >
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-8 h-8 rounded-lg bg-zh-primary/10 flex items-center justify-center">
-                      <Package className="w-4 h-4 text-zh-primary" />
+                    <div className="w-8 h-8 rounded-lg bg-us-primary/10 flex items-center justify-center">
+                      <Package className="w-4 h-4 text-us-primary" />
                     </div>
-                    <h2 className="font-heading text-xl font-bold text-zh-headline">
+                    <h2 className="font-heading text-xl font-bold text-us-headline">
                       Products ({results.products.length})
                     </h2>
                   </div>
@@ -258,7 +258,7 @@ function SearchContent() {
                               {product.category_label}
                             </span>
                           )}
-                          <h3 className="font-heading font-bold text-zh-headline group-hover:text-zh-primary transition-colors mb-2">
+                          <h3 className="font-heading font-bold text-us-headline group-hover:text-us-primary transition-colors mb-2">
                             {product.name}
                           </h3>
                           {product.short_description && (
@@ -266,7 +266,7 @@ function SearchContent() {
                               {product.short_description}
                             </p>
                           )}
-                          <span className="font-heading font-bold text-lg text-zh-primary">
+                          <span className="font-heading font-bold text-lg text-us-primary">
                             ${product.price}
                           </span>
                         </div>
@@ -287,7 +287,7 @@ function SearchContent() {
                     <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center">
                       <Layers className="w-4 h-4 text-purple-600" />
                     </div>
-                    <h2 className="font-heading text-xl font-bold text-zh-headline">
+                    <h2 className="font-heading text-xl font-bold text-us-headline">
                       Bundles ({results.bundles.length})
                     </h2>
                   </div>
@@ -316,7 +316,7 @@ function SearchContent() {
                           <span className="inline-block text-xs px-2 py-1 bg-purple-200 text-purple-600 rounded-full font-medium mb-2">
                             Bundle
                           </span>
-                          <h3 className="font-heading font-bold text-zh-headline group-hover:text-purple-600 transition-colors mb-2">
+                          <h3 className="font-heading font-bold text-us-headline group-hover:text-purple-600 transition-colors mb-2">
                             {bundle.name}
                           </h3>
                           {bundle.short_description && (
@@ -345,7 +345,7 @@ function SearchContent() {
                     <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
                       <FileText className="w-4 h-4 text-blue-600" />
                     </div>
-                    <h2 className="font-heading text-xl font-bold text-zh-headline">
+                    <h2 className="font-heading text-xl font-bold text-us-headline">
                       Blog Articles ({results.blogPosts.length})
                     </h2>
                   </div>
@@ -376,7 +376,7 @@ function SearchContent() {
                               {post.category}
                             </span>
                           )}
-                          <h3 className="font-heading font-bold text-zh-headline group-hover:text-blue-600 transition-colors mb-2">
+                          <h3 className="font-heading font-bold text-us-headline group-hover:text-blue-600 transition-colors mb-2">
                             {post.title}
                           </h3>
                           {post.excerpt && (
@@ -404,10 +404,10 @@ function SearchContent() {
               initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
             >
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-                <Search className="w-10 h-10 text-zh-primary" />
+              <div className="w-20 h-20 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
+                <Search className="w-10 h-10 text-us-primary" />
               </div>
-              <h2 className="font-heading text-xl font-bold text-zh-headline mb-2">
+              <h2 className="font-heading text-xl font-bold text-us-headline mb-2">
                 Start Searching
               </h2>
               <p className="text-gray-500">
@@ -427,7 +427,7 @@ export default function SearchPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center">
-          <Loader2 className="w-10 h-10 text-zh-primary animate-spin" />
+          <Loader2 className="w-10 h-10 text-us-primary animate-spin" />
         </div>
       }
     >

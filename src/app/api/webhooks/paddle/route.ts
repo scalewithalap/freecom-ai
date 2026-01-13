@@ -10,6 +10,7 @@ import {
   cancelSubscriptionCredits,
   addTopupCredits,
 } from "@/lib/credits";
+import { getSystemSettings } from "@/lib/dynamic-config";
 
 // Paddle webhook secret for signature verification
 const PADDLE_WEBHOOK_SECRET = process.env.PADDLE_WEBHOOK_SECRET;
@@ -699,7 +700,7 @@ export async function POST(request: NextRequest) {
             } else {
               console.log("Discount times_used incremented");
             }
-          } else if (discountCode.toUpperCase().startsWith("ZHR-")) {
+          } else if (discountCode.toUpperCase().startsWith("USR-")) {
             // Handle review reward codes
             console.log("Marking review reward code as used:", discountCode);
 
@@ -925,6 +926,8 @@ export async function POST(request: NextRequest) {
             })
           );
 
+          const settings = await getSystemSettings();
+
           await sendEmail({
             to: customerEmail,
             subject: `Order Confirmed! 🎉 #${orderId}`,
@@ -933,6 +936,7 @@ export async function POST(request: NextRequest) {
               customerName: "Customer",
               items: itemsWithDownloadUrls,
               total,
+              primaryColor: settings.branding.primaryColor,
             }),
             emailType: "order_confirmation",
             metadata: { orderId, transactionId },
@@ -1232,11 +1236,15 @@ export async function POST(request: NextRequest) {
           const { siteConfig } = await import("@/lib/site-config");
           const { SubscriptionWelcomeEmail } =
             await import("../../../../lib/email/templates/subscription-welcome");
+
+          const settings = await getSystemSettings();
+
           await sendEmail({
             to: customer.email,
             subject: `Welcome to ${siteConfig.name} Premium! 🎉`,
             react: SubscriptionWelcomeEmail({
               customerName: "Premium Member",
+              primaryColor: settings.branding.primaryColor,
             }),
             emailType: "subscription_welcome" as any,
             metadata: { subscriptionId: paddleSubscriptionId },
@@ -1387,11 +1395,15 @@ export async function POST(request: NextRequest) {
             const { siteConfig } = await import("@/lib/site-config");
             const { SubscriptionCancelledEmail } =
               await import("../../../../lib/email/templates/subscription-cancelled");
+
+            const settings = await getSystemSettings();
+
             await sendEmail({
               to: customerEmail,
               subject: `Your ${siteConfig.name} Premium subscription has been cancelled`,
               react: SubscriptionCancelledEmail({
                 customerName: "Member",
+                primaryColor: settings.branding.primaryColor,
               }),
               emailType: "subscription_cancelled" as any,
               metadata: { subscriptionId: paddleSubscriptionId },
@@ -1530,12 +1542,16 @@ export async function POST(request: NextRequest) {
           try {
             const { SubscriptionPaymentFailedEmail } =
               await import("../../../../lib/email/templates/subscription-payment-failed");
+
+            const settings = await getSystemSettings();
+
             await sendEmail({
               to: customerEmail,
               subject: "Action Required: Your payment failed",
               react: SubscriptionPaymentFailedEmail({
                 customerName: "Member",
                 gracePeriodEndsAt: gracePeriodEnds.toISOString(),
+                primaryColor: settings.branding.primaryColor,
               }),
               emailType: "subscription_payment_failed" as any,
               metadata: { subscriptionId: paddleSubscriptionId },

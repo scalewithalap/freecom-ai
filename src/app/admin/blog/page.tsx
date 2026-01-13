@@ -172,7 +172,7 @@ export default function AdminBlog() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -186,7 +186,7 @@ export default function AdminBlog() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -205,7 +205,7 @@ export default function AdminBlog() {
           subtitle="Manage your blog content"
           actions={
             <Link href="/admin/blog/new">
-              <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+              <Button className="bg-us-primary hover:bg-purple-600 text-white">
                 <Plus className="w-4 h-4 mr-2" />
                 New Post
               </Button>
@@ -233,7 +233,7 @@ export default function AdminBlog() {
                 onClick={() => setStatusFilter(status as typeof statusFilter)}
                 className={
                   statusFilter === status
-                    ? "bg-zh-primary hover:bg-purple-600"
+                    ? "bg-us-primary hover:bg-purple-600"
                     : ""
                 }
               >
@@ -284,8 +284,8 @@ export default function AdminBlog() {
                   <tr key={post.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-linear-to-br from-zh-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
-                          <PenSquare className="w-5 h-5 text-zh-primary" />
+                        <div className="w-10 h-10 bg-linear-to-br from-us-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
+                          <PenSquare className="w-5 h-5 text-us-primary" />
                         </div>
                         <div>
                           <span className="font-medium text-gray-900 block">

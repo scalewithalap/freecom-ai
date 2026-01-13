@@ -122,14 +122,14 @@ export function FeaturedProducts() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zh-primary/10 text-zh-primary text-sm font-semibold mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-us-primary/10 text-us-primary text-sm font-semibold mb-4">
             <Flame className="w-4 h-4" />
             Bestsellers
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-us-headline mb-6">
             Featured Products
           </h2>
-          <p className="text-lg text-(--zh-body)/70">
+          <p className="text-lg text-(--us-body)/70">
             Our most popular digital resources, trusted by thousands of
             entrepreneurs to streamline their business operations.
           </p>
@@ -138,7 +138,7 @@ export function FeaturedProducts() {
         {/* Products Grid - 4 columns on desktop */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
+            <Loader2 className="w-8 h-8 text-us-primary animate-spin" />
           </div>
         ) : (
           <motion.div
@@ -171,7 +171,7 @@ export function FeaturedProducts() {
           <Link href="/shop">
             <Button
               size="lg"
-              className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full group"
+              className="bg-us-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full group"
             >
               Browse All Products
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

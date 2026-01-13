@@ -144,7 +144,7 @@ function ProgressRing({
         cy={size / 2}
       />
       <motion.circle
-        className="text-zh-primary"
+        className="text-us-primary"
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         stroke="currentColor"
@@ -259,10 +259,10 @@ export default function AffiliateDashboard() {
               className="glass-content-card p-12 max-w-md mx-auto"
             >
               <div className="relative w-16 h-16 mx-auto mb-4">
-                <Loader2 className="w-16 h-16 text-zh-primary animate-spin" />
-                <div className="absolute inset-0 rounded-full bg-linear-to-r from-zh-primary/20 to-purple-600/20 blur-xl" />
+                <Loader2 className="w-16 h-16 text-us-primary animate-spin" />
+                <div className="absolute inset-0 rounded-full bg-linear-to-r from-us-primary/20 to-purple-600/20 blur-xl" />
               </div>
-              <p className="text-(--zh-body)/60 font-medium">
+              <p className="text-(--us-body)/60 font-medium">
                 Loading your affiliate dashboard...
               </p>
             </motion.div>
@@ -288,9 +288,9 @@ export default function AffiliateDashboard() {
               className="glass-content-card p-12 max-w-md mx-auto"
             >
               <div className="relative w-16 h-16 mx-auto mb-4">
-                <Loader2 className="w-16 h-16 text-zh-primary animate-spin" />
+                <Loader2 className="w-16 h-16 text-us-primary animate-spin" />
               </div>
-              <p className="text-(--zh-body)/60 font-medium">
+              <p className="text-(--us-body)/60 font-medium">
                 Redirecting to affiliate application...
               </p>
             </motion.div>
@@ -316,9 +316,9 @@ export default function AffiliateDashboard() {
               className="glass-content-card p-12 max-w-md mx-auto"
             >
               <div className="relative w-16 h-16 mx-auto mb-4">
-                <Loader2 className="w-16 h-16 text-zh-primary animate-spin" />
+                <Loader2 className="w-16 h-16 text-us-primary animate-spin" />
               </div>
-              <p className="text-(--zh-body)/60 font-medium">
+              <p className="text-(--us-body)/60 font-medium">
                 Redirecting to affiliate application...
               </p>
             </motion.div>
@@ -347,10 +347,10 @@ export default function AffiliateDashboard() {
                   <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-yellow-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-6">
                     <Clock className="w-10 h-10 text-yellow-600" />
                   </div>
-                  <h1 className="font-heading text-2xl font-bold text-zh-headline mb-3">
+                  <h1 className="font-heading text-2xl font-bold text-us-headline mb-3">
                     Application Under Review
                   </h1>
-                  <p className="text-(--zh-body)/60 mb-6">
+                  <p className="text-(--us-body)/60 mb-6">
                     Your affiliate application is being reviewed. We'll notify
                     you once it's approved!
                   </p>
@@ -363,13 +363,13 @@ export default function AffiliateDashboard() {
                   <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-red-500/20 to-rose-500/20 flex items-center justify-center mx-auto mb-6">
                     <AlertCircle className="w-10 h-10 text-red-600" />
                   </div>
-                  <h1 className="font-heading text-2xl font-bold text-zh-headline mb-3">
+                  <h1 className="font-heading text-2xl font-bold text-us-headline mb-3">
                     Application{" "}
                     {affiliate.status === "rejected"
                       ? "Not Approved"
                       : "Suspended"}
                   </h1>
-                  <p className="text-(--zh-body)/60 mb-4">
+                  <p className="text-(--us-body)/60 mb-4">
                     {affiliate.status === "rejected"
                       ? "Unfortunately, your application was not approved at this time."
                       : "Your affiliate account has been suspended."}
@@ -483,7 +483,7 @@ export default function AffiliateDashboard() {
                       className={`w-12 h-12 rounded-xl bg-linear-to-br ${stat.bgColor} flex items-center justify-center`}
                     >
                       <stat.icon
-                        className={`w-6 h-6 bg-linear-to-r ${stat.color} bg-clip-text text-zh-primary`}
+                        className={`w-6 h-6 bg-linear-to-r ${stat.color} bg-clip-text text-us-primary`}
                       />
                     </div>
                     {stat.showProgress && (
@@ -499,7 +499,7 @@ export default function AffiliateDashboard() {
                     )}
                   </div>
                   <p className="text-sm text-gray-500 mb-1">{stat.label}</p>
-                  <p className="font-heading text-2xl font-bold text-zh-headline">
+                  <p className="font-heading text-2xl font-bold text-us-headline">
                     {stat.value}
                   </p>
                   {stat.trend && (
@@ -524,11 +524,11 @@ export default function AffiliateDashboard() {
                 className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 border border-gray-200/60 shadow-sm"
               >
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center">
-                    <Share2 className="w-5 h-5 text-zh-primary" />
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center">
+                    <Share2 className="w-5 h-5 text-us-primary" />
                   </div>
                   <div>
-                    <h2 className="font-heading font-bold text-lg text-zh-headline">
+                    <h2 className="font-heading font-bold text-lg text-us-headline">
                       Your Referral Link
                     </h2>
                     <p className="text-xs text-gray-500">
@@ -555,10 +555,10 @@ export default function AffiliateDashboard() {
                     )}
                   </Button>
                 </div>
-                <div className="p-3 bg-linear-to-r from-zh-primary/5 to-purple-600/5 rounded-xl border border-zh-primary/10">
+                <div className="p-3 bg-linear-to-r from-us-primary/5 to-purple-600/5 rounded-xl border border-us-primary/10">
                   <p className="text-sm text-gray-600">
                     Your code:{" "}
-                    <span className="font-mono font-bold text-zh-primary">
+                    <span className="font-mono font-bold text-us-primary">
                       {stats?.referralCode || affiliate.referral_code}
                     </span>
                   </p>
@@ -577,7 +577,7 @@ export default function AffiliateDashboard() {
                     <Wallet className="w-5 h-5 text-green-600" />
                   </div>
                   <div>
-                    <h2 className="font-heading font-bold text-lg text-zh-headline">
+                    <h2 className="font-heading font-bold text-lg text-us-headline">
                       Request Payout
                     </h2>
                     <p className="text-xs text-gray-500">
@@ -617,7 +617,7 @@ export default function AffiliateDashboard() {
                     <Button
                       className={`w-full font-bold rounded-xl ${
                         canRequestPayout
-                          ? "bg-linear-to-r from-zh-primary to-purple-600 hover:opacity-90 shadow-lg"
+                          ? "bg-linear-to-r from-us-primary to-purple-600 hover:opacity-90 shadow-lg"
                           : "bg-gray-100 text-gray-400"
                       }`}
                       disabled={!canRequestPayout}
@@ -657,7 +657,7 @@ export default function AffiliateDashboard() {
                         Cancel
                       </Button>
                       <Button
-                        className="bg-linear-to-r from-zh-primary to-purple-600"
+                        className="bg-linear-to-r from-us-primary to-purple-600"
                         onClick={handleRequestPayout}
                         disabled={payoutLoading}
                       >
@@ -679,7 +679,7 @@ export default function AffiliateDashboard() {
                 transition={{ delay: 0.5 }}
                 className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 border border-gray-200/60 shadow-sm"
               >
-                <h2 className="font-heading font-bold text-lg text-zh-headline mb-4 flex items-center gap-2">
+                <h2 className="font-heading font-bold text-lg text-us-headline mb-4 flex items-center gap-2">
                   <Clock className="w-5 h-5 text-gray-400" />
                   Last 30 Days
                 </h2>
@@ -711,7 +711,7 @@ export default function AffiliateDashboard() {
                         <span className="text-gray-600">{item.label}</span>
                       </div>
                       <span
-                        className={`font-bold ${item.highlight ? "text-green-600" : "text-zh-headline"}`}
+                        className={`font-bold ${item.highlight ? "text-green-600" : "text-us-headline"}`}
                       >
                         {item.value}
                       </span>
@@ -730,11 +730,11 @@ export default function AffiliateDashboard() {
             >
               <div className="p-6 border-b border-gray-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-zh-primary" />
+                  <div className="w-10 h-10 rounded-xl bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-us-primary" />
                   </div>
                   <div>
-                    <h2 className="font-heading font-bold text-lg text-zh-headline">
+                    <h2 className="font-heading font-bold text-lg text-us-headline">
                       Recent Commissions
                     </h2>
                     <p className="text-xs text-gray-500">
@@ -845,7 +845,7 @@ export default function AffiliateDashboard() {
                     <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-gray-100 to-gray-50 flex items-center justify-center mx-auto mb-4">
                       <ExternalLink className="w-10 h-10 text-gray-300" />
                     </div>
-                    <h3 className="font-heading font-bold text-lg text-zh-headline mb-2">
+                    <h3 className="font-heading font-bold text-lg text-us-headline mb-2">
                       No commissions yet
                     </h3>
                     <p className="text-gray-500 mb-6">

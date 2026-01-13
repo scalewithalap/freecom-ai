@@ -158,7 +158,7 @@ export function ReferralsTab() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="font-heading text-xl font-bold text-zh-headline">
+        <h2 className="font-heading text-xl font-bold text-us-headline">
           Referral Program
         </h2>
         <p className="text-gray-600">
@@ -175,7 +175,7 @@ export function ReferralsTab() {
                 <Gift className="w-5 h-5 text-white" />
               </div>
               <div>
-                <p className="font-semibold text-zh-headline">
+                <p className="font-semibold text-us-headline">
                   Your Referral Link
                 </p>
                 <p className="text-sm text-gray-500">
@@ -219,7 +219,7 @@ export function ReferralsTab() {
         ) : (
           <div className="text-center py-4">
             <Gift className="w-12 h-12 text-purple-600 mx-auto mb-3" />
-            <h3 className="font-semibold text-zh-headline mb-2">
+            <h3 className="font-semibold text-us-headline mb-2">
               Start Earning Today!
             </h3>
             <p className="text-sm text-gray-600 mb-4">
@@ -250,7 +250,7 @@ export function ReferralsTab() {
               <Users className="w-4 h-4" />
               Total Referrals
             </div>
-            <p className="text-2xl font-bold text-zh-headline">
+            <p className="text-2xl font-bold text-us-headline">
               {stats.totalReferrals}
             </p>
           </div>
@@ -288,7 +288,7 @@ export function ReferralsTab() {
       {referrals.length > 0 && (
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-100">
-            <h3 className="font-semibold text-zh-headline">Your Referrals</h3>
+            <h3 className="font-semibold text-us-headline">Your Referrals</h3>
           </div>
           <div className="divide-y divide-gray-100">
             {referrals.map((referral) => (
@@ -297,7 +297,7 @@ export function ReferralsTab() {
                 className="px-6 py-4 flex items-center justify-between"
               >
                 <div>
-                  <p className="font-medium text-zh-headline">
+                  <p className="font-medium text-us-headline">
                     {referral.referee_email}
                   </p>
                   <p className="text-sm text-gray-500">

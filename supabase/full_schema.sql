@@ -3075,7 +3075,7 @@ CREATE TRIGGER update_system_settings_updated_at BEFORE UPDATE ON system_setting
 -- Seed Default Settings
 INSERT INTO system_settings (key, value, description) VALUES
   ('site_identity', '{"name": "UniStack", "description": "The Production-Ready Stack for AI, Commerce, and Subscriptions.", "tagline": "Launch Faster."}'::jsonb, 'Core site identity settings'),
-  ('branding', '{"primaryColor": "#cb0000", "primaryColorHover": "#9810fa", "accentColor": "#f5a623", "logoUrl": "/Logo.png"}'::jsonb, 'Visual branding and colors'),
+  ('branding', '{"primaryColor": "#cb0000", "secondaryColor": "#9810fa", "accentColor": "#f5a623", "logoUrl": "/logo.png"}'::jsonb, 'Visual branding and colors'),
   ('currency', '{"code": "USD", "symbol": "$", "locale": "en-US"}'::jsonb, 'Global currency configuration'),
   ('features', '{"showBetaBadge": false, "showSocialLinks": true, "showNewsletter": true}'::jsonb, 'Feature flags')
 ON CONFLICT (key) DO NOTHING;

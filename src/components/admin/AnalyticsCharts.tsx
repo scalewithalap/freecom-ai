@@ -131,8 +131,16 @@ export function RevenueChart({ data, period }: RevenueChartProps) {
         >
           <defs>
             <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#CB0000" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#CB0000" stopOpacity={0} />
+              <stop
+                offset="5%"
+                stopColor="var(--us-primary)"
+                stopOpacity={0.3}
+              />
+              <stop
+                offset="95%"
+                stopColor="var(--us-primary)"
+                stopOpacity={0}
+              />
             </linearGradient>
           </defs>
           <CartesianGrid
@@ -161,7 +169,7 @@ export function RevenueChart({ data, period }: RevenueChartProps) {
             type="monotone"
             dataKey="revenue"
             name="Revenue"
-            stroke="#CB0000"
+            stroke="var(--us-primary)"
             strokeWidth={2}
             fill="url(#revenueGradient)"
           />
@@ -200,7 +208,7 @@ export function ProductsChart({ data }: ProductsChartProps) {
   }));
 
   const COLORS = [
-    "#CB0000",
+    "var(--us-primary)",
     "#E02020",
     "purple-600",
     "#8833FF",
@@ -278,7 +286,12 @@ interface FunnelChartProps {
 }
 
 export function FunnelChart({ data }: FunnelChartProps) {
-  const FUNNEL_COLORS = ["#CB0000", "#E02020", "purple-600", "#8833FF"];
+  const FUNNEL_COLORS = [
+    "var(--us-primary)",
+    "#E02020",
+    "purple-600",
+    "#8833FF",
+  ];
 
   return (
     <div className="w-full space-y-4">
@@ -421,7 +434,7 @@ export function PeriodSelector({ value, onChange }: PeriodSelectorProps) {
           onClick={() => onChange(period.id)}
           className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
             value === period.id
-              ? "bg-white text-zh-primary shadow-sm"
+              ? "bg-white text-us-primary shadow-sm"
               : "text-gray-600 hover:text-gray-900"
           }`}
         >

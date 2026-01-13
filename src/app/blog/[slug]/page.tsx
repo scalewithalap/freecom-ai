@@ -296,7 +296,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             />
             <Link
               href="/blog"
-              className="hover:text-zh-primary transition-colors text-sm flex items-center group"
+              className="hover:text-us-primary transition-colors text-sm flex items-center group"
             >
               <ChevronLeft className="w-4 h-4 translate-x-0 group-hover:-translate-x-1 transition-all mr-0.5" />
               Back to Blogs
@@ -309,7 +309,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <Link
                 key={cat.slug}
                 href={`/blog?category=${cat.slug}`}
-                className="px-4 py-1.5 rounded-full border border-zh-primary text-[18px] font-bold text-zh-primary hover:border-purple-600 hover:text-purple-600 transition-colors leading-relaxed"
+                className="px-4 py-1.5 rounded-full border border-us-primary text-[18px] font-bold text-us-primary hover:border-purple-600 hover:text-purple-600 transition-colors leading-relaxed"
               >
                 <span className="flex items-center gap-1">
                   <Package className="mr-1 w-5 h-5" />
@@ -320,19 +320,19 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
 
           {/* Title */}
-          <h1 className="font-heading mb-6 text-center items-center text-3xl mx-auto sm:text-4xl lg:text-6xl font-bold text-zh-headline leading-[1.15]">
+          <h1 className="font-heading mb-6 text-center items-center text-3xl mx-auto sm:text-4xl lg:text-6xl font-bold text-us-headline leading-[1.15]">
             {post.title}
           </h1>
 
           {/* Excerpt */}
           {post.excerpt && (
-            <p className="text-xl text-(--zh-body)/80 mx-auto mb-7 font-semibold text-center leading-relaxed">
+            <p className="text-xl text-(--us-body)/80 mx-auto mb-7 font-semibold text-center leading-relaxed">
               {post.excerpt}
             </p>
           )}
 
           <div className="flex flex-wrap gap-3 justify-center items-center mx-auto mb-9">
-            <span className="text-[17px] font-semibold text-zh-headline">
+            <span className="text-[17px] font-semibold text-us-headline">
               Tags:{" "}
             </span>
             {/* Tags */}
@@ -342,7 +342,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <Link
                     key={tag}
                     href={`/blog/tag/${encodeURIComponent(tag)}`}
-                    className="text-[17px] font-semibold px-3 capitalize py-1.5 rounded-full border border-(--zh-headline)/30 text-zh-headline/70 hover:border-purple-600 hover:text-purple-600 transition-colors"
+                    className="text-[17px] font-semibold px-3 capitalize py-1.5 rounded-full border border-(--us-headline)/30 text-us-headline/70 hover:border-purple-600 hover:text-purple-600 transition-colors"
                   >
                     #{tag}
                   </Link>
@@ -388,13 +388,13 @@ export default async function BlogPostPage({ params }: PageProps) {
               {/* Name & Date */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
                 <div>
-                  <p className="text-xs text-(--zh-body)/60">Published by</p>
-                  <p className="font-medium text-zh-headline">{post.author}</p>
+                  <p className="text-xs text-(--us-body)/60">Published by</p>
+                  <p className="font-medium text-us-headline">{post.author}</p>
                 </div>
                 <div className="hidden sm:block w-px h-8 bg-[#e5e5e5]" />
                 <div>
-                  <p className="text-xs text-(--zh-body)/60">Published on</p>
-                  <p className="font-medium text-zh-headline">
+                  <p className="text-xs text-(--us-body)/60">Published on</p>
+                  <p className="font-medium text-us-headline">
                     {formatLongDate(post.published_at)}
                   </p>
                 </div>
@@ -421,8 +421,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             <aside className="hidden lg:block lg:w-fit shrink-0 self-start sticky top-10 z-10">
               <div className="bg-white border border-[#e5e5e5]/60 rounded-2xl p-6 shadow-sm max-h-[calc(100vh-120px)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-1 h-5 bg-linear-to-b from-zh-primary to-purple-600 rounded-full" />
-                  <h3 className="font-heading font-bold text-lg text-zh-headline">
+                  <div className="w-1 h-5 bg-linear-to-b from-us-primary to-purple-600 rounded-full" />
+                  <h3 className="font-heading font-bold text-lg text-us-headline">
                     Table of Contents
                   </h3>
                 </div>
@@ -442,11 +442,11 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div className="lg:hidden mb-8">
                 <details className="group bg-white/80 backdrop-blur-sm border border-[#e5e5e5]/60 rounded-xl overflow-hidden">
                   <summary className="flex items-center justify-between p-4 cursor-pointer list-none">
-                    <span className="font-heading font-semibold text-sm text-zh-headline">
+                    <span className="font-heading font-semibold text-sm text-us-headline">
                       Table of Contents
                     </span>
                     <svg
-                      className="w-5 h-5 text-(--zh-body)/40 transition-transform group-open:rotate-180"
+                      className="w-5 h-5 text-(--us-body)/40 transition-transform group-open:rotate-180"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -494,7 +494,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {relatedPosts.length > 0 && (
           <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-[#e5e5e5]">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="font-heading text-2xl font-bold text-zh-headline">
+              <h2 className="font-heading text-2xl font-bold text-us-headline">
                 Related Articles
               </h2>
               <div className="flex items-center gap-2">
@@ -521,13 +521,13 @@ export default async function BlogPostPage({ params }: PageProps) {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <BookOpen className="w-10 h-10 text-(--zh-body)/10" />
+                        <BookOpen className="w-10 h-10 text-(--us-body)/10" />
                       </div>
                     )}
                   </div>
 
                   {/* Meta */}
-                  <div className="flex items-center gap-2 text-xs text-(--zh-body)/50 mb-2">
+                  <div className="flex items-center gap-2 text-xs text-(--us-body)/50 mb-2">
                     <span>{relatedPost.author}</span>
                     <span>•</span>
                     {relatedPost.reading_time && (
@@ -541,14 +541,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-heading font-semibold text-zh-headline group-hover:text-zh-primary transition-colors mb-2 line-clamp-2">
+                  <h3 className="font-heading font-semibold text-us-headline group-hover:text-us-primary transition-colors mb-2 line-clamp-2">
                     {relatedPost.title}
                     <ArrowRight className="inline-block w-4 h-4 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </h3>
 
                   {/* Excerpt */}
                   {relatedPost.excerpt && (
-                    <p className="text-sm text-(--zh-body)/60 line-clamp-2 mb-3">
+                    <p className="text-sm text-(--us-body)/60 line-clamp-2 mb-3">
                       {relatedPost.excerpt}
                     </p>
                   )}
@@ -556,11 +556,11 @@ export default async function BlogPostPage({ params }: PageProps) {
                   {/* Tags & Date */}
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     {relatedPost.category && (
-                      <span className="px-2 py-0.5 rounded border border-[#e5e5e5] text-(--zh-body)/60">
+                      <span className="px-2 py-0.5 rounded border border-[#e5e5e5] text-(--us-body)/60">
                         {relatedPost.category}
                       </span>
                     )}
-                    <span className="text-(--zh-body)/40">
+                    <span className="text-(--us-body)/40">
                       {formatDate(relatedPost.published_at)}
                     </span>
                   </div>
@@ -572,7 +572,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div className="mt-8">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 text-sm font-medium text-zh-headline hover:text-zh-primary transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-medium text-us-headline hover:text-us-primary transition-colors"
               >
                 View all Posts
                 <ArrowRight className="w-4 h-4" />

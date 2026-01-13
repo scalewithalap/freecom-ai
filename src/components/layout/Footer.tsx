@@ -98,7 +98,7 @@ function FooterLink({
       <Link href={href} className="footer-link text-sm group">
         <span>{label}</span>
         {badge && (
-          <span className="ml-2 px-1.5 py-0.5 text-[10px] font-semibold bg-zh-primary text-white rounded">
+          <span className="ml-2 px-1.5 py-0.5 text-[10px] font-semibold bg-us-primary text-white rounded">
             {badge}
           </span>
         )}
@@ -139,7 +139,7 @@ export function Footer() {
         <section className="relative z-10 py-20 md:py-28 border-b border-white/10 overflow-hidden">
           {/* Decorative Gradient Orbs */}
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-zh-primary/20 rounded-full blur-3xl" />
+            <div className="absolute top-0 left-1/4 w-96 h-96 bg-us-primary/20 rounded-full blur-3xl" />
             <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
           </div>
 

@@ -257,7 +257,7 @@ export default function AdminWorkflowsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -271,7 +271,7 @@ export default function AdminWorkflowsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -292,7 +292,7 @@ export default function AdminWorkflowsPage() {
           actions={
             <Button
               onClick={openCreateModal}
-              className="bg-zh-primary hover:bg-[#a00000]"
+              className="bg-us-primary hover:bg-[#a00000]"
             >
               <Plus className="w-4 h-4 mr-2" />
               New Workflow
@@ -465,7 +465,7 @@ export default function AdminWorkflowsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
                     placeholder="e.g., Re-engage Inactive Customers"
                   />
                 </div>
@@ -490,7 +490,7 @@ export default function AdminWorkflowsPage() {
                           }
                           className={`flex items-center gap-3 p-3 rounded-lg border text-left transition ${
                             formData.trigger_type === type.value
-                              ? "border-zh-primary bg-red-50"
+                              ? "border-us-primary bg-red-50"
                               : "border-gray-200 hover:border-gray-300"
                           }`}
                         >
@@ -638,7 +638,7 @@ export default function AdminWorkflowsPage() {
                 <Button
                   onClick={handleSave}
                   disabled={saving || !formData.name}
-                  className="bg-zh-primary hover:bg-[#a00000]"
+                  className="bg-us-primary hover:bg-[#a00000]"
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />

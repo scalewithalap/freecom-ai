@@ -59,8 +59,8 @@ export default async function RootLayout({
   const safePrimaryColor = /^#[0-9A-F]{6}$/i.test(branding.primaryColor)
     ? branding.primaryColor
     : "#cb0000";
-  const safeHoverColor = /^#[0-9A-F]{6}$/i.test(branding.primaryColorHover)
-    ? branding.primaryColorHover
+  const safeSecondaryColor = /^#[0-9A-F]{6}$/i.test(branding.secondaryColor)
+    ? branding.secondaryColor
     : "#9810fa";
   const safeAccentColor = /^#[0-9A-F]{6}$/i.test(branding.accentColor)
     ? branding.accentColor
@@ -71,15 +71,19 @@ export default async function RootLayout({
       <html lang="en">
         <head>
           {/* Dynamic Branding Injection */}
-          <style dangerouslySetInnerHTML={{ __html: `
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `
             :root {
-              --zh-primary: ${safePrimaryColor} !important;
-              --zh-primary-hover: ${safeHoverColor} !important;
-              --zh-accent: ${safeAccentColor} !important;
+              --us-primary: ${safePrimaryColor} !important;
+              --us-secondary: ${safeSecondaryColor} !important;
+              --us-accent: ${safeAccentColor} !important;
               --primary: ${safePrimaryColor} !important;
               --ring: ${safePrimaryColor} !important;
             }
-          `}} />
+          `,
+            }}
+          />
 
           {/* Dynamic Font Loading */}
           <GoogleFontsLoader />

@@ -93,25 +93,25 @@ export function ProductCard({
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             {isExclusive && (
-              <Badge className="bg-linear-to-r from-zh-primary to-[#9B4DFF] text-white border-0 flex items-center gap-1">
+              <Badge className="bg-linear-to-r from-us-primary to-[#9B4DFF] text-white border-0 flex items-center gap-1">
                 <Crown className="w-3 h-3 fill-current" />
                 Premium Only
               </Badge>
             )}
             {product.bestseller && (
-              <Badge className="bg-zh-accent text-white border-0 flex items-center gap-1">
+              <Badge className="bg-us-accent text-white border-0 flex items-center gap-1">
                 <Flame className="w-3 h-3 fill-current" />
                 Bestseller
               </Badge>
             )}
             {product.featured && (
-              <Badge className="bg-zh-accent text-white border-0 flex items-center gap-1">
+              <Badge className="bg-us-accent text-white border-0 flex items-center gap-1">
                 <Star className="w-3 h-3 fill-current" />
                 Featured
               </Badge>
             )}
             {discount > 0 && (
-              <Badge className="bg-zh-primary text-white border-0">
+              <Badge className="bg-us-primary text-white border-0">
                 {discount}% OFF
               </Badge>
             )}
@@ -156,12 +156,12 @@ export function ProductCard({
           </div>
 
           {/* Title */}
-          <h3 className="font-heading font-bold text-zh-headline text-[22px] group-hover:text-zh-primary transition-colors line-clamp-1">
+          <h3 className="font-heading font-bold text-us-headline text-[22px] group-hover:text-us-primary transition-colors line-clamp-1">
             {product.name}
           </h3>
 
           {/* Description */}
-          <p className="text-md text-zh-body mt-0.5 mb-2.5 line-clamp-2">
+          <p className="text-md text-us-body mt-0.5 mb-2.5 line-clamp-2">
             {product.shortDescription}
           </p>
 
@@ -181,7 +181,7 @@ export function ProductCard({
                 ))}
               </div>
               {rating > 0 && (
-                <Badge className="bg-zh-primary text-white border-0 flex items-center gap-1">
+                <Badge className="bg-us-primary text-white border-0 flex items-center gap-1">
                   <Star className="w-3 h-3 fill-current" />
                   {rating.toFixed(0)}
                 </Badge>
@@ -195,7 +195,7 @@ export function ProductCard({
           {/* Price */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="font-heading font-bold text-2xl text-zh-primary">
+              <span className="font-heading font-bold text-2xl text-us-primary">
                 {formatPrice(product.price, currency)}
               </span>
               {product.originalPrice && (
@@ -208,7 +208,8 @@ export function ProductCard({
             {discount > 0 && (
               <div className="flex items-center gap-1 text-green-600 text-sm font-medium">
                 <TrendingUp className="w-4 h-4" />
-                Save {formatPrice(product.originalPrice! - product.price, currency)}
+                Save{" "}
+                {formatPrice(product.originalPrice! - product.price, currency)}
               </div>
             )}
           </div>
@@ -229,7 +230,7 @@ export function ProductCard({
                 className={`w-full ${
                   inCart
                     ? "bg-green-600 hover:bg-green-700"
-                    : "bg-zh-primary hover:bg-zh-primary-hover"
+                    : "bg-us-primary hover:bg-us-secondary"
                 } text-white font-semibold transition-colors`}
               >
                 <ShoppingCart className="w-4 h-4" />

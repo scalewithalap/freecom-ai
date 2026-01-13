@@ -153,7 +153,7 @@ export default function CustomerDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -237,7 +237,7 @@ export default function CustomerDetailPage() {
                 />
               </div>
             ) : (
-              <div className="w-20 h-20 bg-linear-to-br from-zh-primary to-purple-600 rounded-full flex items-center justify-center">
+              <div className="w-20 h-20 bg-linear-to-br from-us-primary to-purple-600 rounded-full flex items-center justify-center">
                 <span className="text-white text-2xl font-bold">
                   {(
                     customer.first_name?.[0] || customer.email[0]
@@ -246,7 +246,7 @@ export default function CustomerDetailPage() {
               </div>
             )}
             <div className="flex-1">
-              <h1 className="font-heading text-2xl font-bold text-zh-headline">
+              <h1 className="font-heading text-2xl font-bold text-us-headline">
                 {customerName}
               </h1>
               <p className="text-gray-600">{customer.email}</p>
@@ -261,7 +261,7 @@ export default function CustomerDetailPage() {
               <Button
                 variant="outline"
                 onClick={() => setMessageModalOpen(true)}
-                className="border-zh-primary text-zh-primary hover:bg-zh-primary hover:text-white"
+                className="border-us-primary text-us-primary hover:bg-us-primary hover:text-white"
               >
                 <MessageCircle className="w-4 h-4 mr-2" />
                 Send Message
@@ -283,7 +283,7 @@ export default function CustomerDetailPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Total Orders</p>
-                  <p className="font-heading text-2xl font-bold text-zh-headline">
+                  <p className="font-heading text-2xl font-bold text-us-headline">
                     {stats.totalOrders}
                   </p>
                 </div>
@@ -325,7 +325,7 @@ export default function CustomerDetailPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Last Order</p>
-                  <p className="font-heading text-lg font-bold text-zh-headline">
+                  <p className="font-heading text-lg font-bold text-us-headline">
                     {stats.lastOrder ? formatDate(stats.lastOrder) : "—"}
                   </p>
                 </div>
@@ -340,7 +340,7 @@ export default function CustomerDetailPage() {
         {/* Orders Table */}
         <div className="bg-white rounded-xl shadow-sm overflow-hidden">
           <div className="p-6 border-b border-gray-100">
-            <h2 className="font-heading text-lg font-bold text-zh-headline">
+            <h2 className="font-heading text-lg font-bold text-us-headline">
               Order History
             </h2>
           </div>
@@ -377,7 +377,7 @@ export default function CustomerDetailPage() {
                   orders.map((order) => (
                     <tr key={order.id} className="hover:bg-gray-50">
                       <td className="py-4 px-6">
-                        <span className="font-mono text-sm font-medium text-zh-headline">
+                        <span className="font-mono text-sm font-medium text-us-headline">
                           {order.order_id}
                         </span>
                       </td>
@@ -418,7 +418,7 @@ export default function CustomerDetailPage() {
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <MessageCircle className="w-5 h-5 text-zh-primary" />
+              <MessageCircle className="w-5 h-5 text-us-primary" />
               Send Message to{" "}
               {customer?.first_name || customer?.email?.split("@")[0]}
             </DialogTitle>
@@ -432,7 +432,7 @@ export default function CustomerDetailPage() {
                 placeholder="e.g., Order Update, Support Follow-up"
                 value={messageSubject}
                 onChange={(e) => setMessageSubject(e.target.value)}
-                className="focus:ring-zh-primary focus:border-zh-primary"
+                className="focus:ring-us-primary focus:border-us-primary"
               />
             </div>
             <div className="space-y-2">
@@ -444,7 +444,7 @@ export default function CustomerDetailPage() {
                 value={messageContent}
                 onChange={(e) => setMessageContent(e.target.value)}
                 rows={5}
-                className="resize-none focus:ring-zh-primary focus:border-zh-primary"
+                className="resize-none focus:ring-us-primary focus:border-us-primary"
               />
             </div>
           </div>
@@ -459,7 +459,7 @@ export default function CustomerDetailPage() {
             <Button
               onClick={handleSendMessage}
               disabled={sendingMessage || !messageContent.trim()}
-              className="bg-zh-primary hover:bg-zh-primary/90"
+              className="bg-us-primary hover:bg-us-primary/90"
             >
               {sendingMessage ? (
                 <>

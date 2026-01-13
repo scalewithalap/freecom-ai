@@ -189,7 +189,7 @@ function UserDropdown({ isCollapsed }: { isCollapsed: boolean }) {
             alt={userName}
             width={36}
             height={36}
-            className="w-9 h-9 rounded-full border-2 border-zh-primary object-cover ring-2 ring-white shadow-sm"
+            className="w-9 h-9 rounded-full border-2 border-us-primary object-cover ring-2 ring-white shadow-sm"
           />
         ) : (
           <div className="w-9 h-9 bg-linear-to-br from-purple-100 to-blue-100 rounded-full flex items-center justify-center ring-2 ring-white shadow-sm">
@@ -237,7 +237,7 @@ function UserDropdown({ isCollapsed }: { isCollapsed: boolean }) {
                   alt={userName}
                   width={50}
                   height={50}
-                  className="w-10 h-10 rounded-full border-2 border-zh-primary object-cover ring-2 ring-white shadow-sm"
+                  className="w-10 h-10 rounded-full border-2 border-us-primary object-cover ring-2 ring-white shadow-sm"
                 />
               ) : (
                 <div className="w-10 h-10 bg-linear-to-br from-purple-100 to-blue-100 rounded-full flex items-center justify-center ring-2 ring-white shadow-sm">
@@ -415,13 +415,13 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
               {!isCollapsed ? (
                 <Link href="/" className="flex items-center gap-2.5">
                   <Image
-                    src="/Logo.png"
+                    src="/logo.png"
                     alt={siteConfig.name}
                     width={200}
                     height={0}
                     className="h-8 sm:h-10 w-auto object-contain"
                   />
-                  <Badge className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-zh-primary to-purple-600 text-white rounded-full">
+                  <Badge className="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wide bg-linear-to-r from-us-primary to-purple-600 text-white rounded-full">
                     BETA
                   </Badge>
                 </Link>
@@ -463,7 +463,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                       className={`w-5 h-5 shrink-0 transition-colors ${
                         isActive
                           ? "text-white"
-                          : "text-gray-700 group-hover:text-zh-primary"
+                          : "text-gray-700 group-hover:text-us-primary"
                       }`}
                     />
                     {!isCollapsed && (
@@ -489,8 +489,8 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       className={`group relative flex items-center justify-center w-10 h-10 rounded-full text-md font-semibold transition-all duration-200 ${
                         isActive
-                          ? "bg-linear-to-r to-purple-600 from-zh-primary text-white shadow-lg shadow-purple-600/25"
-                          : "text-gray-700 hover:bg-gray-50 hover:text-zh-primary"
+                          ? "bg-linear-to-r to-purple-600 from-us-primary text-white shadow-lg shadow-purple-600/25"
+                          : "text-gray-700 hover:bg-gray-50 hover:text-us-primary"
                       }`}
                     >
                       {linkContent}
@@ -507,8 +507,8 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       className={`group relative flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-md font-semibold transition-all duration-200 ${
                         isActive
-                          ? "bg-linear-to-r to-purple-600 from-zh-primary text-white shadow-lg shadow-purple-600/25"
-                          : "text-gray-700 hover:bg-gray-50 hover:text-zh-primary hover:border border-gray-200"
+                          ? "bg-linear-to-r to-purple-600 from-us-primary text-white shadow-lg shadow-purple-600/25"
+                          : "text-gray-700 hover:bg-gray-50 hover:text-us-primary hover:border border-gray-200"
                       }`}
                     >
                       {linkContent}
@@ -564,7 +564,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                     >
                       <ShoppingCart className="w-5 h-5" />
                       {cartItemCount > 0 && (
-                        <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center font-semibold justify-center text-[11px] bg-zh-primary border border-white">
+                        <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 flex items-center font-semibold justify-center text-[11px] bg-us-primary border border-white">
                           {cartItemCount}
                         </Badge>
                       )}
@@ -597,7 +597,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                       >
                         <button
                           onClick={() => setShowTopup(true)}
-                          className="w-10 h-10 rounded-full bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/20 hover:scale-105 transition-transform"
+                          className="w-10 h-10 rounded-full bg-linear-to-br from-us-primary to-purple-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/20 hover:scale-105 transition-transform"
                         >
                           <Zap className="w-4 h-4 fill-current" />
                         </button>
@@ -628,14 +628,14 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                   <PremiumTooltip description="Sign In" side="right" size="lg">
                     <Link
                       href="/sign-in"
-                      className="flex items-center justify-center w-10 h-10 bg-zh-headline text-white rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-black/20"
+                      className="flex items-center justify-center w-10 h-10 bg-us-headline text-white rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-black/20"
                     >
                       <User className="w-5 h-5" />
                     </Link>
                   </PremiumTooltip>
                 ) : (
                   <Link href="/sign-in" className="block">
-                    <Button className="w-full bg-zh-headline hover:bg-gray-800 text-white font-medium h-11 rounded-xl shadow-lg shadow-black/10 hover:shadow-xl transition-all hover:-translate-y-0.5">
+                    <Button className="w-full bg-us-headline hover:bg-gray-800 text-white font-medium h-11 rounded-xl shadow-lg shadow-black/10 hover:shadow-xl transition-all hover:-translate-y-0.5">
                       Sign In
                     </Button>
                   </Link>
@@ -663,7 +663,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
           <div className="md:hidden flex-none bg-white border-b border-gray-100 z-40 sticky top-0">
             <div className="flex items-center justify-between px-4 py-3">
               <Link href="/" className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-linear-to-br from-zh-headline to-[#333] rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-linear-to-br from-us-headline to-[#333] rounded-lg flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <span className="font-bold text-gray-900">AI Studio</span>
@@ -753,7 +753,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                         href="/sign-in"
                         onClick={() => setMobileMenuOpen(false)}
                       >
-                        <Button className="w-full bg-zh-headline hover:bg-gray-800 text-white h-11 rounded-xl">
+                        <Button className="w-full bg-us-headline hover:bg-gray-800 text-white h-11 rounded-xl">
                           Sign In
                         </Button>
                       </Link>

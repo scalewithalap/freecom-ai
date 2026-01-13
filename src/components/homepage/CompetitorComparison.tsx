@@ -115,15 +115,15 @@ export function CompetitorComparison() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-zh-primary/10 text-zh-primary text-sm font-semibold mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-us-primary/10 text-us-primary text-sm font-semibold mb-4">
             Why Choose Us
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-us-headline mb-6">
             The {siteConfig.name}
             <br />
             <span className="gradient-text">Difference</span>
           </h2>
-          <p className="text-lg text-(--zh-body)/70">
+          <p className="text-lg text-(--us-body)/70">
             See how we stack up against typical digital product marketplaces.
           </p>
         </motion.div>
@@ -137,10 +137,10 @@ export function CompetitorComparison() {
           variants={staggerContainer}
         >
           {/* Table Header */}
-          <div className="grid grid-cols-3 bg-linear-to-r from-zh-headline to-zh-body text-white">
+          <div className="grid grid-cols-3 bg-linear-to-r from-us-headline to-us-body text-white">
             <div className="p-4 md:p-6 font-semibold">Features</div>
-            <div className="p-4 md:p-6 text-center font-semibold bg-linear-to-b from-zh-primary/20 to-transparent">
-              <span className="text-zh-primary font-bold">
+            <div className="p-4 md:p-6 text-center font-semibold bg-linear-to-b from-us-primary/20 to-transparent">
+              <span className="text-us-primary font-bold">
                 {siteConfig.name}
               </span>
             </div>
@@ -158,7 +158,7 @@ export function CompetitorComparison() {
                 index % 2 === 0 ? "bg-white" : "bg-gray-50/50"
               } border-b border-gray-100 last:border-0`}
             >
-              <div className="p-4 md:p-6 text-zh-headline font-medium">
+              <div className="p-4 md:p-6 text-us-headline font-medium">
                 {row.category}
               </div>
               <div className="p-4 md:p-6 flex items-center justify-center bg-green-50/30">

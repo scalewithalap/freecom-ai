@@ -87,9 +87,9 @@ export function BlogPostContent({
       <div className="pt-4 border-t border-[#e5e5e5]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           {category && (
-            <div className="text-sm text-(--zh-body)/80 rounded-full border border-[#e5e5e5] hover:border-zh-primary transition-colors px-4 py-2">
+            <div className="text-sm text-(--us-body)/80 rounded-full border border-[#e5e5e5] hover:border-us-primary transition-colors px-4 py-2">
               <span className="font-medium">Category: </span>
-              <span className="text-zh-primary font-semibold">
+              <span className="text-us-primary font-semibold">
                 <Link href={`/blog?category=${categorySlug}`}>{category}</Link>
               </span>
             </div>

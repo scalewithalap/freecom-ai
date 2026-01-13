@@ -218,7 +218,7 @@ export default function AdminSegmentsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -232,7 +232,7 @@ export default function AdminSegmentsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -266,7 +266,7 @@ export default function AdminSegmentsPage() {
             <Button
               onClick={handleRecalculate}
               disabled={isRecalculating}
-              className="bg-zh-primary hover:bg-[#a00000]"
+              className="bg-us-primary hover:bg-[#a00000]"
             >
               {isRecalculating ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -285,7 +285,7 @@ export default function AdminSegmentsPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-500">Total Customers</p>
-                  <p className="font-heading text-2xl font-bold text-zh-headline">
+                  <p className="font-heading text-2xl font-bold text-us-headline">
                     {stats.totalCustomers}
                   </p>
                 </div>
@@ -342,7 +342,7 @@ export default function AdminSegmentsPage() {
         {/* Tier Distribution */}
         {stats && Object.keys(stats.byTier).length > 0 && (
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
-            <h2 className="font-heading text-lg font-bold text-zh-headline mb-4">
+            <h2 className="font-heading text-lg font-bold text-us-headline mb-4">
               Customer Distribution by Tier
             </h2>
             <div className="flex flex-wrap gap-4">

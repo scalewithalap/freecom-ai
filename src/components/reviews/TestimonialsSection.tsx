@@ -75,8 +75,8 @@ export function TestimonialsSection({
         {/* Header with Stats */}
         <div className="p-6 border-b border-gray-100">
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-1 h-8 bg-linear-to-b from-zh-primary to-purple-600 rounded-full" />
-            <h2 className="font-heading text-2xl font-bold text-zh-headline">
+            <span className="w-1 h-8 bg-linear-to-b from-us-primary to-purple-600 rounded-full" />
+            <h2 className="font-heading text-2xl font-bold text-us-headline">
               Customer Reviews
             </h2>
           </div>
@@ -86,7 +86,7 @@ export function TestimonialsSection({
               {/* Overall Rating */}
               <div className="flex items-center gap-4">
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-zh-headline">
+                  <div className="text-4xl font-bold text-us-headline">
                     {stats.averageRating.toFixed(1)}
                   </div>
                   <StarRating rating={stats.averageRating} size="md" />
@@ -217,7 +217,7 @@ export function TestimonialsSection({
                         onClick={() => goToPage(page)}
                         className={`w-9 h-9 p-0 ${
                           currentPage === page
-                            ? "bg-zh-primary hover:bg-purple-600 text-white"
+                            ? "bg-us-primary hover:bg-purple-600 text-white"
                             : ""
                         }`}
                       >

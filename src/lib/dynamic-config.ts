@@ -17,9 +17,9 @@ export async function getSystemSettings() {
   const defaults = {
     branding: {
       primaryColor: "#cb0000",
-      primaryColorHover: "#9810fa",
+      secondaryColor: "#9810fa",
       accentColor: "#f5a623",
-      logoUrl: "/Logo.png",
+      logoUrl: "/logo.png",
     },
     site_identity: {
       name: "UniStack",
@@ -87,4 +87,9 @@ export async function getSystemSettings() {
     console.error("Exception fetching settings:", e);
     return defaults;
   }
+}
+
+export function clearSettingsCache() {
+  settingsCache = null;
+  lastFetchTime = 0;
 }

@@ -83,7 +83,7 @@ export function BeforeFooter() {
             <Link href="/pricing">
               <Button
                 size="lg"
-                className="bg-zh-primary hover:bg-purple-600 border-2 border-zh-primary hover:border-purple-600 text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                className="bg-us-primary hover:bg-purple-600 border-2 border-us-primary hover:border-purple-600 text-white font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 Get Premium
                 <CrownIcon className="w-5 h-5" />
@@ -92,7 +92,7 @@ export function BeforeFooter() {
             <Link href="/shop">
               <Button
                 size="lg"
-                className="bg-transparent hover:bg-transparent border-2 hover:border-zh-primary border-purple-600 hover:text-zh-primary text-purple-600 font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
+                className="bg-transparent hover:bg-transparent border-2 hover:border-us-primary border-purple-600 hover:text-us-primary text-purple-600 font-bold text-lg px-8 py-3 rounded-full group transition-all duration-300 shadow-lg hover:shadow-xl"
               >
                 Explore Products
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -117,13 +117,13 @@ export function BeforeFooter() {
                 variants={fadeInUp}
                 className="glass-card rounded-2xl p-6 text-center hover:shadow-lg transition-shadow duration-300"
               >
-                <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center">
-                  <stat.icon className="w-6 h-6 text-zh-primary" />
+                <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center">
+                  <stat.icon className="w-6 h-6 text-us-primary" />
                 </div>
-                <p className="font-heading text-2xl md:text-3xl font-bold text-zh-headline">
+                <p className="font-heading text-2xl md:text-3xl font-bold text-us-headline">
                   {stat.value}
                 </p>
-                <p className="text-sm text-(--zh-body)/60 mt-1">{stat.label}</p>
+                <p className="text-sm text-(--us-body)/60 mt-1">{stat.label}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -139,7 +139,7 @@ export function BeforeFooter() {
             {trustBadges.map((badge, index) => (
               <div
                 key={index}
-                className="flex items-center gap-2 text-(--zh-body)/60"
+                className="flex items-center gap-2 text-(--us-body)/60"
               >
                 <badge.icon className="w-5 h-5" />
                 <span className="text-sm font-medium">{badge.label}</span>
@@ -148,7 +148,7 @@ export function BeforeFooter() {
 
             {/* Payment Icons */}
             <div className="flex items-center gap-2">
-              <div className=" px-2 py-1 text-xs font-semibold flex items-center gap-2 text-(--zh-body)/60">
+              <div className=" px-2 py-1 text-xs font-semibold flex items-center gap-2 text-(--us-body)/60">
                 <Lock className="w-4 h-4" />
                 <span className="text-sm font-medium">
                   Secure Payments with

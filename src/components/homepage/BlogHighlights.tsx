@@ -117,14 +117,14 @@ export function BlogHighlights() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zh-headline/10 text-zh-headline text-sm font-semibold mb-4">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-us-headline/10 text-us-headline text-sm font-semibold mb-4">
             <BookOpen className="w-4 h-4" />
             From the Blog
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-us-headline mb-6">
             Insights & Resources
           </h2>
-          <p className="text-lg text-(--zh-body)/70">
+          <p className="text-lg text-(--us-body)/70">
             Expert tips, strategies, and insights to help you grow your business
             and work smarter.
           </p>
@@ -133,7 +133,7 @@ export function BlogHighlights() {
         {/* Blog Posts Grid */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
+            <Loader2 className="w-8 h-8 text-us-primary animate-spin" />
           </div>
         ) : (
           <motion.div
@@ -152,7 +152,7 @@ export function BlogHighlights() {
                   {/* Image */}
                   <div className="relative aspect-16/10 bg-linear-to-br from-gray-100 to-gray-50 overflow-hidden">
                     {/* Category Badge */}
-                    <Badge className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm text-zh-headline border-0 font-medium">
+                    <Badge className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm text-us-headline border-0 font-medium">
                       {post.category}
                     </Badge>
 
@@ -165,7 +165,7 @@ export function BlogHighlights() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-zh-primary/5 via-purple-600/5 to-[#F5A623]/5">
+                      <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-us-primary/5 via-purple-600/5 to-[#F5A623]/5">
                         <BookOpen className="w-16 h-16 text-gray-200" />
                       </div>
                     )}
@@ -177,7 +177,7 @@ export function BlogHighlights() {
                   {/* Content */}
                   <div className="p-6 flex flex-col flex-1">
                     {/* Meta */}
-                    <div className="flex items-center gap-4 text-sm text-(--zh-body)/50 mb-3">
+                    <div className="flex items-center gap-4 text-sm text-(--us-body)/50 mb-3">
                       <span className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
                         {formatDate(post.published_at)}
@@ -189,12 +189,12 @@ export function BlogHighlights() {
                     </div>
 
                     {/* Title */}
-                    <h3 className="font-heading text-lg font-bold text-zh-headline mb-3 group-hover:text-zh-primary transition-colors line-clamp-2">
+                    <h3 className="font-heading text-lg font-bold text-us-headline mb-3 group-hover:text-us-primary transition-colors line-clamp-2">
                       {post.title}
                     </h3>
 
                     {/* Excerpt */}
-                    <p className="text-sm text-(--zh-body)/60 line-clamp-3 mb-4 flex-1">
+                    <p className="text-sm text-(--us-body)/60 line-clamp-3 mb-4 flex-1">
                       {post.excerpt}
                     </p>
 
@@ -222,7 +222,7 @@ export function BlogHighlights() {
             <Button
               variant="outline"
               size="lg"
-              className="border-2 border-zh-headline text-zh-headline hover:bg-zh-headline hover:text-white font-bold px-8 py-6 rounded-full group"
+              className="border-2 border-us-headline text-us-headline hover:bg-us-headline hover:text-white font-bold px-8 py-6 rounded-full group"
             >
               View All Posts
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

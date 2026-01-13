@@ -124,7 +124,7 @@ export default function AuditLogsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -160,7 +160,7 @@ export default function AuditLogsPage() {
               placeholder="Search by email, action, or target..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-zh-primary focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-us-primary focus:border-transparent"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -168,7 +168,7 @@ export default function AuditLogsPage() {
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              className="px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-zh-primary"
+              className="px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-us-primary"
             >
               <option value="all">All Types</option>
               {targetTypes.map((type) => (

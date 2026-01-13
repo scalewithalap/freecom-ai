@@ -125,7 +125,7 @@ function UpsellContent() {
         <main className="min-h-screen glass-page-section relative flex items-center justify-center">
           <HeroOrbs />
           <div className="relative z-10 glass-content-card p-12">
-            <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+            <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
           </div>
         </main>
         <Footer />
@@ -144,12 +144,12 @@ function UpsellContent() {
       <main className="min-h-screen glass-page-section relative pb-20">
         <HeroOrbs />
         {/* Urgency Bar */}
-        <div className="fixed top-20 left-0 right-0 z-40 bg-zh-headline text-white py-3 px-4">
+        <div className="fixed top-20 left-0 right-0 z-40 bg-us-headline text-white py-3 px-4">
           <div className="max-w-4xl mx-auto flex items-center justify-center gap-4">
             <Clock className="w-5 h-5 text-[#F5A623]" />
             <span className="font-medium">
               This exclusive offer expires in{" "}
-              <span className="text-zh-primary font-bold">
+              <span className="text-us-primary font-bold">
                 {formatTime(countdown)}
               </span>
             </span>
@@ -168,10 +168,10 @@ function UpsellContent() {
               <Check className="w-4 h-4" />
               Order Confirmed!
             </div>
-            <h1 className="font-heading text-3xl md:text-4xl font-bold text-zh-headline mb-4">
+            <h1 className="font-heading text-3xl md:text-4xl font-bold text-us-headline mb-4">
               Wait! Don&apos;t Miss This One-Time Offer
             </h1>
-            <p className="text-(--zh-body)/60 text-lg max-w-2xl mx-auto">
+            <p className="text-(--us-body)/60 text-lg max-w-2xl mx-auto">
               {upsell.headline}
             </p>
           </motion.div>
@@ -193,39 +193,39 @@ function UpsellContent() {
                   className="object-cover"
                 />
                 {/* Discount Badge */}
-                <div className="absolute top-4 left-4 bg-zh-primary text-white px-4 py-2 rounded-full font-bold text-lg">
+                <div className="absolute top-4 left-4 bg-us-primary text-white px-4 py-2 rounded-full font-bold text-lg">
                   {upsell.discount_percent}% OFF
                 </div>
               </div>
 
               {/* Content */}
               <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
-                <h2 className="font-heading text-2xl font-bold text-zh-headline mb-4">
+                <h2 className="font-heading text-2xl font-bold text-us-headline mb-4">
                   {upsell.name}
                 </h2>
-                <p className="text-(--zh-body)/60 mb-6">{upsell.description}</p>
+                <p className="text-(--us-body)/60 mb-6">{upsell.description}</p>
 
                 {/* Price */}
                 <div className="flex items-center gap-4 mb-6">
-                  <span className="text-4xl font-bold text-zh-primary">
+                  <span className="text-4xl font-bold text-us-primary">
                     ${upsell.upsell_price.toFixed(2)}
                   </span>
-                  <span className="text-xl text-(--zh-body)/40 line-through">
+                  <span className="text-xl text-(--us-body)/40 line-through">
                     ${upsell.original_price.toFixed(2)}
                   </span>
                 </div>
 
                 {/* Benefits */}
                 <div className="space-y-2 mb-8">
-                  <div className="flex items-center gap-2 text-sm text-(--zh-body)/60">
+                  <div className="flex items-center gap-2 text-sm text-(--us-body)/60">
                     <Zap className="w-4 h-4 text-[#F5A623]" />
                     Instant digital delivery
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-(--zh-body)/60">
+                  <div className="flex items-center gap-2 text-sm text-(--us-body)/60">
                     <Shield className="w-4 h-4 text-green-600" />
                     30-day money-back guarantee
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-(--zh-body)/60">
+                  <div className="flex items-center gap-2 text-sm text-(--us-body)/60">
                     <Gift className="w-4 h-4 text-purple-600" />
                     Exclusive one-time offer
                   </div>
@@ -235,7 +235,7 @@ function UpsellContent() {
                 <Button
                   onClick={handleAccept}
                   disabled={processing}
-                  className="w-full bg-zh-primary hover:bg-[#A50000] text-white py-6 text-lg font-bold rounded-xl"
+                  className="w-full bg-us-primary hover:bg-[#A50000] text-white py-6 text-lg font-bold rounded-xl"
                 >
                   {processing ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
@@ -250,7 +250,7 @@ function UpsellContent() {
                 {/* Decline */}
                 <button
                   onClick={handleDecline}
-                  className="mt-4 text-sm text-(--zh-body)/50 hover:text-(--zh-body)/70 underline"
+                  className="mt-4 text-sm text-(--us-body)/50 hover:text-(--us-body)/70 underline"
                 >
                   No thanks, I&apos;ll pass on this offer
                 </button>
@@ -259,7 +259,7 @@ function UpsellContent() {
           </motion.div>
 
           {/* Trust Elements */}
-          <div className="flex items-center justify-center gap-8 text-sm text-(--zh-body)/50">
+          <div className="flex items-center justify-center gap-8 text-sm text-(--us-body)/50">
             <div className="flex items-center gap-2">
               <Shield className="w-4 h-4" />
               Secure Checkout
@@ -285,7 +285,7 @@ export default function UpsellPage() {
           <main className="min-h-screen glass-page-section relative flex items-center justify-center">
             <HeroOrbs />
             <div className="relative z-10 glass-content-card p-12">
-              <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+              <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
             </div>
           </main>
           <Footer />

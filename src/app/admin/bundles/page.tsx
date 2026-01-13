@@ -138,7 +138,7 @@ export default function AdminBundles() {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-us-primary animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading...</p>
         </div>
       </div>
@@ -157,7 +157,7 @@ export default function AdminBundles() {
             You do not have permission to access this page.
           </p>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -180,7 +180,7 @@ export default function AdminBundles() {
           onSearch={setSearchQuery}
           actions={
             <Link href="/admin/bundles/new">
-              <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+              <Button className="bg-us-primary hover:bg-purple-600 text-white">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Bundle
               </Button>
@@ -203,7 +203,7 @@ export default function AdminBundles() {
               </p>
               {!searchQuery && (
                 <Link href="/admin/bundles/new">
-                  <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+                  <Button className="bg-us-primary hover:bg-purple-600 text-white">
                     <Plus className="w-4 h-4 mr-2" />
                     Create Bundle
                   </Button>
@@ -265,7 +265,7 @@ export default function AdminBundles() {
                             )}
                           </div>
                           <div>
-                            <p className="font-semibold text-zh-headline">
+                            <p className="font-semibold text-us-headline">
                               {bundle.name}
                             </p>
                             <p className="text-sm text-gray-500">

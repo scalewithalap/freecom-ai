@@ -6,13 +6,13 @@
 /* Global Design System */
 :root {
   /* Brand Colors */
-  --zh-primary: #cb0000;
-  --zh-primary-hover: #9810fa;
-  --zh-accent: #f5a623;
-  --zh-headline: #070707;
-  --zh-body: #1a1a1a;
-  --zh-dark-bg: #0b0b0b;
-  --zh-light-bg: #ffffff;
+  --us-primary: #cb0000;
+  --us-secondary: #9810fa;
+  --us-accent: #f5a623;
+  --us-headline: #070707;
+  --us-body: #1a1a1a;
+  --us-dark-bg: #0b0b0b;
+  --us-light-bg: #ffffff;
 
   /* Shadcn Theme */
   --radius: 0.625rem;
@@ -126,13 +126,13 @@
   --radius-4xl: calc(var(--radius) + 16px);
 
   /* Custom colors */
-  --color-zh-primary: var(--zh-primary);
-  --color-zh-primary-hover: var(--zh-primary-hover);
-  --color-zh-accent: var(--zh-accent);
-  --color-zh-headline: var(--zh-headline);
-  --color-zh-body: var(--zh-body);
-  --color-zh-dark-bg: var(--zh-dark-bg);
-  --color-zh-light-bg: var(--zh-light-bg);
+  --color-us-primary: var(--us-primary);
+  --color-us-secondary: var(--us-secondary);
+  --color-us-accent: var(--us-accent);
+  --color-us-headline: var(--us-headline);
+  --color-us-body: var(--us-body);
+  --color-us-dark-bg: var(--us-dark-bg);
+  --color-us-light-bg: var(--us-light-bg);
 }
 
 @layer base {
@@ -171,7 +171,7 @@
   h5,
   h6 {
     font-family: var(--font-heading), sans-serif;
-    color: var(--zh-headline);
+    color: var(--us-headline);
     font-weight: 700;
   }
 
@@ -206,7 +206,7 @@
   }
 
   p {
-    color: var(--zh-body);
+    color: var(--us-body);
   }
 }
 
@@ -214,17 +214,17 @@
   /* Primary Button - Revenue Actions */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold text-white rounded-lg transition-all duration-300 transform hover:scale-105;
-    background-color: var(--zh-primary);
+    background-color: var(--us-primary);
   }
 
   .btn-primary:hover {
-    background-color: var(--zh-primary-hover);
+    background-color: var(--us-secondary);
   }
 
   /* Secondary Button */
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold text-white rounded-lg transition-all duration-300;
-    background-color: var(--zh-dark-bg);
+    background-color: var(--us-dark-bg);
   }
 
   .btn-secondary:hover {
@@ -234,12 +234,12 @@
   /* Ghost Button */
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold bg-transparent border-2 rounded-lg transition-all duration-300;
-    border-color: var(--zh-headline);
-    color: var(--zh-headline);
+    border-color: var(--us-headline);
+    color: var(--us-headline);
   }
 
   .btn-ghost:hover {
-    background-color: var(--zh-headline);
+    background-color: var(--us-headline);
     color: white;
   }
 
@@ -278,7 +278,7 @@
 
   /* Dark Section */
   .section-dark {
-    background-color: var(--zh-dark-bg);
+    background-color: var(--us-dark-bg);
     color: white;
   }
 
@@ -297,8 +297,8 @@
   .gradient-text {
     background: linear-gradient(
       135deg,
-      var(--zh-primary) 0%,
-      var(--zh-primary-hover) 100%
+      var(--us-primary) 0%,
+      var(--us-secondary) 100%
     );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -318,7 +318,7 @@
   .accent-badge {
     @apply inline-flex items-center px-3 py-1 text-sm font-semibold rounded-full;
     background-color: rgba(245, 166, 35, 0.15);
-    color: var(--zh-accent);
+    color: var(--us-accent);
   }
 
   /* High-Key Glassmorphism Components */
@@ -648,7 +648,7 @@
 
 /* Glass Button - Primary CTA */
 .glass-btn-primary {
-  background: linear-gradient(135deg, var(--zh-primary) 0%, #ff4444 100%);
+  background: linear-gradient(135deg, var(--us-primary) 0%, #ff4444 100%);
   color: white;
   border: none;
   box-shadow: 0 4px 16px rgba(203, 0, 0, 0.3);
@@ -656,7 +656,7 @@
 }
 
 .glass-btn-primary:hover {
-  background: linear-gradient(135deg, var(--zh-primary-hover) 0%, #9b4dff 100%);
+  background: linear-gradient(135deg, var(--us-secondary) 0%, #9b4dff 100%);
   box-shadow: 0 6px 24px rgba(105, 0, 255, 0.35);
   transform: translateY(-2px);
 }
@@ -666,14 +666,14 @@
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 2px solid var(--zh-headline);
-  color: var(--zh-headline);
+  border: 2px solid var(--us-headline);
+  color: var(--us-headline);
   box-shadow: 0 2px 8px rgba(31, 38, 135, 0.08);
   transition: all 0.3s ease;
 }
 
 .glass-btn-secondary:hover {
-  background: var(--zh-headline);
+  background: var(--us-headline);
   color: white;
   transform: translateY(-2px);
 }
@@ -1557,7 +1557,7 @@
   box-shadow: 0 4px 20px rgba(31, 38, 135, 0.08);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--zh-headline);
+  color: var(--us-headline);
 }
 
 /* Floating Image Animation */

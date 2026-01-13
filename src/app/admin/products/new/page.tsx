@@ -339,7 +339,7 @@ export default function ProductEditor() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
       </div>
     );
   }
@@ -353,7 +353,7 @@ export default function ProductEditor() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -377,7 +377,7 @@ export default function ProductEditor() {
             </Button>
           </Link>
           <div>
-            <h1 className="font-heading text-3xl font-bold text-zh-headline">
+            <h1 className="font-heading text-3xl font-bold text-us-headline">
               Add New Product
             </h1>
             <p className="text-gray-600">Create a new product listing</p>
@@ -690,7 +690,7 @@ export default function ProductEditor() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-zh-primary hover:bg-purple-600 text-white"
+                  className="w-full bg-us-primary hover:bg-purple-600 text-white"
                   disabled={saving}
                 >
                   {saving ? (

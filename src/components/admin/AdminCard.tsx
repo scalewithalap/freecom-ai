@@ -38,7 +38,7 @@ export function AdminCardHeader({
   return (
     <div className="flex items-center justify-between mb-6">
       <div>
-        <h2 className="font-heading font-bold text-lg text-zh-headline">
+        <h2 className="font-heading font-bold text-lg text-us-headline">
           {title}
         </h2>
         {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}

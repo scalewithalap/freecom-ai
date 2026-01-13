@@ -157,7 +157,7 @@ export default function AdminPopupsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
       </div>
     );
   }
@@ -171,7 +171,7 @@ export default function AdminPopupsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -196,7 +196,7 @@ export default function AdminPopupsPage() {
             {popups.length} popup{popups.length !== 1 ? "s" : ""} configured
           </p>
           <Link href="/admin/popups/new">
-            <Button className="bg-zh-primary hover:bg-purple-600">
+            <Button className="bg-us-primary hover:bg-purple-600">
               <Plus className="w-4 h-4 mr-2" />
               Create Popup
             </Button>
@@ -215,7 +215,7 @@ export default function AdminPopupsPage() {
                 Create your first popup to engage visitors
               </p>
               <Link href="/admin/popups/new">
-                <Button className="bg-zh-primary hover:bg-purple-600">
+                <Button className="bg-us-primary hover:bg-purple-600">
                   <Plus className="w-4 h-4 mr-2" />
                   Create Popup
                 </Button>

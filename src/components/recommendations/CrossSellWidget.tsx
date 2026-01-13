@@ -136,7 +136,7 @@ export function CrossSellWidget({
   if (compact) {
     return (
       <div className="bg-gray-50 rounded-xl p-4 mt-4">
-        <h3 className="font-heading font-bold text-sm text-zh-headline mb-3">
+        <h3 className="font-heading font-bold text-sm text-us-headline mb-3">
           {title}
         </h3>
         <div className="space-y-3">
@@ -168,11 +168,11 @@ export function CrossSellWidget({
                 </div>
                 <div className="flex-1 min-w-0">
                   <Link href={`/product/${product.slug}`}>
-                    <p className="text-sm font-medium text-zh-headline truncate hover:text-zh-primary">
+                    <p className="text-sm font-medium text-us-headline truncate hover:text-us-primary">
                       {product.name}
                     </p>
                   </Link>
-                  <p className="text-sm font-bold text-zh-primary">
+                  <p className="text-sm font-bold text-us-primary">
                     ${product.price}
                   </p>
                 </div>
@@ -189,7 +189,7 @@ export function CrossSellWidget({
                     className={`p-2 rounded-lg transition-colors ${
                       inCart
                         ? "bg-green-100 text-green-600"
-                        : "bg-zh-primary text-white hover:bg-purple-600"
+                        : "bg-us-primary text-white hover:bg-purple-600"
                     }`}
                   >
                     {inCart ? (
@@ -209,7 +209,7 @@ export function CrossSellWidget({
 
   return (
     <div className="bg-white rounded-xl p-6 border border-gray-200">
-      <h3 className="font-heading font-bold text-lg text-zh-headline mb-4">
+      <h3 className="font-heading font-bold text-lg text-us-headline mb-4">
         {title}
       </h3>
       <div className="space-y-4">
@@ -244,7 +244,7 @@ export function CrossSellWidget({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <Link href={`/product/${product.slug}`}>
-                    <h3 className="font-heading font-bold text-zh-headline hover:text-zh-primary transition-colors line-clamp-1">
+                    <h3 className="font-heading font-bold text-us-headline hover:text-us-primary transition-colors line-clamp-1">
                       {product.name}
                     </h3>
                   </Link>
@@ -259,7 +259,7 @@ export function CrossSellWidget({
                   {product.short_description}
                 </p>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="font-bold text-zh-primary">
+                  <span className="font-bold text-us-primary">
                     ${product.price}
                   </span>
                   {product.original_price &&
@@ -287,7 +287,7 @@ export function CrossSellWidget({
                   className={`shrink-0 ${
                     inCart
                       ? "bg-green-600 hover:bg-green-700"
-                      : "bg-zh-primary hover:bg-purple-600"
+                      : "bg-us-primary hover:bg-purple-600"
                   }`}
                 >
                   {inCart ? (

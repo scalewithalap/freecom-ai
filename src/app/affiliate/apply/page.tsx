@@ -150,7 +150,7 @@ export default function AffiliateApplyPage() {
           <MinimalOrbs />
           <div className="relative z-10 max-w-lg mx-auto px-4 py-40 text-center">
             <div className="bg-white/50 backdrop-blur-xl p-8 rounded-2xl border border-white/20 shadow-xl">
-              <Loader2 className="w-10 h-10 text-zh-primary animate-spin mx-auto" />
+              <Loader2 className="w-10 h-10 text-us-primary animate-spin mx-auto" />
               <p className="text-gray-500 mt-4">Checking eligibility...</p>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function AffiliateApplyPage() {
               <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Check className="w-10 h-10 text-green-600" />
               </div>
-              <h1 className="font-heading text-3xl font-bold text-zh-headline mb-3">
+              <h1 className="font-heading text-3xl font-bold text-us-headline mb-3">
                 Welcome Aboard!
               </h1>
               <p className="text-gray-600 text-lg">
@@ -234,7 +234,7 @@ export default function AffiliateApplyPage() {
               <div className="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4 text-green-600">
                 <DollarSign className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-zh-headline mb-1">
+              <h3 className="text-xl font-bold text-us-headline mb-1">
                 High Commission
               </h3>
               <p className="text-gray-600">Earn 10% on every sale you refer</p>
@@ -250,7 +250,7 @@ export default function AffiliateApplyPage() {
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-4 text-blue-600">
                 <Clock className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-zh-headline mb-1">
+              <h3 className="text-xl font-bold text-us-headline mb-1">
                 30-Day Cookie
               </h3>
               <p className="text-gray-600">
@@ -268,7 +268,7 @@ export default function AffiliateApplyPage() {
               <div className="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mx-auto mb-4 text-purple-600">
                 <Wallet className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-zh-headline mb-1">
+              <h3 className="text-xl font-bold text-us-headline mb-1">
                 Fast Payouts
               </h3>
               <p className="text-gray-600">Withdraw your earnings from $50</p>
@@ -278,7 +278,7 @@ export default function AffiliateApplyPage() {
           {/* New Insight: Marketing Assets Preview */}
           <section className="mb-20">
             <div className="text-center mb-10">
-              <h2 className="text-3xl font-heading font-bold text-zh-headline mb-2">
+              <h2 className="text-3xl font-heading font-bold text-us-headline mb-2">
                 Everything You Need to Scale
               </h2>
               <p className="text-gray-600">
@@ -323,13 +323,13 @@ export default function AffiliateApplyPage() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             {/* Left Column: How it Works & Testimonials */}
             <div className="lg:col-span-5 space-y-8">
-              <div className="glass-content-card p-8 bg-linear-to-br from-zh-primary/5 to-purple-600/5">
-                <h2 className="text-2xl font-bold text-zh-headline mb-6">
+              <div className="glass-content-card p-8 bg-linear-to-br from-us-primary/5 to-purple-600/5">
+                <h2 className="text-2xl font-bold text-us-headline mb-6">
                   How It Works
                 </h2>
                 <div className="space-y-8">
                   <div className="flex gap-4">
-                    <div className="w-8 h-8 rounded-full bg-zh-primary text-white flex items-center justify-center font-bold shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-us-primary text-white flex items-center justify-center font-bold shrink-0">
                       1
                     </div>
                     <div>
@@ -342,7 +342,7 @@ export default function AffiliateApplyPage() {
                     </div>
                   </div>
                   <div className="flex gap-4">
-                    <div className="w-8 h-8 rounded-full bg-zh-primary text-white flex items-center justify-center font-bold shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-us-primary text-white flex items-center justify-center font-bold shrink-0">
                       2
                     </div>
                     <div>
@@ -353,7 +353,7 @@ export default function AffiliateApplyPage() {
                     </div>
                   </div>
                   <div className="flex gap-4">
-                    <div className="w-8 h-8 rounded-full bg-zh-primary text-white flex items-center justify-center font-bold shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-us-primary text-white flex items-center justify-center font-bold shrink-0">
                       3
                     </div>
                     <div>
@@ -377,7 +377,7 @@ export default function AffiliateApplyPage() {
                     className="glass-content-card p-4 text-sm bg-white/40"
                   >
                     <p className="italic text-gray-600 mb-2">"{t.text}"</p>
-                    <p className="font-bold text-zh-headline">
+                    <p className="font-bold text-us-headline">
                       — {t.author},{" "}
                       <span className="font-normal text-gray-500">
                         {t.role}
@@ -422,7 +422,7 @@ export default function AffiliateApplyPage() {
                 className="glass-content-card p-8 lg:p-10"
               >
                 <div className="mb-8">
-                  <h2 className="text-3xl font-heading font-bold text-zh-headline">
+                  <h2 className="text-3xl font-heading font-bold text-us-headline">
                     Application Form
                   </h2>
                   <p className="text-gray-500 mt-2">
@@ -548,7 +548,7 @@ export default function AffiliateApplyPage() {
                       I agree to the{" "}
                       <Link
                         href="/legal/terms"
-                        className="text-zh-primary font-semibold hover:underline"
+                        className="text-us-primary font-semibold hover:underline"
                       >
                         Affiliate Terms & Conditions
                       </Link>
@@ -565,7 +565,7 @@ export default function AffiliateApplyPage() {
 
                   <Button
                     type="submit"
-                    className="w-full bg-zh-primary hover:bg-zh-primary-hover text-white font-bold py-6 text-lg rounded-xl shadow-lg hover:shadow-zh-primary/25 transition-all"
+                    className="w-full bg-us-primary hover:bg-us-secondary text-white font-bold py-6 text-lg rounded-xl shadow-lg hover:shadow-us-primary/25 transition-all"
                     disabled={loading}
                   >
                     {loading ? (

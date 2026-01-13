@@ -43,8 +43,8 @@ interface DashboardStatsProps {
 const colorConfig = {
   primary: {
     bg: "bg-red-50",
-    icon: "text-zh-primary",
-    trend: "text-zh-primary",
+    icon: "text-us-primary",
+    trend: "text-us-primary",
   },
   purple: {
     bg: "bg-purple-50",
@@ -147,7 +147,7 @@ export function DashboardStats({
 
             <div>
               <motion.p
-                className="text-2xl font-bold text-zh-headline font-heading"
+                className="text-2xl font-bold text-us-headline font-heading"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: index * 0.1 + 0.2 }}

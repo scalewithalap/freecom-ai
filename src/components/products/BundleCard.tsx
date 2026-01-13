@@ -16,6 +16,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCartStore } from "@/lib/store/cart-store";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { formatPrice } from "@/lib/currency";
 
 interface BundleProduct {
   id: string;
@@ -55,6 +57,7 @@ export function BundleCard({
 }: BundleCardProps) {
   const { addItem, isInCart } = useCartStore();
   const inCart = isInCart(bundle.id);
+  const currency = useCurrency();
 
   // Check if bundle is exclusive and user is not a subscriber
   const isExclusive = bundle.is_subscriber_exclusive === true;
@@ -111,7 +114,7 @@ export function BundleCard({
     });
 
     toast.success(
-      `${bundle.name} ($${bundle.price.toFixed(2)}) has been added to cart.`
+      `${bundle.name} (${formatPrice(bundle.price, currency)}) has been added to cart.`
     );
   };
 
@@ -129,13 +132,13 @@ export function BundleCard({
           {/* Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
             {isExclusive && (
-              <Badge className="bg-linear-to-r from-zh-primary to-[#9B4DFF] text-white border-0 flex items-center gap-1 font-semibold">
+              <Badge className="bg-linear-to-r from-us-primary to-[#9B4DFF] text-white border-0 flex items-center gap-1 font-semibold">
                 <Crown className="w-3 h-3 fill-current" />
                 Premium Only
               </Badge>
             )}
             {bundle.bestseller && (
-              <Badge className="bg-zh-primary text-white border-0 flex items-center gap-1 font-semibold">
+              <Badge className="bg-us-primary text-white border-0 flex items-center gap-1 font-semibold">
                 <Flame className="w-3 h-3 fill-current" />
                 Bestseller
               </Badge>
@@ -149,7 +152,7 @@ export function BundleCard({
           </div>
 
           {bundle.savings_percent > 0 && (
-            <Badge className="absolute top-3 right-3 z-10 bg-zh-primary text-white backdrop-blur-sm border-0 text-xs font-semibold">
+            <Badge className="absolute top-3 right-3 z-10 bg-us-primary text-white backdrop-blur-sm border-0 text-xs font-semibold">
               {bundle.savings_percent}% OFF
             </Badge>
           )}
@@ -173,12 +176,12 @@ export function BundleCard({
         {/* Content */}
         <div className="p-5">
           {/* Title */}
-          <h3 className="font-heading font-bold text-zh-headline text-[22px] group-hover:text-zh-primary transition-colors line-clamp-1">
+          <h3 className="font-heading font-bold text-us-headline text-[22px] group-hover:text-us-primary transition-colors line-clamp-1">
             {bundle.name}
           </h3>
 
           {/* Description */}
-          <p className="text-md text-zh-body mt-0.5 mb-2.5 line-clamp-2">
+          <p className="text-md text-us-body mt-0.5 mb-2.5 line-clamp-2">
             {bundle.short_description || bundle.description}
           </p>
 
@@ -234,7 +237,7 @@ export function BundleCard({
                 </div>
               )}
             </div>
-            <span className="text-sm text-zh-body">
+            <span className="text-sm text-us-body">
               Included {bundle.product_count} products.
             </span>
           </div>
@@ -242,12 +245,12 @@ export function BundleCard({
           {/* Price */}
           <div className="flex items-center justify-between pt-4 border-t">
             <div className="flex items-center gap-2">
-              <span className="font-heading font-bold text-xl text-zh-headline">
-                ${bundle.price}
+              <span className="font-heading font-bold text-xl text-us-headline">
+                {formatPrice(bundle.price, currency)}
               </span>
               {bundle.total_value > bundle.price && (
                 <span className="text-sm text-gray-400 line-through">
-                  ${bundle.total_value}
+                  {formatPrice(bundle.total_value, currency)}
                 </span>
               )}
             </div>
@@ -255,7 +258,7 @@ export function BundleCard({
             {bundle.savings > 0 && (
               <Badge className="bg-green-100 text-green-700 border-0">
                 <Gift className="w-3 h-3 mr-1" />
-                Save ${bundle.savings}
+                Save {formatPrice(bundle.savings, currency)}
               </Badge>
             )}
           </div>
@@ -276,7 +279,7 @@ export function BundleCard({
                 className={`w-full ${
                   inCart
                     ? "bg-green-600 hover:bg-green-700"
-                    : "bg-zh-primary hover:bg-zh-primary-hover"
+                    : "bg-us-primary hover:bg-us-secondary"
                 } text-white font-semibold transition-colors`}
               >
                 <ShoppingCart className="w-4 h-4" />

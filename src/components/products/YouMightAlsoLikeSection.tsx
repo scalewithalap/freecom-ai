@@ -102,11 +102,11 @@ export function YouMightAlsoLikeSection({
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-zh-primary/10 rounded-lg flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-zh-primary" />
+          <div className="w-10 h-10 bg-us-primary/10 rounded-lg flex items-center justify-center">
+            <Sparkles className="w-5 h-5 text-us-primary" />
           </div>
           <div>
-            <h2 className="font-heading text-xl md:text-2xl font-bold text-zh-headline">
+            <h2 className="font-heading text-xl md:text-2xl font-bold text-us-headline">
               You Might Also Like
             </h2>
             <p className="text-sm text-gray-500">
@@ -116,7 +116,7 @@ export function YouMightAlsoLikeSection({
         </div>
         <Link
           href={`/shop?category=${category}`}
-          className="text-zh-primary font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
+          className="text-us-primary font-semibold hover:text-purple-600 transition-colors flex items-center gap-1"
         >
           View All <ArrowRight className="w-4 h-4" />
         </Link>

@@ -227,7 +227,7 @@ export const siteConfig = {
 
   // Asset URLs (replace files in /public folder)
   assets: {
-    logo: `${normalizedUrl}/Logo.png`,
+    logo: `${normalizedUrl}/logo.png`,
     logoSmall: `${normalizedUrl}/icon-512x512.png`,
     favicon: `${normalizedUrl}/icon-512x512.png`,
     socialAvatar: `${normalizedUrl}/icon-512x512.png`,

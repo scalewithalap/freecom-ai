@@ -1,8 +1,8 @@
 // Service Worker for PWA functionality
 // Handles caching, push notifications, and offline support
 
-const STATIC_CACHE = "zh-static-v1";
-const DYNAMIC_CACHE = "zh-dynamic-v1";
+const STATIC_CACHE = "us-static-v1";
+const DYNAMIC_CACHE = "us-dynamic-v1";
 
 // Assets to cache immediately on install
 const STATIC_ASSETS = [
@@ -10,7 +10,7 @@ const STATIC_ASSETS = [
   "/manifest.json",
   "/icon-192x192.png",
   "/icon-512x512.png",
-  "/Logo.png",
+  "/logo.png",
 ];
 
 // Install event - cache static assets

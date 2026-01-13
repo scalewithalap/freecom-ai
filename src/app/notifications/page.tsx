@@ -106,7 +106,7 @@ const NotificationIcon = ({ type }: { type: string }) => {
     case "promo":
       return <Gift className={`${iconClass} text-green-500`} />;
     case "download_ready":
-      return <Download className={`${iconClass} text-zh-primary`} />;
+      return <Download className={`${iconClass} text-us-primary`} />;
     case "referral":
       return <Users className={`${iconClass} text-orange-500`} />;
     default:
@@ -124,7 +124,7 @@ const AnnouncementIcon = ({ category }: { category: string }) => {
     case "billing":
       return <CreditCard className={`${iconClass} text-green-500`} />;
     case "updates":
-      return <Megaphone className={`${iconClass} text-zh-primary`} />;
+      return <Megaphone className={`${iconClass} text-us-primary`} />;
     case "maintenance":
       return <Wrench className={`${iconClass} text-amber-500`} />;
     default:
@@ -453,7 +453,7 @@ export default function NotificationsPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-linear-to-b from-rose-50 to-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -492,7 +492,7 @@ export default function NotificationsPage() {
                   onClick={() => setActiveFilter(filter.value)}
                   className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                     activeFilter === filter.value
-                      ? "bg-zh-primary text-white"
+                      ? "bg-us-primary text-white"
                       : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
                   }`}
                 >
@@ -539,7 +539,7 @@ export default function NotificationsPage() {
                 /* Message View */
                 <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
                   {/* Conversation Header */}
-                  <div className="px-6 py-4 border-b bg-linear-to-r from-zh-primary/5 to-purple-500/5 flex items-center gap-4">
+                  <div className="px-6 py-4 border-b bg-linear-to-r from-us-primary/5 to-purple-500/5 flex items-center gap-4">
                     <button
                       onClick={closeSupportConversation}
                       className="p-2 hover:bg-white/70 rounded-lg transition-colors"
@@ -570,7 +570,7 @@ export default function NotificationsPage() {
                   <div className="p-6 max-h-[500px] overflow-y-auto space-y-4">
                     {supportLoading ? (
                       <div className="flex justify-center py-8">
-                        <Loader2 className="w-6 h-6 animate-spin text-zh-primary" />
+                        <Loader2 className="w-6 h-6 animate-spin text-us-primary" />
                       </div>
                     ) : supportMessages.length === 0 ? (
                       <p className="text-center text-gray-500 py-8">
@@ -602,11 +602,11 @@ export default function NotificationsPage() {
                             <div
                               className={`max-w-[80%] rounded-xl px-4 py-3 ${
                                 msg.sender_type === "customer"
-                                  ? "bg-purple-600/10 text-zh-headline"
-                                  : "bg-gray-100 text-zh-headline"
+                                  ? "bg-purple-600/10 text-us-headline"
+                                  : "bg-gray-100 text-us-headline"
                               }`}
                             >
-                              <p className="text-xs font-medium text-zh-primary mb-1">
+                              <p className="text-xs font-medium text-us-primary mb-1">
                                 {msg.sender_type === "customer"
                                   ? "You"
                                   : supportAgentName}
@@ -653,7 +653,7 @@ export default function NotificationsPage() {
                           disabled={
                             !supportReplyContent.trim() || supportReplyLoading
                           }
-                          className="bg-zh-primary hover:bg-[#a00000] h-auto"
+                          className="bg-us-primary hover:bg-[#a00000] h-auto"
                         >
                           {supportReplyLoading ? (
                             <Loader2 className="w-5 h-5 animate-spin" />
@@ -683,7 +683,7 @@ export default function NotificationsPage() {
                     onClick={() => openSupportConversation(conv)}
                     className={`w-full bg-white rounded-2xl border p-6 text-left transition-all hover:shadow-md shadow-sm ${
                       conv.unreadCount > 0
-                        ? "border-zh-primary/20 shadow-sm"
+                        ? "border-us-primary/20 shadow-sm"
                         : "border-gray-200"
                     }`}
                   >
@@ -691,11 +691,11 @@ export default function NotificationsPage() {
                       <div
                         className={`shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${
                           conv.unreadCount > 0
-                            ? "bg-zh-primary/10"
+                            ? "bg-us-primary/10"
                             : "bg-gray-100"
                         }`}
                       >
-                        <MessageCircle className="w-5 h-5 text-zh-primary" />
+                        <MessageCircle className="w-5 h-5 text-us-primary" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-3 mb-1">
@@ -710,7 +710,7 @@ export default function NotificationsPage() {
                               {conv.subject || "Support Conversation"}
                             </h3>
                             {conv.unreadCount > 0 && (
-                              <Badge className="bg-zh-primary text-white text-xs">
+                              <Badge className="bg-us-primary text-white text-xs">
                                 {conv.unreadCount} new
                               </Badge>
                             )}
@@ -774,14 +774,14 @@ export default function NotificationsPage() {
                   <div
                     key={`${item.itemType}-${item.id}`}
                     className={`bg-white rounded-2xl border border-gray-200 shadow-sm p-6 transition-all hover:shadow-md ${
-                      !item.is_read ? "border-zh-primary/20" : "border-gray-100"
+                      !item.is_read ? "border-us-primary/20" : "border-gray-100"
                     }`}
                   >
                     <div className="flex gap-4">
                       {/* Icon */}
                       <div
                         className={`shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${
-                          !item.is_read ? "bg-zh-primary/10" : "bg-gray-100"
+                          !item.is_read ? "bg-us-primary/10" : "bg-gray-100"
                         }`}
                       >
                         {item.itemType === "announcement" ? (
@@ -801,7 +801,7 @@ export default function NotificationsPage() {
                           <div className="flex items-center gap-2 flex-wrap">
                             {item.itemType === "announcement" &&
                               (item as Announcement).is_pinned && (
-                                <Pin className="w-4 h-4 text-zh-primary" />
+                                <Pin className="w-4 h-4 text-us-primary" />
                               )}
                             <h3
                               className={`font-semibold ${
@@ -813,7 +813,7 @@ export default function NotificationsPage() {
                               {item.title}
                             </h3>
                             {!item.is_read && (
-                              <Badge className="bg-zh-primary text-white text-xs">
+                              <Badge className="bg-us-primary text-white text-xs">
                                 New
                               </Badge>
                             )}
@@ -861,7 +861,7 @@ export default function NotificationsPage() {
                                 variant="secondary"
                                 size="sm"
                                 onClick={() => handleMarkRead(item)}
-                                className="bg-purple-600 hover:bg-zh-primary h-8"
+                                className="bg-purple-600 hover:bg-us-primary h-8"
                               >
                                 View Details →
                               </Button>
@@ -923,7 +923,7 @@ export default function NotificationsPage() {
               <Button
                 onClick={handleSubmitReply}
                 disabled={replyLoading || !replyContent.trim()}
-                className="bg-zh-primary hover:bg-[#a00000]"
+                className="bg-us-primary hover:bg-[#a00000]"
               >
                 {replyLoading ? (
                   <>

@@ -516,7 +516,7 @@ export default function SalesTickerAdmin() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
       </div>
     );
   }
@@ -530,7 +530,7 @@ export default function SalesTickerAdmin() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -556,8 +556,8 @@ export default function SalesTickerAdmin() {
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-linear-to-br from-zh-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
-                    <ShoppingBag className="w-5 h-5 text-zh-primary" />
+                  <div className="w-10 h-10 bg-linear-to-br from-us-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
+                    <ShoppingBag className="w-5 h-5 text-us-primary" />
                   </div>
                   <div>
                     <h2 className="font-heading font-bold text-xl">
@@ -746,7 +746,7 @@ export default function SalesTickerAdmin() {
                         }
                         className={`p-3 rounded-lg border-2 text-sm font-medium transition-all ${
                           tickerSettings.position === pos.value
-                            ? "border-zh-primary bg-zh-primary/5 text-zh-primary"
+                            ? "border-us-primary bg-us-primary/5 text-us-primary"
                             : "border-gray-200 hover:border-gray-300 text-gray-600"
                         }`}
                       >
@@ -843,7 +843,7 @@ export default function SalesTickerAdmin() {
                 <Button
                   onClick={handleSaveSettings}
                   disabled={savingSettings}
-                  className="w-full bg-zh-primary hover:bg-purple-600"
+                  className="w-full bg-us-primary hover:bg-purple-600"
                 >
                   {savingSettings ? (
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -862,8 +862,8 @@ export default function SalesTickerAdmin() {
             <div className="bg-white rounded-xl p-6 shadow-sm top-4">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-linear-to-br from-zh-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
-                    <Eye className="w-4 h-4 text-zh-primary" />
+                  <div className="w-8 h-8 bg-linear-to-br from-us-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
+                    <Eye className="w-4 h-4 text-us-primary" />
                   </div>
                   <div>
                     <h3 className="font-heading font-bold text-lg">
@@ -925,7 +925,7 @@ export default function SalesTickerAdmin() {
                           key={pos}
                           className={`absolute w-3 h-3 rounded-full transition-all ${
                             tickerSettings.position === pos
-                              ? "bg-zh-primary ring-2 ring-zh-primary/30"
+                              ? "bg-us-primary ring-2 ring-us-primary/30"
                               : "bg-gray-300"
                           } ${
                             pos === "bottom-left"
@@ -950,7 +950,7 @@ export default function SalesTickerAdmin() {
                         >
                           <div className="bg-white rounded-lg shadow-xl border border-gray-100 p-3 text-xs">
                             <div className="flex items-start gap-2">
-                              <div className="w-8 h-8 bg-linear-to-br from-zh-primary to-purple-600 rounded flex items-center justify-center shrink-0">
+                              <div className="w-8 h-8 bg-linear-to-br from-us-primary to-purple-600 rounded flex items-center justify-center shrink-0">
                                 <ShoppingBag className="w-4 h-4 text-white" />
                               </div>
                               <div className="min-w-0 flex-1">
@@ -964,7 +964,7 @@ export default function SalesTickerAdmin() {
                                   </span>{" "}
                                   just purchased
                                 </p>
-                                <p className="font-bold text-zh-primary truncate mt-0.5">
+                                <p className="font-bold text-us-primary truncate mt-0.5">
                                   {
                                     previewNotifications[previewIndex]
                                       .product_name
@@ -975,7 +975,7 @@ export default function SalesTickerAdmin() {
                             {/* Mini progress bar */}
                             <div className="h-0.5 bg-gray-100 mt-2 rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-linear-to-r from-zh-primary to-purple-600 transition-all ease-linear"
+                                className="h-full bg-linear-to-r from-us-primary to-purple-600 transition-all ease-linear"
                                 style={{
                                   width: isPreviewAnimating ? "0%" : "100%",
                                   transitionDuration: isPreviewAnimating
@@ -1049,7 +1049,7 @@ export default function SalesTickerAdmin() {
                       onClick={() =>
                         setIsProductDropdownOpen(!isProductDropdownOpen)
                       }
-                      className="w-full flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-lg bg-white hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary transition-colors text-left"
+                      className="w-full flex items-center justify-between px-3 py-2.5 border border-gray-200 rounded-lg bg-white hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary transition-colors text-left"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         {newProductName ? (
@@ -1095,7 +1095,7 @@ export default function SalesTickerAdmin() {
                                 }}
                                 className="w-full px-3 py-2.5 text-left hover:bg-gray-50 flex items-center gap-2 transition-colors"
                               >
-                                <ShoppingBag className="w-4 h-4 text-zh-primary" />
+                                <ShoppingBag className="w-4 h-4 text-us-primary" />
                                 <span className="text-gray-700">{p.name}</span>
                               </button>
                             ))}
@@ -1143,7 +1143,7 @@ export default function SalesTickerAdmin() {
                   disabled={
                     addingEntry || !newLocation.trim() || !newProductName.trim()
                   }
-                  className="w-full bg-zh-primary hover:bg-purple-600"
+                  className="w-full bg-us-primary hover:bg-purple-600"
                 >
                   {addingEntry ? (
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -1221,7 +1221,7 @@ export default function SalesTickerAdmin() {
                                 }}
                                 className="w-full px-3 py-2.5 text-left hover:bg-gray-50 flex items-center gap-2 transition-colors"
                               >
-                                <ShoppingBag className="w-4 h-4 text-zh-primary" />
+                                <ShoppingBag className="w-4 h-4 text-us-primary" />
                                 <span className="text-gray-700">{p.name}</span>
                               </button>
                             ))}
@@ -1321,7 +1321,7 @@ export default function SalesTickerAdmin() {
 
           {tickerLoading ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="w-6 h-6 text-zh-primary animate-spin" />
+              <Loader2 className="w-6 h-6 text-us-primary animate-spin" />
             </div>
           ) : tickerEntries.length > 0 ? (
             <div className="space-y-2 max-h-[400px] overflow-y-auto">
@@ -1338,7 +1338,7 @@ export default function SalesTickerAdmin() {
                     <p className="text-sm text-gray-800 truncate">
                       <span className="font-medium">{entry.location}</span>
                       <span className="text-gray-400 mx-1">→</span>
-                      <span className="text-zh-primary font-semibold">
+                      <span className="text-us-primary font-semibold">
                         {entry.product_name}
                       </span>
                     </p>

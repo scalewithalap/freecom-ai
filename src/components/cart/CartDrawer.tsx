@@ -25,6 +25,8 @@ import {
 } from "@/components/ui/sheet";
 import { useCartStore } from "@/lib/store/cart-store";
 import { useVolumeTierStore } from "@/lib/store/volume-tier-store";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { formatPrice } from "@/lib/currency";
 
 export function CartDrawer() {
   const {
@@ -39,6 +41,7 @@ export function CartDrawer() {
     getFinalTotal,
   } = useCartStore();
   const { fetchTiers } = useVolumeTierStore();
+  const currency = useCurrency();
   const total = getTotal();
   const savings = getSavings();
   const volumeDiscount = getVolumeDiscount();
@@ -57,19 +60,19 @@ export function CartDrawer() {
         className="w-full sm:max-w-[480px] p-0 border-l border-white/10 bg-linear-to-b from-white via-white to-gray-50/80 backdrop-blur-xl flex flex-col overflow-hidden"
       >
         {/* Decorative gradient orbs */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-zh-primary/5 to-purple-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-purple-600/5 to-(--zh-primary)/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-us-primary/5 to-purple-600/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-linear-to-tr from-purple-600/5 to-(--us-primary)/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
         {/* Header */}
         <SheetHeader className="relative px-6 pt-6 pb-4 border-b border-gray-100">
           <div className="flex items-center justify-between">
-            <SheetTitle className="font-heading text-2xl font-bold text-zh-headline flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-zh-headline to-[#333] flex items-center justify-center shadow-lg shadow-black/20">
+            <SheetTitle className="font-heading text-2xl font-bold text-us-headline flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-linear-to-br from-us-headline to-[#333] flex items-center justify-center shadow-lg shadow-black/20">
                 <ShoppingBag className="w-5 h-5 text-white" />
               </div>
               Your Cart
               {items.length > 0 && (
-                <span className="ml-1 px-2.5 py-0.5 bg-zh-primary text-white text-sm font-bold rounded-full">
+                <span className="ml-1 px-2.5 py-0.5 bg-us-primary text-white text-sm font-bold rounded-full">
                   {items.length}
                 </span>
               )}
@@ -82,12 +85,12 @@ export function CartDrawer() {
           <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
             <div className="relative mb-8">
               {/* Animated rings */}
-              <div className="absolute inset-0 w-32 h-32 rounded-full bg-linear-to-r from-zh-primary/10 to-purple-600/10 animate-pulse" />
+              <div className="absolute inset-0 w-32 h-32 rounded-full bg-linear-to-r from-us-primary/10 to-purple-600/10 animate-pulse" />
               <div className="relative w-32 h-32 rounded-full bg-linear-to-br from-gray-100 to-gray-50 flex items-center justify-center shadow-inner">
                 <ShoppingBag className="w-14 h-14 text-gray-300" />
               </div>
             </div>
-            <h3 className="font-heading text-2xl font-bold text-zh-headline mb-3">
+            <h3 className="font-heading text-2xl font-bold text-us-headline mb-3">
               Your cart is empty
             </h3>
             <p className="text-gray-500 text-center mb-8 max-w-[280px]">
@@ -96,7 +99,7 @@ export function CartDrawer() {
             <Button
               onClick={closeCart}
               asChild
-              className="bg-linear-to-r from-zh-primary to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-semibold px-8 py-6 rounded-2xl shadow-lg shadow-(--zh-primary)/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5"
+              className="bg-linear-to-r from-us-primary to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-semibold px-8 py-6 rounded-2xl shadow-lg shadow-(--us-primary)/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5"
             >
               <Link href="/shop">
                 <Sparkles className="w-5 h-5 mr-2" />
@@ -140,25 +143,29 @@ export function CartDrawer() {
 
                       {/* Product Info */}
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-semibold text-zh-headline truncate mb-1">
+                        <h4 className="font-semibold text-us-headline truncate mb-1">
                           {item.product.name}
                         </h4>
                         <div className="flex items-center gap-2">
-                          <span className="text-lg font-bold text-zh-primary">
-                            ${item.product.price}
+                          <span className="text-lg font-bold text-us-primary">
+                            {formatPrice(item.product.price, currency)}
                           </span>
                           {item.product.originalPrice && (
                             <span className="text-sm text-gray-400 line-through">
-                              ${item.product.originalPrice}
+                              {formatPrice(
+                                item.product.originalPrice,
+                                currency
+                              )}
                             </span>
                           )}
                         </div>
                         {item.product.originalPrice && (
                           <span className="inline-block mt-1 text-xs font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
-                            Save $
-                            {(
-                              item.product.originalPrice - item.product.price
-                            ).toFixed(0)}
+                            Save{" "}
+                            {formatPrice(
+                              item.product.originalPrice - item.product.price,
+                              currency
+                            )}
                           </span>
                         )}
                       </div>
@@ -187,7 +194,7 @@ export function CartDrawer() {
                   </div>
                   <div>
                     <p className="font-bold text-green-700">
-                      You&apos;re saving ${savings.toFixed(2)}!
+                      You're saving {formatPrice(savings, currency)}!
                     </p>
                     <p className="text-xs text-green-600">
                       Great choice on these deals
@@ -265,7 +272,7 @@ export function CartDrawer() {
               <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-gray-500">Subtotal</span>
-                  <span className="font-medium text-zh-headline">
+                  <span className="font-medium text-us-headline">
                     ${(total + savings).toFixed(2)}
                   </span>
                 </div>
@@ -291,10 +298,10 @@ export function CartDrawer() {
                 )}
                 <div className="h-px bg-linear-to-r from-transparent via-gray-200 to-transparent" />
                 <div className="flex justify-between items-center">
-                  <span className="font-heading font-bold text-lg text-zh-headline">
+                  <span className="font-heading font-bold text-lg text-us-headline">
                     Total
                   </span>
-                  <span className="font-heading font-bold text-2xl bg-linear-to-r from-zh-primary to-[#FF6B6B] bg-clip-text text-transparent">
+                  <span className="font-heading font-bold text-2xl bg-linear-to-r from-us-primary to-[#FF6B6B] bg-clip-text text-transparent">
                     ${finalTotal.toFixed(2)}
                   </span>
                 </div>
@@ -319,7 +326,7 @@ export function CartDrawer() {
               {/* Checkout Button */}
               <Button
                 asChild
-                className="w-full bg-linear-to-r from-zh-primary to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-bold py-7 text-lg rounded-2xl shadow-lg shadow-(--zh-primary)/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5 group"
+                className="w-full bg-linear-to-r from-us-primary to-[#FF6B6B] hover:from-purple-600 hover:to-[#9B4DFF] text-white font-bold py-7 text-lg rounded-2xl shadow-lg shadow-(--us-primary)/20 hover:shadow-purple-600/20 transition-all duration-300 hover:-translate-y-0.5 group"
               >
                 <Link href="/checkout" onClick={closeCart}>
                   <Check className="w-5 h-5 mr-2" />
@@ -331,7 +338,7 @@ export function CartDrawer() {
               {/* Continue Shopping */}
               <button
                 onClick={closeCart}
-                className="w-full py-3 text-center text-sm font-medium text-gray-500 hover:text-zh-primary transition-colors duration-200"
+                className="w-full py-3 text-center text-sm font-medium text-gray-500 hover:text-us-primary transition-colors duration-200"
               >
                 Continue Shopping
               </button>

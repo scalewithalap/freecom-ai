@@ -64,7 +64,7 @@ export default function AdminCustomersPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -78,7 +78,7 @@ export default function AdminCustomersPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -114,7 +114,7 @@ export default function AdminCustomersPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <p className="text-sm text-gray-500">Total Customers</p>
-            <p className="font-heading text-2xl font-bold text-zh-headline">
+            <p className="font-heading text-2xl font-bold text-us-headline">
               {customers.length}
             </p>
           </div>
@@ -145,7 +145,7 @@ export default function AdminCustomersPage() {
         <div className="bg-white rounded-xl shadow-sm overflow-hidden">
           <div className="p-6 border-b border-gray-100">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading text-lg font-bold text-zh-headline">
+              <h2 className="font-heading text-lg font-bold text-us-headline">
                 All Customers
               </h2>
               <div className="relative w-64">

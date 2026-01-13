@@ -38,7 +38,7 @@ export default function RolesPage() {
   const [formData, setFormData] = useState({
     name: "",
     description: "",
-    permissions: [] as string[]
+    permissions: [] as string[],
   });
 
   useEffect(() => {
@@ -61,7 +61,9 @@ export default function RolesPage() {
 
   const handleSubmit = async () => {
     try {
-      const url = editingRole ? `/api/admin/roles/${editingRole.id}` : "/api/admin/roles";
+      const url = editingRole
+        ? `/api/admin/roles/${editingRole.id}`
+        : "/api/admin/roles";
       const method = editingRole ? "PUT" : "POST";
 
       const res = await fetch(url, {
@@ -106,17 +108,17 @@ export default function RolesPage() {
     setFormData({
       name: role.name,
       description: role.description || "",
-      permissions: role.permissions || []
+      permissions: role.permissions || [],
     });
     setIsDialogOpen(true);
   };
 
   const togglePermission = (perm: string) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       permissions: prev.permissions.includes(perm)
-        ? prev.permissions.filter(p => p !== perm)
-        : [...prev.permissions, perm]
+        ? prev.permissions.filter((p) => p !== perm)
+        : [...prev.permissions, perm],
     }));
   };
 
@@ -128,7 +130,14 @@ export default function RolesPage() {
           title="Role Manager"
           subtitle="Define access levels and permissions"
           actions={
-            <Button onClick={() => { setEditingRole(null); setFormData({ name: "", description: "", permissions: [] }); setIsDialogOpen(true); }} className="bg-zh-primary text-white">
+            <Button
+              onClick={() => {
+                setEditingRole(null);
+                setFormData({ name: "", description: "", permissions: [] });
+                setIsDialogOpen(true);
+              }}
+              className="bg-us-primary text-white"
+            >
               <Plus className="w-4 h-4 mr-2" /> New Role
             </Button>
           }
@@ -137,28 +146,43 @@ export default function RolesPage() {
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle>{editingRole ? "Edit Role" : "Create New Role"}</DialogTitle>
+              <DialogTitle>
+                {editingRole ? "Edit Role" : "Create New Role"}
+              </DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid gap-2">
                 <Label>Role Name</Label>
-                <Input value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
+                <Input
+                  value={formData.name}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
+                />
               </div>
               <div className="grid gap-2">
                 <Label>Description</Label>
-                <Input value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} />
+                <Input
+                  value={formData.description}
+                  onChange={(e) =>
+                    setFormData({ ...formData, description: e.target.value })
+                  }
+                />
               </div>
               <div className="grid gap-2">
                 <Label>Permissions</Label>
                 <div className="grid grid-cols-2 gap-4 border p-4 rounded-lg bg-gray-50 h-60 overflow-y-auto">
-                  {AVAILABLE_PERMISSIONS.map(perm => (
+                  {AVAILABLE_PERMISSIONS.map((perm) => (
                     <div key={perm.id} className="flex items-center space-x-2">
                       <Checkbox
                         id={perm.id}
                         checked={formData.permissions.includes(perm.id)}
                         onCheckedChange={() => togglePermission(perm.id)}
                       />
-                      <label htmlFor={perm.id} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                      <label
+                        htmlFor={perm.id}
+                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                      >
                         {perm.label}
                       </label>
                     </div>
@@ -167,29 +191,51 @@ export default function RolesPage() {
               </div>
             </div>
             <DialogFooter>
-              <Button onClick={handleSubmit} className="bg-zh-primary">Save Role</Button>
+              <Button onClick={handleSubmit} className="bg-us-primary">
+                Save Role
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
-        {loading ? <Loader2 className="w-8 h-8 animate-spin mx-auto mt-10" /> : (
+        {loading ? (
+          <Loader2 className="w-8 h-8 animate-spin mx-auto mt-10" />
+        ) : (
           <div className="grid gap-4">
-            {roles.map(role => (
-              <div key={role.id} className="bg-white p-4 rounded-xl shadow-sm border flex items-center justify-between">
+            {roles.map((role) => (
+              <div
+                key={role.id}
+                className="bg-white p-4 rounded-xl shadow-sm border flex items-center justify-between"
+              >
                 <div>
                   <h3 className="font-bold flex items-center gap-2">
                     {role.name}
-                    {role.is_system && <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">System</span>}
+                    {role.is_system && (
+                      <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">
+                        System
+                      </span>
+                    )}
                   </h3>
                   <p className="text-sm text-gray-500">{role.description}</p>
-                  <p className="text-xs text-gray-400 mt-1">{role.permissions.length} permissions</p>
+                  <p className="text-xs text-gray-400 mt-1">
+                    {role.permissions.length} permissions
+                  </p>
                 </div>
                 <div className="flex gap-2">
-                  <Button variant="outline" size="sm" onClick={() => openEdit(role)}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => openEdit(role)}
+                  >
                     <Edit className="w-4 h-4" />
                   </Button>
                   {!role.is_system && (
-                    <Button variant="outline" size="sm" onClick={() => handleDelete(role.id)} className="text-red-500 hover:text-red-600">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleDelete(role.id)}
+                      className="text-red-500 hover:text-red-600"
+                    >
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   )}

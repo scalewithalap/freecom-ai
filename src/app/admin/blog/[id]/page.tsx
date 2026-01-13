@@ -260,7 +260,7 @@ export default function EditBlogPost({
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -274,7 +274,7 @@ export default function EditBlogPost({
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -297,7 +297,7 @@ export default function EditBlogPost({
               </Button>
             </Link>
             <div>
-              <h1 className="font-heading text-3xl font-bold text-zh-headline">
+              <h1 className="font-heading text-3xl font-bold text-us-headline">
                 Edit Blog Post
               </h1>
               <p className="text-gray-600">Update your article</p>
@@ -570,7 +570,7 @@ export default function EditBlogPost({
                   <Button
                     onClick={() => handleSave(true)}
                     disabled={saving}
-                    className="flex-1 bg-zh-primary hover:bg-purple-600"
+                    className="flex-1 bg-us-primary hover:bg-purple-600"
                   >
                     {saving ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -670,7 +670,7 @@ export default function EditBlogPost({
                 </div>
               ) : (
                 <label className="block cursor-pointer">
-                  <div className="border-2 border-dashed border-gray-200 rounded-lg p-6 text-center hover:border-zh-primary transition-colors">
+                  <div className="border-2 border-dashed border-gray-200 rounded-lg p-6 text-center hover:border-us-primary transition-colors">
                     {uploading ? (
                       <Loader2 className="w-8 h-8 animate-spin mx-auto text-gray-400" />
                     ) : (

@@ -19,14 +19,18 @@ import { siteConfig } from "@/lib/site-config";
 
 interface SubscriptionCancelledEmailProps {
   customerName?: string;
+  primaryColor?: string;
 }
 
 const baseUrl = siteConfig.url;
 
 export function SubscriptionCancelledEmail({
   customerName,
+  primaryColor = "#CB0000",
 }: SubscriptionCancelledEmailProps) {
   const name = customerName || "Member";
+  const buttonStyle = { ...button, backgroundColor: primaryColor };
+  const linkStyle = { ...link, color: primaryColor };
 
   return (
     <Html>
@@ -67,7 +71,7 @@ export function SubscriptionCancelledEmail({
           </Text>
 
           <Section style={buttonContainer}>
-            <Button style={button} href={`${baseUrl}/account`}>
+            <Button style={buttonStyle} href={`${baseUrl}/account`}>
               Resubscribe to Premium
             </Button>
           </Section>
@@ -86,11 +90,11 @@ export function SubscriptionCancelledEmail({
           <Hr style={hr} />
 
           <Text style={footerLinks}>
-            <Link href={`${baseUrl}`} style={link}>
+            <Link href={`${baseUrl}`} style={linkStyle}>
               Website
             </Link>
             {" | "}
-            <Link href={`${baseUrl}/shop`} style={link}>
+            <Link href={`${baseUrl}/shop`} style={linkStyle}>
               Shop
             </Link>
           </Text>

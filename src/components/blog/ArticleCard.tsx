@@ -94,21 +94,21 @@ export function ArticleCard({
               {categoryLabel && (
                 <Badge
                   variant="outline"
-                  className="text-zh-primary border-zh-primary/30 capitalize text-sm"
+                  className="text-us-primary border-us-primary/30 capitalize text-sm"
                 >
                   <Package className="w-4 h-4" />
                   {categoryLabel}
                 </Badge>
               )}
             </div>
-            <h3 className="font-heading font-bold text-2xl text-zh-headline mb-2 group-hover:text-purple-600 transition-colors">
+            <h3 className="font-heading font-bold text-2xl text-us-headline mb-2 group-hover:text-purple-600 transition-colors">
               {post.title}
             </h3>
-            <p className="text-(--zh-body)/70 line-clamp-2">{post.excerpt}</p>
+            <p className="text-(--us-body)/70 line-clamp-2">{post.excerpt}</p>
           </div>
 
           <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-200">
-            <div className="flex items-center gap-3 text-sm text-(--zh-body)/60">
+            <div className="flex items-center gap-3 text-sm text-(--us-body)/60">
               <span className="flex items-center gap-1">
                 <User className="w-4 h-4" />
                 {post.author}
@@ -124,7 +124,7 @@ export function ArticleCard({
                 {readTime}
               </span>
             </div>
-            <span className="flex items-center gap-1 text-zh-primary font-semibold group-hover:gap-2 transition-all">
+            <span className="flex items-center gap-1 text-us-primary font-semibold group-hover:gap-2 transition-all">
               Read More
               <ArrowRight className="w-4 h-4" />
             </span>
@@ -169,19 +169,19 @@ export function ArticleCard({
         {categoryLabel && (
           <Badge
             variant="outline"
-            className="text-zh-primary border-zh-primary/30 capitalize text-sm mb-3"
+            className="text-us-primary border-us-primary/30 capitalize text-sm mb-3"
           >
             <Package className="w-5 h-5" />
             {categoryLabel}
           </Badge>
         )}
 
-        <h3 className="font-heading font-bold text-xl text-zh-headline mb-2 group-hover:text-purple-600 transition-colors">
+        <h3 className="font-heading font-bold text-xl text-us-headline mb-2 group-hover:text-purple-600 transition-colors">
           {post.title}
         </h3>
-        <p className="text-(--zh-body)/70 line-clamp-2">{post.excerpt}</p>
+        <p className="text-(--us-body)/70 line-clamp-2">{post.excerpt}</p>
 
-        <div className="flex items-center gap-3 mt-4 text-sm text-(--zh-body)/60">
+        <div className="flex items-center gap-3 mt-4 text-sm text-(--us-body)/60">
           <span className="flex items-center gap-1">
             <User className="w-4 h-4" />
             {post.author}

@@ -105,7 +105,7 @@ export function ImageGallery({
               }}
               className={`relative w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
                 selectedIndex === index && !showVideo
-                  ? "border-(--zh-headline) ring-1 ring-(--zh-headline)"
+                  ? "border-(--us-headline) ring-1 ring-(--us-headline)"
                   : "border-gray-200 hover:border-gray-400"
               }`}
             >
@@ -125,14 +125,14 @@ export function ImageGallery({
               onClick={() => setShowVideo(true)}
               className={`relative w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
                 showVideo
-                  ? "border-(--zh-headline) ring-1 ring-(--zh-headline)"
+                  ? "border-(--us-headline) ring-1 ring-(--us-headline)"
                   : "border-gray-200 hover:border-gray-400"
               }`}
             >
               <div className="absolute inset-0 bg-black flex items-center justify-center">
                 <div className="w-8 h-8 bg-white/90 rounded-full flex items-center justify-center">
                   <Play
-                    className="w-4 h-4 text-zh-primary ml-0.5"
+                    className="w-4 h-4 text-us-primary ml-0.5"
                     fill="currentColor"
                   />
                 </div>

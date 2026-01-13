@@ -107,7 +107,7 @@ export function PWAInstallPrompt() {
           >
             <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-200/60 p-5 relative overflow-hidden">
               {/* Gradient accent */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-zh-primary to-purple-600" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-us-primary to-purple-600" />
 
               <button
                 onClick={handleDismiss}
@@ -117,18 +117,18 @@ export function PWAInstallPrompt() {
               </button>
 
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-xl bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center shrink-0">
-                  <div className="w-10 h-10 rounded-lg bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center">
+                <div className="w-14 h-14 rounded-xl bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-linear-to-br from-us-primary to-purple-600 flex items-center justify-center">
                     <Download className="w-5 h-5 text-white" />
                   </div>
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-heading font-bold text-zh-headline">
+                    <h3 className="font-heading font-bold text-us-headline">
                       Install App
                     </h3>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-linear-to-r from-zh-primary/10 to-purple-600/10 rounded-full text-xs font-medium text-zh-primary">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-linear-to-r from-us-primary/10 to-purple-600/10 rounded-full text-xs font-medium text-us-primary">
                       <Sparkles className="w-3 h-3" />
                       Free
                     </span>
@@ -141,7 +141,7 @@ export function PWAInstallPrompt() {
                   {isIOS ? (
                     <Button
                       onClick={handleShowIOSInstructions}
-                      className="w-full bg-linear-to-r from-zh-primary to-purple-600 hover:opacity-90 text-white font-bold rounded-xl"
+                      className="w-full bg-linear-to-r from-us-primary to-purple-600 hover:opacity-90 text-white font-bold rounded-xl"
                     >
                       <Smartphone className="w-4 h-4 mr-2" />
                       Add to Home Screen
@@ -149,7 +149,7 @@ export function PWAInstallPrompt() {
                   ) : (
                     <Button
                       onClick={handleInstall}
-                      className="w-full bg-linear-to-r from-zh-primary to-purple-600 hover:opacity-90 text-white font-bold rounded-xl"
+                      className="w-full bg-linear-to-r from-us-primary to-purple-600 hover:opacity-90 text-white font-bold rounded-xl"
                     >
                       <Download className="w-4 h-4 mr-2" />
                       Install Now
@@ -196,10 +196,10 @@ export function PWAInstallPrompt() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
-                  <Smartphone className="w-8 h-8 text-zh-primary" />
+                <div className="w-16 h-16 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
+                  <Smartphone className="w-8 h-8 text-us-primary" />
                 </div>
-                <h3 className="font-heading font-bold text-xl text-zh-headline mb-2">
+                <h3 className="font-heading font-bold text-xl text-us-headline mb-2">
                   Add to Home Screen
                 </h3>
                 <p className="text-sm text-gray-600">
@@ -236,7 +236,7 @@ export function PWAInstallPrompt() {
 
               <Button
                 onClick={() => setShowIOSInstructions(false)}
-                className="w-full bg-linear-to-r from-zh-primary to-purple-600 text-white font-bold rounded-xl"
+                className="w-full bg-linear-to-r from-us-primary to-purple-600 text-white font-bold rounded-xl"
               >
                 Got it!
               </Button>
@@ -292,7 +292,7 @@ export function PWAInstallButton({
     return (
       <button
         onClick={handleInstall}
-        className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-zh-primary transition-colors"
+        className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-us-primary transition-colors"
       >
         <Download className="w-4 h-4" />
         Install App
@@ -304,7 +304,7 @@ export function PWAInstallButton({
     <Button
       onClick={handleInstall}
       variant="outline"
-      className="flex items-center gap-2 rounded-full border-zh-primary/30 text-zh-primary hover:bg-zh-primary/5"
+      className="flex items-center gap-2 rounded-full border-us-primary/30 text-us-primary hover:bg-us-primary/5"
     >
       <Download className="w-4 h-4" />
       Install App

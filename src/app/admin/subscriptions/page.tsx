@@ -177,7 +177,7 @@ export default function SubscriptionPlansPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
       </div>
     );
   }
@@ -270,7 +270,7 @@ export default function SubscriptionPlansPage() {
                             {plan.name}
                           </h3>
                           {plan.is_popular && (
-                            <span className="px-2 py-0.5 bg-zh-primary text-white text-xs font-medium rounded-full">
+                            <span className="px-2 py-0.5 bg-us-primary text-white text-xs font-medium rounded-full">
                               Popular
                             </span>
                           )}
@@ -376,7 +376,7 @@ export default function SubscriptionPlansPage() {
         <div className="fixed bottom-8 right-8">
           <Button
             onClick={() => setShowCreateModal(true)}
-            className="bg-zh-primary hover:bg-[#A00000] text-white rounded-xl shadow-lg"
+            className="bg-us-primary hover:bg-[#A00000] text-white rounded-xl shadow-lg"
           >
             <Plus className="w-5 h-5 mr-2" />
             Add Plan
@@ -526,7 +526,7 @@ function PlanEditModal({
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
                 required
               />
             </div>
@@ -540,7 +540,7 @@ function PlanEditModal({
                 onChange={(e) =>
                   setFormData({ ...formData, slug: e.target.value })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
                 required
               />
             </div>
@@ -555,7 +555,7 @@ function PlanEditModal({
               onChange={(e) =>
                 setFormData({ ...formData, description: e.target.value })
               }
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
               rows={2}
             />
           </div>
@@ -570,7 +570,7 @@ function PlanEditModal({
                 onChange={(e) =>
                   setFormData({ ...formData, tier_slug: e.target.value })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
               >
                 <option value="starter">Starter</option>
                 <option value="pro">Pro</option>
@@ -591,7 +591,7 @@ function PlanEditModal({
                     price: parseFloat(e.target.value),
                   })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
               />
             </div>
             <div>
@@ -606,7 +606,7 @@ function PlanEditModal({
                     billing_interval: e.target.value as "month" | "year",
                   })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
               >
                 <option value="month">Monthly</option>
                 <option value="year">Yearly</option>
@@ -628,7 +628,7 @@ function PlanEditModal({
                     monthly_credits: parseInt(e.target.value),
                   })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
               />
             </div>
             <div>
@@ -645,7 +645,7 @@ function PlanEditModal({
                     store_discount_percent: parseFloat(e.target.value),
                   })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
               />
             </div>
           </div>
@@ -661,7 +661,7 @@ function PlanEditModal({
                 setFormData({ ...formData, paddle_price_id: e.target.value })
               }
               placeholder="pri_xxx"
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
             />
           </div>
 
@@ -683,7 +683,7 @@ function PlanEditModal({
                     .map((feature) => (
                       <label
                         key={feature.id}
-                        className="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-100 cursor-pointer hover:border-zh-primary/30 transition-colors"
+                        className="flex items-start gap-3 p-3 bg-white rounded-lg border border-gray-100 cursor-pointer hover:border-us-primary/30 transition-colors"
                       >
                         <input
                           type="checkbox"
@@ -691,7 +691,7 @@ function PlanEditModal({
                             feature.feature_key
                           )}
                           onChange={() => toggleAiFeature(feature.feature_key)}
-                          className="w-4 h-4 mt-0.5 text-zh-primary rounded focus:ring-zh-primary"
+                          className="w-4 h-4 mt-0.5 text-us-primary rounded focus:ring-us-primary"
                         />
                         <div className="flex-1">
                           <p className="text-sm font-medium text-gray-900">
@@ -720,7 +720,7 @@ function PlanEditModal({
                     has_exclusive_access: e.target.checked,
                   })
                 }
-                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
+                className="w-4 h-4 text-us-primary rounded focus:ring-us-primary"
               />
               <span className="text-sm text-gray-700">AI Tools Access</span>
             </label>
@@ -734,7 +734,7 @@ function PlanEditModal({
                     has_priority_support: e.target.checked,
                   })
                 }
-                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
+                className="w-4 h-4 text-us-primary rounded focus:ring-us-primary"
               />
               <span className="text-sm text-gray-700">Priority Support</span>
             </label>
@@ -748,7 +748,7 @@ function PlanEditModal({
                     has_early_access: e.target.checked,
                   })
                 }
-                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
+                className="w-4 h-4 text-us-primary rounded focus:ring-us-primary"
               />
               <span className="text-sm text-gray-700">Early Access</span>
             </label>
@@ -762,7 +762,7 @@ function PlanEditModal({
                     has_premium_products_access: e.target.checked,
                   })
                 }
-                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
+                className="w-4 h-4 text-us-primary rounded focus:ring-us-primary"
               />
               <span className="text-sm text-gray-700">
                 Premium Products Access
@@ -775,7 +775,7 @@ function PlanEditModal({
                 onChange={(e) =>
                   setFormData({ ...formData, is_popular: e.target.checked })
                 }
-                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
+                className="w-4 h-4 text-us-primary rounded focus:ring-us-primary"
               />
               <span className="text-sm text-gray-700">Mark as Popular</span>
             </label>
@@ -786,7 +786,7 @@ function PlanEditModal({
                 onChange={(e) =>
                   setFormData({ ...formData, is_active: e.target.checked })
                 }
-                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
+                className="w-4 h-4 text-us-primary rounded focus:ring-us-primary"
               />
               <span className="text-sm text-gray-700">Active</span>
             </label>
@@ -798,7 +798,7 @@ function PlanEditModal({
             </Button>
             <Button
               type="submit"
-              className="bg-zh-primary hover:bg-[#A00000] text-white"
+              className="bg-us-primary hover:bg-[#A00000] text-white"
               disabled={isSaving}
             >
               {isSaving ? (

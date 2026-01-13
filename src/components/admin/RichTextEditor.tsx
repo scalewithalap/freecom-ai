@@ -127,7 +127,7 @@ export function RichTextEditor({
           }
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("heading", { level: 1 })
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Heading 1"
@@ -141,7 +141,7 @@ export function RichTextEditor({
           }
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("heading", { level: 2 })
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Heading 2"
@@ -155,7 +155,7 @@ export function RichTextEditor({
           }
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("heading", { level: 3 })
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Heading 3"
@@ -171,7 +171,7 @@ export function RichTextEditor({
           onClick={() => editor.chain().focus().toggleBold().run()}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("bold")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Bold"
@@ -183,7 +183,7 @@ export function RichTextEditor({
           onClick={() => editor.chain().focus().toggleItalic().run()}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("italic")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Italic"
@@ -195,7 +195,7 @@ export function RichTextEditor({
           onClick={() => editor.chain().focus().toggleUnderline().run()}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("underline")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Underline"
@@ -207,7 +207,7 @@ export function RichTextEditor({
           onClick={() => editor.chain().focus().toggleStrike().run()}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("strike")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Strikethrough"
@@ -223,7 +223,7 @@ export function RichTextEditor({
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("bulletList")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Bullet List"
@@ -235,7 +235,7 @@ export function RichTextEditor({
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("orderedList")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Numbered List"
@@ -251,7 +251,7 @@ export function RichTextEditor({
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("blockquote")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Quote"
@@ -263,7 +263,7 @@ export function RichTextEditor({
           onClick={() => editor.chain().focus().toggleCodeBlock().run()}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("codeBlock")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Code Block"
@@ -279,7 +279,7 @@ export function RichTextEditor({
           onClick={setLink}
           className={`p-2 rounded hover:bg-gray-200 transition-colors ${
             editor.isActive("link")
-              ? "bg-gray-200 text-zh-primary"
+              ? "bg-gray-200 text-us-primary"
               : "text-gray-600"
           }`}
           title="Add Link"

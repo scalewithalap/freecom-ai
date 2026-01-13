@@ -154,14 +154,14 @@ function FAQPageContent() {
                   whileInView={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className="glass-content-card p-6 hover:border-zh-primary/30 transition-colors group"
+                  className="glass-content-card p-6 hover:border-us-primary/30 transition-colors group"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl ${hub.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}
                   >
                     <hub.icon className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-zh-headline mb-1">
+                  <h3 className="font-bold text-us-headline mb-1">
                     {hub.title}
                   </h3>
                   <p className="text-sm text-gray-500">{hub.desc}</p>
@@ -192,8 +192,8 @@ function FAQPageContent() {
                   className={cn(
                     "px-4 py-2 rounded-full text-sm font-medium capitalize transition-all",
                     activeCategory === cat
-                      ? "bg-zh-primary text-white shadow-md shadow-zh-primary/25"
-                      : "bg-white/50 text-gray-600 hover:bg-white hover:text-zh-primary"
+                      ? "bg-us-primary text-white shadow-md shadow-us-primary/25"
+                      : "bg-white/50 text-gray-600 hover:bg-white hover:text-us-primary"
                   )}
                 >
                   {cat}
@@ -230,7 +230,7 @@ function FAQPageContent() {
                       }
                       className="w-full flex items-center justify-between p-6 text-left"
                     >
-                      <span className="font-bold text-lg text-zh-headline pr-4">
+                      <span className="font-bold text-lg text-us-headline pr-4">
                         {faq.question}
                       </span>
                       <span
@@ -266,7 +266,7 @@ function FAQPageContent() {
                   <Button
                     variant="link"
                     onClick={() => setSearchQuery("")}
-                    className="text-zh-primary"
+                    className="text-us-primary"
                   >
                     Clear search
                   </Button>
@@ -278,8 +278,8 @@ function FAQPageContent() {
           {/* Troubleshooting (New Insight) */}
           <section className="bg-white/40 backdrop-blur-md rounded-3xl p-10 border border-white/40 max-w-5xl mx-auto">
             <div className="flex items-center gap-3 mb-8">
-              <LifeBuoy className="w-8 h-8 text-zh-primary" />
-              <h2 className="text-2xl font-bold text-zh-headline">
+              <LifeBuoy className="w-8 h-8 text-us-primary" />
+              <h2 className="text-2xl font-bold text-us-headline">
                 Quick Fixes
               </h2>
             </div>
@@ -327,7 +327,7 @@ function FAQPageContent() {
             <Link href="/contact">
               <Button
                 size="lg"
-                className="rounded-full px-8 bg-zh-primary hover:bg-zh-primary-hover text-white font-bold shadow-lg shadow-zh-primary/20"
+                className="rounded-full px-8 bg-us-primary hover:bg-us-secondary text-white font-bold shadow-lg shadow-us-primary/20"
               >
                 Contact Support
               </Button>

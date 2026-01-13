@@ -173,7 +173,7 @@ export default function DownloadsPage() {
               </div>
               <div className="flex-1">
                 <div className="glass-content-card p-12 flex items-center justify-center">
-                  <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+                  <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
                 </div>
               </div>
             </div>
@@ -198,7 +198,7 @@ export default function DownloadsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="font-heading text-3xl font-bold text-zh-headline">
+            <h1 className="font-heading text-3xl font-bold text-us-headline">
               Downloads
             </h1>
             <p className="text-gray-600 mt-1">
@@ -219,34 +219,34 @@ export default function DownloadsPage() {
                 >
                   <div className="glass-feature-card p-5">
                     <div className="flex items-center gap-3 mb-2">
-                      <Package className="w-6 h-6 text-zh-primary" />
-                      <span className="text-zh-headline text-lg font-bold">
+                      <Package className="w-6 h-6 text-us-primary" />
+                      <span className="text-us-headline text-lg font-bold">
                         Products Purchased
                       </span>
                     </div>
-                    <p className="text-3xl font-bold font-heading text-zh-headline">
+                    <p className="text-3xl font-bold font-heading text-us-headline">
                       {purchases.length}
                     </p>
                   </div>
                   <div className="glass-feature-card p-5">
                     <div className="flex items-center gap-3 mb-2">
-                      <CreditCard className="w-6 h-6 text-zh-primary" />
-                      <span className="text-zh-headline text-lg font-bold">
+                      <CreditCard className="w-6 h-6 text-us-primary" />
+                      <span className="text-us-headline text-lg font-bold">
                         Total Spent
                       </span>
                     </div>
-                    <p className="text-3xl font-bold font-heading text-zh-headline">
+                    <p className="text-3xl font-bold font-heading text-us-headline">
                       ${totalSpent.toFixed(2)}
                     </p>
                   </div>
                   <div className="glass-feature-card p-5">
                     <div className="flex items-center gap-3 mb-2">
-                      <Star className="w-6 h-6 text-zh-primary" />
-                      <span className="text-zh-headline text-lg font-bold">
+                      <Star className="w-6 h-6 text-us-primary" />
+                      <span className="text-us-headline text-lg font-bold">
                         Reviews Left
                       </span>
                     </div>
-                    <p className="text-3xl font-bold font-heading text-zh-headline">
+                    <p className="text-3xl font-bold font-heading text-us-headline">
                       {reviewedProducts.size}
                     </p>
                   </div>
@@ -261,7 +261,7 @@ export default function DownloadsPage() {
                 className="glass-content-card p-6"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="font-heading font-bold text-xl text-zh-headline">
+                  <h2 className="font-heading font-bold text-xl text-us-headline">
                     Your Purchased Products
                   </h2>
                   {purchases.length > 0 && (
@@ -274,17 +274,17 @@ export default function DownloadsPage() {
 
                 {purchases.length === 0 ? (
                   <div className="text-center py-12">
-                    <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
                       <Package className="w-8 h-8 text-gray-400" />
                     </div>
-                    <h3 className="font-heading font-bold text-xl text-zh-headline mb-2">
+                    <h3 className="font-heading font-bold text-xl text-us-headline mb-2">
                       No Purchases Yet
                     </h3>
                     <p className="text-gray-500 mb-6">
                       Your purchased products will appear here for easy access.
                     </p>
                     <Link href="/shop">
-                      <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-6">
+                      <Button className="bg-us-primary hover:bg-purple-600 text-white font-bold rounded-full px-6">
                         Browse Products
                       </Button>
                     </Link>
@@ -297,7 +297,7 @@ export default function DownloadsPage() {
                         className="flex items-center justify-between p-4 glass-feature-card"
                       >
                         <div className="flex items-center gap-4 flex-1 min-w-0">
-                          <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-linear-to-br from-zh-primary/10 to-purple-600/10 shrink-0">
+                          <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-linear-to-br from-us-primary/10 to-purple-600/10 shrink-0">
                             {purchase.productImage ? (
                               <Image
                                 src={purchase.productImage}
@@ -307,14 +307,14 @@ export default function DownloadsPage() {
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center">
-                                <Package className="w-6 h-6 text-zh-primary" />
+                                <Package className="w-6 h-6 text-us-primary" />
                               </div>
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
                             <Link
                               href={`/product/${purchase.productSlug}`}
-                              className="font-bold text-zh-headline hover:text-zh-primary transition-colors block truncate"
+                              className="font-bold text-us-headline hover:text-us-primary transition-colors block truncate"
                             >
                               {purchase.productName}
                             </Link>
@@ -341,7 +341,7 @@ export default function DownloadsPage() {
                               )
                             }
                             disabled={downloadingId === purchase.productId}
-                            className="bg-zh-primary hover:bg-purple-600 text-white font-bold"
+                            className="bg-us-primary hover:bg-purple-600 text-white font-bold"
                           >
                             {downloadingId === purchase.productId ? (
                               <Loader2 className="w-4 h-4 mr-0.5 animate-spin" />

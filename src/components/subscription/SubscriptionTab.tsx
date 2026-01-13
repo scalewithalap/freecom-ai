@@ -149,7 +149,7 @@ export function SubscriptionTab() {
     return (
       <div className="bg-white rounded-xl p-12 border-gray-300 border">
         <div className="flex flex-col items-center justify-center">
-          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mb-4" />
+          <Loader2 className="w-12 h-12 text-us-primary animate-spin mb-4" />
           <p className="text-gray-500">Loading subscription...</p>
         </div>
       </div>
@@ -229,7 +229,7 @@ export function SubscriptionTab() {
         )}
 
         {/* Plan Details */}
-        <div className="bg-linear-to-br from-zh-primary/5 to-purple-600/5 rounded-xl p-6">
+        <div className="bg-linear-to-br from-us-primary/5 to-purple-600/5 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-4">
             <Crown className="w-8 h-8 text-[#F5A623]" />
             <div>
@@ -244,11 +244,11 @@ export function SubscriptionTab() {
 
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
             <div className="flex items-center gap-2 text-sm text-gray-700">
-              <CreditCard className="w-4 h-4 text-zh-primary" />
+              <CreditCard className="w-4 h-4 text-us-primary" />
               <span>{subData.discountPercent}% discount on all purchases</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-700">
-              <Calendar className="w-4 h-4 text-zh-primary" />
+              <Calendar className="w-4 h-4 text-us-primary" />
               <span>
                 {sub.currentPeriodEnd
                   ? `Renews ${new Date(sub.currentPeriodEnd).toLocaleDateString()}`
@@ -378,12 +378,12 @@ export function SubscriptionTab() {
             key={plan.id}
             className={`relative rounded-xl border-2 p-6 ${
               plan.isPopular
-                ? "border-zh-primary bg-linear-to-br from-zh-primary/5 to-purple-600/5"
+                ? "border-us-primary bg-linear-to-br from-us-primary/5 to-purple-600/5"
                 : "border-gray-200"
             }`}
           >
             {plan.isPopular && (
-              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-zh-primary text-white font-semibold">
+              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-us-primary text-white font-semibold">
                 Best Value
               </Badge>
             )}
@@ -417,7 +417,7 @@ export function SubscriptionTab() {
               onClick={() => handleSubscribe(plan)}
               className={`w-full ${
                 plan.isPopular
-                  ? "bg-zh-primary hover:bg-purple-600 text-white"
+                  ? "bg-us-primary hover:bg-purple-600 text-white"
                   : "bg-gray-900 hover:bg-gray-800 text-white"
               }`}
             >

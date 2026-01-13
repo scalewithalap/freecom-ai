@@ -66,7 +66,7 @@ export function FooterNewsletterForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="px-5 py-3 rounded-lg text-sm font-medium transition-all disabled:opacity-50 bg-zh-primary hover:bg-purple-600 text-white shadow-lg shadow-(--zh-primary)/25"
+          className="px-5 py-3 rounded-lg text-sm font-medium transition-all disabled:opacity-50 bg-us-primary hover:bg-purple-600 text-white shadow-lg shadow-(--us-primary)/25"
         >
           {isLoading ? (
             <span className="flex items-center font-semibold text-lg">

@@ -43,7 +43,7 @@ interface PageHeaderProps {
 const badgeVariants = {
   green: "bg-green-50 border-green-200 text-green-700",
   accent: "bg-[#F5A623]/10 border-[#F5A623]/20 text-[#F5A623]",
-  primary: "bg-zh-primary/10 border-zh-primary/20 text-zh-primary",
+  primary: "bg-us-primary/10 border-us-primary/20 text-us-primary",
   default: "bg-gray-100 border-gray-200 text-gray-700",
 } as const;
 
@@ -88,10 +88,10 @@ export function PageHeader({
               {/* Left side: Icon, Title, Badge, Subtitle */}
               <div className={hasControls ? "" : "max-w-3xl"}>
                 <div className="flex items-center gap-3 mb-2 flex-wrap">
-                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-zh-primary" />
+                  <div className="w-10 h-10 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-us-primary" />
                   </div>
-                  <h1 className="font-heading text-zh-headline text-3xl md:text-4xl pb-0.5 font-bold">
+                  <h1 className="font-heading text-us-headline text-3xl md:text-4xl pb-0.5 font-bold">
                     {title}
                     {gradientTitle && (
                       <>
@@ -111,7 +111,7 @@ export function PageHeader({
                     </div>
                   )}
                 </div>
-                <p className="text-(--zh-body)/80 text-lg">{subtitle}</p>
+                <p className="text-(--us-body)/80 text-lg">{subtitle}</p>
               </div>
 
               {/* Right side: Search & View Toggle (only if controls exist) */}
@@ -136,7 +136,7 @@ export function PageHeader({
                         onClick={() => onViewModeChange("grid")}
                         className={`p-2 rounded-md transition-colors ${
                           viewMode === "grid"
-                            ? "bg-white text-zh-headline shadow-sm"
+                            ? "bg-white text-us-headline shadow-sm"
                             : "text-gray-500 hover:text-gray-700"
                         }`}
                         aria-label="Grid view"
@@ -147,7 +147,7 @@ export function PageHeader({
                         onClick={() => onViewModeChange("list")}
                         className={`p-2 rounded-md transition-colors ${
                           viewMode === "list"
-                            ? "bg-white text-zh-headline shadow-sm"
+                            ? "bg-white text-us-headline shadow-sm"
                             : "text-gray-500 hover:text-gray-700"
                         }`}
                         aria-label="List view"

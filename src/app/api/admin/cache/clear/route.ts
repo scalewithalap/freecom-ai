@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { verifyAdmin } from "@/lib/admin/auth";
 import { revalidatePath } from "next/cache";
 import { logAdminAction } from "@/lib/admin/audit-log";
+import { clearSettingsCache } from "@/lib/dynamic-config";
 
 // POST /api/admin/cache/clear - Clear all cache
 export async function POST() {
@@ -41,6 +42,9 @@ export async function POST() {
         // Path might not exist, continue
       }
     }
+
+    // Clear runtime settings cache
+    clearSettingsCache();
 
     // Log audit action
     await logAdminAction({

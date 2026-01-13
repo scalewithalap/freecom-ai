@@ -256,7 +256,7 @@ export default function AdminCategories() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -270,7 +270,7 @@ export default function AdminCategories() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -296,7 +296,7 @@ export default function AdminCategories() {
           actions={
             <Button
               onClick={openCreateDialog}
-              className="bg-zh-primary hover:bg-purple-600 text-white"
+              className="bg-us-primary hover:bg-purple-600 text-white"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add {itemLabel}
@@ -310,7 +310,7 @@ export default function AdminCategories() {
             onClick={() => setActiveTab("categories")}
             className={`px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 ${
               activeTab === "categories"
-                ? "bg-zh-primary text-white"
+                ? "bg-us-primary text-white"
                 : "bg-white text-gray-600 hover:bg-gray-50"
             }`}
           >
@@ -321,7 +321,7 @@ export default function AdminCategories() {
             onClick={() => setActiveTab("formats")}
             className={`px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 ${
               activeTab === "formats"
-                ? "bg-zh-primary text-white"
+                ? "bg-us-primary text-white"
                 : "bg-white text-gray-600 hover:bg-gray-50"
             }`}
           >
@@ -369,8 +369,8 @@ export default function AdminCategories() {
                   <tr key={item.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-linear-to-br from-zh-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
-                          <ItemIcon className="w-5 h-5 text-zh-primary" />
+                        <div className="w-10 h-10 bg-linear-to-br from-us-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
+                          <ItemIcon className="w-5 h-5 text-us-primary" />
                         </div>
                         <span className="font-medium text-gray-900">
                           {item.name}
@@ -485,7 +485,7 @@ export default function AdminCategories() {
             <Button
               onClick={handleSave}
               disabled={isSaving || !formData.name || !formData.slug}
-              className="bg-zh-primary hover:bg-purple-600"
+              className="bg-us-primary hover:bg-purple-600"
             >
               {isSaving ? (
                 <>

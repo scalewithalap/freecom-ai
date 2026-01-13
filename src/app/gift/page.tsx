@@ -173,11 +173,11 @@ function GiftRedeemContent() {
                 <div className="w-24 h-24 rounded-full bg-linear-to-br from-green-400 to-emerald-500 flex items-center justify-center mx-auto mb-8 shadow-xl shadow-green-500/30">
                   <Check className="w-12 h-12 text-white" />
                 </div>
-                <h2 className="font-heading text-3xl font-bold text-zh-headline mb-4">
+                <h2 className="font-heading text-3xl font-bold text-us-headline mb-4">
                   Gift Redeemed!
                 </h2>
                 <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                  <span className="font-semibold text-zh-headline">
+                  <span className="font-semibold text-us-headline">
                     {redemptionResult.fromName}
                   </span>{" "}
                   sent you a gift, and it&apos;s now in your library!
@@ -187,7 +187,7 @@ function GiftRedeemContent() {
                   <Button
                     asChild
                     size="lg"
-                    className="bg-zh-primary hover:bg-zh-primary-hover text-white font-bold px-8 shadow-lg"
+                    className="bg-us-primary hover:bg-us-secondary text-white font-bold px-8 shadow-lg"
                   >
                     <Link href="/account">
                       <Download className="w-4 h-4 mr-2" />
@@ -212,7 +212,7 @@ function GiftRedeemContent() {
               >
                 <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl -z-10" />
                 <div className="text-center mb-10">
-                  <h2 className="font-heading text-2xl font-bold text-zh-headline mb-2">
+                  <h2 className="font-heading text-2xl font-bold text-us-headline mb-2">
                     Have a Code?
                   </h2>
                   <p className="text-gray-500">
@@ -229,13 +229,13 @@ function GiftRedeemContent() {
                         setGiftCode(e.target.value.toUpperCase())
                       }
                       placeholder="GIFT-XXXX-XXXX"
-                      className="font-mono text-center text-lg tracking-wider h-14 bg-white border-gray-200 focus-visible:ring-zh-primary shadow-sm"
+                      className="font-mono text-center text-lg tracking-wider h-14 bg-white border-gray-200 focus-visible:ring-us-primary shadow-sm"
                       disabled={checking || loading}
                     />
                     <Button
                       type="submit"
                       disabled={!giftCode.trim() || checking}
-                      className="bg-zh-primary hover:bg-zh-primary-hover h-14 px-8 font-bold text-white shadow-lg shadow-zh-primary/20 transition-all rounded-xl"
+                      className="bg-us-primary hover:bg-us-secondary h-14 px-8 font-bold text-white shadow-lg shadow-us-primary/20 transition-all rounded-xl"
                     >
                       {checking ? (
                         <Loader2 className="w-5 h-5 animate-spin" />
@@ -265,7 +265,7 @@ function GiftRedeemContent() {
                     animate={{ opacity: 1, height: "auto" }}
                     className="bg-white rounded-2xl border border-gray-100 shadow-xl overflow-hidden mt-6"
                   >
-                    <div className="bg-linear-to-r from-zh-primary to-purple-600 p-6 text-white text-center relative overflow-hidden">
+                    <div className="bg-linear-to-r from-us-primary to-purple-600 p-6 text-white text-center relative overflow-hidden">
                       <Sparkles className="w-8 h-8 mx-auto mb-2 relative z-10 opacity-80" />
                       <p className="text-sm opacity-90 relative z-10 font-medium tracking-wide uppercase">
                         A gift from
@@ -292,7 +292,7 @@ function GiftRedeemContent() {
                           )}
                         </div>
                         <div>
-                          <h3 className="font-bold text-zh-headline text-lg mb-1 leading-tight">
+                          <h3 className="font-bold text-us-headline text-lg mb-1 leading-tight">
                             {giftInfo.productName}
                           </h3>
                           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -316,7 +316,7 @@ function GiftRedeemContent() {
                           <Button
                             onClick={handleRedeem}
                             disabled={loading}
-                            className="w-full bg-zh-primary hover:bg-zh-primary-hover text-white font-bold py-6 text-lg rounded-xl"
+                            className="w-full bg-us-primary hover:bg-us-secondary text-white font-bold py-6 text-lg rounded-xl"
                           >
                             {loading ? (
                               <Loader2 className="w-5 h-5 animate-spin mr-2" />
@@ -327,7 +327,7 @@ function GiftRedeemContent() {
                         ) : (
                           <div className="text-center bg-gray-50 rounded-xl p-6 border border-gray-100">
                             <SignInButton mode="modal">
-                              <Button className="bg-zh-primary text-white font-bold w-full rounded-xl">
+                              <Button className="bg-us-primary text-white font-bold w-full rounded-xl">
                                 Sign In to Redeem
                               </Button>
                             </SignInButton>
@@ -347,7 +347,7 @@ function GiftRedeemContent() {
                 <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center mb-6">
                   <Unlock className="w-8 h-8" />
                 </div>
-                <h3 className="font-bold text-lg mb-2 text-zh-headline">
+                <h3 className="font-bold text-lg mb-2 text-us-headline">
                   1. Unlock Access
                 </h3>
                 <p className="text-gray-500">
@@ -358,7 +358,7 @@ function GiftRedeemContent() {
                 <div className="w-16 h-16 bg-purple-50 text-purple-500 rounded-2xl flex items-center justify-center mb-6">
                   <Download className="w-8 h-8" />
                 </div>
-                <h3 className="font-bold text-lg mb-2 text-zh-headline">
+                <h3 className="font-bold text-lg mb-2 text-us-headline">
                   2. Download
                 </h3>
                 <p className="text-gray-500">
@@ -369,7 +369,7 @@ function GiftRedeemContent() {
                 <div className="w-16 h-16 bg-pink-50 text-pink-500 rounded-2xl flex items-center justify-center mb-6">
                   <Rocket className="w-8 h-8" />
                 </div>
-                <h3 className="font-bold text-lg mb-2 text-zh-headline">
+                <h3 className="font-bold text-lg mb-2 text-us-headline">
                   3. Accelerate
                 </h3>
                 <p className="text-gray-500">
@@ -382,7 +382,7 @@ function GiftRedeemContent() {
           {/* The Vault / Preview (New Insight) */}
           <section className="max-w-5xl mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-heading font-bold text-zh-headline">
+              <h2 className="text-3xl font-heading font-bold text-us-headline">
                 Popular Redeemed Items
               </h2>
               <p className="text-gray-600">See what others are unlocking.</p>
@@ -404,7 +404,7 @@ function GiftRedeemContent() {
             <div className="text-center mt-6">
               <Link
                 href="/shop"
-                className="text-zh-primary font-bold hover:underline inline-flex items-center"
+                className="text-us-primary font-bold hover:underline inline-flex items-center"
               >
                 Browse All Products <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
@@ -446,7 +446,7 @@ export default function GiftRedeemPage() {
       <Suspense
         fallback={
           <main className="pb-20 min-h-screen flex items-center justify-center bg-white">
-            <Loader2 className="w-10 h-10 animate-spin text-zh-primary" />
+            <Loader2 className="w-10 h-10 animate-spin text-us-primary" />
           </main>
         }
       >

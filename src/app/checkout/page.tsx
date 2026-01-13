@@ -31,6 +31,8 @@ import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/lib/store/cart-store";
 import { usePaddle } from "@/components/providers/paddle-provider";
 import { MinimalOrbs } from "@/components/shared/PageAnimations";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { formatPrice } from "@/lib/currency";
 
 interface AppliedDiscount {
   type: "percentage" | "fixed";
@@ -62,8 +64,8 @@ function CheckoutLoading() {
         <MinimalOrbs />
         <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
           <div className="glass-content-card p-12">
-            <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
-            <p className="text-(--zh-body)/70">Loading checkout...</p>
+            <Loader2 className="w-12 h-12 text-us-primary animate-spin mx-auto mb-4" />
+            <p className="text-(--us-body)/70">Loading checkout...</p>
           </div>
         </div>
       </main>
@@ -80,6 +82,7 @@ function CheckoutContent() {
   const total = getTotal();
   const savings = getSavings();
   const volumeDiscount = getVolumeDiscount();
+  const currency = useCurrency();
 
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -295,7 +298,7 @@ function CheckoutContent() {
 
     setIsProcessing(true);
 
-    // Generate order ID: ZH-DDMMYYHHMM-UserNum (e.g., ZH-1812252357-1)
+    // Generate order ID:US-DDMMYYHHMM-UserNum (e.g., US-1812252357-1)
     const now = new Date();
     const dateStr = [
       now.getDate().toString().padStart(2, "0"),
@@ -307,7 +310,7 @@ function CheckoutContent() {
     const userNum = user?.id
       ? user.id.slice(-4)
       : now.getMilliseconds().toString().padStart(4, "0");
-    const orderId = `ZH-${dateStr}-${userNum}`;
+    const orderId = `US-${dateStr}-${userNum}`;
 
     // Build Paddle checkout items from cart
     const paddleItems = items.map((item) => ({
@@ -403,17 +406,17 @@ function CheckoutContent() {
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
-                <ShoppingBag className="w-8 h-8 text-(--zh-body)/30" />
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
+                <ShoppingBag className="w-8 h-8 text-(--us-body)/30" />
               </div>
-              <h1 className="font-heading text-2xl font-bold text-zh-headline mb-2">
+              <h1 className="font-heading text-2xl font-bold text-us-headline mb-2">
                 Your cart is empty
               </h1>
-              <p className="text-(--zh-body)/60 mb-8">
+              <p className="text-(--us-body)/60 mb-8">
                 Add some products to your cart before checking out.
               </p>
               <Link href="/shop">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button className="bg-us-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Browse Products
                   <Zap className="w-5 h-5 ml-2" />
                 </Button>
@@ -435,7 +438,7 @@ function CheckoutContent() {
           {/* Back Link */}
           <Link
             href="/cart"
-            className="inline-flex items-center text-(--zh-body)/60 hover:text-zh-primary mb-8 transition-colors group"
+            className="inline-flex items-center text-(--us-body)/60 hover:text-us-primary mb-8 transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
             Back to Cart
@@ -486,11 +489,14 @@ function CheckoutContent() {
                         </div>
                         <div className="text-right">
                           <span className="font-semibold">
-                            ${item.product.price}
+                            {formatPrice(item.product.price, currency)}
                           </span>
                           {item.product.originalPrice && (
                             <span className="block text-xs text-gray-400 line-through">
-                              ${item.product.originalPrice}
+                              {formatPrice(
+                                item.product.originalPrice,
+                                currency
+                              )}
                             </span>
                           )}
                         </div>
@@ -515,7 +521,7 @@ function CheckoutContent() {
                           <span className="text-sm text-green-600">
                             {appliedDiscount.type === "percentage"
                               ? `(${appliedDiscount.value}% OFF)`
-                              : `($${appliedDiscount.value} OFF)`}
+                              : `(${formatPrice(appliedDiscount.value, currency)} OFF)`}
                           </span>
                         </div>
                         <button
@@ -570,12 +576,12 @@ function CheckoutContent() {
                   <div className="space-y-3">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Subtotal</span>
-                      <span>${subtotal.toFixed(2)}</span>
+                      <span>{formatPrice(subtotal, currency)}</span>
                     </div>
                     {savings > 0 && (
                       <div className="flex justify-between text-sm text-green-600">
                         <span>Product Discount</span>
-                        <span>-${savings.toFixed(2)}</span>
+                        <span>{formatPrice(savings * -1, currency)}</span>
                       </div>
                     )}
                     {volumeDiscountAmount > 0 && (
@@ -584,7 +590,9 @@ function CheckoutContent() {
                           📦 {volumeDiscount.tier?.label || "Volume Discount"} (
                           {volumeDiscount.discountPercent}%)
                         </span>
-                        <span>-${volumeDiscountAmount.toFixed(2)}</span>
+                        <span>
+                          {formatPrice(volumeDiscountAmount * -1, currency)}
+                        </span>
                       </div>
                     )}
                     {subscriberDiscount?.isSubscriber &&
@@ -594,20 +602,27 @@ function CheckoutContent() {
                             ⭐ Subscriber Discount (
                             {subscriberDiscount.discountPercent}%)
                           </span>
-                          <span>-${subscriberDiscountAmount.toFixed(2)}</span>
+                          <span>
+                            {formatPrice(
+                              subscriberDiscountAmount * -1,
+                              currency
+                            )}
+                          </span>
                         </div>
                       )}
                     {appliedDiscount && appliedDiscount.amount > 0 && (
                       <div className="flex justify-between text-sm text-green-600">
                         <span>Coupon ({appliedDiscount.code})</span>
-                        <span>-${couponDiscountAmount.toFixed(2)}</span>
+                        <span>
+                          {formatPrice(couponDiscountAmount * -1, currency)}
+                        </span>
                       </div>
                     )}
                     <Separator />
                     <div className="flex justify-between">
                       <span className="font-heading font-bold">Total</span>
                       <span className="font-heading font-bold text-xl">
-                        ${finalTotal.toFixed(2)}
+                        {formatPrice(finalTotal, currency)}
                       </span>
                     </div>
                   </div>
@@ -634,10 +649,10 @@ function CheckoutContent() {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center">
-                  <CreditCard className="w-5 h-5 text-zh-primary" />
+                <div className="w-10 h-10 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center">
+                  <CreditCard className="w-5 h-5 text-us-primary" />
                 </div>
-                <h1 className="font-heading text-3xl font-bold text-zh-headline">
+                <h1 className="font-heading text-3xl font-bold text-us-headline">
                   Secure Checkout
                 </h1>
               </div>
@@ -656,7 +671,7 @@ function CheckoutContent() {
                         downloads.
                       </p>
                       <Link href="/login?redirect_url=/checkout">
-                        <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+                        <Button className="bg-us-primary hover:bg-purple-600 text-white">
                           Sign In to Continue
                         </Button>
                       </Link>
@@ -761,7 +776,7 @@ function CheckoutContent() {
 
                 {/* Paddle Payment UI */}
                 <div className="text-center py-4">
-                  <CreditCard className="w-12 h-12 text-zh-primary mx-auto mb-4" />
+                  <CreditCard className="w-12 h-12 text-us-primary mx-auto mb-4" />
                   <h2 className="font-heading font-bold text-lg mb-2">
                     Secure Payment with Paddle
                   </h2>
@@ -785,7 +800,7 @@ function CheckoutContent() {
                   <Button
                     onClick={handlePaddleCheckout}
                     disabled={isProcessing}
-                    className="w-full bg-zh-primary hover:bg-purple-600 text-white font-bold py-4 text-lg disabled:opacity-50 transition-all duration-300"
+                    className="w-full bg-us-primary hover:bg-purple-600 text-white font-bold py-4 text-lg disabled:opacity-50 transition-all duration-300"
                   >
                     {isProcessing ? (
                       <span className="flex items-center gap-2">
@@ -823,7 +838,7 @@ function CheckoutContent() {
                     <button
                       onClick={handleSaveCart}
                       disabled={savingCart}
-                      className="w-full flex items-center justify-center gap-2 text-sm text-gray-600 hover:text-zh-primary transition-colors py-2"
+                      className="w-full flex items-center justify-center gap-2 text-sm text-gray-600 hover:text-us-primary transition-colors py-2"
                     >
                       {savingCart ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -870,14 +885,14 @@ function CheckoutContent() {
                   By completing this purchase, you agree to our{" "}
                   <Link
                     href="/legal/terms"
-                    className="text-zh-primary hover:underline"
+                    className="text-us-primary hover:underline"
                   >
                     Terms of Service
                   </Link>{" "}
                   and{" "}
                   <Link
                     href="/legal/refund-policy"
-                    className="text-zh-primary hover:underline"
+                    className="text-us-primary hover:underline"
                   >
                     Refund Policy
                   </Link>

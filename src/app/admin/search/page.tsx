@@ -86,7 +86,7 @@ export default function SearchAnalyticsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -100,7 +100,7 @@ export default function SearchAnalyticsPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -139,7 +139,7 @@ export default function SearchAnalyticsPage() {
               </div>
               <span className="text-gray-600">Total Searches</span>
             </div>
-            <p className="text-3xl font-bold text-zh-headline">
+            <p className="text-3xl font-bold text-us-headline">
               {stats?.totalSearches.toLocaleString() || 0}
             </p>
           </div>
@@ -151,7 +151,7 @@ export default function SearchAnalyticsPage() {
               </div>
               <span className="text-gray-600">Click-Through Rate</span>
             </div>
-            <p className="text-3xl font-bold text-zh-headline">
+            <p className="text-3xl font-bold text-us-headline">
               {stats?.clickThroughRate || 0}%
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function SearchAnalyticsPage() {
               </div>
               <span className="text-gray-600">Zero-Result Rate</span>
             </div>
-            <p className="text-3xl font-bold text-zh-headline">
+            <p className="text-3xl font-bold text-us-headline">
               {stats?.zeroResultRate || 0}%
             </p>
           </div>
@@ -175,7 +175,7 @@ export default function SearchAnalyticsPage() {
               </div>
               <span className="text-gray-600">Total Clicks</span>
             </div>
-            <p className="text-3xl font-bold text-zh-headline">
+            <p className="text-3xl font-bold text-us-headline">
               {stats?.totalClicks.toLocaleString() || 0}
             </p>
           </div>
@@ -185,7 +185,7 @@ export default function SearchAnalyticsPage() {
           {/* Popular Searches */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
             <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-5 h-5 text-zh-primary" />
+              <TrendingUp className="w-5 h-5 text-us-primary" />
               <h2 className="font-heading font-bold text-lg">
                 Popular Searches
               </h2>

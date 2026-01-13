@@ -37,7 +37,13 @@ export async function verifyAdmin(): Promise<AdminContext | null> {
 
     // 1. Super Admin (Hardcoded or admin_emails) gets wildcard access
     if (ADMIN_EMAILS.includes(email.toLowerCase())) {
-      return { userId, email, isAdmin: true, role: 'Super Admin', permissions: ['*'] };
+      return {
+        userId,
+        email,
+        isAdmin: true,
+        role: "Super Admin",
+        permissions: ["*"],
+      };
     }
 
     const supabase = createServerSupabaseClient();
@@ -50,19 +56,27 @@ export async function verifyAdmin(): Promise<AdminContext | null> {
       .single();
 
     if (adminEmail) {
-      return { userId, email, isAdmin: true, role: 'Super Admin', permissions: ['*'] };
+      return {
+        userId,
+        email,
+        isAdmin: true,
+        role: "Super Admin",
+        permissions: ["*"],
+      };
     }
 
     // 3. Check team_members table (RBAC)
     const { data: teamMember } = await (supabase as any)
       .from("team_members")
-      .select(`
+      .select(
+        `
         id,
         role:admin_roles (
           name,
           permissions
         )
-      `)
+      `
+      )
       .eq("email", email.toLowerCase())
       .single();
 
@@ -72,7 +86,7 @@ export async function verifyAdmin(): Promise<AdminContext | null> {
         email,
         isAdmin: true,
         role: teamMember.role.name,
-        permissions: teamMember.role.permissions
+        permissions: teamMember.role.permissions,
       };
     }
 
@@ -87,9 +101,12 @@ export async function verifyAdmin(): Promise<AdminContext | null> {
  * Middleware wrapper for admin-only API routes
  */
 export function withAdminAuth(
-  handler: (req: NextRequest, context: AdminContext) => Promise<NextResponse>
+  handler: (
+    req: NextRequest,
+    context: AdminContext & Record<string, any>
+  ) => Promise<NextResponse>
 ) {
-  return async (req: NextRequest) => {
+  return async (req: NextRequest, context: any) => {
     const adminContext = await verifyAdmin();
 
     if (!adminContext) {
@@ -106,7 +123,8 @@ export function withAdminAuth(
       );
     }
 
-    return handler(req, adminContext);
+    // Merge route context (params) with admin context
+    return handler(req, { ...adminContext, ...context });
   };
 }
 

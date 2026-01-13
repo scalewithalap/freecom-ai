@@ -64,7 +64,7 @@ export default function ProfilePage() {
               </div>
               <div className="flex-1">
                 <div className="glass-content-card p-12 flex items-center justify-center">
-                  <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+                  <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
                 </div>
               </div>
             </div>
@@ -87,7 +87,7 @@ export default function ProfilePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="font-heading text-3xl font-bold text-zh-headline">
+            <h1 className="font-heading text-3xl font-bold text-us-headline">
               Profile
             </h1>
             <p className="text-gray-600 mt-1">
@@ -104,14 +104,14 @@ export default function ProfilePage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="glass-content-card p-6"
               >
-                <h2 className="font-heading font-bold text-xl text-zh-headline mb-6">
+                <h2 className="font-heading font-bold text-xl text-us-headline mb-6">
                   Profile Information
                 </h2>
 
                 <div className="space-y-6">
                   {/* Avatar and Name */}
                   <div className="flex items-center gap-4 p-4 glass-feature-card">
-                    <div className="relative w-20 h-20 bg-linear-to-br from-zh-primary to-purple-600 rounded-full flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="relative w-20 h-20 bg-linear-to-br from-us-primary to-purple-600 rounded-full flex items-center justify-center overflow-hidden shrink-0">
                       {user?.imageUrl ? (
                         <Image
                           src={user.imageUrl}
@@ -133,7 +133,7 @@ export default function ProfilePage() {
                       )}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-xl text-zh-headline">
+                      <h3 className="font-semibold text-xl text-us-headline">
                         {user?.firstName} {user?.lastName}
                       </h3>
                       <p className="text-gray-500">
@@ -149,7 +149,7 @@ export default function ProfilePage() {
                         <User className="w-4 h-4" />
                         <p className="text-sm">Full Name</p>
                       </div>
-                      <p className="font-medium text-zh-headline">
+                      <p className="font-medium text-us-headline">
                         {user?.firstName || "Not set"} {user?.lastName || ""}
                       </p>
                     </div>
@@ -159,7 +159,7 @@ export default function ProfilePage() {
                         <Mail className="w-4 h-4" />
                         <p className="text-sm">Email Address</p>
                       </div>
-                      <p className="font-medium text-zh-headline truncate">
+                      <p className="font-medium text-us-headline truncate">
                         {user?.emailAddresses[0]?.emailAddress || "Not set"}
                       </p>
                     </div>
@@ -169,7 +169,7 @@ export default function ProfilePage() {
                         <Calendar className="w-4 h-4" />
                         <p className="text-sm">Member Since</p>
                       </div>
-                      <p className="font-medium text-zh-headline">
+                      <p className="font-medium text-us-headline">
                         {user?.createdAt
                           ? new Date(user.createdAt).toLocaleDateString(
                               "en-US",
@@ -188,7 +188,7 @@ export default function ProfilePage() {
                         <Package className="w-4 h-4" />
                         <p className="text-sm">Products Owned</p>
                       </div>
-                      <p className="font-medium text-zh-headline">
+                      <p className="font-medium text-us-headline">
                         {purchases.length} product
                         {purchases.length !== 1 ? "s" : ""}
                       </p>
@@ -197,7 +197,7 @@ export default function ProfilePage() {
 
                   {/* Account Actions */}
                   <div className="pt-6 border-t border-gray-200/60">
-                    <h3 className="font-semibold text-zh-headline mb-4">
+                    <h3 className="font-semibold text-us-headline mb-4">
                       Account Actions
                     </h3>
                     <div className="flex flex-wrap gap-4">

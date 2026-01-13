@@ -175,7 +175,7 @@ export function AIChatWidget() {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 bg-linear-to-r from-zh-primary to-purple-600 rounded-full shadow-xl shadow-zh-primary/30 flex items-center justify-center text-white hover:scale-105 hover:shadow-2xl transition-all duration-300 group"
+            className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 bg-linear-to-r from-us-primary to-purple-600 rounded-full shadow-xl shadow-us-primary/30 flex items-center justify-center text-white hover:scale-105 hover:shadow-2xl transition-all duration-300 group"
             aria-label="Open AI support chat"
           >
             <Sparkles className="w-6 h-6 group-hover:rotate-12 transition-transform" />
@@ -194,7 +194,7 @@ export function AIChatWidget() {
             className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-[360px] md:w-[400px] h-[600px] max-h-[80vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col font-sans ring-1 ring-black/5"
           >
             {/* Header */}
-            <div className="bg-linear-to-r from-zh-primary to-purple-600 text-white p-5 flex items-center justify-between shrink-0">
+            <div className="bg-linear-to-r from-us-primary to-purple-600 text-white p-5 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
                 <Image
                   src="/images/zaya_avatar.png"
@@ -229,7 +229,7 @@ export function AIChatWidget() {
                   <div className="w-20 h-20 bg-white rounded-3xl shadow-sm border border-gray-100 flex items-center justify-center mx-auto mb-3 rotate-3 hover:rotate-0 transition-transform duration-300">
                     <span className="text-4xl">👋</span>
                   </div>
-                  <h4 className="font-heading font-extrabold text-xl text-zh-headline mb-2">
+                  <h4 className="font-heading font-extrabold text-xl text-us-headline mb-2">
                     Hey, {user?.firstName || "Visionary"}.
                   </h4>
                   <p className="text-sm text-gray-500 mb-6 mx-auto leading-relaxed">
@@ -250,10 +250,10 @@ export function AIChatWidget() {
                           setInput(q);
                           inputRef.current?.focus();
                         }}
-                        className="px-4 py-3 bg-white border border-gray-200 text-zh-headline text-sm font-medium rounded-xl hover:border-zh-primary hover:text-zh-primary hover:shadow-md transition-all duration-200 text-left flex items-center justify-between group"
+                        className="px-4 py-3 bg-white border border-gray-200 text-us-headline text-sm font-medium rounded-xl hover:border-us-primary hover:text-us-primary hover:shadow-md transition-all duration-200 text-left flex items-center justify-between group"
                       >
                         {q}
-                        <Send className="w-3 h-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-zh-primary" />
+                        <Send className="w-3 h-3 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all text-us-primary" />
                       </button>
                     ))}
                   </div>
@@ -271,14 +271,14 @@ export function AIChatWidget() {
                   <div
                     className={`max-w-[85%] px-5 py-3.5 shadow-sm ${
                       message.role === "user"
-                        ? "bg-linear-to-r from-zh-primary to-purple-600 text-white rounded-2xl rounded-tr-sm"
+                        ? "bg-linear-to-r from-us-primary to-purple-600 text-white rounded-2xl rounded-tr-sm"
                         : "bg-white border border-gray-100 text-gray-800 rounded-2xl rounded-tl-sm"
                     }`}
                   >
                     {/* Sender Label for Assistant */}
                     {message.role === "assistant" && (
                       <div className="flex items-center gap-2 mb-1">
-                        <Bot className="w-3 h-3 text-zh-primary" />
+                        <Bot className="w-3 h-3 text-us-primary" />
                         <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
                           Zaya AI
                         </span>
@@ -295,7 +295,7 @@ export function AIChatWidget() {
                         <Link href="/contact" className="block">
                           <Button
                             size="sm"
-                            className="w-full bg-white text-zh-headline border border-gray-200 hover:bg-gray-50 hover:text-zh-primary h-9 text-xs font-bold shadow-sm"
+                            className="w-full bg-white text-us-headline border border-gray-200 hover:bg-gray-50 hover:text-us-primary h-9 text-xs font-bold shadow-sm"
                           >
                             <MessageCircle className="w-3 h-3 mr-2" />
                             Talk to Human
@@ -338,15 +338,15 @@ export function AIChatWidget() {
                   <div className="bg-white border border-gray-100 rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
                     <div className="flex gap-1.5">
                       <span
-                        className="w-2 h-2 bg-zh-primary/40 rounded-full animate-bounce"
+                        className="w-2 h-2 bg-us-primary/40 rounded-full animate-bounce"
                         style={{ animationDelay: "0ms" }}
                       />
                       <span
-                        className="w-2 h-2 bg-zh-primary/40 rounded-full animate-bounce"
+                        className="w-2 h-2 bg-us-primary/40 rounded-full animate-bounce"
                         style={{ animationDelay: "150ms" }}
                       />
                       <span
-                        className="w-2 h-2 bg-zh-primary/40 rounded-full animate-bounce"
+                        className="w-2 h-2 bg-us-primary/40 rounded-full animate-bounce"
                         style={{ animationDelay: "300ms" }}
                       />
                     </div>
@@ -359,7 +359,7 @@ export function AIChatWidget() {
 
             {/* Input Area */}
             <div className="p-4 bg-white border-t border-gray-100">
-              <div className="relative flex items-center shadow-sm rounded-full bg-gray-50 focus-within:ring-2 focus-within:ring-zh-primary/20 focus-within:bg-white transition-all duration-300">
+              <div className="relative flex items-center shadow-sm rounded-full bg-gray-50 focus-within:ring-2 focus-within:ring-us-primary/20 focus-within:bg-white transition-all duration-300">
                 <input
                   ref={inputRef}
                   type="text"
@@ -375,7 +375,7 @@ export function AIChatWidget() {
                   <button
                     onClick={handleSend}
                     disabled={!input.trim() || isLoading}
-                    className="w-10 h-10 bg-linear-to-br from-zh-primary to-purple-600 text-white rounded-full flex items-center justify-center hover:shadow-lg hover:scale-105 disabled:opacity-50 disabled:scale-100 disabled:shadow-none transition-all duration-200"
+                    className="w-10 h-10 bg-linear-to-br from-us-primary to-purple-600 text-white rounded-full flex items-center justify-center hover:shadow-lg hover:scale-105 disabled:opacity-50 disabled:scale-100 disabled:shadow-none transition-all duration-200"
                   >
                     {isLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

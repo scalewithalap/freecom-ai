@@ -61,11 +61,11 @@ function SaveForLaterButton({ productId }: { productId: string }) {
       variant="outline"
       className={`w-full py-4 text-base font-semibold border-2 transition-all ${
         saved
-          ? "border-zh-primary text-zh-primary bg-red-50 hover:bg-red-100"
-          : "border-gray-300 text-gray-600 hover:border-zh-primary hover:text-zh-primary"
+          ? "border-us-primary text-us-primary bg-red-50 hover:bg-red-100"
+          : "border-gray-300 text-gray-600 hover:border-us-primary hover:text-us-primary"
       }`}
     >
-      <Heart className={`w-5 h-5 mr-2 ${saved ? "fill-zh-primary" : ""}`} />
+      <Heart className={`w-5 h-5 mr-2 ${saved ? "fill-us-primary" : ""}`} />
       {saved ? "Saved to Wishlist" : "Save for Later"}
     </Button>
   );
@@ -233,8 +233,8 @@ export default function ProductPage({
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
             <div className="glass-content-card p-12 text-center">
-              <Loader2 className="w-12 h-12 text-zh-primary mx-auto mb-4 animate-spin" />
-              <p className="text-(--zh-body)/60">Loading product...</p>
+              <Loader2 className="w-12 h-12 text-us-primary mx-auto mb-4 animate-spin" />
+              <p className="text-(--us-body)/60">Loading product...</p>
             </div>
           </div>
         </main>
@@ -256,17 +256,17 @@ export default function ProductPage({
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-                <Package className="w-8 h-8 text-(--zh-body)/30" />
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
+                <Package className="w-8 h-8 text-(--us-body)/30" />
               </div>
-              <h1 className="font-heading text-3xl font-bold text-zh-headline mb-4">
+              <h1 className="font-heading text-3xl font-bold text-us-headline mb-4">
                 Product not found!
               </h1>
-              <p className="text-(--zh-body)/60 mb-8">
+              <p className="text-(--us-body)/60 mb-8">
                 The product you're looking for doesn't exist.
               </p>
               <Link href="/shop">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-8">
+                <Button className="bg-us-primary hover:bg-purple-600 text-white font-bold rounded-full px-8">
                   Browse All Products
                 </Button>
               </Link>
@@ -335,7 +335,7 @@ export default function ProductPage({
                   <span className="text-green-700 font-semibold">
                     🎉 Limited Time Offer!
                   </span>
-                  <span className="bg-zh-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+                  <span className="bg-us-primary text-white text-sm font-bold px-3 py-1 rounded-full">
                     {discount}% OFF
                   </span>
                 </div>
@@ -363,7 +363,7 @@ export default function ProductPage({
               </div>
 
               {/* Title */}
-              <h1 className="font-heading text-3xl md:text-4xl font-bold text-zh-headline">
+              <h1 className="font-heading text-3xl md:text-4xl font-bold text-us-headline">
                 {product.name}
               </h1>
 
@@ -436,7 +436,7 @@ export default function ProductPage({
 
               {/* Price */}
               <div className="flex items-center gap-4 mb-5">
-                <div className="font-heading text-3xl font-bold text-zh-primary">
+                <div className="font-heading text-3xl font-bold text-us-primary">
                   ${product.price.toFixed(2)}
                 </div>
                 {product.originalPrice && (
@@ -446,7 +446,7 @@ export default function ProductPage({
                     </div>
                     <Badge
                       variant="outline"
-                      className="bg-white/10 text-zh-primary font-bold border-2 text-2xl px-6 py-1.5"
+                      className="bg-white/10 text-us-primary font-bold border-2 text-2xl px-6 py-1.5"
                     >
                       Save ${(product.originalPrice - product.price).toFixed(0)}
                     </Badge>
@@ -459,7 +459,7 @@ export default function ProductPage({
                 <div className="space-y-4">
                   <div className="bg-purple-50 border-2 border-purple-200 rounded-xl p-6 text-center">
                     <Lock className="w-10 h-10 text-purple-500 mx-auto mb-3" />
-                    <h3 className="font-heading font-bold text-lg text-zh-headline mb-2">
+                    <h3 className="font-heading font-bold text-lg text-us-headline mb-2">
                       Premium Only Product
                     </h3>
                     <p className="text-gray-600 mb-4">
@@ -467,7 +467,7 @@ export default function ProductPage({
                       subscribers.
                     </p>
                     <Link href="/pricing">
-                      <Button className="w-full bg-purple-600 hover:bg-zh-primary text-white font-bold py-4 text-lg">
+                      <Button className="w-full bg-purple-600 hover:bg-us-primary text-white font-bold py-4 text-lg">
                         <Crown className="w-5 h-5 mr-2" />
                         Subscribe to Unlock
                       </Button>
@@ -485,7 +485,7 @@ export default function ProductPage({
                       className={`py-6 text-lg font-bold border-2 ${
                         inCart
                           ? "border-black text-black hover:bg-black hover:text-white"
-                          : "border-black hover:border-zh-primary hover:text-white hover:bg-zh-primary"
+                          : "border-black hover:border-us-primary hover:text-white hover:bg-us-primary"
                       }`}
                     >
                       <ShoppingCart className="w-5 h-5" />
@@ -494,7 +494,7 @@ export default function ProductPage({
                     <Button
                       onClick={handlePurchaseNow}
                       size="lg"
-                      className="py-6 text-lg font-bold bg-zh-primary border-2 border-zh-primary hover:border-black hover:text-white hover:bg-black"
+                      className="py-6 text-lg font-bold bg-us-primary border-2 border-us-primary hover:border-black hover:text-white hover:bg-black"
                     >
                       <CircleCheckBig className="w-5 h-5" />
                       Purchase Now
@@ -621,21 +621,21 @@ export default function ProductPage({
           {/* Full-Width Overview Section */}
           <div className="mt-10">
             <div className="glass-content-card p-8 overflow-hidden">
-              <h2 className="font-heading text-2xl font-bold text-zh-headline mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-linear-to-b from-zh-headline to-purple-600 rounded-full" />
+              <h2 className="font-heading text-2xl font-bold text-us-headline mb-6 flex items-center gap-3">
+                <span className="w-2 h-8 bg-linear-to-b from-us-headline to-purple-600 rounded-full" />
                 Product Overview
               </h2>
               <div
                 className="prose prose-lg max-w-none text-gray-700 leading-relaxed overflow-hidden wrap-break-word
-                  [&_h1]:font-heading [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-zh-headline [&_h1]:mb-4
-                  [&_h2]:font-heading [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-zh-headline [&_h2]:mb-3
-                  [&_h3]:font-heading [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-zh-headline [&_h3]:mb-2
+                  [&_h1]:font-heading [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-us-headline [&_h1]:mb-4
+                  [&_h2]:font-heading [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-us-headline [&_h2]:mb-3
+                  [&_h3]:font-heading [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-us-headline [&_h3]:mb-2
                   [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:wrap-break-word
                   [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4
                   [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4
                   [&_li]:mb-2
-                  [&_a]:text-purple-600 [&_a]:underline [&_a]:hover:text-zh-primary [&_a]:break-all
-                  [&_strong]:font-bold [&_strong]:text-zh-headline
+                  [&_a]:text-purple-600 [&_a]:underline [&_a]:hover:text-us-primary [&_a]:break-all
+                  [&_strong]:font-bold [&_strong]:text-us-headline
                   [&_blockquote]:border-l-4 [&_blockquote]:border-purple-600 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-600
                   [&_code]:bg-gray-100 [&_code]:px-2 [&_code]:py-1 [&_code]:rounded [&_code]:font-mono [&_code]:text-sm [&_code]:break-all
                   [&_pre]:bg-gray-900 [&_pre]:text-gray-100 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto
@@ -650,8 +650,8 @@ export default function ProductPage({
           {/* What You'll Get and Features Section */}
           <div className="grid lg:grid-cols-2 gap-12 mt-10">
             <div className="bg-linear-to-br from-white via-white to-purple-50/30 rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
-              <h2 className="font-heading text-2xl font-bold text-zh-headline mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-linear-to-b from-zh-primary to-purple-600 rounded-full" />
+              <h2 className="font-heading text-2xl font-bold text-us-headline mb-6 flex items-center gap-3">
+                <span className="w-2 h-8 bg-linear-to-b from-us-primary to-purple-600 rounded-full" />
                 What You'll Get?
               </h2>
               <div className="space-y-3">
@@ -660,7 +660,7 @@ export default function ProductPage({
                     key={index}
                     className="group flex items-center gap-4 p-3 rounded-xl bg-linear-to-r from-transparent to-transparent hover:from-red-50 hover:to-transparent transition-all duration-300"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-linear-to-br from-zh-primary to-[#FF4444] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-linear-to-br from-us-primary to-[#FF4444] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                       <svg
                         className="w-4 h-4 text-white"
                         fill="none"
@@ -684,7 +684,7 @@ export default function ProductPage({
             {/* Product Details - Now showing What You Get & Features */}
             <div className="space-y-6">
               <div className="bg-linear-to-br from-white via-white to-indigo-50/30 rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
-                <h2 className="font-heading text-2xl font-bold text-zh-headline mb-6 flex items-center gap-3">
+                <h2 className="font-heading text-2xl font-bold text-us-headline mb-6 flex items-center gap-3">
                   <span className="w-2 h-8 bg-linear-to-b from-purple-600 to-[#9D4EDD] rounded-full" />
                   Product Features
                 </h2>
@@ -727,8 +727,8 @@ export default function ProductPage({
           {/* FAQ Section */}
           {product.faq.length > 0 && (
             <div className="mt-10 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-              <h2 className="font-heading text-2xl font-bold text-zh-headline mb-6 flex items-center gap-3">
-                <span className="w-2 h-8 bg-linear-to-b from-zh-headline to-purple-600 rounded-full" />
+              <h2 className="font-heading text-2xl font-bold text-us-headline mb-6 flex items-center gap-3">
+                <span className="w-2 h-8 bg-linear-to-b from-us-headline to-purple-600 rounded-full" />
                 Frequently Asked Questions
               </h2>
               <Accordion
@@ -743,7 +743,7 @@ export default function ProductPage({
                     value={`item-${index}`}
                     className="bg-gray-50 rounded-xl border-0 px-6"
                   >
-                    <AccordionTrigger className="text-left text-xl font-semibold hover:text-purple-600 text-zh-primary hover:no-underline py-5">
+                    <AccordionTrigger className="text-left text-xl font-semibold hover:text-purple-600 text-us-primary hover:no-underline py-5">
                       {item.question}
                     </AccordionTrigger>
                     <AccordionContent className="text-gray-800 font-medium text-lg pb-5">
@@ -797,7 +797,7 @@ export default function ProductPage({
               className={`flex-1 py-3 font-bold ${
                 inCart
                   ? "bg-green-600 hover:bg-green-700"
-                  : "bg-zh-primary hover:bg-purple-600"
+                  : "bg-us-primary hover:bg-purple-600"
               }`}
             >
               <ShoppingCart className="w-4 h-4 mr-2" />

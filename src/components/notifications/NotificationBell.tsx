@@ -79,7 +79,7 @@ const NotificationIcon = ({ type }: { type: string }) => {
     case "promo":
       return <Gift className={`${iconClass} text-green-500`} />;
     case "download_ready":
-      return <Download className={`${iconClass} text-zh-primary`} />;
+      return <Download className={`${iconClass} text-us-primary`} />;
     case "referral":
       return <Users className={`${iconClass} text-orange-500`} />;
     default:
@@ -97,7 +97,7 @@ const AnnouncementIcon = ({ category }: { category: string }) => {
     case "billing":
       return <CreditCard className={`${iconClass} text-green-500`} />;
     case "updates":
-      return <Megaphone className={`${iconClass} text-zh-primary`} />;
+      return <Megaphone className={`${iconClass} text-us-primary`} />;
     case "maintenance":
       return <Wrench className={`${iconClass} text-amber-500`} />;
     default:
@@ -412,7 +412,7 @@ export function NotificationBell({
           <Bell className="w-5 h-5" />
           {totalUnread > 0 && (
             <span
-              className={`absolute bg-zh-primary text-white font-semibold rounded-full flex items-center justify-center ${
+              className={`absolute bg-us-primary text-white font-semibold rounded-full flex items-center justify-center ${
                 badgePosition === "sidebar"
                   ? "-top-2 -right-2 h-5 w-5 text-[11px]"
                   : "top-0 right-0 h-4 w-4 text-[10px]"
@@ -430,12 +430,12 @@ export function NotificationBell({
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b bg-gray-50">
-              <h3 className="font-semibold text-zh-headline">Notifications</h3>
+              <h3 className="font-semibold text-us-headline">Notifications</h3>
               {totalUnread > 0 && user && (
                 <button
                   onClick={handleMarkAllRead}
                   disabled={loading}
-                  className="text-xs text-zh-primary hover:text-purple-600 font-medium flex items-center gap-1"
+                  className="text-xs text-us-primary hover:text-purple-600 font-medium flex items-center gap-1"
                 >
                   {loading ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
@@ -455,18 +455,18 @@ export function NotificationBell({
                   onClick={() => setActiveFilter(filter)}
                   className={`flex-1 px-3 py-2 text-xs font-medium capitalize transition-colors ${
                     activeFilter === filter
-                      ? "text-zh-primary border-b-2 border-zh-primary"
+                      ? "text-us-primary border-b-2 border-us-primary"
                       : "text-gray-500 hover:text-gray-700"
                   }`}
                 >
                   {filter === "announcements" ? "Announcements" : "Messages"}
                   {filter === "announcements" && unreadAnnouncements > 0 && (
-                    <span className="ml-1 text-[10px] bg-zh-primary text-white px-1.5 py-0.5 rounded-full">
+                    <span className="ml-1 text-[10px] bg-us-primary text-white px-1.5 py-0.5 rounded-full">
                       {unreadAnnouncements}
                     </span>
                   )}
                   {filter === "messages" && unreadNotifications > 0 && (
-                    <span className="ml-1 text-[10px] bg-zh-primary text-white px-1.5 py-0.5 rounded-full">
+                    <span className="ml-1 text-[10px] bg-us-primary text-white px-1.5 py-0.5 rounded-full">
                       {unreadNotifications}
                     </span>
                   )}
@@ -498,16 +498,16 @@ export function NotificationBell({
                         }`}
                       >
                         <div className="flex gap-3">
-                          <div className="shrink-0 w-8 h-8 rounded-full bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center">
+                          <div className="shrink-0 w-8 h-8 rounded-full bg-linear-to-br from-us-primary to-purple-600 flex items-center justify-center">
                             <MessageCircle className="w-4 h-4 text-white" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
-                              <p className="font-medium text-sm text-zh-headline truncate">
+                              <p className="font-medium text-sm text-us-headline truncate">
                                 {conv.subject || "Support Conversation"}
                               </p>
                               {conv.unreadCount > 0 && (
-                                <span className="shrink-0 w-5 h-5 bg-zh-primary rounded-full text-white text-xs font-bold flex items-center justify-center">
+                                <span className="shrink-0 w-5 h-5 bg-us-primary rounded-full text-white text-xs font-bold flex items-center justify-center">
                                   {conv.unreadCount}
                                 </span>
                               )}
@@ -528,7 +528,7 @@ export function NotificationBell({
                       <Link
                         href="/notifications?tab=support"
                         onClick={() => setIsOpen(false)}
-                        className="block py-3 px-4 text-center text-sm text-zh-primary hover:underline"
+                        className="block py-3 px-4 text-center text-sm text-us-primary hover:underline"
                       >
                         View all {supportConversations.length} conversations →
                       </Link>
@@ -570,9 +570,9 @@ export function NotificationBell({
                             <div className="flex items-center gap-1 flex-wrap">
                               {item.itemType === "announcement" &&
                                 (item as Announcement).is_pinned && (
-                                  <Pin className="w-3 h-3 text-zh-primary" />
+                                  <Pin className="w-3 h-3 text-us-primary" />
                                 )}
-                              <p className="font-medium text-sm text-zh-headline truncate">
+                              <p className="font-medium text-sm text-us-headline truncate">
                                 {item.title}
                               </p>
                               {item.itemType === "announcement" && (
@@ -618,7 +618,7 @@ export function NotificationBell({
                                   onClick={() =>
                                     handleOpenReply(item as Announcement)
                                   }
-                                  className="text-xs text-zh-primary hover:text-purple-600 font-medium flex items-center gap-1"
+                                  className="text-xs text-us-primary hover:text-purple-600 font-medium flex items-center gap-1"
                                 >
                                   <MessageSquare className="w-3 h-3" />
                                   Reply
@@ -635,7 +635,7 @@ export function NotificationBell({
                                     }
                                     setIsOpen(false);
                                   }}
-                                  className="text-xs text-zh-primary hover:text-purple-600 font-medium"
+                                  className="text-xs text-us-primary hover:text-purple-600 font-medium"
                                 >
                                   View →
                                 </Link>
@@ -669,7 +669,7 @@ export function NotificationBell({
                 <Link
                   href="/notifications"
                   onClick={() => setIsOpen(false)}
-                  className="block text-center text-sm text-gray-600 hover:text-zh-primary font-medium"
+                  className="block text-center text-sm text-gray-600 hover:text-us-primary font-medium"
                 >
                   View all notifications
                 </Link>
@@ -712,7 +712,7 @@ export function NotificationBell({
             <Button
               onClick={handleSubmitReply}
               disabled={replyLoading || !replyContent.trim()}
-              className="bg-zh-primary hover:bg-[#a00000]"
+              className="bg-us-primary hover:bg-[#a00000]"
             >
               {replyLoading ? (
                 <>

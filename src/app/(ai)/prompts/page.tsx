@@ -133,7 +133,7 @@ export default function PromptLibraryPage() {
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link href="/login?redirect_url=/prompts">
-              <Button className="bg-zh-primary hover:bg-[#A00000] text-white">
+              <Button className="bg-us-primary hover:bg-[#A00000] text-white">
                 Sign In
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>

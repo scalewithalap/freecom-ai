@@ -30,6 +30,7 @@ interface OrderConfirmationEmailProps {
   total: number;
   discountAmount?: number;
   discountCode?: string;
+  primaryColor?: string;
 }
 
 export function OrderConfirmationEmail({
@@ -39,7 +40,15 @@ export function OrderConfirmationEmail({
   total,
   discountAmount,
   discountCode,
+  primaryColor = "#CB0000",
 }: OrderConfirmationEmailProps) {
+  const buttonStyle = { ...button, backgroundColor: primaryColor };
+  const downloadButtonStyle = {
+    ...downloadButton,
+    backgroundColor: primaryColor,
+  };
+  const linkStyle = { ...link, color: primaryColor };
+
   return (
     <Html>
       <Head />
@@ -65,7 +74,7 @@ export function OrderConfirmationEmail({
                 <Text style={itemName}>{item.name}</Text>
                 <Text style={itemPrice}>${item.price.toFixed(2)}</Text>
                 {item.downloadUrl && (
-                  <Button style={downloadButton} href={item.downloadUrl}>
+                  <Button style={downloadButtonStyle} href={item.downloadUrl}>
                     Download
                   </Button>
                 )}
@@ -90,7 +99,7 @@ export function OrderConfirmationEmail({
           </Section>
 
           <Section style={ctaSection}>
-            <Button style={button} href={emailConfig.account}>
+            <Button style={buttonStyle} href={emailConfig.account}>
               Access Your Downloads
             </Button>
           </Section>
@@ -103,15 +112,15 @@ export function OrderConfirmationEmail({
           </Text>
 
           <Text style={footerLinks}>
-            <Link href={emailConfig.home} style={link}>
+            <Link href={emailConfig.home} style={linkStyle}>
               Website
             </Link>
             {" | "}
-            <Link href={emailConfig.account} style={link}>
+            <Link href={emailConfig.account} style={linkStyle}>
               My Account
             </Link>
             {" | "}
-            <Link href={emailConfig.contact} style={link}>
+            <Link href={emailConfig.contact} style={linkStyle}>
               Contact Support
             </Link>
           </Text>

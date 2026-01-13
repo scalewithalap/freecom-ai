@@ -25,7 +25,7 @@ export default function SettingsPage() {
               </div>
               <div className="flex-1">
                 <div className="glass-content-card p-12 flex items-center justify-center">
-                  <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+                  <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
                 </div>
               </div>
             </div>
@@ -48,7 +48,7 @@ export default function SettingsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="font-heading text-3xl font-bold text-zh-headline">
+            <h1 className="font-heading text-3xl font-bold text-us-headline">
               Settings
             </h1>
             <p className="text-gray-600 mt-1">

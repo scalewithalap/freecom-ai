@@ -255,7 +255,7 @@ export function ChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 bg-linear-to-r from-zh-primary to-purple-600 rounded-full shadow-lg flex items-center justify-center text-white hover:scale-110 transition-transform"
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-14 h-14 bg-linear-to-r from-us-primary to-purple-600 rounded-full shadow-lg flex items-center justify-center text-white hover:scale-110 transition-transform"
           aria-label="Open support chat"
         >
           <MessageCircle className="w-6 h-6" />
@@ -271,7 +271,7 @@ export function ChatWidget() {
       {isOpen && (
         <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-[350px] md:w-[400px] h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="bg-linear-to-r from-zh-primary to-purple-600 text-white p-4 flex items-center justify-between">
+          <div className="bg-linear-to-r from-us-primary to-purple-600 text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               {(activeConversation || newConversation) && (
                 <button
@@ -310,7 +310,7 @@ export function ChatWidget() {
                 <div className="p-4">
                   <Button
                     onClick={() => setNewConversation(true)}
-                    className="w-full bg-zh-primary hover:bg-purple-600 text-white mb-4"
+                    className="w-full bg-us-primary hover:bg-purple-600 text-white mb-4"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     New Conversation
@@ -333,7 +333,7 @@ export function ChatWidget() {
                               {conv.subject}
                             </span>
                             {conv.unreadCount > 0 && (
-                              <span className="bg-zh-primary text-white text-xs px-2 py-0.5 rounded-full">
+                              <span className="bg-us-primary text-white text-xs px-2 py-0.5 rounded-full">
                                 {conv.unreadCount}
                               </span>
                             )}

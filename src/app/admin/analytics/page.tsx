@@ -191,14 +191,16 @@ export default function AnalyticsDashboard() {
   // Cohort State
   const [cohorts, setCohorts] = useState<any[]>([]);
   useEffect(() => {
-    fetch('/api/admin/analytics/cohorts').then(r => r.json()).then(d => setCohorts(d.cohorts || []));
+    fetch("/api/admin/analytics/cohorts")
+      .then((r) => r.json())
+      .then((d) => setCohorts(d.cohorts || []));
   }, []);
 
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-us-primary animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading analytics...</p>
         </div>
       </div>
@@ -217,7 +219,7 @@ export default function AnalyticsDashboard() {
             You do not have permission to access the admin dashboard.
           </p>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -409,7 +411,7 @@ export default function AnalyticsDashboard() {
                     <ul className="text-sm text-gray-600 space-y-1">
                       <li>
                         • User to Customer Rate:{" "}
-                        <span className="font-medium text-zh-primary">
+                        <span className="font-medium text-us-primary">
                           {data.funnelData[0]?.value > 0
                             ? Math.round(
                                 (data.funnelData[1].value /
@@ -552,27 +554,47 @@ export default function AnalyticsDashboard() {
             {/* Cohort Analysis */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mt-8 overflow-x-auto">
               <div className="mb-6">
-                <h2 className="font-heading font-bold text-xl">Cohort Retention</h2>
-                <p className="text-gray-500 text-sm">Percentage of customers returning to purchase in subsequent months</p>
+                <h2 className="font-heading font-bold text-xl">
+                  Cohort Retention
+                </h2>
+                <p className="text-gray-500 text-sm">
+                  Percentage of customers returning to purchase in subsequent
+                  months
+                </p>
               </div>
               <table className="w-full min-w-[600px] text-sm">
                 <thead>
                   <tr>
-                    <th className="text-left font-medium text-gray-500 pb-4">Cohort</th>
-                    <th className="text-left font-medium text-gray-500 pb-4">Size</th>
+                    <th className="text-left font-medium text-gray-500 pb-4">
+                      Cohort
+                    </th>
+                    <th className="text-left font-medium text-gray-500 pb-4">
+                      Size
+                    </th>
                     {[...Array(6)].map((_, i) => (
-                      <th key={i} className="text-center font-medium text-gray-500 pb-4">M+{i}</th>
+                      <th
+                        key={i}
+                        className="text-center font-medium text-gray-500 pb-4"
+                      >
+                        M+{i}
+                      </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {cohorts.slice(0, 8).map((cohort) => (
-                    <tr key={cohort.month} className="border-b last:border-0 border-gray-50">
+                    <tr
+                      key={cohort.month}
+                      className="border-b last:border-0 border-gray-50"
+                    >
                       <td className="py-3 font-medium">{cohort.month}</td>
                       <td className="py-3 text-gray-500">{cohort.size}</td>
                       {[...Array(6)].map((_, i) => {
                         const count = cohort.retention[i] || 0;
-                        const pct = cohort.size > 0 ? Math.round((count / cohort.size) * 100) : 0;
+                        const pct =
+                          cohort.size > 0
+                            ? Math.round((count / cohort.size) * 100)
+                            : 0;
                         const bgIntensity = Math.min(pct, 100) / 100;
                         return (
                           <td key={i} className="py-3 text-center">
@@ -580,10 +602,10 @@ export default function AnalyticsDashboard() {
                               className="mx-auto w-10 h-8 flex items-center justify-center rounded text-xs"
                               style={{
                                 backgroundColor: `rgba(203, 0, 0, ${bgIntensity * 0.8})`, // Brand color
-                                color: pct > 50 ? 'white' : 'black'
+                                color: pct > 50 ? "white" : "black",
                               }}
                             >
-                              {pct > 0 ? `${pct}%` : '-'}
+                              {pct > 0 ? `${pct}%` : "-"}
                             </div>
                           </td>
                         );
@@ -591,7 +613,14 @@ export default function AnalyticsDashboard() {
                     </tr>
                   ))}
                   {cohorts.length === 0 && (
-                    <tr><td colSpan={8} className="text-center py-8 text-gray-400">No cohort data available yet</td></tr>
+                    <tr>
+                      <td
+                        colSpan={8}
+                        className="text-center py-8 text-gray-400"
+                      >
+                        No cohort data available yet
+                      </td>
+                    </tr>
                   )}
                 </tbody>
               </table>

@@ -3,30 +3,28 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
 import {
-  ShoppingBag,
   Trash2,
   ArrowRight,
   Shield,
   Zap,
   AlertCircle,
-  ArrowLeft,
   Tag,
   Loader2,
   X,
   Check,
-  Gift,
+  Sparkles,
+  Package,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useCartStore } from "@/lib/store/cart-store";
 import { useVolumeTierStore } from "@/lib/store/volume-tier-store";
-import { CrossSellWidget } from "@/components/recommendations/CrossSellWidget";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { formatPrice } from "@/lib/currency";
 import { HeroOrbs } from "@/components/shared/PageAnimations";
 
 interface AppliedDiscount {
@@ -37,17 +35,10 @@ interface AppliedDiscount {
 }
 
 export default function CartPage() {
-  const {
-    items,
-    removeItem,
-    getTotal,
-    getSavings,
-    clearCart,
-    getVolumeDiscount,
-  } = useCartStore();
+  const { items, removeItem, getTotal, getVolumeDiscount } = useCartStore();
   const { fetchTiers } = useVolumeTierStore();
+  const currency = useCurrency();
   const total = getTotal();
-  const savings = getSavings();
   const volumeDiscount = getVolumeDiscount();
 
   // Fetch volume tier settings on mount
@@ -78,7 +69,6 @@ export default function CartPage() {
   const [discountLoading, setDiscountLoading] = useState(false);
   const [discountError, setDiscountError] = useState("");
 
-  const subtotal = total + savings;
   const discountAmount = appliedDiscount?.amount || 0;
   const volumeDiscountAmount = volumeDiscount.discountAmount || 0;
   const finalTotal = Math.max(0, total - discountAmount - volumeDiscountAmount);
@@ -156,336 +146,220 @@ export default function CartPage() {
     sessionStorage.removeItem("checkout_applied_discount");
   };
 
-  const prefersReducedMotion = useReducedMotion();
-  const shouldAnimate = !prefersReducedMotion;
-
   return (
     <>
       <Header />
       <main className="pb-10 min-h-screen glass-page-section">
         <HeroOrbs />
-        <div className="relative z-10 max-w-[1440px] w-[95%] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {/* Page Header */}
-          <PageHeader
-            icon={ShoppingBag}
-            title="My"
-            gradientTitle="Cart"
-            subtitle={`${items.length} ${items.length === 1 ? "item" : "items"} ready for checkout`}
-          >
-            {items.length > 0 && (
-              <div className="flex md:justify-end mt-4 md:mt-0">
-                <Button
-                  variant="ghost"
-                  onClick={clearCart}
-                  className="text-(--zh-body)/50 hover:text-black"
-                >
-                  <Trash2 className="w-5 h-5" />
-                  Clear Cart
-                </Button>
-              </div>
-            )}
-          </PageHeader>
+        <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-12">
+          <h1 className="font-heading font-bold text-3xl text-us-headline mb-8 flex items-center gap-3">
+            Shopping Cart
+            <span className="text-lg font-medium text-gray-400 bg-gray-100 px-3 py-1 rounded-full">
+              {items.length} items
+            </span>
+          </h1>
 
-          {items.length === 0 ? (
-            <motion.div
-              className="glass-content-card p-12 text-center"
-              initial={shouldAnimate ? { opacity: 0, scale: 0.95 } : undefined}
-              animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
-              transition={{ duration: 0.4 }}
-            >
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-                <ShoppingBag className="w-10 h-10 text-(--zh-body)/30" />
-              </div>
-              <h2 className="font-heading text-2xl font-bold text-zh-headline mb-2">
-                Your cart is empty
-              </h2>
-              <p className="text-(--zh-body)/60 mb-8 max-w-md mx-auto">
-                Discover premium digital products designed to accelerate your
-                growth.
-              </p>
-              <Link href="/shop">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 group">
-                  Browse Products
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-            </motion.div>
-          ) : (
-            <div className="grid lg:grid-cols-3 gap-8">
-              {/* Cart Items */}
-              <div className="lg:col-span-2 space-y-4">
-                {items.map((item, index) => (
-                  <motion.div
+          <div className="grid lg:grid-cols-3 gap-12 items-start">
+            {/* Cart Items */}
+            <div className="lg:col-span-2 space-y-6">
+              <div className="divide-y divide-gray-100 border border-gray-100 rounded-2xl bg-white shadow-sm overflow-hidden">
+                {items.map((item) => (
+                  <div
                     key={item.product.id}
-                    className="glass-feature-card p-6 flex gap-6"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{
-                      duration: 0.3,
-                      delay: shouldAnimate ? index * 0.05 : 0,
-                    }}
-                    layout
+                    className="p-6 flex flex-col sm:flex-row items-center gap-6 group hover:bg-gray-50/50 transition-colors"
                   >
                     {/* Product Image */}
-                    <div className="w-24 h-24 bg-linear-to-br from-gray-100 to-gray-50 rounded-xl flex items-center justify-center shrink-0 overflow-hidden relative">
-                      {item.product.image &&
-                      item.product.image !== "/products/default.png" ? (
+                    <div className="relative w-full sm:w-32 aspect-video sm:aspect-square bg-gray-100 rounded-xl overflow-hidden shrink-0 border border-gray-100">
+                      {item.product.image ? (
                         <Image
                           src={item.product.image}
                           alt={item.product.name}
                           fill
-                          sizes="96px"
                           className="object-cover"
                         />
                       ) : (
-                        <div className="w-16 h-20 bg-linear-to-br from-gray-200 to-gray-300 rounded-lg shadow">
-                          <div className="p-2">
-                            <div className="h-1.5 bg-gray-400 rounded mb-1.5 w-3/4" />
-                            <div className="h-1.5 bg-gray-400 rounded mb-1.5" />
-                            <div className="h-1.5 bg-gray-400 rounded w-1/2" />
-                          </div>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <Package className="w-8 h-8 text-gray-300" />
                         </div>
                       )}
                     </div>
 
                     {/* Product Info */}
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <Link
-                            href={`/product/${item.product.slug}`}
-                            className="font-heading font-bold text-lg text-zh-headline hover:text-zh-primary transition-colors"
-                          >
-                            {item.product.name}
-                          </Link>
-                          <p className="text-sm text-gray-500 mt-1">
-                            {item.product.categoryLabel == "Bundle"
-                              ? ""
-                              : item.product.categoryLabel + " • "}
-                            {item.product.formatLabel}
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => removeItem(item.product.id)}
-                          className="p-2 text-gray-400 hover:text-red-500 transition-colors"
-                          aria-label="Remove item"
-                        >
-                          <Trash2 className="w-5 h-5" />
-                        </button>
-                      </div>
-
-                      <div className="flex items-center gap-3 mt-4">
-                        <span className="font-heading font-bold text-xl text-zh-primary">
-                          ${item.product.price}
+                    <div className="flex-1 min-w-0 text-center sm:text-left">
+                      <h4 className="font-heading font-bold text-lg text-us-headline mb-1">
+                        {item.product.name}
+                      </h4>
+                      <p className="text-sm text-gray-500 mb-2">
+                        {item.product.category}
+                      </p>
+                      <div className="flex items-center justify-center sm:justify-start gap-2">
+                        <span className="font-bold text-xl text-us-primary">
+                          {formatPrice(item.product.price, currency)}
                         </span>
-                        {item.product.originalPrice && (
-                          <span className="text-gray-400 line-through">
-                            ${item.product.originalPrice}
-                          </span>
-                        )}
-                        {item.product.originalPrice && (
-                          <span className="text-sm text-green-600 font-medium">
-                            Save $
-                            {item.product.originalPrice - item.product.price}
-                          </span>
-                        )}
                       </div>
                     </div>
-                  </motion.div>
+
+                    {/* Remove Button */}
+                    <button
+                      onClick={() => removeItem(item.product.id)}
+                      className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                    >
+                      <Trash2 className="w-5 h-5" />
+                    </button>
+                  </div>
                 ))}
-
-                {/* Cross-Sell Recommendations */}
-                <CrossSellWidget
-                  cartIds={items.map((item) => item.product.id)}
-                  title="You Might Also Like"
-                  suppressDrawer={true}
-                />
-
-                {/* Continue Shopping */}
-                <Link
-                  href="/shop"
-                  className="flex items-center text-(--zh-body)/60 hover:text-zh-primary transition-colors mt-4 group"
-                >
-                  <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-                  Continue Shopping
-                </Link>
               </div>
+            </div>
 
-              {/* Order Summary */}
-              <div className="lg:col-span-1 sticky">
-                <motion.div
-                  className="glass-content-card p-6 sticky top-28"
-                  initial={shouldAnimate ? { opacity: 0, x: 20 } : undefined}
-                  animate={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  <h2 className="font-heading font-bold text-xl mb-6">
-                    Order Summary
-                  </h2>
+            {/* Order Summary Sidebar */}
+            <div className="lg:col-span-1">
+              <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm space-y-6 sticky top-24">
+                <h2 className="font-heading font-bold text-xl text-us-headline">
+                  Order Summary
+                </h2>
 
-                  <div className="space-y-3 mb-4">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Subtotal</span>
-                      <span className="font-medium">
-                        ${subtotal.toFixed(2)}
-                      </span>
-                    </div>
-                    {savings > 0 && (
-                      <div className="flex justify-between text-green-600">
-                        <span>Discount</span>
-                        <span className="font-medium">
-                          -${savings.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    {appliedDiscount && appliedDiscount.amount > 0 && (
-                      <div className="flex justify-between text-green-600">
-                        <span>Coupon ({appliedDiscount.code})</span>
-                        <span className="font-medium">
-                          -${appliedDiscount.amount.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    {volumeDiscountAmount > 0 && (
-                      <div className="flex justify-between text-blue-600">
-                        <span className="flex items-center gap-1">
-                          <Gift className="w-4 h-4" />
-                          {volumeDiscount.tier?.label || "Volume Discount"} (
-                          {volumeDiscount.discountPercent}%)
-                        </span>
-                        <span className="font-medium">
-                          -${volumeDiscountAmount.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    <Separator />
-                    <div className="flex justify-between">
-                      <span className="font-heading font-bold">Total</span>
-                      <span className="font-heading font-bold text-xl">
-                        ${finalTotal.toFixed(2)}
-                      </span>
-                    </div>
+                {/* Subtotal */}
+                <div className="space-y-3">
+                  <div className="flex justify-between text-gray-600">
+                    <span>Subtotal</span>
+                    <span>{formatPrice(total, currency)}</span>
                   </div>
 
-                  {/* Savings Badge */}
-                  {(savings > 0 ||
-                    discountAmount > 0 ||
-                    volumeDiscountAmount > 0) && (
-                    <div className="flex items-center gap-2 p-3 bg-green-50 rounded-lg mb-6">
-                      <Zap className="w-5 h-5 text-green-600" />
-                      <span className="text-sm font-medium text-green-800">
-                        You&apos;re saving $
-                        {(
-                          savings +
-                          discountAmount +
-                          volumeDiscountAmount
-                        ).toFixed(2)}
-                        !
+                  {/* Volume Discount */}
+                  {volumeDiscount.discountAmount > 0 && (
+                    <div className="flex justify-between text-purple-600 font-medium">
+                      <span className="flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        Volume Discount
+                      </span>
+                      <span>
+                        -{formatPrice(volumeDiscount.discountAmount, currency)}
                       </span>
                     </div>
                   )}
 
-                  {/* Discount Code Input */}
-                  <div className="mb-6">
-                    <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-                      <Tag className="w-4 h-4" />
-                      Discount Code
-                    </label>
+                  {/* Promo Code Discount */}
+                  {appliedDiscount && (
+                    <div className="flex justify-between text-green-600 font-medium">
+                      <span className="flex items-center gap-1.5">
+                        <Tag className="w-3.5 h-3.5" />
+                        Discount ({appliedDiscount.code})
+                      </span>
+                      <span>
+                        -{formatPrice(appliedDiscount.amount, currency)}
+                      </span>
+                    </div>
+                  )}
 
-                    {appliedDiscount ? (
-                      <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
-                        <div className="flex items-center gap-2">
-                          <Check className="w-4 h-4 text-green-600" />
-                          <span className="font-mono font-bold text-green-700">
-                            {appliedDiscount.code}
-                          </span>
-                          <span className="text-sm text-green-600">
-                            {appliedDiscount.type === "percentage"
-                              ? `(${appliedDiscount.value}% OFF)`
-                              : `($${appliedDiscount.value} OFF)`}
-                          </span>
-                        </div>
+                  <Separator />
+
+                  {/* Total */}
+                  <div className="flex justify-between items-baseline">
+                    <span className="font-heading font-bold text-lg text-us-headline">
+                      Total
+                    </span>
+                    <span className="font-heading font-bold text-2xl text-us-primary">
+                      {formatPrice(finalTotal, currency)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Discount Input */}
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Discount Code
+                  </label>
+                  {appliedDiscount ? (
+                    <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-100">
+                      <div className="flex items-center gap-2">
+                        <Check className="w-4 h-4 text-green-600" />
+                        <span className="font-mono font-bold text-green-700">
+                          {appliedDiscount.code}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-sm text-green-600 font-medium">
+                          {appliedDiscount.type === "percentage"
+                            ? `(${appliedDiscount.value}% OFF)`
+                            : `(${formatPrice(appliedDiscount.value, currency)} OFF)`}
+                        </span>
                         <button
                           onClick={removeDiscount}
-                          className="p-1 text-green-600 hover:text-red-500"
+                          className="p-1 text-green-600 hover:text-red-500 rounded-full hover:bg-green-100 transition-colors"
                         >
                           <X className="w-4 h-4" />
                         </button>
                       </div>
-                    ) : (
-                      <div className="flex gap-2">
-                        <Input
-                          type="text"
-                          value={discountCode}
-                          onChange={(e) =>
-                            setDiscountCode(e.target.value.toUpperCase())
+                    </div>
+                  ) : (
+                    <div className="flex gap-2">
+                      <Input
+                        type="text"
+                        value={discountCode}
+                        onChange={(e) =>
+                          setDiscountCode(e.target.value.toUpperCase())
+                        }
+                        placeholder="ENTER CODE"
+                        className="uppercase font-mono"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            applyDiscount();
                           }
-                          placeholder="MYCODE10"
-                          className="uppercase"
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter") {
-                              e.preventDefault();
-                              applyDiscount();
-                            }
-                          }}
-                        />
-                        <Button
-                          variant="outline"
-                          onClick={applyDiscount}
-                          disabled={discountLoading || !discountCode.trim()}
-                        >
-                          {discountLoading ? (
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                          ) : (
-                            "Apply"
-                          )}
-                        </Button>
-                      </div>
-                    )}
-
-                    {discountError && (
-                      <p className="text-sm text-red-500 mt-2 flex items-center gap-1">
-                        <AlertCircle className="w-3 h-3" />
-                        {discountError}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* All Sales Final Notice */}
-                  <div className="flex items-start gap-2 p-3 bg-amber-50 rounded-lg mb-6">
-                    <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                    <p className="text-xs text-amber-800">
-                      <strong>All Sales Final</strong> - Digital products are
-                      non-refundable after purchase.
+                        }}
+                      />
+                      <Button
+                        onClick={applyDiscount}
+                        disabled={discountLoading || !discountCode.trim()}
+                      >
+                        {discountLoading ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          "Apply"
+                        )}
+                      </Button>
+                    </div>
+                  )}
+                  {discountError && (
+                    <p className="text-sm text-red-500 mt-2 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" />
+                      {discountError}
                     </p>
-                  </div>
+                  )}
+                </div>
 
-                  {/* Checkout Button */}
-                  <Link
-                    href={`/checkout${appliedDiscount ? `?discount=${appliedDiscount.code}` : ""}`}
-                  >
-                    <Button className="w-full bg-zh-primary hover:bg-purple-600 text-white font-bold py-4 text-lg transition-all duration-300">
-                      Proceed to Checkout
-                      <ArrowRight className="w-5 h-5 ml-2" />
-                    </Button>
-                  </Link>
+                <Separator />
 
-                  {/* Trust Badges */}
-                  <div className="flex items-center justify-center gap-6 mt-6 pt-6 border-t border-gray-200/60">
-                    <div className="flex items-center gap-1.5 text-(--zh-body)/50 text-xs">
-                      <Shield className="w-4 h-4" />
-                      <span>Secure</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-(--zh-body)/50 text-xs">
-                      <Zap className="w-4 h-4" />
-                      <span>Instant Delivery</span>
-                    </div>
+                {/* Trust Badges */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex items-center gap-2 text-xs text-gray-500">
+                    <Shield className="w-4 h-4 text-green-600" />
+                    <span>Secure Checkout</span>
                   </div>
-                </motion.div>
+                  <div className="flex items-center gap-2 text-xs text-gray-500">
+                    <Zap className="w-4 h-4 text-amber-500" />
+                    <span>Instant Access</span>
+                  </div>
+                </div>
+
+                {/* Checkout Button */}
+                <Link
+                  href={`/checkout${
+                    appliedDiscount ? `?discount=${appliedDiscount.code}` : ""
+                  }`}
+                >
+                  <Button className="w-full bg-us-primary hover:bg-purple-600 text-white font-bold py-6 text-lg transition-all duration-300 shadow-lg shadow-us-primary/25 hover:shadow-us-primary/40 hover:-translate-y-0.5">
+                    Proceed to Checkout
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Button>
+                </Link>
+
+                <p className="text-xs text-center text-gray-400">
+                  Prices and currency are determined by store settings.
+                </p>
               </div>
             </div>
-          )}
+          </div>
         </div>
       </main>
       <Footer />

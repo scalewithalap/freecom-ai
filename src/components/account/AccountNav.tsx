@@ -85,7 +85,7 @@ export function AccountNav() {
         <div className="sticky top-28 glass-content-card p-4 space-y-4">
           {/* User Info */}
           <div className="flex items-center gap-3 p-3 glass-feature-card">
-            <div className="relative w-10 h-10 bg-linear-to-br from-zh-primary to-purple-600 rounded-full flex items-center justify-center overflow-hidden shrink-0">
+            <div className="relative w-10 h-10 bg-linear-to-br from-us-primary to-purple-600 rounded-full flex items-center justify-center overflow-hidden shrink-0">
               {user?.imageUrl ? (
                 <Image
                   src={user.imageUrl}
@@ -107,7 +107,7 @@ export function AccountNav() {
               )}
             </div>
             <div className="min-w-0">
-              <p className="font-semibold text-zh-headline truncate">
+              <p className="font-semibold text-us-headline truncate">
                 {user?.firstName || "User"}
               </p>
               <p className="text-xs text-gray-500 truncate">
@@ -130,8 +130,8 @@ export function AccountNav() {
                   <motion.div
                     className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all ${
                       isActive
-                        ? "bg-zh-primary text-white shadow-md"
-                        : "text-gray-600 hover:bg-gray-100 hover:text-zh-headline"
+                        ? "bg-us-primary text-white shadow-md"
+                        : "text-gray-600 hover:bg-gray-100 hover:text-us-headline"
                     }`}
                     whileHover={{ x: isActive ? 0 : 4 }}
                     whileTap={{ scale: 0.98 }}
@@ -140,7 +140,7 @@ export function AccountNav() {
                       className={`w-5 h-5 ${
                         isActive
                           ? "text-white"
-                          : "text-gray-400 group-hover:text-zh-primary"
+                          : "text-gray-400 group-hover:text-us-primary"
                       }`}
                     />
                     <span className="font-medium flex-1">{item.label}</span>
@@ -179,7 +179,7 @@ export function AccountNav() {
                 <div
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-full whitespace-nowrap transition-all ${
                     isActive
-                      ? "bg-zh-primary text-white shadow-md"
+                      ? "bg-us-primary text-white shadow-md"
                       : "bg-white/80 text-gray-600 hover:bg-gray-100 border border-gray-200"
                   }`}
                 >

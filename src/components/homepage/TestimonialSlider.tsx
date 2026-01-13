@@ -190,7 +190,7 @@ export function TestimonialSlider() {
     return (
       <section className="py-20 md:py-28 bg-linear-to-b from-gray-50 to-white">
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
+          <Loader2 className="w-8 h-8 text-us-primary animate-spin" />
         </div>
       </section>
     );
@@ -214,11 +214,11 @@ export function TestimonialSlider() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-us-headline mb-6">
             Trusted by Thousands of{" "}
             <span className="span-gradient">Clients</span>
           </h2>
-          <p className="text-lg text-(--zh-body)/80 max-w-5xl mx-auto">
+          <p className="text-lg text-(--us-body)/80 max-w-5xl mx-auto">
             Our mission is to drive progress & enhance the lives of our
             customers by delivering superior products & services that exceed
             expectations. See what our customers say about their experience with
@@ -278,7 +278,7 @@ export function TestimonialSlider() {
                     onClick={() => setCurrentPage(index)}
                     className={`h-2.5 rounded-full transition-all duration-300 ${
                       index === currentPage
-                        ? "bg-zh-primary w-8"
+                        ? "bg-us-primary w-8"
                         : "bg-gray-300 hover:bg-gray-400 w-2.5"
                     }`}
                     aria-label={`Go to page ${index + 1}`}
@@ -331,7 +331,7 @@ function TestimonialCard({
         <div className="flex flex-col truncate">
           {/* Review Title */}
           {testimonial.title && (
-            <h5 className="font-semibold text-zh-headline text-lg line-clamp-2 truncate">
+            <h5 className="font-semibold text-us-headline text-lg line-clamp-2 truncate">
               {testimonial.title}
             </h5>
           )}
@@ -354,7 +354,7 @@ function TestimonialCard({
             </p>
           </div>
         </div>
-        <Quote className="w-12 h-12 text-zh-primary/10" />
+        <Quote className="w-12 h-12 text-us-primary/10" />
       </div>
 
       <p className="text-gray-800 text-md font-medium leading-relaxed mb-4 line-clamp-4">
@@ -362,7 +362,7 @@ function TestimonialCard({
       </p>
       {/* Author */}
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-full overflow-hidden bg-linear-to-br from-zh-primary to-purple-600 flex items-center justify-center text-white font-bold text-2xl shrink-0">
+        <div className="w-12 h-12 rounded-full overflow-hidden bg-linear-to-br from-us-primary to-purple-600 flex items-center justify-center text-white font-bold text-2xl shrink-0">
           {testimonial.avatar ? (
             <Image
               src={testimonial.avatar}
@@ -377,7 +377,7 @@ function TestimonialCard({
         </div>
         <div className="min-w-0 flex-1">
           <div className="truncate flex items-center gap-1.5">
-            <p className="font-bold text-zh-headline text-md">
+            <p className="font-bold text-us-headline text-md">
               {testimonial.name}
             </p>
             {testimonial.isVerified && (
@@ -394,12 +394,12 @@ function TestimonialCard({
               <Link
                 href={`/product/${testimonial.productSlug}`}
                 target="_blank"
-                className="text-sm font-semibold text-zh-primary hover:underline"
+                className="text-sm font-semibold text-us-primary hover:underline"
               >
                 {testimonial.productName}
               </Link>
             ) : (
-              <span className="text-sm font-semibold text-zh-primary">
+              <span className="text-sm font-semibold text-us-primary">
                 {testimonial.productName}
               </span>
             )}

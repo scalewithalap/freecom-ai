@@ -217,7 +217,7 @@ export function OrdersTab({
     return (
       <div className="glass-content-card p-6">
         <div className="flex flex-col items-center justify-center py-12">
-          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mb-4" />
+          <Loader2 className="w-12 h-12 text-us-primary animate-spin mb-4" />
           <p className="text-gray-500">Loading orders...</p>
         </div>
       </div>
@@ -229,7 +229,7 @@ export function OrdersTab({
       {/* Header with filters */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <h2 className="font-heading font-bold text-xl text-zh-headline">
+          <h2 className="font-heading font-bold text-xl text-us-headline">
             Order History
           </h2>
           {allOrders.length > 0 && (
@@ -250,7 +250,7 @@ export function OrdersTab({
                   onClick={() => handleDateFilterChange(filter)}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                     dateFilter === filter
-                      ? "bg-white text-zh-headline shadow-sm"
+                      ? "bg-white text-us-headline shadow-sm"
                       : "text-gray-600 hover:text-gray-900"
                   }`}
                 >
@@ -296,7 +296,7 @@ export function OrdersTab({
             Your order history will appear here after your first purchase.
           </p>
           <Link href="/shop">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Start Shopping
             </Button>
           </Link>
@@ -331,7 +331,7 @@ export function OrdersTab({
                     <div className="flex items-center gap-4">
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className="font-bold text-zh-headline">
+                          <p className="font-bold text-us-headline">
                             Order #{orderId}
                             <Badge className="bg-green-100 ml-2 text-green-700 border border-green-300 font-semibold">
                               Completed
@@ -356,7 +356,7 @@ export function OrdersTab({
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <p className="text-lg font-bold text-zh-primary mt-1">
+                        <p className="text-lg font-bold text-us-primary mt-1">
                           Total: ${total.toFixed(2)}
                         </p>
                       </div>
@@ -386,7 +386,7 @@ export function OrdersTab({
                             href={`/product/${item.productSlug}`}
                             className="shrink-0"
                           >
-                            <div className="relative w-25 h-25 rounded-lg overflow-hidden border border-zh-primary/30 group">
+                            <div className="relative w-25 h-25 rounded-lg overflow-hidden border border-us-primary/30 group">
                               {item.productImage ? (
                                 <Image
                                   src={item.productImage}
@@ -405,7 +405,7 @@ export function OrdersTab({
                           {/* Product Details */}
                           <div className="flex-1 min-w-0">
                             <Link href={`/product/${item.productSlug}`}>
-                              <span className="-mt-1.25 text-zh-headline hover:text-zh-primary transition-colors line-clamp-1">
+                              <span className="-mt-1.25 text-us-headline hover:text-us-primary transition-colors line-clamp-1">
                                 <span className="text-lg font-bold">
                                   {item.productName}
                                 </span>{" "}
@@ -463,7 +463,7 @@ export function OrdersTab({
                                 )
                               }
                               disabled={downloadingId === item.productId}
-                              className="hover:bg-zh-primary-hover hover:text-white font-semibold text-white bg-zh-primary"
+                              className="hover:bg-us-secondary hover:text-white font-semibold text-white bg-us-primary"
                             >
                               {downloadingId === item.productId ? (
                                 <span className="flex items-center gap-1.5">

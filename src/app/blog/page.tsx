@@ -80,8 +80,8 @@ export default function BlogPage() {
           <MinimalOrbs />
           <div className="relative z-10 flex items-center justify-center min-h-[60vh]">
             <div className="glass-content-card p-12 text-center">
-              <Loader2 className="w-8 h-8 animate-spin text-zh-primary mx-auto mb-4" />
-              <p className="text-(--zh-body)/60">Loading articles...</p>
+              <Loader2 className="w-8 h-8 animate-spin text-us-primary mx-auto mb-4" />
+              <p className="text-(--us-body)/60">Loading articles...</p>
             </div>
           </div>
         </main>
@@ -128,10 +128,10 @@ export default function BlogPage() {
                 animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
                 transition={{ duration: 0.4 }}
               >
-                <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-                  <BookOpen className="w-8 h-8 text-(--zh-body)/30" />
+                <div className="w-16 h-16 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
+                  <BookOpen className="w-8 h-8 text-(--us-body)/30" />
                 </div>
-                <p className="text-(--zh-body)/60 text-lg">
+                <p className="text-(--us-body)/60 text-lg">
                   No blog posts yet. Check back soon!
                 </p>
               </motion.div>
@@ -142,7 +142,7 @@ export default function BlogPage() {
               {featuredPosts.length > 0 && (
                 <section className="mb-16">
                   <motion.h2
-                    className="font-heading font-bold text-2xl text-zh-headline mb-8"
+                    className="font-heading font-bold text-2xl text-us-headline mb-8"
                     initial={shouldAnimate ? { opacity: 0, y: 10 } : undefined}
                     animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
                     transition={{ duration: 0.4 }}
@@ -177,7 +177,7 @@ export default function BlogPage() {
               {regularPosts.length > 0 && (
                 <section>
                   <motion.h2
-                    className="font-heading font-bold text-2xl text-zh-headline mb-8"
+                    className="font-heading font-bold text-2xl text-us-headline mb-8"
                     initial={shouldAnimate ? { opacity: 0, y: 10 } : undefined}
                     whileInView={
                       shouldAnimate ? { opacity: 1, y: 0 } : undefined

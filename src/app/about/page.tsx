@@ -133,8 +133,8 @@ export default function AboutPage() {
                   transition={{ delay: idx * 0.1 }}
                   className="glass-content-card p-6 text-center"
                 >
-                  <stat.icon className="w-8 h-8 text-zh-primary mx-auto mb-3 opacity-80" />
-                  <div className="text-3xl md:text-4xl font-bold text-zh-headline mb-1">
+                  <stat.icon className="w-8 h-8 text-us-primary mx-auto mb-3 opacity-80" />
+                  <div className="text-3xl md:text-4xl font-bold text-us-headline mb-1">
                     {stat.value}
                   </div>
                   <div className="text-gray-500 font-medium text-sm uppercase tracking-wide">
@@ -154,10 +154,10 @@ export default function AboutPage() {
               className="glass-content-card p-12 md:p-16 relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-full h-2 bg-linear-to-r from-blue-500 via-purple-500 to-pink-500" />
-              <h2 className="text-3xl md:text-5xl font-heading font-bold text-zh-headline mb-8 leading-tight">
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-us-headline mb-8 leading-tight">
                 "The gap between{" "}
                 <span className="text-purple-600">knowing</span> and{" "}
-                <span className="text-zh-primary">doing</span> is where dreams
+                <span className="text-us-primary">doing</span> is where dreams
                 go to die."
               </h2>
               <p className="text-xl text-gray-600 leading-relaxed">
@@ -175,7 +175,7 @@ export default function AboutPage() {
               <span className="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 font-bold text-sm tracking-wide uppercase mb-4">
                 Our Journey
               </span>
-              <h2 className="text-4xl font-heading font-bold text-zh-headline">
+              <h2 className="text-4xl font-heading font-bold text-us-headline">
                 The Path to Zero
               </h2>
             </div>
@@ -215,13 +215,13 @@ export default function AboutPage() {
                   className={`relative md:w-1/2 ${idx % 2 === 0 ? "md:left-0 md:text-right md:pr-12" : "md:left-1/2 md:pl-12"} ml-8 md:ml-0`}
                 >
                   <div
-                    className={`absolute top-0 ${idx % 2 === 0 ? "md:-right-3 -left-3" : "-left-3"} w-6 h-6 rounded-full bg-zh-primary border-4 border-white shadow-md`}
+                    className={`absolute top-0 ${idx % 2 === 0 ? "md:-right-3 -left-3" : "-left-3"} w-6 h-6 rounded-full bg-us-primary border-4 border-white shadow-md`}
                   />
                   <div className="bg-white/60 p-6 rounded-xl border border-white/50 shadow-sm backdrop-blur-sm hover:shadow-md transition-shadow">
-                    <span className="text-zh-primary font-bold text-lg mb-2 block">
+                    <span className="text-us-primary font-bold text-lg mb-2 block">
                       {item.year}
                     </span>
-                    <h3 className="text-xl font-bold text-zh-headline mb-2">
+                    <h3 className="text-xl font-bold text-us-headline mb-2">
                       {item.title}
                     </h3>
                     <p className="text-gray-600">{item.text}</p>
@@ -237,7 +237,7 @@ export default function AboutPage() {
               <span className="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 font-bold text-sm tracking-wide uppercase mb-4">
                 Core Principles
               </span>
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-zh-headline">
+              <h2 className="text-4xl md:text-5xl font-heading font-bold text-us-headline">
                 How We Operate
               </h2>
             </div>
@@ -257,7 +257,7 @@ export default function AboutPage() {
                   >
                     <value.icon className="w-7 h-7" />
                   </div>
-                  <h3 className="text-2xl font-bold text-zh-headline mb-4">
+                  <h3 className="text-2xl font-bold text-us-headline mb-4">
                     {value.title}
                   </h3>
                   <p className="text-gray-600 leading-relaxed">
@@ -290,11 +290,11 @@ export default function AboutPage() {
 
           {/* Team / Community CTA */}
           <section className="glass-page-section rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-linear-to-br from-zh-primary/5 via-transparent to-purple-600/5" />
+            <div className="absolute inset-0 bg-linear-to-br from-us-primary/5 via-transparent to-purple-600/5" />
 
             <div className="relative z-10 max-w-3xl mx-auto">
               <Users className="w-16 h-16 text-purple-600 mx-auto mb-6" />
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-zh-headline mb-6">
+              <h2 className="text-4xl md:text-5xl font-heading font-bold text-us-headline mb-6">
                 Join the High-Performance Network
               </h2>
               <p className="text-xl text-gray-600 mb-10">
@@ -305,7 +305,7 @@ export default function AboutPage() {
                 <Link href="/pricing">
                   <Button
                     size="lg"
-                    className="h-14 px-8 text-lg bg-zh-primary hover:bg-zh-primary-hover text-white rounded-full font-bold shadow-xl shadow-zh-primary/20"
+                    className="h-14 px-8 text-lg bg-us-primary hover:bg-us-secondary text-white rounded-full font-bold shadow-xl shadow-us-primary/20"
                   >
                     Get Started Now
                   </Button>

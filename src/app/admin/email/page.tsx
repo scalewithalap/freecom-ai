@@ -123,7 +123,7 @@ export default function AdminEmailPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -137,7 +137,7 @@ export default function AdminEmailPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return Home
             </Button>
           </Link>
@@ -168,7 +168,7 @@ export default function AdminEmailPage() {
               <Button
                 variant={activeTab === "analytics" ? "default" : "outline"}
                 onClick={() => setActiveTab("analytics")}
-                className={activeTab === "analytics" ? "bg-zh-primary" : ""}
+                className={activeTab === "analytics" ? "bg-us-primary" : ""}
               >
                 <BarChart3 className="w-4 h-4 mr-2" />
                 Analytics
@@ -176,7 +176,7 @@ export default function AdminEmailPage() {
               <Button
                 variant={activeTab === "subscribers" ? "default" : "outline"}
                 onClick={() => setActiveTab("subscribers")}
-                className={activeTab === "subscribers" ? "bg-zh-primary" : ""}
+                className={activeTab === "subscribers" ? "bg-us-primary" : ""}
               >
                 <Users className="w-4 h-4 mr-2" />
                 Subscribers
@@ -193,7 +193,7 @@ export default function AdminEmailPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-500">Total Subscribers</p>
-                    <p className="font-heading text-2xl font-bold text-zh-headline">
+                    <p className="font-heading text-2xl font-bold text-us-headline">
                       {analytics.subscriberStats.total}
                     </p>
                     <p className="text-xs text-green-600 mt-1">
@@ -210,7 +210,7 @@ export default function AdminEmailPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-500">Emails Sent</p>
-                    <p className="font-heading text-2xl font-bold text-zh-headline">
+                    <p className="font-heading text-2xl font-bold text-us-headline">
                       {analytics.emailStats.sent}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
@@ -263,7 +263,7 @@ export default function AdminEmailPage() {
               {/* Subscriber Sources */}
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div className="p-6 border-b border-gray-100">
-                  <h2 className="font-heading text-lg font-bold text-zh-headline">
+                  <h2 className="font-heading text-lg font-bold text-us-headline">
                     Subscriber Sources
                   </h2>
                 </div>
@@ -302,14 +302,14 @@ export default function AdminEmailPage() {
               {/* Abandoned Cart Recovery */}
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div className="p-6 border-b border-gray-100">
-                  <h2 className="font-heading text-lg font-bold text-zh-headline">
+                  <h2 className="font-heading text-lg font-bold text-us-headline">
                     Abandoned Cart Recovery
                   </h2>
                 </div>
                 <div className="p-6">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="bg-gray-50 rounded-lg p-4 text-center">
-                      <p className="text-2xl font-bold text-zh-headline">
+                      <p className="text-2xl font-bold text-us-headline">
                         {analytics.abandonedCartStats.total}
                       </p>
                       <p className="text-sm text-gray-500">Total Carts</p>
@@ -340,7 +340,7 @@ export default function AdminEmailPage() {
             {/* Email Performance by Type */}
             <div className="bg-white rounded-xl shadow-sm overflow-hidden">
               <div className="p-6 border-b border-gray-100">
-                <h2 className="font-heading text-lg font-bold text-zh-headline">
+                <h2 className="font-heading text-lg font-bold text-us-headline">
                   Email Performance by Type
                 </h2>
               </div>
@@ -405,7 +405,7 @@ export default function AdminEmailPage() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500">Total Subscribers</p>
-                      <p className="font-heading text-2xl font-bold text-zh-headline">
+                      <p className="font-heading text-2xl font-bold text-us-headline">
                         {stats.totalSubscribers}
                       </p>
                     </div>
@@ -433,7 +433,7 @@ export default function AdminEmailPage() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500">Emails Sent</p>
-                      <p className="font-heading text-2xl font-bold text-zh-headline">
+                      <p className="font-heading text-2xl font-bold text-us-headline">
                         {stats.emailsSent}
                       </p>
                     </div>
@@ -447,7 +447,7 @@ export default function AdminEmailPage() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm text-gray-500">Open Rate</p>
-                      <p className="font-heading text-2xl font-bold text-zh-headline">
+                      <p className="font-heading text-2xl font-bold text-us-headline">
                         {stats.openRate}%
                       </p>
                     </div>
@@ -462,7 +462,7 @@ export default function AdminEmailPage() {
             {/* Subscribers Table */}
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
               <div className="p-6 border-b border-gray-100">
-                <h2 className="font-heading text-lg font-bold text-zh-headline">
+                <h2 className="font-heading text-lg font-bold text-us-headline">
                   Subscribers
                 </h2>
               </div>

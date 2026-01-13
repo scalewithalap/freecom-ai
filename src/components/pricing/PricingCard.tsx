@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LucideIcon } from "lucide-react";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { formatPrice } from "@/lib/currency";
 
 // Tier configuration for visual styling
 export const TIER_CONFIG: Record<
@@ -27,12 +29,12 @@ export const TIER_CONFIG: Record<
 > = {
   starter: {
     icon: Zap,
-    gradient: "from-zh-primary to-orange-500",
-    bgLight: "bg-zh-primary/5",
-    textColor: "text-zh-primary",
-    borderColor: "border-zh-primary/20",
-    shadowColor: "shadow-zh-primary/10",
-    accentColor: "bg-zh-primary",
+    gradient: "from-us-primary to-orange-500",
+    bgLight: "bg-us-primary/5",
+    textColor: "text-us-primary",
+    borderColor: "border-us-primary/20",
+    shadowColor: "shadow-us-primary/10",
+    accentColor: "bg-us-primary",
   },
   pro: {
     icon: Sparkles,
@@ -106,6 +108,7 @@ export function PricingCard({
   const Icon = config.icon;
   const monthlyPrice =
     billingCycle === "yearly" ? Math.round(plan.price / 12) : plan.price;
+  const currency = useCurrency();
 
   const isHighlighted = plan.isPopular || isMiddleCard;
 
@@ -122,7 +125,6 @@ export function PricingCard({
         variant === "full" && isMiddleCard ? "-mt-8 mb-8 z-10" : ""
       } ${isCurrentPlan ? "ring-2 ring-green-500 ring-offset-2" : ""}`}
     >
-
       {/* Popular Badge */}
       {plan.isPopular && (
         <div className="absolute top-0 right-0">
@@ -175,7 +177,7 @@ export function PricingCard({
           <span
             className={`${variant === "full" ? "text-5xl" : "text-4xl"} font-heading font-black text-gray-900 tracking-tight`}
           >
-            ${monthlyPrice}
+            {formatPrice(monthlyPrice, currency)}
           </span>
           <span className="text-gray-500 font-medium text-lg">/mo</span>
         </div>
@@ -183,12 +185,12 @@ export function PricingCard({
         {billingCycle === "yearly" && (
           <div className="flex items-center gap-2 mt-2">
             <p className="text-sm text-gray-500 font-medium">
-              Billed ${plan.price} yearly
+              Billed {formatPrice(plan.price, currency)} yearly
             </p>
             {annualSavings > 0 && (
               <span className="inline-flex items-center text-xs px-2 py-0.5 bg-green-100 text-green-700 font-bold rounded-full">
                 <TicketPercent className="w-3 h-3 mr-1" />
-                Save ${annualSavings}
+                Save {formatPrice(annualSavings, currency)}
               </span>
             )}
           </div>

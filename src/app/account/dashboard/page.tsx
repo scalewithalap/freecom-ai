@@ -192,7 +192,7 @@ export default function DashboardPage() {
               </div>
               <div className="flex-1">
                 <div className="glass-content-card p-12 flex items-center justify-center">
-                  <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+                  <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
                 </div>
               </div>
             </div>
@@ -220,7 +220,7 @@ export default function DashboardPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="font-heading text-3xl font-bold text-zh-headline">
+            <h1 className="font-heading text-3xl font-bold text-us-headline">
               Dashboard
             </h1>
             <p className="text-gray-600 mt-1">
@@ -268,14 +268,14 @@ export default function DashboardPage() {
                 className="glass-content-card p-6"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-heading font-bold text-lg text-zh-headline">
+                  <h3 className="font-heading font-bold text-lg text-us-headline">
                     Subscription Status
                   </h3>
                   <Link href="/account/billing">
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-zh-primary"
+                      className="text-us-primary"
                     >
                       Manage <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>
@@ -289,7 +289,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <p className="font-semibold text-zh-headline">
+                        <p className="font-semibold text-us-headline">
                           {subscription.plan?.name || "Premium"}
                         </p>
                         <Badge className="bg-green-100 text-green-700 border-0">
@@ -304,7 +304,7 @@ export default function DashboardPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-2xl font-bold text-zh-headline">
+                      <p className="text-2xl font-bold text-us-headline">
                         ${subscription.plan?.price || 0}
                       </p>
                       <p className="text-sm text-gray-500">
@@ -318,7 +318,7 @@ export default function DashboardPage() {
                       <Crown className="w-6 h-6 text-gray-400" />
                     </div>
                     <div className="flex-1">
-                      <p className="font-semibold text-zh-headline">
+                      <p className="font-semibold text-us-headline">
                         Free Plan
                       </p>
                       <p className="text-sm text-gray-500">
@@ -327,7 +327,7 @@ export default function DashboardPage() {
                       </p>
                     </div>
                     <Link href="/billing">
-                      <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+                      <Button className="bg-us-primary hover:bg-purple-600 text-white">
                         Upgrade Now
                       </Button>
                     </Link>
@@ -343,14 +343,14 @@ export default function DashboardPage() {
                 className="glass-content-card overflow-hidden"
               >
                 <div className="flex items-center justify-between p-6 border-b border-gray-100">
-                  <h3 className="font-heading font-bold text-lg text-zh-headline">
+                  <h3 className="font-heading font-bold text-lg text-us-headline">
                     Recent Purchases
                   </h3>
                   <Link href="/account/downloads">
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-zh-primary"
+                      className="text-us-primary"
                     >
                       View All <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>
@@ -362,7 +362,7 @@ export default function DashboardPage() {
                     <Package className="w-12 h-12 text-gray-300 mx-auto mb-4" />
                     <p className="text-gray-500 mb-4">No purchases yet</p>
                     <Link href="/shop">
-                      <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+                      <Button className="bg-us-primary hover:bg-purple-600 text-white">
                         Browse Products
                       </Button>
                     </Link>
@@ -391,7 +391,7 @@ export default function DashboardPage() {
                         <div className="flex-1 min-w-0">
                           <Link
                             href={`/product/${purchase.productSlug}`}
-                            className="font-medium text-zh-headline hover:text-zh-primary transition-colors line-clamp-1"
+                            className="font-medium text-us-headline hover:text-us-primary transition-colors line-clamp-1"
                           >
                             {purchase.productName}
                           </Link>
@@ -402,7 +402,7 @@ export default function DashboardPage() {
                           </p>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="font-medium text-zh-headline">
+                          <span className="font-medium text-us-headline">
                             ${purchase.price.toFixed(2)}
                           </span>
                           <Button
@@ -415,7 +415,7 @@ export default function DashboardPage() {
                               )
                             }
                             disabled={downloadingId === purchase.productId}
-                            className="text-zh-primary hover:bg-zh-primary/10"
+                            className="text-us-primary hover:bg-us-primary/10"
                           >
                             {downloadingId === purchase.productId ? (
                               <Loader2 className="w-4 h-4 animate-spin" />

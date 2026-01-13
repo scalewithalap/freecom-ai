@@ -36,7 +36,7 @@ export default function TeamPage() {
     password: "",
     firstName: "",
     lastName: "",
-    roleId: ""
+    roleId: "",
   });
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function TeamPage() {
     try {
       const [membersRes, rolesRes] = await Promise.all([
         fetch("/api/admin/team"),
-        fetch("/api/admin/roles")
+        fetch("/api/admin/roles"),
       ]);
 
       if (membersRes.ok && rolesRes.ok) {
@@ -73,11 +73,11 @@ export default function TeamPage() {
           body: JSON.stringify({ roleId: formData.roleId }),
         });
         if (res.ok) {
-            toast.success("Member updated");
-            fetchData();
-            setIsDialogOpen(false);
+          toast.success("Member updated");
+          fetchData();
+          setIsDialogOpen(false);
         } else {
-            toast.error("Update failed");
+          toast.error("Update failed");
         }
       } else {
         const res = await fetch("/api/admin/team", {
@@ -86,12 +86,12 @@ export default function TeamPage() {
           body: JSON.stringify(formData),
         });
         if (res.ok) {
-            toast.success("Member added");
-            fetchData();
-            setIsDialogOpen(false);
+          toast.success("Member added");
+          fetchData();
+          setIsDialogOpen(false);
         } else {
-            const d = await res.json();
-            toast.error(d.error || "Failed to add member");
+          const d = await res.json();
+          toast.error(d.error || "Failed to add member");
         }
       }
     } catch (error) {
@@ -100,7 +100,8 @@ export default function TeamPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Remove this team member? This will delete their account.")) return;
+    if (!confirm("Remove this team member? This will delete their account."))
+      return;
     try {
       const res = await fetch(`/api/admin/team/${id}`, { method: "DELETE" });
       if (res.ok) {
@@ -116,7 +117,13 @@ export default function TeamPage() {
 
   const openAdd = () => {
     setIsEditing(false);
-    setFormData({ email: "", password: "", firstName: "", lastName: "", roleId: "" });
+    setFormData({
+      email: "",
+      password: "",
+      firstName: "",
+      lastName: "",
+      roleId: "",
+    });
     setIsDialogOpen(true);
   };
 
@@ -124,11 +131,11 @@ export default function TeamPage() {
     setIsEditing(true);
     setCurrentId(member.id);
     setFormData({
-        email: member.email,
-        password: "", // Can't edit password here easily
-        firstName: member.first_name,
-        lastName: member.last_name,
-        roleId: member.role_id
+      email: member.email,
+      password: "", // Can't edit password here easily
+      firstName: member.first_name,
+      lastName: member.last_name,
+      roleId: member.role_id,
     });
     setIsDialogOpen(true);
   };
@@ -141,7 +148,7 @@ export default function TeamPage() {
           title="Team Management"
           subtitle="Manage your team and their access"
           actions={
-            <Button onClick={openAdd} className="bg-zh-primary text-white">
+            <Button onClick={openAdd} className="bg-us-primary text-white">
               <Plus className="w-4 h-4 mr-2" /> Add Member
             </Button>
           }
@@ -150,89 +157,141 @@ export default function TeamPage() {
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{isEditing ? "Edit Member Role" : "Add Team Member"}</DialogTitle>
+              <DialogTitle>
+                {isEditing ? "Edit Member Role" : "Add Team Member"}
+              </DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               {!isEditing && (
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                        <Label>First Name</Label>
-                        <Input value={formData.firstName} onChange={e => setFormData({...formData, firstName: e.target.value})} />
+                      <Label>First Name</Label>
+                      <Input
+                        value={formData.firstName}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            firstName: e.target.value,
+                          })
+                        }
+                      />
                     </div>
                     <div className="space-y-2">
-                        <Label>Last Name</Label>
-                        <Input value={formData.lastName} onChange={e => setFormData({...formData, lastName: e.target.value})} />
+                      <Label>Last Name</Label>
+                      <Input
+                        value={formData.lastName}
+                        onChange={(e) =>
+                          setFormData({ ...formData, lastName: e.target.value })
+                        }
+                      />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <Label>Email</Label>
-                    <Input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
+                    <Input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label>Password</Label>
-                    <Input type="password" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} />
+                    <Input
+                      type="password"
+                      value={formData.password}
+                      onChange={(e) =>
+                        setFormData({ ...formData, password: e.target.value })
+                      }
+                    />
                   </div>
                 </>
               )}
               {isEditing && (
                 <div className="p-2 bg-gray-50 rounded mb-2">
-                    <p className="text-sm font-medium">{formData.firstName} {formData.lastName}</p>
-                    <p className="text-xs text-gray-500">{formData.email}</p>
+                  <p className="text-sm font-medium">
+                    {formData.firstName} {formData.lastName}
+                  </p>
+                  <p className="text-xs text-gray-500">{formData.email}</p>
                 </div>
               )}
               <div className="space-y-2">
                 <Label>Role</Label>
-                <Select value={formData.roleId} onValueChange={val => setFormData({...formData, roleId: val})}>
+                <Select
+                  value={formData.roleId}
+                  onValueChange={(val) =>
+                    setFormData({ ...formData, roleId: val })
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select Role" />
                   </SelectTrigger>
                   <SelectContent>
-                    {roles.map(role => (
-                        <SelectItem key={role.id} value={role.id}>{role.name}</SelectItem>
+                    {roles.map((role) => (
+                      <SelectItem key={role.id} value={role.id}>
+                        {role.name}
+                      </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <DialogFooter>
-              <Button onClick={handleSubmit} className="bg-zh-primary">Save</Button>
+              <Button onClick={handleSubmit} className="bg-us-primary">
+                Save
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
-        {loading ? <Loader2 className="w-8 h-8 animate-spin mx-auto mt-10" /> : (
+        {loading ? (
+          <Loader2 className="w-8 h-8 animate-spin mx-auto mt-10" />
+        ) : (
           <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
             <table className="w-full text-sm text-left">
-                <thead className="bg-gray-50 border-b">
-                    <tr>
-                        <th className="px-6 py-3 font-medium text-gray-500">Name</th>
-                        <th className="px-6 py-3 font-medium text-gray-500">Email</th>
-                        <th className="px-6 py-3 font-medium text-gray-500">Role</th>
-                        <th className="px-6 py-3 font-medium text-gray-500 text-right">Actions</th>
-                    </tr>
-                </thead>
-                <tbody className="divide-y">
-                    {members.map(member => (
-                        <tr key={member.id} className="hover:bg-gray-50">
-                            <td className="px-6 py-4 font-medium">{member.first_name} {member.last_name}</td>
-                            <td className="px-6 py-4 text-gray-500">{member.email}</td>
-                            <td className="px-6 py-4">
-                                <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-medium border border-blue-100">
-                                    {member.role?.name || "No Role"}
-                                </span>
-                            </td>
-                            <td className="px-6 py-4 text-right flex justify-end gap-2">
-                                <Button variant="ghost" size="sm" onClick={() => openEdit(member)}>
-                                    <Edit className="w-4 h-4 text-gray-500" />
-                                </Button>
-                                <Button variant="ghost" size="sm" onClick={() => handleDelete(member.id)}>
-                                    <Trash2 className="w-4 h-4 text-red-500" />
-                                </Button>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
+              <thead className="bg-gray-50 border-b">
+                <tr>
+                  <th className="px-6 py-3 font-medium text-gray-500">Name</th>
+                  <th className="px-6 py-3 font-medium text-gray-500">Email</th>
+                  <th className="px-6 py-3 font-medium text-gray-500">Role</th>
+                  <th className="px-6 py-3 font-medium text-gray-500 text-right">
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {members.map((member) => (
+                  <tr key={member.id} className="hover:bg-gray-50">
+                    <td className="px-6 py-4 font-medium">
+                      {member.first_name} {member.last_name}
+                    </td>
+                    <td className="px-6 py-4 text-gray-500">{member.email}</td>
+                    <td className="px-6 py-4">
+                      <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-medium border border-blue-100">
+                        {member.role?.name || "No Role"}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right flex justify-end gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => openEdit(member)}
+                      >
+                        <Edit className="w-4 h-4 text-gray-500" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleDelete(member.id)}
+                      >
+                        <Trash2 className="w-4 h-4 text-red-500" />
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
             </table>
           </div>
         )}

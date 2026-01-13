@@ -9,6 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { usePaddle } from "@/components/providers/paddle-provider";
 import { useUser } from "@clerk/nextjs";
 import { staggerContainer, cardReveal } from "./AnimationVariants";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { formatPrice } from "@/lib/currency";
 
 interface Plan {
   id: string;
@@ -33,6 +35,7 @@ export function PricingSection() {
   const [subscribing, setSubscribing] = useState(false);
   const { openCheckout } = usePaddle();
   const { user, isSignedIn } = useUser();
+  const currency = useCurrency();
 
   useEffect(() => {
     setIsMounted(true);
@@ -60,9 +63,7 @@ export function PricingSection() {
   const currentPlan = billingCycle === "monthly" ? monthlyPlan : yearlyPlan;
 
   const yearlySavings =
-    monthlyPlan && yearlyPlan
-      ? (monthlyPlan.price * 12 - yearlyPlan.price).toFixed(0)
-      : "40";
+    monthlyPlan && yearlyPlan ? monthlyPlan.price * 12 - yearlyPlan.price : 40;
 
   const handleSubscribe = async (plan: Plan) => {
     if (!isSignedIn) {
@@ -123,12 +124,12 @@ export function PricingSection() {
             <Crown className="w-4 h-4" />
             Simple Pricing
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-us-headline mb-6">
             Choose Your Path to
             <br />
             <span className="gradient-text">Success</span>
           </h2>
-          <p className="text-lg text-(--zh-body)/70">
+          <p className="text-lg text-(--us-body)/70">
             Start free or unlock premium benefits with a subscription. Cancel
             anytime.
           </p>
@@ -139,7 +140,7 @@ export function PricingSection() {
               onClick={() => setBillingCycle("monthly")}
               className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${
                 billingCycle === "monthly"
-                  ? "bg-white text-zh-headline shadow-sm"
+                  ? "bg-white text-us-headline shadow-sm"
                   : "text-gray-500 hover:text-gray-700"
               }`}
             >
@@ -149,13 +150,13 @@ export function PricingSection() {
               onClick={() => setBillingCycle("yearly")}
               className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all flex items-center gap-2 ${
                 billingCycle === "yearly"
-                  ? "bg-white text-zh-headline shadow-sm"
+                  ? "bg-white text-us-headline shadow-sm"
                   : "text-gray-500 hover:text-gray-700"
               }`}
             >
               Yearly
               <Badge className="bg-green-500 text-white border-0 text-xs">
-                Save ${yearlySavings}
+                Save {formatPrice(yearlySavings, currency)}
               </Badge>
             </button>
           </div>
@@ -164,7 +165,7 @@ export function PricingSection() {
         {/* Pricing Cards */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
+            <Loader2 className="w-8 h-8 text-us-primary animate-spin" />
           </div>
         ) : (
           <motion.div
@@ -185,7 +186,7 @@ export function PricingSection() {
                     <Zap className="w-6 h-6 text-gray-600" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-bold text-xl text-zh-headline">
+                    <h3 className="font-heading font-bold text-xl text-us-headline">
                       Free
                     </h3>
                     <p className="text-sm text-gray-500">
@@ -195,8 +196,8 @@ export function PricingSection() {
                 </div>
 
                 <div className="flex items-baseline gap-2 mb-6">
-                  <span className="font-heading text-5xl font-bold text-zh-headline">
-                    $0
+                  <span className="font-heading text-5xl font-bold text-us-headline">
+                    {formatPrice(0, currency)}
                   </span>
                   <span className="text-gray-500">/forever</span>
                 </div>
@@ -204,7 +205,7 @@ export function PricingSection() {
                 <Link href="/shop">
                   <Button
                     variant="outline"
-                    className="w-full border-gray-300 text-zh-headline hover:bg-gray-50 font-bold text-lg py-6 rounded-xl mb-6"
+                    className="w-full border-gray-300 text-us-headline hover:bg-gray-50 font-bold text-lg py-6 rounded-xl mb-6"
                   >
                     Browse Products
                     <ArrowRight className="w-5 h-5 ml-2" />
@@ -253,7 +254,7 @@ export function PricingSection() {
                       <Crown className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-bold text-xl text-zh-headline">
+                      <h3 className="font-heading font-bold text-xl text-us-headline">
                         Premium
                       </h3>
                       <p className="text-sm text-gray-500">
@@ -265,8 +266,8 @@ export function PricingSection() {
                   </div>
 
                   <div className="flex items-baseline gap-2 mb-2">
-                    <span className="font-heading text-5xl font-bold text-zh-headline">
-                      ${currentPlan.price}
+                    <span className="font-heading text-5xl font-bold text-us-headline">
+                      {formatPrice(currentPlan.price, currency)}
                     </span>
                     <span className="text-gray-500">
                       /{billingCycle === "yearly" ? "year" : "month"}
@@ -275,19 +276,21 @@ export function PricingSection() {
 
                   {billingCycle === "yearly" && monthlyPlan && (
                     <p className="text-green-600 text-sm font-medium mb-4">
-                      💰 Save ${yearlySavings}/year vs monthly
+                      💰 Save {formatPrice(yearlySavings, currency)}/year vs
+                      monthly
                     </p>
                   )}
                   {billingCycle === "monthly" && (
                     <p className="text-gray-500 text-sm mb-4">
-                      Switch to yearly and save ${yearlySavings}
+                      Switch to yearly and save{" "}
+                      {formatPrice(yearlySavings, currency)}
                     </p>
                   )}
 
                   <Button
                     onClick={() => handleSubscribe(currentPlan)}
                     disabled={subscribing}
-                    className="w-full bg-zh-primary hover:bg-purple-600 text-white font-bold text-lg py-6 rounded-xl mb-6"
+                    className="w-full bg-us-primary hover:bg-purple-600 text-white font-bold text-lg py-6 rounded-xl mb-6"
                   >
                     {subscribing ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
@@ -356,7 +359,7 @@ export function PricingSection() {
         >
           <Link
             href="/pricing"
-            className="text-purple-600 hover:text-zh-primary font-semibold inline-flex items-center gap-2 transition-colors"
+            className="text-purple-600 hover:text-us-primary font-semibold inline-flex items-center gap-2 transition-colors"
           >
             View full pricing details
             <ArrowRight className="w-4 h-4" />

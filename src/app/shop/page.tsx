@@ -335,7 +335,7 @@ export default function ShopPage() {
               onClick={() => setCategoryFilter(category.id)}
               className={`w-full flex items-center font-medium justify-between px-3 py-2 rounded-lg text-[15px] transition-colors ${
                 categoryFilter === category.id
-                  ? "bg-zh-primary text-white"
+                  ? "bg-us-primary text-white"
                   : "text-gray-800 hover:bg-gray-100"
               }`}
             >
@@ -398,11 +398,11 @@ export default function ShopPage() {
             className="w-full"
           />
           <div className="flex items-center justify-between text-sm">
-            <span className="font-medium text-zh-headline">
+            <span className="font-medium text-us-headline">
               ${priceRange[0]}
             </span>
             <span className="text-gray-500">to</span>
-            <span className="font-medium text-zh-headline">
+            <span className="font-medium text-us-headline">
               ${priceRange[1]}
             </span>
           </div>
@@ -414,7 +414,7 @@ export default function ShopPage() {
         <Button
           variant="outline"
           onClick={clearFilters}
-          className="w-full border-zh-primary text-zh-primary hover:bg-zh-primary hover:text-white"
+          className="w-full border-us-primary text-us-primary hover:bg-us-primary hover:text-white"
         >
           <X className="w-4 h-4 mr-2" />
           Clear all Filters
@@ -455,7 +455,7 @@ export default function ShopPage() {
                   <SlidersHorizontal className="w-4 h-4" />
                   Filters
                   {hasActiveFilters && (
-                    <span className="w-2 h-2 bg-zh-primary rounded-full" />
+                    <span className="w-2 h-2 bg-us-primary rounded-full" />
                   )}
                 </Button>
               </SheetTrigger>
@@ -481,8 +481,8 @@ export default function ShopPage() {
                   animate={shouldAnimate ? { opacity: 1, x: 0 } : undefined}
                   transition={{ duration: 0.5, delay: 0.1 }}
                 >
-                  <h2 className="font-heading font-bold text-lg mb-4 flex items-center gap-2 text-zh-headline">
-                    <SlidersHorizontal className="w-5 h-5 text-zh-primary" />
+                  <h2 className="font-heading font-bold text-lg mb-4 flex items-center gap-2 text-us-headline">
+                    <SlidersHorizontal className="w-5 h-5 text-us-primary" />
                     Filters
                   </h2>
                   {filtersContent}
@@ -497,11 +497,11 @@ export default function ShopPage() {
                 <div className="flex items-center gap-4">
                   <p className="text-sm text-gray-600">
                     Showing{" "}
-                    <span className="font-semibold text-zh-headline">
+                    <span className="font-semibold text-us-headline">
                       {paginatedProducts.length}
                     </span>{" "}
                     of{" "}
-                    <span className="font-semibold text-zh-headline">
+                    <span className="font-semibold text-us-headline">
                       {filteredProducts.length}
                     </span>{" "}
                     {filteredProducts.length === 1 ? "product" : "products"}
@@ -509,7 +509,7 @@ export default function ShopPage() {
                   {hasActiveFilters && (
                     <button
                       onClick={clearFilters}
-                      className="text-sm text-zh-primary hover:underline flex items-center gap-1"
+                      className="text-sm text-us-primary hover:underline flex items-center gap-1"
                     >
                       <X className="w-3 h-3" />
                       Clear filters
@@ -530,7 +530,7 @@ export default function ShopPage() {
               {isLoading ? (
                 <div className="flex items-center justify-center py-32">
                   <div className="text-center">
-                    <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
+                    <Loader2 className="w-12 h-12 text-us-primary animate-spin mx-auto mb-4" />
                     <p className="text-gray-600">Loading products...</p>
                   </div>
                 </div>
@@ -553,7 +553,7 @@ export default function ShopPage() {
                   <div className="w-25 h-25 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Search className="w-12.5 h-12.5 text-gray-500" />
                   </div>
-                  <h3 className="font-heading font-bold text-2xl text-zh-headline mb-2">
+                  <h3 className="font-heading font-bold text-2xl text-us-headline mb-2">
                     No products found!
                   </h3>
                   <p className="text-gray-600 mb-6 mx-auto text-lg max-w-xl">
@@ -562,7 +562,7 @@ export default function ShopPage() {
                   </p>
                   <Button
                     onClick={clearFilters}
-                    className="bg-zh-primary hover:bg-purple-600 text-white font-semibold"
+                    className="bg-us-primary hover:bg-purple-600 text-white font-semibold"
                   >
                     Clear Filters
                   </Button>
@@ -598,19 +598,19 @@ export default function ShopPage() {
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="max-w-[80%]">
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="bg-zh-primary/2.5 border border-zh-primary/10 rounded-lg px-4 py-2">
+                  <div className="bg-us-primary/2.5 border border-us-primary/10 rounded-lg px-4 py-2">
                     <div className="flex items-center gap-2 font-bold text-xl">
-                      <TrendingUp className="w-5 h-5 text-zh-primary mr-1" />
-                      <span className="text-zh-primary ">Save up to 85%</span>
+                      <TrendingUp className="w-5 h-5 text-us-primary mr-1" />
+                      <span className="text-us-primary ">Save up to 85%</span>
                     </div>
                   </div>
                 </div>
                 <div className="max-w-[80%]">
-                  <h3 className="font-heading text-2xl md:text-3xl font-bold text-zh-headline mb-2">
+                  <h3 className="font-heading text-2xl md:text-3xl font-bold text-us-headline mb-2">
                     Complete Systems.{" "}
                     <span className="gradient-text">Zero Guesswork.</span>
                   </h3>
-                  <p className="text-(--zh-body)/70 text-lg font-medium mb-1">
+                  <p className="text-(--us-body)/70 text-lg font-medium mb-1">
                     Individual tools fix leaks. Systems build empires. Save up
                     to 85% instantly when you buy our curated stacks designed to
                     dominate specific domains.
@@ -621,7 +621,7 @@ export default function ShopPage() {
               <Link href="/bundles">
                 <Button
                   size="lg"
-                  className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 group"
+                  className="bg-us-primary hover:bg-purple-600 text-white font-bold px-8 group"
                 >
                   Explore Bundles
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

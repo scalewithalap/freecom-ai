@@ -75,12 +75,12 @@ export function FAQSection() {
             <HelpCircle className="w-4 h-4" />
             Got Questions?
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-us-headline mb-6">
             Frequently Asked
             <br />
             <span className="gradient-text">Questions</span>
           </h2>
-          <p className="text-lg text-(--zh-body)/70">
+          <p className="text-lg text-(--us-body)/70">
             Everything you need to know about {siteConfig.name} products and
             services.
           </p>
@@ -89,7 +89,7 @@ export function FAQSection() {
         {/* FAQ Accordion */}
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
+            <Loader2 className="w-8 h-8 text-us-primary animate-spin" />
           </div>
         ) : (
           <motion.div
@@ -107,11 +107,11 @@ export function FAQSection() {
               >
                 <button
                   onClick={() => toggleFAQ(index)}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50/50 transition-colors focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:ring-inset"
+                  className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50/50 transition-colors focus:outline-none focus:ring-2 focus:ring-us-primary/20 focus:ring-inset"
                   aria-expanded={expandedIndex === index}
                   aria-controls={`faq-answer-${index}`}
                 >
-                  <span className="font-semibold text-zh-headline pr-4">
+                  <span className="font-semibold text-us-headline pr-4">
                     {faq.question}
                   </span>
                   <ChevronDown
@@ -132,7 +132,7 @@ export function FAQSection() {
                       className="overflow-hidden"
                     >
                       <div className="px-6 pb-5">
-                        <p className="text-(--zh-body)/70 leading-relaxed">
+                        <p className="text-(--us-body)/70 leading-relaxed">
                           {faq.answer}
                         </p>
                       </div>
@@ -154,7 +154,7 @@ export function FAQSection() {
         >
           <Link
             href="/faq"
-            className="inline-flex items-center gap-2 text-zh-primary hover:text-purple-600 font-semibold transition-colors"
+            className="inline-flex items-center gap-2 text-us-primary hover:text-purple-600 font-semibold transition-colors"
           >
             View all FAQs →
           </Link>

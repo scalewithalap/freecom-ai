@@ -135,7 +135,7 @@ export default function OrderDetailsPage() {
         <main className="min-h-screen bg-linear-to-br from-rose-50 via-white to-violet-50 pt-32 pb-20">
           <div className="container max-w-4xl mx-auto px-4">
             <div className="flex flex-col items-center justify-center py-20">
-              <Loader2 className="w-12 h-12 text-zh-primary animate-spin mb-4" />
+              <Loader2 className="w-12 h-12 text-us-primary animate-spin mb-4" />
               <p className="text-gray-500">Loading order details...</p>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default function OrderDetailsPage() {
               Please sign in to view your order.
             </p>
             <Link href="/login">
-              <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+              <Button className="bg-us-primary hover:bg-purple-600 text-white">
                 Sign In
               </Button>
             </Link>
@@ -180,7 +180,7 @@ export default function OrderDetailsPage() {
                 "This order doesn't exist or you don't have access to it."}
             </p>
             <Link href="/account">
-              <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+              <Button className="bg-us-primary hover:bg-purple-600 text-white">
                 Back to Account
               </Button>
             </Link>
@@ -215,8 +215,8 @@ export default function OrderDetailsPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <Receipt className="w-6 h-6 text-zh-primary" />
-                  <h1 className="font-heading text-2xl font-bold text-zh-headline">
+                  <Receipt className="w-6 h-6 text-us-primary" />
+                  <h1 className="font-heading text-2xl font-bold text-us-headline">
                     Order #{order.orderId}
                   </h1>
                 </div>
@@ -271,7 +271,7 @@ export default function OrderDetailsPage() {
                   )}
                   <div className="flex-1 min-w-0">
                     <Link href={`/product/${item.productSlug}`}>
-                      <h3 className="font-semibold text-zh-headline hover:text-zh-primary transition-colors">
+                      <h3 className="font-semibold text-us-headline hover:text-us-primary transition-colors">
                         {item.productName}
                       </h3>
                     </Link>
@@ -289,7 +289,7 @@ export default function OrderDetailsPage() {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="font-semibold text-zh-headline">
+                    <p className="font-semibold text-us-headline">
                       ${item.price.toFixed(2)}
                     </p>
                     <Button
@@ -299,7 +299,7 @@ export default function OrderDetailsPage() {
                         handleDownload(item.productId, item.productName)
                       }
                       disabled={downloadingId === item.productId}
-                      className="text-zh-primary hover:text-purple-600 mt-1"
+                      className="text-us-primary hover:text-purple-600 mt-1"
                     >
                       {downloadingId === item.productId ? (
                         <Loader2 className="w-4 h-4 animate-spin mr-1" />
@@ -340,7 +340,7 @@ export default function OrderDetailsPage() {
               )}
               <div className="border-t pt-3 flex justify-between font-bold text-lg">
                 <span>Total</span>
-                <span className="text-zh-primary">
+                <span className="text-us-primary">
                   ${order.total.toFixed(2)}
                 </span>
               </div>

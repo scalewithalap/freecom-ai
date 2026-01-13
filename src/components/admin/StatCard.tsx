@@ -28,8 +28,8 @@ export function StatCard({
   title,
   value,
   icon: Icon,
-  iconBgColor = "bg-zh-primary/10",
-  iconColor = "text-zh-primary",
+  iconBgColor = "bg-us-primary/10",
+  iconColor = "text-us-primary",
   trend,
   comparison,
   tooltip,
@@ -49,7 +49,7 @@ export function StatCard({
               >
                 <button
                   type="button"
-                  className="text-gray-400 hover:text-gray-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zh-primary/30 focus-visible:ring-offset-1 rounded-full"
+                  className="text-gray-400 hover:text-gray-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-us-primary/30 focus-visible:ring-offset-1 rounded-full"
                   aria-label={`More info about ${title}`}
                 >
                   <HelpCircle className="w-3.5 h-3.5" />
@@ -58,7 +58,7 @@ export function StatCard({
             )}
           </div>
           <div className="flex items-baseline gap-3">
-            <p className="font-heading text-3xl font-bold text-zh-headline">
+            <p className="font-heading text-3xl font-bold text-us-headline">
               {value}
             </p>
             {trend && (

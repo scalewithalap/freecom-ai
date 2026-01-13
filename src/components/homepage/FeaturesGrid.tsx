@@ -29,7 +29,7 @@ const features: Feature[] = [
     title: "Instant Digital Delivery",
     description:
       "Get immediate access to your purchases. Download and start using within seconds.",
-    gradient: "from-zh-primary/10 to-[#FF6B6B]/10",
+    gradient: "from-us-primary/10 to-[#FF6B6B]/10",
   },
   {
     icon: BookOpen,
@@ -85,7 +85,7 @@ const features: Feature[] = [
     title: "Growth-Focused",
     description:
       "Every resource is designed to accelerate your business growth and efficiency.",
-    gradient: "from-zh-primary/10 to-purple-600/10",
+    gradient: "from-us-primary/10 to-purple-600/10",
   },
 ];
 
@@ -110,15 +110,15 @@ export function FeaturesGrid() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-zh-primary/10 text-zh-primary text-sm font-semibold mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-us-primary/10 text-us-primary text-sm font-semibold mb-4">
             Why {siteConfig.name}?
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-zh-headline mb-6">
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-us-headline mb-6">
             Everything You Need to
             <br />
             <span className="gradient-text">Execute Smarter</span>
           </h2>
-          <p className="text-lg text-(--zh-body)/70">
+          <p className="text-lg text-(--us-body)/70">
             Premium digital resources designed to eliminate complexity, save
             time, and accelerate your business growth.
           </p>
@@ -141,12 +141,12 @@ export function FeaturesGrid() {
               <div
                 className={`w-14 h-14 rounded-2xl bg-linear-to-br ${feature.gradient} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}
               >
-                <feature.icon className="w-7 h-7 text-zh-headline" />
+                <feature.icon className="w-7 h-7 text-us-headline" />
               </div>
-              <h3 className="font-heading text-xl font-bold text-zh-headline mb-3">
+              <h3 className="font-heading text-xl font-bold text-us-headline mb-3">
                 {feature.title}
               </h3>
-              <p className="text-(--zh-body)/60 leading-relaxed">
+              <p className="text-(--us-body)/60 leading-relaxed">
                 {feature.description}
               </p>
             </motion.div>

@@ -78,7 +78,7 @@ export function ReviewSummary({
           <Sparkles className="w-4 h-4 text-white" />
         </div>
         <div>
-          <h3 className="font-semibold text-zh-headline">AI Review Summary</h3>
+          <h3 className="font-semibold text-us-headline">AI Review Summary</h3>
           <p className="text-xs text-gray-500">
             Based on {data.reviewCount} customer reviews
           </p>
@@ -91,7 +91,7 @@ export function ReviewSummary({
       {/* Highlights */}
       {data.highlights.length > 0 && (
         <div className="mb-4">
-          <h4 className="text-sm font-semibold text-zh-headline mb-2">
+          <h4 className="text-sm font-semibold text-us-headline mb-2">
             Key Highlights
           </h4>
           <div className="flex flex-wrap gap-2">

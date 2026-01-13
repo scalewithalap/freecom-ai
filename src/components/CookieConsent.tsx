@@ -71,8 +71,8 @@ export function CookieConsent() {
         {/* Header */}
         <div className="p-4 border-b border-gray-100 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Cookie className="w-5 h-5 text-zh-primary" />
-            <h3 className="font-semibold text-zh-headline">
+            <Cookie className="w-5 h-5 text-us-primary" />
+            <h3 className="font-semibold text-us-headline">
               Cookie Preferences
             </h3>
           </div>
@@ -98,7 +98,7 @@ export function CookieConsent() {
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button
                   onClick={handleAcceptAll}
-                  className="flex-1 bg-zh-primary hover:bg-[#A50000]"
+                  className="flex-1 bg-us-primary hover:bg-[#A50000]"
                 >
                   Accept All
                 </Button>
@@ -125,7 +125,7 @@ export function CookieConsent() {
                 {/* Essential - Always On */}
                 <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                   <div>
-                    <p className="font-medium text-sm text-zh-headline">
+                    <p className="font-medium text-sm text-us-headline">
                       Essential Cookies
                     </p>
                     <p className="text-xs text-gray-500">
@@ -140,7 +140,7 @@ export function CookieConsent() {
                 {/* Analytics */}
                 <label className="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer">
                   <div>
-                    <p className="font-medium text-sm text-zh-headline">
+                    <p className="font-medium text-sm text-us-headline">
                       Analytics Cookies
                     </p>
                     <p className="text-xs text-gray-500">
@@ -156,14 +156,14 @@ export function CookieConsent() {
                         analytics: e.target.checked,
                       }))
                     }
-                    className="w-4 h-4 accent-(--zh-primary)"
+                    className="w-4 h-4 accent-(--us-primary)"
                   />
                 </label>
 
                 {/* Marketing */}
                 <label className="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer">
                   <div>
-                    <p className="font-medium text-sm text-zh-headline">
+                    <p className="font-medium text-sm text-us-headline">
                       Marketing Cookies
                     </p>
                     <p className="text-xs text-gray-500">
@@ -179,7 +179,7 @@ export function CookieConsent() {
                         marketing: e.target.checked,
                       }))
                     }
-                    className="w-4 h-4 accent-(--zh-primary)"
+                    className="w-4 h-4 accent-(--us-primary)"
                   />
                 </label>
               </div>
@@ -194,7 +194,7 @@ export function CookieConsent() {
                 </Button>
                 <Button
                   onClick={handleSavePreferences}
-                  className="flex-1 bg-zh-primary hover:bg-[#A50000]"
+                  className="flex-1 bg-us-primary hover:bg-[#A50000]"
                 >
                   Save Preferences
                 </Button>
@@ -207,7 +207,7 @@ export function CookieConsent() {
         <div className="px-4 pb-4">
           <Link
             href="/privacy"
-            className="text-xs text-gray-500 hover:text-zh-primary underline"
+            className="text-xs text-gray-500 hover:text-us-primary underline"
           >
             Privacy Policy
           </Link>

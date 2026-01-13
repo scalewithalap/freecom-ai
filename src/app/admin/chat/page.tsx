@@ -273,7 +273,7 @@ export default function AdminChatPage() {
                 onClick={() => setStatusFilter(status)}
                 className={`px-3 py-1 rounded-full text-sm font-medium capitalize ${
                   statusFilter === status
-                    ? "bg-zh-primary text-white"
+                    ? "bg-us-primary text-white"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -322,7 +322,7 @@ export default function AdminChatPage() {
                           {formatRelative(conv.last_message_at)}
                         </span>
                         {conv.unreadCount > 0 && (
-                          <span className="bg-zh-primary text-white text-xs px-2 py-0.5 rounded-full">
+                          <span className="bg-us-primary text-white text-xs px-2 py-0.5 rounded-full">
                             {conv.unreadCount}
                           </span>
                         )}
@@ -398,7 +398,7 @@ export default function AdminChatPage() {
                         <div
                           className={`max-w-[70%] rounded-2xl px-4 py-2 ${
                             msg.sender_type === "admin"
-                              ? "bg-zh-primary text-white"
+                              ? "bg-us-primary text-white"
                               : "bg-gray-100 text-gray-900"
                           }`}
                         >
@@ -449,12 +449,12 @@ export default function AdminChatPage() {
                           }
                         }}
                         placeholder="Type your reply..."
-                        className="flex-1 px-4 py-2 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-zh-primary"
+                        className="flex-1 px-4 py-2 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-us-primary"
                       />
                       <Button
                         onClick={handleSendReply}
                         disabled={!replyText.trim() || sending}
-                        className="bg-zh-primary hover:bg-purple-600 rounded-full px-6"
+                        className="bg-us-primary hover:bg-purple-600 rounded-full px-6"
                       >
                         {sending ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

@@ -20,12 +20,17 @@ import { emailConfig } from "../email-urls";
 interface WelcomeEmailProps {
   firstName?: string;
   isSubscriber?: boolean;
+  primaryColor?: string;
 }
 
 export function WelcomeEmail({
   firstName = "there",
   isSubscriber = false,
+  primaryColor = "#CB0000",
 }: WelcomeEmailProps) {
+  const buttonStyle = { ...button, backgroundColor: primaryColor };
+  const linkStyle = { ...link, color: primaryColor };
+
   return (
     <Html>
       <Head />
@@ -50,7 +55,7 @@ export function WelcomeEmail({
           </Text>
 
           <Section style={ctaSection}>
-            <Button style={button} href={emailConfig.shop}>
+            <Button style={buttonStyle} href={emailConfig.shop}>
               Explore Our Shop
             </Button>
           </Section>
@@ -62,11 +67,11 @@ export function WelcomeEmail({
           </Text>
 
           <Text style={footerLinks}>
-            <Link href={emailConfig.home} style={link}>
+            <Link href={emailConfig.home} style={linkStyle}>
               Website
             </Link>
             {" | "}
-            <Link href={emailConfig.shop} style={link}>
+            <Link href={emailConfig.shop} style={linkStyle}>
               Shop
             </Link>
           </Text>

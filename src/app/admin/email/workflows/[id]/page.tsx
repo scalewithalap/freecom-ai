@@ -19,7 +19,16 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ArrowLeft, Plus, Save, GripVertical, Trash2, Mail, Clock, Loader2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Plus,
+  Save,
+  GripVertical,
+  Trash2,
+  Mail,
+  Clock,
+  Loader2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,13 +40,8 @@ import { nanoid } from "nanoid";
 
 // Sortable Item Component
 function SortableStep({ id, step, index, onUpdate, onDelete }: any) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-  } = useSortable({ id });
+  const { attributes, listeners, setNodeRef, transform, transition } =
+    useSortable({ id });
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -49,17 +53,26 @@ function SortableStep({ id, step, index, onUpdate, onDelete }: any) {
       <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center border border-gray-300 z-10 text-xs font-bold text-gray-500">
         {index + 1}
       </div>
-      <Card className="ml-4 border-l-4 border-l-zh-primary">
+      <Card className="ml-4 border-l-4 border-l-us-primary">
         <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between space-y-0">
           <div className="flex items-center gap-2">
-            <button {...attributes} {...listeners} className="cursor-grab hover:text-zh-primary">
+            <button
+              {...attributes}
+              {...listeners}
+              className="cursor-grab hover:text-us-primary"
+            >
               <GripVertical className="w-5 h-5 text-gray-400" />
             </button>
             <span className="font-semibold text-sm">
               {step.step_name || `Step ${index + 1}`}
             </span>
           </div>
-          <Button variant="ghost" size="icon" onClick={() => onDelete(id)} className="h-8 w-8 text-red-500 hover:bg-red-50">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => onDelete(id)}
+            className="h-8 w-8 text-red-500 hover:bg-red-50"
+          >
             <Trash2 className="w-4 h-4" />
           </Button>
         </CardHeader>
@@ -69,7 +82,9 @@ function SortableStep({ id, step, index, onUpdate, onDelete }: any) {
               <Label className="text-xs">Subject</Label>
               <Input
                 value={step.subject}
-                onChange={(e) => onUpdate(id, { ...step, subject: e.target.value })}
+                onChange={(e) =>
+                  onUpdate(id, { ...step, subject: e.target.value })
+                }
                 className="h-8"
               />
             </div>
@@ -78,7 +93,12 @@ function SortableStep({ id, step, index, onUpdate, onDelete }: any) {
               <Input
                 type="number"
                 value={step.delay_days}
-                onChange={(e) => onUpdate(id, { ...step, delay_days: parseInt(e.target.value) || 0 })}
+                onChange={(e) =>
+                  onUpdate(id, {
+                    ...step,
+                    delay_days: parseInt(e.target.value) || 0,
+                  })
+                }
                 className="h-8"
               />
             </div>
@@ -87,7 +107,9 @@ function SortableStep({ id, step, index, onUpdate, onDelete }: any) {
             <Label className="text-xs">Email Content (HTML)</Label>
             <Textarea
               value={step.html_content}
-              onChange={(e) => onUpdate(id, { ...step, html_content: e.target.value })}
+              onChange={(e) =>
+                onUpdate(id, { ...step, html_content: e.target.value })
+              }
               className="h-20 text-xs font-mono"
             />
           </div>
@@ -156,11 +178,11 @@ export default function WorkflowBuilderPage() {
   };
 
   const handleUpdateStep = (stepId: string, newData: any) => {
-    setSteps(steps.map(s => s.id === stepId ? newData : s));
+    setSteps(steps.map((s) => (s.id === stepId ? newData : s)));
   };
 
   const handleDeleteStep = (stepId: string) => {
-    setSteps(steps.filter(s => s.id !== stepId));
+    setSteps(steps.filter((s) => s.id !== stepId));
   };
 
   const handleSave = async () => {
@@ -183,7 +205,12 @@ export default function WorkflowBuilderPage() {
     }
   };
 
-  if (loading) return <div className="h-screen flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin" /></div>;
+  if (loading)
+    return (
+      <div className="h-screen flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin" />
+      </div>
+    );
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] flex">
@@ -196,12 +223,22 @@ export default function WorkflowBuilderPage() {
               <ArrowLeft className="w-4 h-4 mr-2" /> Back
             </Button>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">{campaign?.name}</h1>
+              <h1 className="text-2xl font-bold text-gray-900">
+                {campaign?.name}
+              </h1>
               <p className="text-gray-500 text-sm">Visual Workflow Builder</p>
             </div>
           </div>
-          <Button onClick={handleSave} disabled={saving} className="bg-zh-primary hover:bg-zh-primary-hover text-white">
-            {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
+          <Button
+            onClick={handleSave}
+            disabled={saving}
+            className="bg-us-primary hover:bg-us-secondary text-white"
+          >
+            {saving ? (
+              <Loader2 className="w-4 h-4 animate-spin mr-2" />
+            ) : (
+              <Save className="w-4 h-4 mr-2" />
+            )}
             Save Workflow
           </Button>
         </div>
@@ -223,7 +260,10 @@ export default function WorkflowBuilderPage() {
             collisionDetection={closestCenter}
             onDragEnd={handleDragEnd}
           >
-            <SortableContext items={steps.map(s => s.id)} strategy={verticalListSortingStrategy}>
+            <SortableContext
+              items={steps.map((s) => s.id)}
+              strategy={verticalListSortingStrategy}
+            >
               <div className="pl-8 border-l-2 border-gray-100 ml-[50%] -translate-x-[1px]">
                 <div className="-ml-8 translate-x-[1px]">
                   {steps.map((step, index) => (
@@ -243,7 +283,11 @@ export default function WorkflowBuilderPage() {
 
           {/* Add Step Button */}
           <div className="flex justify-center mt-4">
-            <Button variant="outline" onClick={handleAddStep} className="rounded-full border-dashed border-2">
+            <Button
+              variant="outline"
+              onClick={handleAddStep}
+              className="rounded-full border-dashed border-2"
+            >
               <Plus className="w-4 h-4 mr-2" /> Add Email Step
             </Button>
           </div>

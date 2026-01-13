@@ -154,7 +154,7 @@ export default function SavedPage() {
               </div>
               <div className="flex-1">
                 <div className="glass-content-card p-12 flex items-center justify-center">
-                  <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+                  <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
                 </div>
               </div>
             </div>
@@ -177,7 +177,7 @@ export default function SavedPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="font-heading text-3xl font-bold text-zh-headline">
+            <h1 className="font-heading text-3xl font-bold text-us-headline">
               Saved Items
             </h1>
             <p className="text-gray-600 mt-1">
@@ -195,7 +195,7 @@ export default function SavedPage() {
                 className="glass-content-card p-6"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="font-heading font-bold text-xl text-zh-headline">
+                  <h2 className="font-heading font-bold text-xl text-us-headline">
                     Saved Items
                   </h2>
                   {totalSavedCount > 0 && (
@@ -211,7 +211,7 @@ export default function SavedPage() {
                     <div className="w-16 h-16 rounded-full bg-linear-to-br from-pink-100 to-pink-50 flex items-center justify-center mx-auto mb-4">
                       <Heart className="w-8 h-8 text-pink-300" />
                     </div>
-                    <h3 className="font-heading font-bold text-xl text-zh-headline mb-2">
+                    <h3 className="font-heading font-bold text-xl text-us-headline mb-2">
                       No Saved Items
                     </h3>
                     <p className="text-gray-500 mb-6">
@@ -219,7 +219,7 @@ export default function SavedPage() {
                       access.
                     </p>
                     <Link href="/shop">
-                      <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-6">
+                      <Button className="bg-us-primary hover:bg-purple-600 text-white font-bold rounded-full px-6">
                         Browse Products
                       </Button>
                     </Link>
@@ -229,7 +229,7 @@ export default function SavedPage() {
                     {/* Bundles Section */}
                     {bundles.length > 0 && (
                       <div>
-                        <h3 className="font-heading font-semibold text-lg text-zh-headline mb-4 flex items-center gap-2">
+                        <h3 className="font-heading font-semibold text-lg text-us-headline mb-4 flex items-center gap-2">
                           <Package className="w-5 h-5 text-purple-600" />
                           Saved Bundles ({bundles.length})
                         </h3>
@@ -243,7 +243,7 @@ export default function SavedPage() {
                                 onClick={() => removeItem(bundle.id)}
                                 className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm border border-gray-200 flex items-center justify-center hover:bg-red-50 hover:border-red-300 transition-colors"
                               >
-                                <Heart className="w-4 h-4 text-zh-primary fill-zh-primary" />
+                                <Heart className="w-4 h-4 text-us-primary fill-us-primary" />
                               </button>
 
                               <div className="absolute top-3 left-3 z-10">
@@ -276,7 +276,7 @@ export default function SavedPage() {
 
                               <div className="p-4">
                                 <Link href={`/bundles/${bundle.slug}`}>
-                                  <h4 className="font-heading font-bold text-zh-headline group-hover:text-purple-600 transition-colors line-clamp-2 mb-2">
+                                  <h4 className="font-heading font-bold text-us-headline group-hover:text-purple-600 transition-colors line-clamp-2 mb-2">
                                     {bundle.name}
                                   </h4>
                                 </Link>
@@ -285,7 +285,7 @@ export default function SavedPage() {
                                 </p>
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
-                                    <span className="font-heading font-bold text-lg text-zh-primary">
+                                    <span className="font-heading font-bold text-lg text-us-primary">
                                       ${bundle.price}
                                     </span>
                                     <span className="text-sm text-gray-400 line-through">
@@ -295,7 +295,7 @@ export default function SavedPage() {
                                   <Link href={`/bundles/${bundle.slug}`}>
                                     <Button
                                       size="sm"
-                                      className="bg-zh-primary hover:bg-purple-600 text-white font-semibold"
+                                      className="bg-us-primary hover:bg-purple-600 text-white font-semibold"
                                     >
                                       View Bundle
                                     </Button>
@@ -312,8 +312,8 @@ export default function SavedPage() {
                     {products.length > 0 && (
                       <div>
                         {bundles.length > 0 && (
-                          <h3 className="font-heading font-semibold text-lg text-zh-headline mb-4 flex items-center gap-2">
-                            <ShoppingBag className="w-5 h-5 text-zh-primary" />
+                          <h3 className="font-heading font-semibold text-lg text-us-headline mb-4 flex items-center gap-2">
+                            <ShoppingBag className="w-5 h-5 text-us-primary" />
                             Saved Products ({products.length})
                           </h3>
                         )}

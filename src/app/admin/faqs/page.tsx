@@ -135,7 +135,7 @@ function SortableFAQItem({
           <div className="flex-1">
             <AccordionTrigger className="py-4 pr-4 hover:no-underline">
               <div className="flex items-center gap-3 flex-1 text-left">
-                <span className="font-medium text-zh-headline">
+                <span className="font-medium text-us-headline">
                   {faq.question}
                 </span>
                 {faq.is_featured && (
@@ -260,7 +260,7 @@ function SortableCategoryItem({
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <h4 className="font-semibold text-zh-headline">{category.name}</h4>
+            <h4 className="font-semibold text-us-headline">{category.name}</h4>
             <Badge variant="outline" className="text-xs">
               {category.slug}
             </Badge>
@@ -735,7 +735,7 @@ export default function AdminFAQsPage() {
                 </Button>
                 <Button
                   onClick={() => setShowFaqForm(true)}
-                  className="bg-zh-primary hover:bg-purple-600 text-white"
+                  className="bg-us-primary hover:bg-purple-600 text-white"
                 >
                   <Plus className="w-4 h-4 mr-2" /> Add FAQ
                 </Button>
@@ -1056,7 +1056,7 @@ export default function AdminFAQsPage() {
                       !faqForm.answer ||
                       !faqForm.category_id
                     }
-                    className="bg-zh-primary hover:bg-purple-600 text-white"
+                    className="bg-us-primary hover:bg-purple-600 text-white"
                   >
                     {submitting ? (
                       <>
@@ -1078,7 +1078,7 @@ export default function AdminFAQsPage() {
               onClick={() => setActiveTab("faqs")}
               className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                 activeTab === "faqs"
-                  ? "bg-zh-primary text-white"
+                  ? "bg-us-primary text-white"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
@@ -1088,7 +1088,7 @@ export default function AdminFAQsPage() {
               onClick={() => setActiveTab("categories")}
               className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                 activeTab === "categories"
-                  ? "bg-zh-primary text-white"
+                  ? "bg-us-primary text-white"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
@@ -1098,7 +1098,7 @@ export default function AdminFAQsPage() {
 
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
+              <Loader2 className="w-8 h-8 text-us-primary animate-spin" />
             </div>
           ) : activeTab === "faqs" ? (
             /* FAQs List */
@@ -1120,7 +1120,7 @@ export default function AdminFAQsPage() {
                             <HelpCircle className="w-4 h-4 text-purple-600" />
                           </div>
                           <div>
-                            <h3 className="font-semibold text-zh-headline">
+                            <h3 className="font-semibold text-us-headline">
                               {category.name}
                             </h3>
                             <p className="text-sm text-gray-500">
@@ -1173,7 +1173,7 @@ export default function AdminFAQsPage() {
                   </p>
                   <Button
                     onClick={() => setShowFaqForm(true)}
-                    className="bg-zh-primary hover:bg-purple-600 text-white"
+                    className="bg-us-primary hover:bg-purple-600 text-white"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Add First FAQ

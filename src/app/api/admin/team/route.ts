@@ -3,14 +3,16 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { withAdminAuth } from "@/lib/admin/auth";
 import { clerkClient } from "@clerk/nextjs/server";
 
-export const GET = withAdminAuth(async (req) => {
+export const GET = withAdminAuth(async () => {
   const supabase = createServerSupabaseClient();
-  const { data: members, error } = await supabase
+  const { data: members, error } = await (supabase as any)
     .from("team_members")
-    .select(`
+    .select(
+      `
       *,
       role:admin_roles(id, name)
-    `)
+    `
+    )
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -25,6 +27,16 @@ export const POST = withAdminAuth(async (req) => {
   const body = await req.json();
   const { email, password, firstName, lastName, roleId } = body;
 
+  if (!email || !password || !firstName || !lastName || !roleId) {
+    return NextResponse.json(
+      {
+        error:
+          "Missing required fields: email, password, firstName, lastName, roleId",
+      },
+      { status: 400 }
+    );
+  }
+
   try {
     // 1. Create User in Clerk
     const client = await clerkClient();
@@ -35,17 +47,18 @@ export const POST = withAdminAuth(async (req) => {
       lastName,
       skipPasswordChecks: false, // Enforce security
       skipPasswordRequirement: false,
+      legalAcceptedAt: new Date(),
     });
 
     // 2. Add to team_members
-    const { data: member, error } = await supabase
+    const { data: member, error } = await (supabase as any)
       .from("team_members")
       .insert({
         clerk_id: user.id,
         email,
         first_name: firstName,
         last_name: lastName,
-        role_id: roleId
+        role_id: roleId,
       })
       .select()
       .single();
@@ -58,8 +71,20 @@ export const POST = withAdminAuth(async (req) => {
 
     return NextResponse.json({ member });
   } catch (error: any) {
-    console.error("Failed to add team member:", error);
+    console.error("Failed to add team member:", JSON.stringify(error, null, 2));
+
+    // Handle Clerk errors specifically
+    if (error?.errors?.[0]?.message) {
+      return NextResponse.json(
+        { error: error.errors[0].message },
+        { status: 400 }
+      );
+    }
+
     // Clerk errors (e.g. password too short, email taken)
-    return NextResponse.json({ error: error.message || "Failed to create user" }, { status: 400 });
+    return NextResponse.json(
+      { error: error.message || "Failed to create user" },
+      { status: 400 }
+    );
   }
 });

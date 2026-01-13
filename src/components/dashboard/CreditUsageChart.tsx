@@ -119,11 +119,11 @@ export function CreditUsageChart({
   if (isLoading) {
     return (
       <div className="glass-content-card p-6">
-        <h3 className="font-heading font-bold text-lg text-zh-headline mb-4">
+        <h3 className="font-heading font-bold text-lg text-us-headline mb-4">
           Credit Usage
         </h3>
         <div className="h-64 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
+          <Loader2 className="w-8 h-8 text-us-primary animate-spin" />
         </div>
       </div>
     );
@@ -134,7 +134,7 @@ export function CreditUsageChart({
   return (
     <div className="glass-content-card p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-heading font-bold text-lg text-zh-headline">
+        <h3 className="font-heading font-bold text-lg text-us-headline">
           Credit Usage
         </h3>
         <span className="text-sm text-gray-500">Last {daysToShow} days</span>

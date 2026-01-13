@@ -209,7 +209,7 @@ export default function AdminDashboardPage() {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-us-primary animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Loading Admin Dashboard...</p>
         </div>
       </div>
@@ -311,7 +311,7 @@ export default function AdminDashboardPage() {
         {/* Loading overlay for AJAX refresh */}
         {isRefreshing && (
           <div className="fixed top-24 right-8 z-50 flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-lg border border-gray-100">
-            <Loader2 className="w-4 h-4 text-zh-primary animate-spin" />
+            <Loader2 className="w-4 h-4 text-us-primary animate-spin" />
             <span className="text-sm text-gray-600">Updating...</span>
           </div>
         )}
@@ -324,8 +324,8 @@ export default function AdminDashboardPage() {
             title="Total Revenue"
             value={`$${(stats?.totalRevenue || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}`}
             icon={DollarSign}
-            iconBgColor="bg-zh-primary/10"
-            iconColor="text-zh-primary"
+            iconBgColor="bg-us-primary/10"
+            iconColor="text-us-primary"
             trend={{ value: revenueTrend, isPositive: revenueTrend >= 0 }}
             comparison={{
               label: "Last month",
@@ -412,7 +412,7 @@ export default function AdminDashboardPage() {
                 </p>
                 <Link
                   href="/admin/email"
-                  className="text-xs text-zh-primary hover:underline flex items-center gap-1 mt-2"
+                  className="text-xs text-us-primary hover:underline flex items-center gap-1 mt-2"
                 >
                   Manage <ArrowRight className="w-3 h-3" />
                 </Link>
@@ -482,7 +482,7 @@ export default function AdminDashboardPage() {
         <AdminCard noPadding>
           <div className="p-6 border-b border-gray-100">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-bold text-lg text-zh-headline">
+              <h2 className="font-heading font-bold text-lg text-us-headline">
                 Recent Orders
               </h2>
               <div className="flex items-center gap-3">
@@ -494,7 +494,7 @@ export default function AdminDashboardPage() {
                     placeholder="Search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm w-48 focus:outline-none focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary transition-colors"
+                    className="pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm w-48 focus:outline-none focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary transition-colors"
                   />
                 </div>
                 {/* Sort */}
@@ -517,7 +517,7 @@ export default function AdminDashboardPage() {
                           onClick={() => handleSortChange(option.value)}
                           className={`w-full px-4 py-2 text-sm text-left flex items-center justify-between hover:bg-gray-50 transition-colors ${
                             sortField === option.value
-                              ? "text-zh-primary font-medium"
+                              ? "text-us-primary font-medium"
                               : "text-gray-600"
                           }`}
                         >
@@ -666,7 +666,7 @@ export default function AdminDashboardPage() {
                   >
                     <action.icon className="w-5 h-5" />
                   </div>
-                  <p className="font-medium text-gray-900 text-sm group-hover:text-zh-primary transition-colors">
+                  <p className="font-medium text-gray-900 text-sm group-hover:text-us-primary transition-colors">
                     {action.label}
                   </p>
                 </div>

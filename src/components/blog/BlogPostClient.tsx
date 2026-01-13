@@ -41,7 +41,7 @@ export function ShareButtons({
   };
 
   const buttonClass =
-    "w-9 h-9 flex items-center justify-center rounded-full border border-[#e5e5e5] text-(--zh-body)/60 hover:border-zh-primary hover:text-zh-primary transition-colors";
+    "w-9 h-9 flex items-center justify-center rounded-full border border-[#e5e5e5] text-(--us-body)/60 hover:border-us-primary hover:text-us-primary transition-colors";
 
   const containerClass =
     variant === "vertical" ? "flex flex-col gap-2" : "flex items-center gap-2";
@@ -131,7 +131,7 @@ export function ShareButtons({
       {/* Copy Link Button */}
       <button
         onClick={handleCopyLink}
-        className={`${variant === "inline" ? "px-4 py-2 rounded-full border border-[#e5e5e5] text-sm flex items-center gap-2 text-(--zh-body)/70 hover:border-zh-primary hover:text-zh-primary transition-colors" : buttonClass}`}
+        className={`${variant === "inline" ? "px-4 py-2 rounded-full border border-[#e5e5e5] text-sm flex items-center gap-2 text-(--us-body)/70 hover:border-us-primary hover:text-us-primary transition-colors" : buttonClass}`}
       >
         {copied ? (
           <>
@@ -282,8 +282,8 @@ export function TableOfContents({ items }: TableOfContentsProps) {
           href={`#${item.id}`}
           className={`group flex items-start gap-2 py-1.5 text-[14px] leading-snug transition-all duration-200 ${
             activeId === item.id
-              ? "text-zh-primary font-medium"
-              : "text-zh-headline/80 hover:text-zh-primary"
+              ? "text-us-primary font-medium"
+              : "text-us-headline/80 hover:text-us-primary"
           } ${item.level === 3 ? "pl-4 text-[14px]" : ""}`}
         >
           <span>{item.text}</span>

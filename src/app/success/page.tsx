@@ -60,11 +60,11 @@ function SuccessLoading() {
         <MinimalOrbs />
         <div className="relative z-10 max-w-lg mx-auto px-4 py-16 text-center">
           <div className="glass-content-card p-12">
-            <Loader2 className="w-16 h-16 text-zh-primary mx-auto mb-4 animate-spin" />
-            <h1 className="font-heading text-2xl font-bold text-zh-headline mb-2">
+            <Loader2 className="w-16 h-16 text-us-primary mx-auto mb-4 animate-spin" />
+            <h1 className="font-heading text-2xl font-bold text-us-headline mb-2">
               Loading Order...
             </h1>
-            <p className="text-(--zh-body)/60">
+            <p className="text-(--us-body)/60">
               Please wait while we fetch your order details.
             </p>
           </div>
@@ -248,11 +248,11 @@ function SuccessContent() {
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <Loader2 className="w-16 h-16 text-zh-primary mx-auto mb-4 animate-spin" />
-              <h1 className="font-heading text-2xl font-bold text-zh-headline mb-2">
+              <Loader2 className="w-16 h-16 text-us-primary mx-auto mb-4 animate-spin" />
+              <h1 className="font-heading text-2xl font-bold text-us-headline mb-2">
                 Loading Order...
               </h1>
-              <p className="text-(--zh-body)/60">
+              <p className="text-(--us-body)/60">
                 Please wait while we fetch your order details.
               </p>
             </motion.div>
@@ -277,19 +277,19 @@ function SuccessContent() {
               animate={shouldAnimate ? { opacity: 1, scale: 1 } : undefined}
               transition={{ duration: 0.4 }}
             >
-              <div className="w-16 h-16 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
-                <Package className="w-8 h-8 text-(--zh-body)/30" />
+              <div className="w-16 h-16 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-4">
+                <Package className="w-8 h-8 text-(--us-body)/30" />
               </div>
-              <h1 className="font-heading text-2xl font-bold text-zh-headline mb-2">
+              <h1 className="font-heading text-2xl font-bold text-us-headline mb-2">
                 No Order Found
               </h1>
-              <p className="text-(--zh-body)/60 mb-8">
+              <p className="text-(--us-body)/60 mb-8">
                 {error ||
                   "We couldn't find your order. Please check your account for purchase history."}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/account">
-                  <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-6">
+                  <Button className="bg-us-primary hover:bg-purple-600 text-white font-bold rounded-full px-6">
                     Go to My Account
                   </Button>
                 </Link>
@@ -323,10 +323,10 @@ function SuccessContent() {
             <div className="w-20 h-20 bg-linear-to-br from-green-100 to-green-50 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
               <CheckCircle className="w-10 h-10 text-green-600" />
             </div>
-            <h1 className="font-heading text-3xl md:text-4xl font-bold text-zh-headline mb-3">
+            <h1 className="font-heading text-3xl md:text-4xl font-bold text-us-headline mb-3">
               Order Confirmed!
             </h1>
-            <p className="text-(--zh-body)/70 text-lg">
+            <p className="text-(--us-body)/70 text-lg">
               Thank you for your purchase. Your order has been successfully
               processed.
             </p>
@@ -342,14 +342,14 @@ function SuccessContent() {
             {/* Order Details */}
             <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 pb-6 border-b border-gray-200/60">
               <div>
-                <p className="text-sm text-(--zh-body)/50 mb-1">Order Number</p>
-                <p className="font-heading font-bold text-lg text-zh-headline">
+                <p className="text-sm text-(--us-body)/50 mb-1">Order Number</p>
+                <p className="font-heading font-bold text-lg text-us-headline">
                   {orderData.orderId}
                 </p>
               </div>
               <div className="mt-4 md:mt-0 md:text-right">
-                <p className="text-sm text-(--zh-body)/50 mb-1">Status</p>
-                <p className="font-medium flex items-center gap-2 md:justify-end text-zh-headline">
+                <p className="text-sm text-(--us-body)/50 mb-1">Status</p>
+                <p className="font-medium flex items-center gap-2 md:justify-end text-us-headline">
                   <span className="w-2 h-2 bg-green-500 rounded-full"></span>
                   {orderData.status === "completed"
                     ? "Completed"
@@ -360,7 +360,7 @@ function SuccessContent() {
 
             {/* Download Section */}
             <div className="mb-6">
-              <h2 className="font-heading font-bold text-xl text-zh-headline mb-4">
+              <h2 className="font-heading font-bold text-xl text-us-headline mb-4">
                 Your Downloads
               </h2>
               <motion.div
@@ -376,21 +376,21 @@ function SuccessContent() {
                     variants={cardReveal}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-linear-to-br from-zh-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
-                        <Package className="w-6 h-6 text-zh-primary" />
+                      <div className="w-12 h-12 bg-linear-to-br from-us-primary/10 to-purple-600/10 rounded-lg flex items-center justify-center">
+                        <Package className="w-6 h-6 text-us-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-zh-headline">
+                        <h3 className="font-semibold text-us-headline">
                           {item.name || item.product_name}
                         </h3>
-                        <p className="text-sm text-(--zh-body)/50">
+                        <p className="text-sm text-(--us-body)/50">
                           Ready to download
                         </p>
                       </div>
                     </div>
                     <Button
                       onClick={() => handleDownload(item)}
-                      className="bg-zh-primary hover:bg-purple-600 text-white font-bold rounded-full px-4 group"
+                      className="bg-us-primary hover:bg-purple-600 text-white font-bold rounded-full px-4 group"
                     >
                       <Download className="w-4 h-4 mr-2" />
                       Download
@@ -404,10 +404,10 @@ function SuccessContent() {
 
             {/* Order Total */}
             <div className="flex justify-between items-center">
-              <span className="font-heading font-bold text-lg text-zh-headline">
+              <span className="font-heading font-bold text-lg text-us-headline">
                 Order Total
               </span>
-              <span className="font-heading font-bold text-2xl text-zh-headline">
+              <span className="font-heading font-bold text-2xl text-us-headline">
                 ${orderData.total.toFixed(2)}
               </span>
             </div>
@@ -420,7 +420,7 @@ function SuccessContent() {
             animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h2 className="font-heading font-bold text-xl text-zh-headline mb-4">
+            <h2 className="font-heading font-bold text-xl text-us-headline mb-4">
               What&apos;s Next?
             </h2>
             <ul className="space-y-4">
@@ -442,14 +442,14 @@ function SuccessContent() {
                 },
               ].map((item) => (
                 <li key={item.step} className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-zh-primary rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-6 h-6 bg-us-primary rounded-full flex items-center justify-center shrink-0 mt-0.5">
                     <span className="text-xs font-bold text-white">
                       {item.step}
                     </span>
                   </div>
                   <div>
-                    <p className="font-medium text-zh-headline">{item.title}</p>
-                    <p className="text-(--zh-body)/60 text-sm">{item.desc}</p>
+                    <p className="font-medium text-us-headline">{item.title}</p>
+                    <p className="text-(--us-body)/60 text-sm">{item.desc}</p>
                   </div>
                 </li>
               ))}
@@ -463,12 +463,12 @@ function SuccessContent() {
             animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <p className="text-(--zh-body)/60 mb-4">
+            <p className="text-(--us-body)/60 mb-4">
               Want to explore more resources?
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/shop">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
+                <Button className="bg-us-primary hover:bg-purple-600 text-white font-bold px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
                   Continue Shopping
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -476,7 +476,7 @@ function SuccessContent() {
               <Link href="/account">
                 <Button
                   variant="outline"
-                  className="border-(--zh-headline)/20 text-zh-headline rounded-full px-8 py-6"
+                  className="border-(--us-headline)/20 text-us-headline rounded-full px-8 py-6"
                 >
                   Go to My Account
                 </Button>

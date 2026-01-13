@@ -24,11 +24,11 @@ export default function GlobalError({ error, reset }: ErrorProps) {
       <div className="max-w-md w-full text-center">
         {/* Error Icon */}
         <div className="w-20 h-20 mx-auto mb-6 bg-red-100 rounded-full flex items-center justify-center">
-          <AlertTriangle className="w-10 h-10 text-zh-primary" />
+          <AlertTriangle className="w-10 h-10 text-us-primary" />
         </div>
 
         {/* Error Message */}
-        <h1 className="font-heading text-3xl font-bold text-zh-headline mb-4">
+        <h1 className="font-heading text-3xl font-bold text-us-headline mb-4">
           Something went wrong
         </h1>
         <p className="text-gray-600 mb-8">
@@ -59,7 +59,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Button
             onClick={reset}
-            className="bg-zh-primary hover:bg-purple-600 text-white font-semibold"
+            className="bg-us-primary hover:bg-purple-600 text-white font-semibold"
           >
             <RefreshCw className="w-4 h-4 mr-2" />
             Try Again
@@ -67,7 +67,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
           <Link href="/">
             <Button
               variant="outline"
-              className="border-gray-300 hover:border-zh-primary hover:text-zh-primary font-semibold w-full sm:w-auto"
+              className="border-gray-300 hover:border-us-primary hover:text-us-primary font-semibold w-full sm:w-auto"
             >
               <Home className="w-4 h-4 mr-2" />
               Go Home
@@ -80,7 +80,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
           Need help?{" "}
           <Link
             href="/contact"
-            className="text-zh-primary hover:underline font-medium"
+            className="text-us-primary hover:underline font-medium"
           >
             Contact Support
           </Link>

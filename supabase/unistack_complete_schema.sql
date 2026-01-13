@@ -3,12 +3,12 @@
 -- ============================================================================
 -- Version: 1.0 (Production-Ready with Security & Performance Optimizations)
 -- Generated: 2026-01-02
--- 
+--
 -- INSTRUCTIONS:
 -- 1. Run this entire file in Supabase SQL Editor
 -- 2. This creates ALL tables, indexes, RLS policies, functions, and views
 -- 3. After running, update admin_emails table with your admin email addresses
--- 
+--
 -- FEATURES INCLUDED:
 -- ✅ Core: Customers, Orders, Purchases
 -- ✅ Products: Products, Bundles, Reviews
@@ -1453,7 +1453,7 @@ SET search_path = public
 AS $$
 BEGIN
   RETURN QUERY
-  SELECT 
+  SELECT
     p.id, p.slug, p.name, p.description, p.short_description,
     p.price, p.original_price, p.category, p.category_label,
     p.format, p.format_label, p.image_url, p.featured,
@@ -1461,16 +1461,16 @@ BEGIN
     p.faq, p.download_url, p.created_at,
     ts_rank(p.search_vector, plainto_tsquery('english', search_query)) AS rank
   FROM products p
-  WHERE 
+  WHERE
     p.is_active = true
     AND (search_query IS NULL OR search_query = '' OR p.search_vector @@ plainto_tsquery('english', search_query))
     AND (category_filter IS NULL OR category_filter = 'all' OR p.category = category_filter)
     AND (format_filter IS NULL OR format_filter = 'all' OR p.format = format_filter)
     AND (min_price IS NULL OR p.price >= min_price)
     AND (max_price IS NULL OR p.price <= max_price)
-  ORDER BY 
-    CASE WHEN search_query IS NOT NULL AND search_query != '' 
-         THEN ts_rank(p.search_vector, plainto_tsquery('english', search_query)) 
+  ORDER BY
+    CASE WHEN search_query IS NOT NULL AND search_query != ''
+         THEN ts_rank(p.search_vector, plainto_tsquery('english', search_query))
          ELSE 0 END DESC,
     p.created_at DESC
   LIMIT result_limit;
@@ -1493,7 +1493,7 @@ SET search_path = public, extensions
 AS $$
 BEGIN
   RETURN QUERY
-  SELECT 
+  SELECT
     p.id, p.slug, p.name, p.short_description,
     p.price, p.image_url, p.category,
     GREATEST(
@@ -1501,7 +1501,7 @@ BEGIN
       extensions.similarity(COALESCE(p.short_description, ''), search_query)
     ) AS similarity
   FROM products p
-  WHERE 
+  WHERE
     p.is_active = true
     AND (
       extensions.similarity(p.name, search_query) > similarity_threshold
@@ -1526,7 +1526,7 @@ SELECT
 
 -- Bundles with products
 CREATE OR REPLACE VIEW bundles_with_products WITH (security_invoker = true) AS
-SELECT 
+SELECT
   b.*,
   COALESCE(
     json_agg(
@@ -1545,11 +1545,11 @@ GROUP BY b.id;
 
 -- Affiliate stats
 CREATE OR REPLACE VIEW affiliate_stats_view WITH (security_invoker = true) AS
-SELECT 
+SELECT
   a.id, a.clerk_id, a.name, a.email, a.referral_code, a.status,
   a.commission_rate, a.total_earnings, a.pending_balance, a.paid_out,
   a.total_clicks, a.total_conversions,
-  CASE WHEN a.total_clicks > 0 
+  CASE WHEN a.total_clicks > 0
     THEN ROUND((a.total_conversions::DECIMAL / a.total_clicks) * 100, 2)
     ELSE 0 END as conversion_rate,
   a.created_at
@@ -1557,7 +1557,7 @@ FROM affiliates a WHERE a.status = 'approved';
 
 -- Active subscriptions
 CREATE OR REPLACE VIEW active_subscriptions_view WITH (security_invoker = true) AS
-SELECT 
+SELECT
   s.*, c.clerk_id, c.email as customer_email,
   p.name as plan_name, p.price as plan_price, p.billing_interval, p.discount_percent
 FROM subscriptions s
@@ -1570,7 +1570,7 @@ WHERE s.status IN ('active', 'trialing', 'past_due');
 -- ============================================================================
 
 -- Default admin emails (UPDATE THESE!)
-INSERT INTO admin_emails (email) VALUES 
+INSERT INTO admin_emails (email) VALUES
   ('admin@mystore.com')
 ON CONFLICT (email) DO NOTHING;
 
@@ -1583,14 +1583,14 @@ INSERT INTO subscription_plans (name, slug, description, price, billing_interval
 ON CONFLICT (slug) DO NOTHING;
 
 -- Default discount codes
-INSERT INTO discount_codes (code, description, discount_type, discount_value, first_purchase_only) VALUES 
+INSERT INTO discount_codes (code, description, discount_type, discount_value, first_purchase_only) VALUES
   ('WELCOME10', 'Welcome discount for new customers', 'percentage', 10, TRUE),
   ('SAVE20', 'Save $20 on orders over $50', 'fixed', 20, FALSE)
 ON CONFLICT (code) DO NOTHING;
 
 -- Default segment definitions
 INSERT INTO segment_definitions (name, description, color, conditions, auto_tags, priority, is_system) VALUES
-  ('Champions', 'Best customers - high value, frequent, recent buyers', '#22c55e', 
+  ('Champions', 'Best customers - high value, frequent, recent buyers', '#22c55e',
    '{"min_recency_score": 4, "min_frequency_score": 4, "min_monetary_score": 4}', ARRAY['champion', 'vip'], 100, TRUE),
   ('Loyal Customers', 'Regular customers with consistent purchasing', '#3b82f6',
    '{"min_frequency_score": 4, "min_monetary_score": 3}', ARRAY['loyal'], 90, TRUE),
@@ -1626,24 +1626,24 @@ CREATE TABLE IF NOT EXISTS marketing_popups (
   name TEXT NOT NULL,
   slug TEXT UNIQUE NOT NULL,
   is_active BOOLEAN DEFAULT true,
-  
+
   -- Targeting
   target_audience TEXT DEFAULT 'first_time', -- 'all', 'guests', 'logged_in', 'first_time'
   show_on_pages TEXT[] DEFAULT ARRAY['*']::TEXT[], -- URL patterns (* = all pages)
-  
+
   -- Triggers
   trigger_type TEXT DEFAULT 'time_delay', -- 'time_delay', 'exit_intent', 'scroll_depth'
   trigger_delay_seconds INTEGER DEFAULT 10,
   trigger_scroll_percent INTEGER DEFAULT 50,
-  
+
   -- Frequency
   frequency TEXT DEFAULT 'once_per_user', -- 'once_per_user', 'once_per_session', 'every_visit'
   cooldown_hours INTEGER DEFAULT 24,
-  
+
   -- Positioning
   position TEXT DEFAULT 'center', -- 'center', 'bottom_right', 'bottom_left', 'top_bar'
   animation TEXT DEFAULT 'fade', -- 'fade', 'slide_up', 'slide_in'
-  
+
   -- Content
   title TEXT NOT NULL,
   description TEXT,
@@ -1653,12 +1653,12 @@ CREATE TABLE IF NOT EXISTS marketing_popups (
   success_title TEXT DEFAULT 'Success!',
   success_message TEXT DEFAULT 'Thank you for subscribing!',
   footer_text TEXT DEFAULT 'No spam, ever. Unsubscribe anytime.',
-  
+
   -- Form Settings
   show_email_field BOOLEAN DEFAULT true,
   show_name_field BOOLEAN DEFAULT false,
   email_required BOOLEAN DEFAULT true,
-  
+
   -- Metadata
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -1701,7 +1701,7 @@ INSERT INTO marketing_popups (
 -- ============================================================================
 
 -- Add AI monetization columns to subscription_plans
-ALTER TABLE subscription_plans 
+ALTER TABLE subscription_plans
   ADD COLUMN IF NOT EXISTS tier_slug TEXT,
   ADD COLUMN IF NOT EXISTS monthly_credits INTEGER DEFAULT 0,
   ADD COLUMN IF NOT EXISTS includes_ai_features BOOLEAN DEFAULT FALSE,
@@ -1721,27 +1721,27 @@ CREATE TABLE IF NOT EXISTS customer_credits (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   customer_id UUID NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
   clerk_id TEXT,
-  
+
   -- Subscription credits (reset monthly)
   subscription_credits INTEGER DEFAULT 0,
   subscription_credits_used INTEGER DEFAULT 0,
   subscription_cycle_start TIMESTAMPTZ,
   subscription_cycle_end TIMESTAMPTZ,
-  
+
   -- Top-up credits (never expire)
   topup_credits INTEGER DEFAULT 0,
-  
+
   -- Computed fields
   total_available INTEGER GENERATED ALWAYS AS (
     GREATEST(subscription_credits - subscription_credits_used, 0) + topup_credits
   ) STORED,
-  
+
   -- Tier info (denormalized for fast access)
   current_tier TEXT DEFAULT 'free',
-  
+
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW(),
-  
+
   UNIQUE(customer_id)
 );
 
@@ -1749,7 +1749,7 @@ CREATE TABLE IF NOT EXISTS customer_credits (
 CREATE TABLE IF NOT EXISTS credit_transactions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   customer_id UUID NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
-  
+
   -- Transaction details
   transaction_type TEXT NOT NULL CHECK (transaction_type IN (
     'subscription_grant',
@@ -1760,23 +1760,23 @@ CREATE TABLE IF NOT EXISTS credit_transactions (
     'admin_adjustment',
     'promotion'
   )),
-  
+
   -- Credit movement
   credits_delta INTEGER NOT NULL,
   credits_before INTEGER NOT NULL,
   credits_after INTEGER NOT NULL,
-  
+
   -- Source identification
   source_type TEXT,
   source_id TEXT,
-  
+
   -- Feature used (for usage transactions)
   feature TEXT,
-  
+
   -- Metadata
   description TEXT,
   metadata JSONB DEFAULT '{}',
-  
+
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -1820,39 +1820,39 @@ CREATE TABLE IF NOT EXISTS credit_topup_purchases (
 CREATE TABLE IF NOT EXISTS ai_generations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   customer_id UUID NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
-  
+
   -- Generation details
   feature TEXT NOT NULL CHECK (feature IN (
     'content_studio',
-    'business_brain', 
+    'business_brain',
     'prompt_library',
     'document_review',
     'support_chat'
   )),
   generation_type TEXT NOT NULL,
-  
+
   -- Input/Output
   input_prompt TEXT NOT NULL,
   input_context JSONB DEFAULT '{}',
   output_content TEXT NOT NULL,
-  
+
   -- Token tracking
   input_tokens INTEGER,
   output_tokens INTEGER,
   total_tokens INTEGER,
   model_used TEXT DEFAULT 'gemini-2.5-flash-lite-preview-09-2025',
-  
+
   -- Credit charged
   credits_charged INTEGER DEFAULT 1,
   credit_transaction_id UUID REFERENCES credit_transactions(id),
-  
+
   -- User feedback
   rating INTEGER CHECK (rating >= 1 AND rating <= 5),
   is_saved BOOLEAN DEFAULT FALSE,
-  
+
   -- Performance
   latency_ms INTEGER,
-  
+
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -2063,59 +2063,59 @@ DECLARE
   v_topup_needed INTEGER;
 BEGIN
   -- Lock the row for update
-  SELECT * INTO v_credits 
-  FROM customer_credits 
-  WHERE customer_id = p_customer_id 
+  SELECT * INTO v_credits
+  FROM customer_credits
+  WHERE customer_id = p_customer_id
   FOR UPDATE;
-  
+
   IF NOT FOUND THEN
     RETURN QUERY SELECT FALSE, 0, 'No credit account found'::TEXT;
     RETURN;
   END IF;
-  
+
   -- Calculate available credits
   v_credits_before := v_credits.total_available;
-  
+
   IF v_credits_before < p_credits THEN
     RETURN QUERY SELECT FALSE, v_credits_before, 'Insufficient credits'::TEXT;
     RETURN;
   END IF;
-  
+
   -- Calculate subscription remaining
   v_sub_remaining := GREATEST(v_credits.subscription_credits - v_credits.subscription_credits_used, 0);
-  
+
   -- Consume from subscription credits first, then top-up
   IF v_sub_remaining >= p_credits THEN
     -- Use subscription credits only
-    UPDATE customer_credits 
+    UPDATE customer_credits
     SET subscription_credits_used = subscription_credits_used + p_credits,
         updated_at = NOW()
     WHERE customer_id = p_customer_id;
   ELSE
     -- Use remaining subscription credits + top-up credits
     v_topup_needed := p_credits - v_sub_remaining;
-    
-    UPDATE customer_credits 
+
+    UPDATE customer_credits
     SET subscription_credits_used = subscription_credits,
         topup_credits = topup_credits - v_topup_needed,
         updated_at = NOW()
     WHERE customer_id = p_customer_id;
   END IF;
-  
+
   -- Get new balance
   SELECT total_available INTO v_credits_after
   FROM customer_credits
   WHERE customer_id = p_customer_id;
-  
+
   -- Record transaction
   INSERT INTO credit_transactions (
-    customer_id, transaction_type, credits_delta, 
+    customer_id, transaction_type, credits_delta,
     credits_before, credits_after, source_type, feature
   ) VALUES (
     p_customer_id, 'usage', -p_credits,
     v_credits_before, v_credits_after, 'ai_generation', p_feature
   );
-  
+
   RETURN QUERY SELECT TRUE, v_credits_after, NULL::TEXT;
 END;
 $$;
@@ -2138,11 +2138,11 @@ DECLARE
   v_topup_credits INTEGER;
 BEGIN
   -- Get current balance and topup credits
-  SELECT COALESCE(total_available, 0), COALESCE(topup_credits, 0) 
+  SELECT COALESCE(total_available, 0), COALESCE(topup_credits, 0)
   INTO v_credits_before, v_topup_credits
   FROM customer_credits
   WHERE customer_id = p_customer_id;
-  
+
   -- Upsert credit record
   INSERT INTO customer_credits (
     customer_id, subscription_credits, subscription_credits_used,
@@ -2158,14 +2158,14 @@ BEGIN
     subscription_cycle_end = p_cycle_end,
     current_tier = p_tier,
     updated_at = NOW();
-  
+
   -- Record transaction
   INSERT INTO credit_transactions (
     customer_id, transaction_type, credits_delta,
     credits_before, credits_after, source_type, description
   ) VALUES (
     p_customer_id, 'subscription_grant', p_credits,
-    COALESCE(v_credits_before, 0), 
+    COALESCE(v_credits_before, 0),
     p_credits + COALESCE(v_topup_credits, 0),
     'subscription',
     'Monthly credit allocation for ' || p_tier || ' tier'
@@ -2192,19 +2192,19 @@ BEGIN
   SELECT COALESCE(total_available, 0) INTO v_credits_before
   FROM customer_credits
   WHERE customer_id = p_customer_id;
-  
+
   -- Add credits (create record if not exists)
   INSERT INTO customer_credits (customer_id, topup_credits, current_tier)
   VALUES (p_customer_id, p_credits, 'free')
   ON CONFLICT (customer_id) DO UPDATE SET
     topup_credits = customer_credits.topup_credits + p_credits,
     updated_at = NOW();
-  
+
   -- Get new balance
   SELECT total_available INTO v_credits_after
   FROM customer_credits
   WHERE customer_id = p_customer_id;
-  
+
   -- Record transaction
   INSERT INTO credit_transactions (
     customer_id, transaction_type, credits_delta,
@@ -2236,19 +2236,19 @@ BEGIN
   SELECT COALESCE(total_available, 0) INTO v_credits_before
   FROM customer_credits
   WHERE customer_id = p_customer_id;
-  
+
   -- Adjust top-up credits (admin adjustments go to topup pool)
   INSERT INTO customer_credits (customer_id, topup_credits, current_tier)
   VALUES (p_customer_id, GREATEST(p_credits_delta, 0), 'free')
   ON CONFLICT (customer_id) DO UPDATE SET
     topup_credits = GREATEST(customer_credits.topup_credits + p_credits_delta, 0),
     updated_at = NOW();
-  
+
   -- Get new balance
   SELECT total_available INTO v_credits_after
   FROM customer_credits
   WHERE customer_id = p_customer_id;
-  
+
   -- Record transaction
   INSERT INTO credit_transactions (
     customer_id, transaction_type, credits_delta,
@@ -2265,9 +2265,9 @@ $$;
 -- ============================================================================
 
 -- Credit usage summary view
-CREATE OR REPLACE VIEW credit_usage_summary 
+CREATE OR REPLACE VIEW credit_usage_summary
 WITH (security_invoker = on) AS
-SELECT 
+SELECT
   cc.customer_id,
   c.email as customer_email,
   cc.current_tier,
@@ -2284,9 +2284,9 @@ FROM customer_credits cc
 JOIN customers c ON c.id = cc.customer_id;
 
 -- AI feature usage summary
-CREATE OR REPLACE VIEW ai_feature_usage_summary 
+CREATE OR REPLACE VIEW ai_feature_usage_summary
 WITH (security_invoker = on) AS
-SELECT 
+SELECT
   feature,
   DATE_TRUNC('day', created_at) as date,
   COUNT(*) as generation_count,
@@ -2338,45 +2338,45 @@ CREATE TRIGGER update_ai_support_knowledge_updated_at BEFORE UPDATE ON ai_suppor
 
 -- Update existing subscription_plans with tier info, or insert new ones
 INSERT INTO subscription_plans (
-  name, slug, description, price, billing_interval, 
-  tier_slug, monthly_credits, discount_percent, 
+  name, slug, description, price, billing_interval,
+  tier_slug, monthly_credits, discount_percent,
   includes_ai_features, is_popular, store_discount_percent,
-  has_exclusive_access, has_priority_support, has_early_access, 
+  has_exclusive_access, has_priority_support, has_early_access,
   has_premium_products_access, display_order, features
-) VALUES 
+) VALUES
   -- Starter Tier
-  ('AI Starter Monthly', 'ai-starter-monthly', 
+  ('AI Starter Monthly', 'ai-starter-monthly',
    'AI-powered content creation with 100 monthly credits',
    25.00, 'month', 'starter', 100, 0, TRUE, FALSE, 5.00,
    TRUE, FALSE, FALSE, FALSE, 1,
    '["100 AI credits/month", "AI Content Studio", "AI Support Chat", "Prompt Library access", "5% store discount", "Subscriber-exclusive products"]'::jsonb),
-   
+
   ('AI Starter Annual', 'ai-starter-annual',
    'AI-powered content creation - Save 20% annually',
    240.00, 'year', 'starter', 100, 20, TRUE, FALSE, 5.00,
    TRUE, FALSE, FALSE, FALSE, 2,
    '["100 AI credits/month", "AI Content Studio", "AI Support Chat", "Prompt Library access", "5% store discount", "Subscriber-exclusive products", "Save $60/year"]'::jsonb),
-   
+
   -- Pro Tier
   ('AI Pro Monthly', 'ai-pro-monthly',
    'Full AI suite with Business Brain and Document Review',
    50.00, 'month', 'pro', 250, 0, TRUE, TRUE, 10.00,
    TRUE, TRUE, TRUE, TRUE, 3,
    '["250 AI credits/month", "Everything in Starter", "Unified Business Brain AI", "AI Contract/Pitch Review", "Brand Voice Training", "Priority support", "Early access", "Premium products"]'::jsonb),
-   
+
   ('AI Pro Annual', 'ai-pro-annual',
    'Full AI suite - Save 20% annually',
    480.00, 'year', 'pro', 250, 20, TRUE, TRUE, 10.00,
    TRUE, TRUE, TRUE, TRUE, 4,
    '["250 AI credits/month", "Everything in Starter", "Unified Business Brain AI", "AI Contract/Pitch Review", "Brand Voice Training", "Priority support", "Early access", "Premium products", "Save $120/year"]'::jsonb),
-   
+
   -- Elite Tier
   ('AI Elite Monthly', 'ai-elite-monthly',
    'Maximum power with 1500 credits and advanced features',
    200.00, 'month', 'elite', 1500, 0, TRUE, FALSE, 15.00,
    TRUE, TRUE, TRUE, TRUE, 5,
    '["1500 AI credits/month", "Everything in Pro", "Advanced analytics", "API access (coming soon)", "White-glove onboarding", "15% store discount"]'::jsonb),
-   
+
   ('AI Elite Annual', 'ai-elite-annual',
    'Maximum power - Save 20% annually',
    1920.00, 'year', 'elite', 1500, 20, TRUE, FALSE, 15.00,
@@ -2413,7 +2413,7 @@ INSERT INTO prompts (title, description, prompt_text, category, tags, is_premium
 SELECT * FROM (VALUES
 
 -- Social Media prompts
-('Viral Social Media Hook', 
+('Viral Social Media Hook',
  'Generate attention-grabbing hooks for social media posts that stop the scroll',
  'Create 5 viral hook options for a social media post about [TOPIC]. Each hook should:
 - Be under 10 words
@@ -2422,7 +2422,7 @@ SELECT * FROM (VALUES
 - Work for [PLATFORM]
 
 Format: Number each hook and explain why it works.',
- 'social_media', 
+ 'social_media',
  ARRAY['viral', 'hooks', 'engagement'],
  false, 1),
 
@@ -2687,16 +2687,16 @@ ALTER TABLE faq_categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE faqs ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies
-CREATE POLICY "public_read_active_faq_categories" ON faq_categories 
+CREATE POLICY "public_read_active_faq_categories" ON faq_categories
   FOR SELECT USING (is_active = TRUE);
 
-CREATE POLICY "service_manage_faq_categories" ON faq_categories 
+CREATE POLICY "service_manage_faq_categories" ON faq_categories
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
-CREATE POLICY "public_read_active_faqs" ON faqs 
+CREATE POLICY "public_read_active_faqs" ON faqs
   FOR SELECT USING (is_active = TRUE);
 
-CREATE POLICY "service_manage_faqs" ON faqs 
+CREATE POLICY "service_manage_faqs" ON faqs
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
 -- Seed default FAQ categories
@@ -2710,7 +2710,7 @@ ON CONFLICT (slug) DO NOTHING;
 
 -- Seed Homepage General FAQs
 INSERT INTO faqs (category_id, question, answer, display_order, is_featured, is_active)
-SELECT 
+SELECT
   (SELECT id FROM faq_categories WHERE slug = 'general'),
   question,
   answer,
@@ -2718,35 +2718,35 @@ SELECT
   is_featured,
   TRUE
 FROM (VALUES
-  (1, 'What happens after I purchase a product?', 
+  (1, 'What happens after I purchase a product?',
    'After your purchase is confirmed, you''ll receive immediate access to download your product. All purchases are available in your account dashboard under ''My Downloads''. You''ll also receive a confirmation email with download links.', TRUE),
-  
-  (2, 'What is your refund policy?', 
+
+  (2, 'What is your refund policy?',
    'Due to the nature of digital products, all sales are final. We encourage you to review product descriptions, previews, and sample content carefully before purchasing. If you experience technical issues accessing your purchase, our support team is here to help resolve them.', FALSE),
-  
-  (3, 'What''s included in the Premium subscription?', 
+
+  (3, 'What''s included in the Premium subscription?',
    'Premium subscribers get at least extra 10% off all purchases, exclusive access to AI Tools and premium-only products & bundles, early access to new releases, and priority customer support with 24-hour response times.', TRUE),
-  
-  (4, 'Can I cancel my subscription anytime?', 
+
+  (4, 'Can I cancel my subscription anytime?',
    'Yes! You can cancel your subscription at any time from your account settings. You''ll continue to have access to all premium benefits until the end of your current billing period. Any products you''ve purchased remain yours forever.', FALSE),
-  
-  (5, 'Do purchased products receive updates?', 
+
+  (5, 'Do purchased products receive updates?',
    'Yes! All digital products include lifetime updates at no additional cost. When we improve or expand a product, you''ll receive the updated version automatically in your downloads section.', FALSE),
-  
-  (6, 'What payment methods do you accept?', 
+
+  (6, 'What payment methods do you accept?',
    'We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and Apple Pay through our secure payment processor. All transactions are encrypted and secure.', FALSE),
-  
-  (7, 'Can I share my purchases with my team?', 
+
+  (7, 'Can I share my purchases with my team?',
    'Our individual licenses are for personal use. If you need team access, please check our bundle offerings or contact us for team/enterprise licensing options.', FALSE),
-  
-  (8, 'How do I get support if I need help?', 
+
+  (8, 'How do I get support if I need help?',
    'You can reach our support team through the Contact page or by emailing us. Free users typically receive responses within 48-72 hours, while Premium subscribers get priority support with responses within 24 hours.', FALSE)
 ) AS v(row_number, question, answer, is_featured)
 ON CONFLICT DO NOTHING;
 
 -- Seed Pricing Page FAQs
 INSERT INTO faqs (category_id, question, answer, display_order, is_featured, is_active)
-SELECT 
+SELECT
   (SELECT id FROM faq_categories WHERE slug = 'billing'),
   question,
   answer,
@@ -2754,19 +2754,19 @@ SELECT
   FALSE,
   TRUE
 FROM (VALUES
-  (1, 'Can I switch plans anytime?', 
+  (1, 'Can I switch plans anytime?',
    'Yes! You can upgrade or downgrade your plan at any time. When upgrading, you''ll be charged the prorated difference. When downgrading, the change takes effect at your next billing cycle.'),
-  
-  (2, 'What happens to my AI credits if I cancel?', 
+
+  (2, 'What happens to my AI credits if I cancel?',
    'Your AI credits remain available until the end of your current billing period. After that, any unused credits expire. We recommend using your credits before canceling.'),
-  
-  (3, 'Do store discounts apply to bundles?', 
+
+  (3, 'Do store discounts apply to bundles?',
    'Yes! Your subscriber discount applies to all products and bundles in our store, stacking with any existing promotions.'),
-  
-  (4, 'What are AI credits used for?', 
+
+  (4, 'What are AI credits used for?',
    'AI credits power our AI tools: Content Studio for marketing copy, Business Brain for strategic advice, and Document Analyzer. Each generation consumes 1 credit.'),
-  
-  (5, 'Is there a free trial?', 
+
+  (5, 'Is there a free trial?',
    'We don''t offer a free trial, but you can browse our shop and use the AI Concierge chat for free. If you''re not satisfied, we offer a 14-day money-back guarantee on all subscriptions.')
 ) AS v(row_number, question, answer)
 ON CONFLICT DO NOTHING;
@@ -2790,7 +2790,7 @@ CREATE TABLE IF NOT EXISTS announcements (
   created_by VARCHAR(255) NOT NULL,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW(),
-  
+
   CONSTRAINT valid_category CHECK (category IN ('general', 'accounts', 'ai_tools', 'billing', 'updates', 'maintenance')),
   CONSTRAINT valid_priority CHECK (priority IN ('low', 'normal', 'high', 'urgent')),
   CONSTRAINT valid_audience CHECK (target_audience IN ('all', 'subscribers', 'premium'))
@@ -2835,28 +2835,28 @@ ALTER TABLE announcement_reads ENABLE ROW LEVEL SECURITY;
 ALTER TABLE announcement_replies ENABLE ROW LEVEL SECURITY;
 
 -- RLS Policies
-CREATE POLICY "public_read_active_announcements" ON announcements 
+CREATE POLICY "public_read_active_announcements" ON announcements
   FOR SELECT USING (is_active = true AND publish_at <= NOW() AND (expires_at IS NULL OR expires_at > NOW()));
 
-CREATE POLICY "service_manage_announcements" ON announcements 
+CREATE POLICY "service_manage_announcements" ON announcements
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
-CREATE POLICY "users_view_reads" ON announcement_reads 
+CREATE POLICY "users_view_reads" ON announcement_reads
   FOR SELECT USING (true);
 
-CREATE POLICY "users_insert_own_reads" ON announcement_reads 
+CREATE POLICY "users_insert_own_reads" ON announcement_reads
   FOR INSERT WITH CHECK (user_id = (SELECT auth.uid())::text);
 
-CREATE POLICY "service_manage_reads" ON announcement_reads 
+CREATE POLICY "service_manage_reads" ON announcement_reads
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
-CREATE POLICY "users_view_own_replies" ON announcement_replies 
+CREATE POLICY "users_view_own_replies" ON announcement_replies
   FOR SELECT USING (user_id = (SELECT auth.uid())::text);
 
-CREATE POLICY "users_insert_own_replies" ON announcement_replies 
+CREATE POLICY "users_insert_own_replies" ON announcement_replies
   FOR INSERT WITH CHECK (user_id = (SELECT auth.uid())::text);
 
-CREATE POLICY "service_manage_replies" ON announcement_replies 
+CREATE POLICY "service_manage_replies" ON announcement_replies
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
 -- ============================================================================
@@ -2878,16 +2878,16 @@ CREATE TABLE IF NOT EXISTS ai_content_types (
 
 ALTER TABLE ai_content_types ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "public_read_active_content_types" ON ai_content_types 
+CREATE POLICY "public_read_active_content_types" ON ai_content_types
   FOR SELECT USING (is_active = true);
 
-CREATE POLICY "service_manage_content_types" ON ai_content_types 
+CREATE POLICY "service_manage_content_types" ON ai_content_types
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
 -- Seed default content types
 INSERT INTO ai_content_types (key, label, icon, system_prompt, placeholder, display_order)
-VALUES 
-  ('social_post', 'Social Media Post', '📱', 
+VALUES
+  ('social_post', 'Social Media Post', '📱',
    'You are a social media marketing expert. Create engaging, shareable social media content that drives engagement and follows best practices for the platform. Include relevant hashtags where appropriate.',
    'What would you like to post about?', 1),
   ('email_subject', 'Email Subject Line', '📧',
@@ -2942,15 +2942,15 @@ CREATE INDEX IF NOT EXISTS idx_ai_feature_config_key ON ai_feature_config(featur
 
 ALTER TABLE ai_feature_config ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "public_read_ai_feature_config" ON ai_feature_config 
+CREATE POLICY "public_read_ai_feature_config" ON ai_feature_config
   FOR SELECT USING (is_active = true);
 
-CREATE POLICY "service_manage_ai_feature_config" ON ai_feature_config 
+CREATE POLICY "service_manage_ai_feature_config" ON ai_feature_config
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
 -- Seed default feature config
 INSERT INTO ai_feature_config (feature_key, name, description, credits_per_use, min_tier)
-VALUES 
+VALUES
   ('content_studio', 'AI Content Studio', 'Generate marketing copy, social posts, emails, and more', 1, 'starter'),
   ('business_brain', 'Business Brain AI', 'Your personalized AI business advisor', 1, 'pro'),
   ('prompt_library', 'Prompt Library', 'Access curated prompts and create your own', 1, 'starter'),
@@ -2985,10 +2985,10 @@ CREATE INDEX IF NOT EXISTS idx_ai_support_logs_handoff ON ai_support_logs(needs_
 
 ALTER TABLE ai_support_logs ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "users_read_own_ai_support_logs" ON ai_support_logs 
+CREATE POLICY "users_read_own_ai_support_logs" ON ai_support_logs
   FOR SELECT USING (customer_id IN (SELECT id FROM customers WHERE clerk_id = (SELECT auth.uid())::text));
 
-CREATE POLICY "service_manage_ai_support_logs" ON ai_support_logs 
+CREATE POLICY "service_manage_ai_support_logs" ON ai_support_logs
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
 -- ============================================================================
@@ -3001,17 +3001,17 @@ ALTER TABLE page_views ENABLE ROW LEVEL SECURITY;
 ALTER TABLE web_vitals ENABLE ROW LEVEL SECURITY;
 
 -- page_views: Anyone can insert with required fields
-CREATE POLICY "public_insert_page_views" ON page_views 
+CREATE POLICY "public_insert_page_views" ON page_views
   FOR INSERT WITH CHECK (page_id IS NOT NULL AND page_type IS NOT NULL);
 
-CREATE POLICY "service_manage_page_views" ON page_views 
+CREATE POLICY "service_manage_page_views" ON page_views
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
 -- web_vitals: Anyone can insert with required fields
-CREATE POLICY "public_insert_web_vitals" ON web_vitals 
+CREATE POLICY "public_insert_web_vitals" ON web_vitals
   FOR INSERT WITH CHECK (metric_name IS NOT NULL AND metric_value IS NOT NULL);
 
-CREATE POLICY "service_manage_web_vitals" ON web_vitals 
+CREATE POLICY "service_manage_web_vitals" ON web_vitals
   FOR ALL USING ((SELECT auth.role()) = 'service_role');
 
 -- ============================================================================
@@ -3044,3 +3044,92 @@ CREATE POLICY "service_manage_web_vitals" ON web_vitals
 -- ✅ AI Feature Config: Credit costs per AI feature
 -- ✅ AI Support Logs: Logging for AI support interactions
 -- ============================================================================
+-- ============================================================================
+-- SECTION 34: SYSTEM SETTINGS (Centralized Config)
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS system_settings (
+  key TEXT PRIMARY KEY,
+  value JSONB NOT NULL,
+  description TEXT,
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_by TEXT
+);
+
+-- RLS
+ALTER TABLE system_settings ENABLE ROW LEVEL SECURITY;
+
+-- Public read (for frontend config)
+CREATE POLICY "public_read_system_settings" ON system_settings
+  FOR SELECT USING (true);
+
+-- Admin manage (service role only)
+CREATE POLICY "service_manage_system_settings" ON system_settings
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- Trigger
+DROP TRIGGER IF EXISTS update_system_settings_updated_at ON system_settings;
+CREATE TRIGGER update_system_settings_updated_at BEFORE UPDATE ON system_settings
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- Seed Default Settings
+INSERT INTO system_settings (key, value, description) VALUES
+  ('site_identity', '{"name": "UniStack", "description": "The Production-Ready Stack for AI, Commerce, and Subscriptions.", "tagline": "Launch Faster."}'::jsonb, 'Core site identity settings'),
+  ('branding', '{"primaryColor": "#cb0000", "secondaryColor": "#9810fa", "accentColor": "#f5a623", "logoUrl": "/logo.png"}'::jsonb, 'Visual branding and colors'),
+  ('currency', '{"code": "USD", "symbol": "$", "locale": "en-US"}'::jsonb, 'Global currency configuration'),
+  ('features', '{"showBetaBadge": false, "showSocialLinks": true, "showNewsletter": true}'::jsonb, 'Feature flags')
+ON CONFLICT (key) DO NOTHING;
+
+-- ============================================================================
+-- SECTION 35: TEAM & ROLES (RBAC)
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS admin_roles (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT UNIQUE NOT NULL,
+  description TEXT,
+  permissions JSONB NOT NULL DEFAULT '[]', -- Array of permission strings e.g. ["orders.view", "products.manage"]
+  is_system BOOLEAN DEFAULT FALSE, -- Prevent deleting system roles like 'Super Admin'
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS team_members (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  clerk_id TEXT UNIQUE,
+  email TEXT UNIQUE NOT NULL,
+  first_name TEXT,
+  last_name TEXT,
+  role_id UUID REFERENCES admin_roles(id) ON DELETE SET NULL,
+  last_login_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- RLS
+ALTER TABLE admin_roles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE team_members ENABLE ROW LEVEL SECURITY;
+
+-- Service Role Policies (Admin Panel uses Service Role for management usually, or we can add authenticated policies)
+CREATE POLICY "service_manage_admin_roles" ON admin_roles
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+CREATE POLICY "service_manage_team_members" ON team_members
+  FOR ALL USING ((SELECT auth.role()) = 'service_role');
+
+-- Seed Default Roles
+INSERT INTO admin_roles (name, description, permissions, is_system) VALUES
+('Super Admin', 'Full access to all features', '["*"]'::jsonb, TRUE),
+('Editor', 'Can manage content and products', '["products.manage", "blog.manage", "files.manage"]'::jsonb, TRUE),
+('Support', 'Can view orders and chat', '["orders.view", "customers.view", "chat.manage"]'::jsonb, TRUE),
+('Analyst', 'Can view analytics only', '["analytics.view"]'::jsonb, TRUE)
+ON CONFLICT (name) DO NOTHING;
+
+-- Trigger
+DROP TRIGGER IF EXISTS update_admin_roles_updated_at ON admin_roles;
+CREATE TRIGGER update_admin_roles_updated_at BEFORE UPDATE ON admin_roles
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+DROP TRIGGER IF EXISTS update_team_members_updated_at ON team_members;
+CREATE TRIGGER update_team_members_updated_at BEFORE UPDATE ON team_members
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();

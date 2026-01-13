@@ -237,7 +237,7 @@ export default function ContentTypesPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-zh-primary" />
+        <Loader2 className="w-8 h-8 animate-spin text-us-primary" />
       </div>
     );
   }
@@ -251,7 +251,7 @@ export default function ContentTypesPage() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -318,7 +318,7 @@ export default function ContentTypesPage() {
             </h2>
             <Button
               onClick={openCreateModal}
-              className="bg-zh-primary hover:bg-purple-600 text-white"
+              className="bg-us-primary hover:bg-purple-600 text-white"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add Content Type
@@ -402,7 +402,7 @@ export default function ContentTypesPage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => openEditModal(ct)}
-                          className="text-gray-600 hover:text-zh-primary"
+                          className="text-gray-600 hover:text-us-primary"
                         >
                           <Pencil className="w-4 h-4" />
                         </Button>
@@ -515,7 +515,7 @@ export default function ContentTypesPage() {
                       }
                       className={`w-10 h-10 text-xl rounded-lg border-2 transition-colors ${
                         formData.icon === emoji
-                          ? "border-zh-primary bg-red-50"
+                          ? "border-us-primary bg-red-50"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -601,7 +601,7 @@ export default function ContentTypesPage() {
               <Button
                 onClick={handleSave}
                 disabled={saving}
-                className="bg-zh-primary hover:bg-purple-600 text-white"
+                className="bg-us-primary hover:bg-purple-600 text-white"
               >
                 {saving ? (
                   <Loader2 className="w-4 h-4 animate-spin mr-2" />

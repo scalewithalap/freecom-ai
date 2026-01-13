@@ -248,7 +248,7 @@ export default function AdminBusinessSettings() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
       </div>
     );
   }
@@ -262,7 +262,7 @@ export default function AdminBusinessSettings() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -386,7 +386,7 @@ export default function AdminBusinessSettings() {
               <Button
                 onClick={handleSaveAffiliateSettings}
                 disabled={saving}
-                className="bg-zh-primary hover:bg-purple-600"
+                className="bg-us-primary hover:bg-purple-600"
               >
                 {saving ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -487,7 +487,7 @@ export default function AdminBusinessSettings() {
               <Button
                 onClick={handleSaveReviewSettings}
                 disabled={savingReviewSettings}
-                className="bg-zh-primary hover:bg-purple-600"
+                className="bg-us-primary hover:bg-purple-600"
               >
                 {savingReviewSettings ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -717,7 +717,7 @@ export default function AdminBusinessSettings() {
               <Button
                 onClick={handleSaveVolumeTiers}
                 disabled={savingVolumeTiers}
-                className="bg-zh-primary hover:bg-purple-600"
+                className="bg-us-primary hover:bg-purple-600"
               >
                 {savingVolumeTiers ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />

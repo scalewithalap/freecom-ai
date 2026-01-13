@@ -29,7 +29,7 @@ export default function LoginPage() {
                 socialButtonsVariant: "blockButton",
               },
               variables: {
-                colorPrimary: "#CB0000",
+                colorPrimary: "var(--us-primary)",
                 colorText: "#070707",
                 fontFamily: "var(--font-body), sans-serif",
                 borderRadius: "0.5rem",
@@ -45,7 +45,7 @@ export default function LoginPage() {
               Don't have an account?{" "}
               <Link
                 href="/signup"
-                className="text-zh-primary hover:text-zh-primary-hover font-bold transition-colors"
+                className="text-us-primary hover:text-us-secondary font-bold transition-colors"
               >
                 Create account.
               </Link>
@@ -57,7 +57,7 @@ export default function LoginPage() {
       {/* RIGHT COLUMN - BRAND VISUAL */}
       <div className="hidden lg:flex lg:w-1/2 relative bg-[#050505] overflow-hidden items-center justify-center pt-3">
         {/* Ambient Gradients - Deep Red & Purple */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-zh-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-us-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4" />
 
         {/* Abstract Geometric Overlay */}
@@ -76,7 +76,7 @@ export default function LoginPage() {
           </div>
           {/* 3D Illustration Container - Glassmorphism */}
           <div className="relative w-full aspect-square mt-3 group">
-            <div className="absolute inset-0 bg-linear-to-br from-zh-primary to-purple-600 opacity-20 blur-2xl rounded-full group-hover:opacity-30 transition-opacity duration-700" />
+            <div className="absolute inset-0 bg-linear-to-br from-us-primary to-purple-600 opacity-20 blur-2xl rounded-full group-hover:opacity-30 transition-opacity duration-700" />
             <div className="relative w-full h-full glass-card-strong rounded-3xl overflow-hidden shadow-2xl p-1">
               {/* Inner Image Container */}
               <div className="w-full h-full relative rounded-2xl overflow-hidden bg-black/40">

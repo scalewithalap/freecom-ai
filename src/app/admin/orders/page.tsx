@@ -171,7 +171,7 @@ export default function AdminOrders() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
       </div>
     );
   }
@@ -185,7 +185,7 @@ export default function AdminOrders() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -224,7 +224,7 @@ export default function AdminOrders() {
                 variant={statusFilter === status ? "default" : "outline"}
                 size="sm"
                 onClick={() => handleStatusChange(status)}
-                className={statusFilter === status ? "bg-zh-primary" : ""}
+                className={statusFilter === status ? "bg-us-primary" : ""}
               >
                 {status || "All"}
               </Button>
@@ -304,9 +304,9 @@ export default function AdminOrders() {
                           {selectedOrders.size === 0 ? (
                             <Square className="w-5 h-5" />
                           ) : selectedOrders.size === filteredOrders.length ? (
-                            <CheckSquare className="w-5 h-5 text-zh-primary" />
+                            <CheckSquare className="w-5 h-5 text-us-primary" />
                           ) : (
-                            <MinusSquare className="w-5 h-5 text-zh-primary" />
+                            <MinusSquare className="w-5 h-5 text-us-primary" />
                           )}
                         </button>
                       </th>
@@ -332,7 +332,7 @@ export default function AdminOrders() {
                             className="text-gray-400 hover:text-gray-600"
                           >
                             {selectedOrders.has(order.id) ? (
-                              <CheckSquare className="w-5 h-5 text-zh-primary" />
+                              <CheckSquare className="w-5 h-5 text-us-primary" />
                             ) : (
                               <Square className="w-5 h-5" />
                             )}

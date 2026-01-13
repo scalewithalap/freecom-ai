@@ -57,23 +57,23 @@ export function NewsletterSidebar() {
 
   return (
     <div className="glass-content-card p-6 w-full">
-      <h3 className="font-heading font-bold text-lg text-zh-headline mb-2">
+      <h3 className="font-heading font-bold text-lg text-us-headline mb-2">
         Subscribe to the {siteConfig.name} Newsletter.
       </h3>
-      <p className="text-sm text-(--zh-body)/60 mb-4">
+      <p className="text-sm text-(--us-body)/60 mb-4">
         Stay informed with expert analysis, industry trends, and actionable
         tips.
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-(--zh-body)/40" />
+          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-(--us-body)/40" />
           <input
             type="email"
             placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 border border-[#e5e5e5] rounded-lg text-sm placeholder:text-(--zh-body)/40 focus:outline-none focus:border-zh-primary focus:ring-1 focus:ring-zh-primary/20 transition-all"
+            className="w-full pl-10 pr-4 py-3 border border-[#e5e5e5] rounded-lg text-sm placeholder:text-(--us-body)/40 focus:outline-none focus:border-us-primary focus:ring-1 focus:ring-us-primary/20 transition-all"
             disabled={isLoading}
             required
           />
@@ -82,7 +82,7 @@ export function NewsletterSidebar() {
         <button
           type="submit"
           disabled={isLoading}
-          className="font-bold w-full py-3 bg-purple-600 hover:bg-zh-primary text-white rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          className="font-bold w-full py-3 bg-purple-600 hover:bg-us-primary text-white rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {isLoading ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -98,11 +98,11 @@ export function NewsletterSidebar() {
           <p className="text-red-500 text-xs">{message}</p>
         )}
 
-        <p className="text-sm text-center text-(--zh-body)/50">
+        <p className="text-sm text-center text-(--us-body)/50">
           We care about your{" "}
           <Link
             href="/legal/privacy"
-            className="underline hover:text-zh-primary"
+            className="underline hover:text-us-primary"
           >
             privacy
           </Link>

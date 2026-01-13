@@ -218,7 +218,7 @@ export default function AdminProducts() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
       </div>
     );
   }
@@ -232,7 +232,7 @@ export default function AdminProducts() {
             Access Denied
           </h1>
           <Link href="/">
-            <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+            <Button className="bg-us-primary hover:bg-purple-600 text-white">
               Return to Homepage
             </Button>
           </Link>
@@ -305,7 +305,7 @@ export default function AdminProducts() {
               </label>
 
               <Link href="/admin/products/new">
-                <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+                <Button className="bg-us-primary hover:bg-purple-600 text-white">
                   <Plus className="w-4 h-4 mr-2" />
                   Add Product
                 </Button>
@@ -329,7 +329,7 @@ export default function AdminProducts() {
               </p>
               {!searchQuery && (
                 <Link href="/admin/products/new">
-                  <Button className="bg-zh-primary hover:bg-purple-600 text-white">
+                  <Button className="bg-us-primary hover:bg-purple-600 text-white">
                     <Plus className="w-4 h-4 mr-2" />
                     Add Product
                   </Button>
@@ -368,7 +368,7 @@ export default function AdminProducts() {
                           <div>
                             <Link
                               href={`/product/${product.slug}`}
-                              className="font-bold text-zh-headline hover:text-zh-primary transition-colors"
+                              className="font-bold text-us-headline hover:text-us-primary transition-colors"
                               target="_blank"
                             >
                               {product.name}

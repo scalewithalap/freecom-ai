@@ -110,7 +110,7 @@ export default function CreditPacksPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#FAFAFA] flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
       </div>
     );
   }
@@ -178,7 +178,7 @@ export default function CreditPacksPage() {
                   <div className="flex items-center gap-2">
                     <h3 className="font-bold text-gray-900">{pack.name}</h3>
                     {pack.is_popular && (
-                      <span className="px-2 py-0.5 bg-zh-primary text-white text-xs font-medium rounded-full">
+                      <span className="px-2 py-0.5 bg-us-primary text-white text-xs font-medium rounded-full">
                         Popular
                       </span>
                     )}
@@ -238,7 +238,7 @@ export default function CreditPacksPage() {
                   <p className="text-sm text-gray-500">Credits</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-2xl font-bold text-zh-primary">
+                  <p className="text-2xl font-bold text-us-primary">
                     ${pack.price}
                   </p>
                   <p className="text-sm text-gray-500">
@@ -262,7 +262,7 @@ export default function CreditPacksPage() {
           {/* Add New Pack Card */}
           <button
             onClick={() => setShowCreateModal(true)}
-            className="border-2 border-dashed border-gray-200 rounded-2xl p-8 flex flex-col items-center justify-center gap-3 text-gray-400 hover:border-zh-primary hover:text-zh-primary transition-colors min-h-[200px]"
+            className="border-2 border-dashed border-gray-200 rounded-2xl p-8 flex flex-col items-center justify-center gap-3 text-gray-400 hover:border-us-primary hover:text-us-primary transition-colors min-h-[200px]"
           >
             <Plus className="w-8 h-8" />
             <span className="font-medium">Add Credit Pack</span>
@@ -354,7 +354,7 @@ function PackEditModal({
                 type="text"
                 value={formData.name || ""}
                 onChange={(e) => handleNameChange(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
                 required
               />
             </div>
@@ -368,7 +368,7 @@ function PackEditModal({
                 onChange={(e) =>
                   setFormData({ ...formData, slug: e.target.value })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
                 required
               />
             </div>
@@ -385,7 +385,7 @@ function PackEditModal({
                 setFormData({ ...formData, description: e.target.value })
               }
               placeholder="Perfect for occasional extra usage"
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
             />
           </div>
 
@@ -403,7 +403,7 @@ function PackEditModal({
                     credits: parseInt(e.target.value),
                   })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
                 required
                 min="1"
               />
@@ -422,7 +422,7 @@ function PackEditModal({
                     price: parseFloat(e.target.value),
                   })
                 }
-                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+                className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
                 required
                 min="0.01"
               />
@@ -451,7 +451,7 @@ function PackEditModal({
                 setFormData({ ...formData, paddle_price_id: e.target.value })
               }
               placeholder="pri_xxx"
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
             />
           </div>
 
@@ -468,7 +468,7 @@ function PackEditModal({
                   display_order: parseInt(e.target.value),
                 })
               }
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-zh-primary/20 focus:border-zh-primary"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-us-primary/20 focus:border-us-primary"
             />
           </div>
 
@@ -480,7 +480,7 @@ function PackEditModal({
                 onChange={(e) =>
                   setFormData({ ...formData, is_popular: e.target.checked })
                 }
-                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
+                className="w-4 h-4 text-us-primary rounded focus:ring-us-primary"
               />
               <span className="text-sm text-gray-700">Mark as Popular</span>
             </label>
@@ -491,7 +491,7 @@ function PackEditModal({
                 onChange={(e) =>
                   setFormData({ ...formData, is_active: e.target.checked })
                 }
-                className="w-4 h-4 text-zh-primary rounded focus:ring-zh-primary"
+                className="w-4 h-4 text-us-primary rounded focus:ring-us-primary"
               />
               <span className="text-sm text-gray-700">Active</span>
             </label>
@@ -503,7 +503,7 @@ function PackEditModal({
             </Button>
             <Button
               type="submit"
-              className="bg-zh-primary hover:bg-[#A00000] text-white"
+              className="bg-us-primary hover:bg-[#A00000] text-white"
               disabled={isSaving}
             >
               {isSaving ? (

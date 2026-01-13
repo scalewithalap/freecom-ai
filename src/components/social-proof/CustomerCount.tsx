@@ -54,7 +54,7 @@ export function CustomerCount({
   if (variant === "compact") {
     return (
       <span className={`inline-flex items-center gap-1.5 text-sm ${className}`}>
-        <Users className="w-4 h-4 text-zh-primary" />
+        <Users className="w-4 h-4 text-us-primary" />
         <span className="font-semibold">{formatCount(count)}</span> happy
         customers
       </span>
@@ -64,7 +64,7 @@ export function CustomerCount({
   if (variant === "banner") {
     return (
       <div
-        className={`bg-linear-to-r from-zh-primary to-purple-600 text-white py-2 px-4 ${className}`}
+        className={`bg-linear-to-r from-us-primary to-purple-600 text-white py-2 px-4 ${className}`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-sm">
           <TrendingUp className="w-4 h-4" />
@@ -82,11 +82,11 @@ export function CustomerCount({
     <div
       className={`flex items-center gap-3 p-4 bg-linear-to-r from-gray-50 to-purple-50 rounded-xl ${className}`}
     >
-      <div className="w-12 h-12 bg-linear-to-br from-zh-primary to-purple-600 rounded-full flex items-center justify-center">
+      <div className="w-12 h-12 bg-linear-to-br from-us-primary to-purple-600 rounded-full flex items-center justify-center">
         <Users className="w-6 h-6 text-white" />
       </div>
       <div>
-        <p className="text-2xl font-bold text-zh-headline">
+        <p className="text-2xl font-bold text-us-headline">
           {formatCount(count)}
         </p>
         <p className="text-sm text-gray-600">Happy Customers</p>
@@ -106,7 +106,7 @@ export function CustomerCount({
 export function SocialProofBanner({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`bg-zh-headline text-white py-3 overflow-hidden ${className}`}
+      className={`bg-us-headline text-white py-3 overflow-hidden ${className}`}
     >
       <div className="animate-marquee flex items-center gap-8 whitespace-nowrap">
         {[...Array(3)].map((_, i) => (

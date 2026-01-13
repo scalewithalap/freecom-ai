@@ -181,17 +181,19 @@ export function AdminSidebar() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    fetch('/api/admin/auth').then(r => r.json()).then(d => {
-        if(d.isAdmin) {
-            setIsAdmin(true);
-            if (d.permissions) {
-                setPermissions(d.permissions);
-            } else {
-                // Legacy or Super Admin without explicit permission array means ALL
-                setPermissions(["*"]);
-            }
+    fetch("/api/admin/auth")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.isAdmin) {
+          setIsAdmin(true);
+          if (d.permissions) {
+            setPermissions(d.permissions);
+          } else {
+            // Legacy or Super Admin without explicit permission array means ALL
+            setPermissions(["*"]);
+          }
         }
-    });
+      });
   }, []);
 
   const isActive = (href: string) => {
@@ -262,7 +264,7 @@ export function AdminSidebar() {
             {!isCollapsed ? (
               <Link href="/admin/">
                 <Image
-                  src="/Logo.png"
+                  src="/logo.png"
                   alt={siteConfig.name}
                   width={512}
                   height={0}
@@ -308,11 +310,28 @@ export function AdminSidebar() {
                   // If permissions includes '*', allow all.
 
                   if (!permissions.includes("*")) {
-                      if (item.href.includes("settings") && !permissions.includes("settings.manage")) return null;
-                      if (item.href.includes("orders") && !permissions.includes("orders.view") && !permissions.includes("orders.manage")) return null;
-                      if (item.href.includes("products") && !permissions.includes("products.manage")) return null;
-                      if (item.href.includes("team") && !permissions.includes("team.manage")) return null;
-                      // Add more mappings as needed or implement a robust permission map
+                    if (
+                      item.href.includes("settings") &&
+                      !permissions.includes("settings.manage")
+                    )
+                      return null;
+                    if (
+                      item.href.includes("orders") &&
+                      !permissions.includes("orders.view") &&
+                      !permissions.includes("orders.manage")
+                    )
+                      return null;
+                    if (
+                      item.href.includes("products") &&
+                      !permissions.includes("products.manage")
+                    )
+                      return null;
+                    if (
+                      item.href.includes("team") &&
+                      !permissions.includes("team.manage")
+                    )
+                      return null;
+                    // Add more mappings as needed or implement a robust permission map
                   }
 
                   const itemIsActive = isActive(item.href);
@@ -325,7 +344,7 @@ export function AdminSidebar() {
                       <div
                         className={`flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md transition-all duration-200 relative group ${
                           itemIsActive
-                            ? "bg-zh-primary text-white shadow-sm font-bold"
+                            ? "bg-us-primary text-white shadow-sm font-bold"
                             : "text-gray-700 hover:bg-gray-100 hover:text-gray-900 font-semibold"
                         } ${isCollapsed ? "justify-center px-2" : ""}`}
                       >
@@ -390,7 +409,7 @@ export function AdminSidebar() {
             <PremiumTooltip description="Log out" side="right" size="lg">
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md text-zh-primary hover:bg-red-100 transition-colors justify-center"
+                className="w-full flex items-center mt-1.5 mb-1.5 gap-2 px-4 py-2.5 rounded-md text-us-primary hover:bg-red-100 transition-colors justify-center"
               >
                 <LogOut className="w-5 h-5 shrink-0" />
               </button>
@@ -399,7 +418,7 @@ export function AdminSidebar() {
           {!isCollapsed && (
             <button
               onClick={handleLogout}
-              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-zh-primary hover:bg-red-100 transition-colors"
+              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-md text-us-primary hover:bg-red-100 transition-colors"
             >
               <LogOut className="w-5 h-5 shrink-0" />
               <span className="text-[15px] font-semibold">Log out</span>

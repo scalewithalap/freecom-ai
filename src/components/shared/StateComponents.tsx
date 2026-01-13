@@ -29,8 +29,8 @@ export function LoadingState({
   if (variant === "inline") {
     return (
       <div className={`flex items-center justify-center py-8 ${className}`}>
-        <Loader2 className="w-6 h-6 text-zh-primary animate-spin" />
-        {message && <span className="ml-3 text-(--zh-body)/60">{message}</span>}
+        <Loader2 className="w-6 h-6 text-us-primary animate-spin" />
+        {message && <span className="ml-3 text-(--us-body)/60">{message}</span>}
       </div>
     );
   }
@@ -39,7 +39,7 @@ export function LoadingState({
     return (
       <div className={`flex items-center justify-center py-32 ${className}`}>
         <div className="text-center">
-          <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
+          <Loader2 className="w-12 h-12 text-us-primary animate-spin mx-auto mb-4" />
           <p className="text-gray-600">{message}</p>
         </div>
       </div>
@@ -55,8 +55,8 @@ export function LoadingState({
       transition={{ duration: 0.3 }}
     >
       <div className="glass-content-card p-12 text-center">
-        <Loader2 className="w-12 h-12 text-zh-primary animate-spin mx-auto mb-4" />
-        <p className="text-(--zh-body)/60">{message}</p>
+        <Loader2 className="w-12 h-12 text-us-primary animate-spin mx-auto mb-4" />
+        <p className="text-(--us-body)/60">{message}</p>
       </div>
     </motion.div>
   );
@@ -101,10 +101,10 @@ export function EmptyState({
 
   const content = (
     <>
-      <div className="w-20 h-20 rounded-full bg-linear-to-br from-zh-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
-        <Icon className="w-10 h-10 text-(--zh-body)/30" />
+      <div className="w-20 h-20 rounded-full bg-linear-to-br from-us-primary/10 to-purple-600/10 flex items-center justify-center mx-auto mb-6">
+        <Icon className="w-10 h-10 text-(--us-body)/30" />
       </div>
-      <h3 className="font-heading font-bold text-2xl text-zh-headline mb-3">
+      <h3 className="font-heading font-bold text-2xl text-us-headline mb-3">
         {title}
       </h3>
       <p className="text-gray-600 mb-6 max-w-md mx-auto">{description}</p>
@@ -118,8 +118,8 @@ export function EmptyState({
                 variant={action.variant === "outline" ? "outline" : "default"}
                 className={
                   action.variant === "outline"
-                    ? "border-zh-primary text-zh-primary hover:bg-zh-primary hover:text-white"
-                    : "bg-zh-primary hover:bg-purple-600 text-white font-semibold"
+                    ? "border-us-primary text-us-primary hover:bg-us-primary hover:text-white"
+                    : "bg-us-primary hover:bg-purple-600 text-white font-semibold"
                 }
               >
                 {action.label}
@@ -187,7 +187,7 @@ export function ErrorState({
         <div className="w-20 h-20 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-6">
           <span className="text-4xl">⚠️</span>
         </div>
-        <h3 className="font-heading font-bold text-2xl text-zh-headline mb-3">
+        <h3 className="font-heading font-bold text-2xl text-us-headline mb-3">
           {title}
         </h3>
         <p className="text-gray-600 mb-6">{message}</p>
@@ -195,7 +195,7 @@ export function ErrorState({
           {onRetry && (
             <Button
               onClick={onRetry}
-              className="bg-zh-primary hover:bg-purple-600 text-white font-semibold"
+              className="bg-us-primary hover:bg-purple-600 text-white font-semibold"
             >
               Try Again
             </Button>

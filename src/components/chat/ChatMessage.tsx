@@ -70,7 +70,7 @@ export function ChatMessage({
       <div
         className={`max-w-[80%] rounded-2xl px-4 py-2 ${
           isOwn
-            ? "bg-linear-to-r from-zh-primary to-purple-600 text-white"
+            ? "bg-linear-to-r from-us-primary to-purple-600 text-white"
             : "bg-gray-100 text-gray-900"
         }`}
       >

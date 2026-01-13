@@ -206,7 +206,7 @@ export default function BillingPage() {
               </div>
               <div className="flex-1">
                 <div className="glass-content-card p-12 flex items-center justify-center">
-                  <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+                  <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
                 </div>
               </div>
             </div>
@@ -232,7 +232,7 @@ export default function BillingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 className="font-heading text-3xl font-bold text-zh-headline">
+            <h1 className="font-heading text-3xl font-bold text-us-headline">
               Billing & Subscription
             </h1>
             <p className="text-gray-600 mt-1">
@@ -254,7 +254,7 @@ export default function BillingPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="glass-content-card p-6"
                   >
-                    <h2 className="font-heading font-bold text-xl text-zh-headline mb-6">
+                    <h2 className="font-heading font-bold text-xl text-us-headline mb-6">
                       Current Subscription
                     </h2>
 
@@ -308,7 +308,7 @@ export default function BillingPage() {
                         )}
 
                         {/* Plan Details */}
-                        <div className="bg-linear-to-br from-zh-primary/5 to-purple-600/5 rounded-xl p-6">
+                        <div className="bg-linear-to-br from-us-primary/5 to-purple-600/5 rounded-xl p-6">
                           <div className="flex items-center gap-4 mb-6">
                             <div className="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center">
                               <Crown className="w-7 h-7 text-amber-500" />
@@ -342,7 +342,7 @@ export default function BillingPage() {
                               </p>
                             </div>
                             <div className="text-right">
-                              <p className="text-3xl font-bold text-zh-headline">
+                              <p className="text-3xl font-bold text-us-headline">
                                 ${sub.plan?.price || 0}
                               </p>
                               <p className="text-sm text-gray-500">
@@ -353,14 +353,14 @@ export default function BillingPage() {
 
                           <div className="grid sm:grid-cols-2 gap-4 mb-6">
                             <div className="flex items-center gap-2 text-sm text-gray-700">
-                              <CreditCard className="w-4 h-4 text-zh-primary" />
+                              <CreditCard className="w-4 h-4 text-us-primary" />
                               <span>
                                 {subData.discountPercent}% discount on all
                                 purchases
                               </span>
                             </div>
                             <div className="flex items-center gap-2 text-sm text-gray-700">
-                              <Calendar className="w-4 h-4 text-zh-primary" />
+                              <Calendar className="w-4 h-4 text-us-primary" />
                               <span>
                                 {sub.currentPeriodEnd
                                   ? `Renews ${new Date(sub.currentPeriodEnd).toLocaleDateString()}`
@@ -494,7 +494,7 @@ export default function BillingPage() {
                         <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                           <Crown className="w-8 h-8 text-gray-400" />
                         </div>
-                        <h3 className="font-heading font-bold text-xl text-zh-headline mb-2">
+                        <h3 className="font-heading font-bold text-xl text-us-headline mb-2">
                           No Active Subscription
                         </h3>
                         <p className="text-gray-500 mb-6">
@@ -513,7 +513,7 @@ export default function BillingPage() {
                     className="glass-content-card p-6"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                      <h2 className="font-heading font-bold text-xl text-zh-headline">
+                      <h2 className="font-heading font-bold text-xl text-us-headline">
                         {hasActiveSubscription
                           ? "Change Plan"
                           : "Available Plans"}
@@ -577,7 +577,7 @@ export default function BillingPage() {
                     transition={{ delay: 0.2 }}
                     className="glass-content-card p-6"
                   >
-                    <h3 className="font-heading font-bold text-lg text-zh-headline mb-4">
+                    <h3 className="font-heading font-bold text-lg text-us-headline mb-4">
                       Account Summary
                     </h3>
                     <div className="space-y-4">
@@ -616,7 +616,7 @@ export default function BillingPage() {
                     className="glass-content-card p-6"
                   >
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-heading font-bold text-lg text-zh-headline">
+                      <h3 className="font-heading font-bold text-lg text-us-headline">
                         Payment History
                       </h3>
                       <Receipt className="w-5 h-5 text-gray-400" />
@@ -644,7 +644,7 @@ export default function BillingPage() {
                                 ).toLocaleDateString()}
                               </p>
                             </div>
-                            <span className="font-semibold text-zh-headline">
+                            <span className="font-semibold text-us-headline">
                               ${purchase.price.toFixed(2)}
                             </span>
                           </div>
@@ -657,7 +657,7 @@ export default function BillingPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="w-full text-zh-primary"
+                          className="w-full text-us-primary"
                         >
                           View All Orders
                         </Button>

@@ -304,7 +304,7 @@ function PricingPageContent() {
           <div className="container mx-auto">
             {loading ? (
               <div className="flex items-center justify-center py-20">
-                <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+                <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
               </div>
             ) : filteredPlans.length === 0 ? (
               <div className="text-center py-20 glass-content-card max-w-lg mx-auto">
@@ -345,19 +345,19 @@ function PricingPageContent() {
           {/* Trust Indicators */}
           <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             <div className="flex flex-col items-center text-center gap-2">
-              <ShieldCheck className="w-8 h-8 text-zh-primary" />
+              <ShieldCheck className="w-8 h-8 text-us-primary" />
               <span className="font-semibold text-sm">Secure Payment</span>
             </div>
             <div className="flex flex-col items-center text-center gap-2">
-              <Zap className="w-8 h-8 text-zh-primary" />
+              <Zap className="w-8 h-8 text-us-primary" />
               <span className="font-semibold text-sm">Instant Access</span>
             </div>
             <div className="flex flex-col items-center text-center gap-2">
-              <Lock className="w-8 h-8 text-zh-primary" />
+              <Lock className="w-8 h-8 text-us-primary" />
               <span className="font-semibold text-sm">AES-256 Encryption</span>
             </div>
             <div className="flex flex-col items-center text-center gap-2">
-              <DollarSign className="w-8 h-8 text-zh-primary" />
+              <DollarSign className="w-8 h-8 text-us-primary" />
               <span className="font-semibold text-sm">Cancel Anytime</span>
             </div>
           </div>
@@ -366,7 +366,7 @@ function PricingPageContent() {
         {/* ROI / Logic Section (New Insight) */}
         <section className="py-20 bg-linear-to-b from-transparent to-purple-50/50">
           <div className="max-w-4xl mx-auto px-6 text-center">
-            <h2 className="text-3xl font-heading font-bold text-zh-headline mb-4">
+            <h2 className="text-3xl font-heading font-bold text-us-headline mb-4">
               The Cost of Inaction
             </h2>
             <p className="text-xl text-gray-600 mb-12">
@@ -381,10 +381,10 @@ function PricingPageContent() {
                 </p>
               </div>
               <div className="glass-content-card p-6 relative">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-zh-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-us-primary text-white text-xs font-bold px-3 py-1 rounded-full">
                   YOU
                 </div>
-                <div className="text-4xl font-bold text-zh-primary mb-2">
+                <div className="text-4xl font-bold text-us-primary mb-2">
                   10x
                 </div>
                 <p className="text-sm font-medium text-gray-500">
@@ -406,7 +406,7 @@ function PricingPageContent() {
         {/* Detailed Comparison Table (New Insight) */}
         <section className="py-20 max-w-7xl mx-auto px-6">
           <div className="glass-content-card p-8 md:p-12 overflow-x-auto">
-            <h2 className="text-2xl font-bold mb-8 text-center text-zh-headline">
+            <h2 className="text-2xl font-bold mb-8 text-center text-us-headline">
               Detailed Feature Breakdown
             </h2>
 
@@ -419,7 +419,7 @@ function PricingPageContent() {
                   <th className="text-center py-4 px-4 font-bold text-gray-700">
                     Free
                   </th>
-                  <th className="text-center py-4 px-4 font-bold text-zh-primary text-lg">
+                  <th className="text-center py-4 px-4 font-bold text-us-primary text-lg">
                     Pro Member
                   </th>
                   <th className="text-center py-4 px-4 font-bold text-gray-700">
@@ -455,9 +455,9 @@ function PricingPageContent() {
                             feat.free
                           )}
                         </td>
-                        <td className="py-4 px-4 text-center font-bold text-zh-headline bg-purple-50/30">
+                        <td className="py-4 px-4 text-center font-bold text-us-headline bg-purple-50/30">
                           {feat.pro === true ? (
-                            <Check className="w-5 h-5 text-zh-primary mx-auto" />
+                            <Check className="w-5 h-5 text-us-primary mx-auto" />
                           ) : feat.pro === false ? (
                             <Minus className="w-5 h-5 text-gray-300 mx-auto" />
                           ) : (
@@ -486,10 +486,10 @@ function PricingPageContent() {
           <section className="py-24 bg-white/50 backdrop-blur-sm relative z-0">
             <div className="container mx-auto px-4">
               <div className="text-center mb-12 max-w-2xl mx-auto">
-                <span className="text-zh-primary font-bold tracking-wide text-sm uppercase mb-2 block">
+                <span className="text-us-primary font-bold tracking-wide text-sm uppercase mb-2 block">
                   Usage Based
                 </span>
-                <h2 className="text-4xl font-heading font-bold mb-4 text-zh-headline">
+                <h2 className="text-4xl font-heading font-bold mb-4 text-us-headline">
                   Need Extra Credits?
                 </h2>
                 <p className="text-gray-600">
@@ -513,7 +513,7 @@ function PricingPageContent() {
                         MOST POPULAR
                       </span>
                     )}
-                    <h3 className="text-2xl font-bold mb-1 text-zh-headline">
+                    <h3 className="text-2xl font-bold mb-1 text-us-headline">
                       {pack.name}
                     </h3>
                     <div className="flex items-baseline gap-1 mb-6">
@@ -524,7 +524,7 @@ function PricingPageContent() {
 
                     <ul className="space-y-3 mb-8">
                       <li className="flex items-center gap-2 text-gray-600 text-sm">
-                        <Sparkles className="w-4 h-4 text-zh-primary" />
+                        <Sparkles className="w-4 h-4 text-us-primary" />
                         {pack.credits} Total Costs
                       </li>
                       <li className="flex items-center gap-2 text-gray-600 text-sm">
@@ -536,7 +536,7 @@ function PricingPageContent() {
                     <Button
                       onClick={() => handleBuyCreditPack(pack)}
                       variant={pack.isPopular ? "default" : "outline"}
-                      className={`w-full font-bold h-12 rounded-xl ${pack.isPopular ? "bg-zh-primary hover:bg-zh-primary-hover" : ""}`}
+                      className={`w-full font-bold h-12 rounded-xl ${pack.isPopular ? "bg-us-primary hover:bg-us-secondary" : ""}`}
                     >
                       <Gift className="w-4 h-4 mr-2" />
                       Buy {pack.credits} Credits
@@ -570,7 +570,7 @@ export default function PricingPage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <Loader2 className="w-12 h-12 text-zh-primary animate-spin" />
+          <Loader2 className="w-12 h-12 text-us-primary animate-spin" />
         </div>
       }
     >

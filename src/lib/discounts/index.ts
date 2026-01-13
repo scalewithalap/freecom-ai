@@ -85,8 +85,8 @@ export async function validateDiscountCode(
     .eq("is_active", true)
     .single();
 
-  // If not found in discount_codes, check review_rewards for ZHR- codes
-  if ((error || !discountCode) && upperCode.startsWith("ZHR-")) {
+  // If not found in discount_codes, check review_rewards for USR- codes
+  if ((error || !discountCode) && upperCode.startsWith("USR-")) {
     const { data: reviewReward, error: rewardError } = await (supabase as any)
       .from("review_rewards")
       .select("*")
@@ -419,8 +419,8 @@ export async function recordReviewRewardUsage(
   const supabase = createServerSupabaseClient();
   const upperCode = discountCode.toUpperCase().trim();
 
-  // Only process ZHR- codes
-  if (!upperCode.startsWith("ZHR-")) return;
+  // Only process USR- codes
+  if (!upperCode.startsWith("USR-")) return;
 
   await (supabase as any)
     .from("review_rewards")

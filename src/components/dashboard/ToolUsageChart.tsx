@@ -45,7 +45,7 @@ function CustomTooltip({ active, payload }: TooltipProps<number, string>) {
       <div className="bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl p-3 shadow-lg">
         <p className="font-medium text-gray-900">{data.label}</p>
         <p className="text-sm text-gray-600">
-          <span className="font-bold text-zh-headline">{data.credits}</span>{" "}
+          <span className="font-bold text-us-headline">{data.credits}</span>{" "}
           credits used
         </p>
       </div>
@@ -81,11 +81,11 @@ export function ToolUsageChart({
   if (isLoading) {
     return (
       <div className="glass-content-card p-6">
-        <h3 className="font-heading font-bold text-lg text-zh-headline mb-4">
+        <h3 className="font-heading font-bold text-lg text-us-headline mb-4">
           Tool Usage
         </h3>
         <div className="h-64 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 text-zh-primary animate-spin" />
+          <Loader2 className="w-8 h-8 text-us-primary animate-spin" />
         </div>
       </div>
     );
@@ -96,7 +96,7 @@ export function ToolUsageChart({
   return (
     <div className="glass-content-card p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-heading font-bold text-lg text-zh-headline">
+        <h3 className="font-heading font-bold text-lg text-us-headline">
           Tool Usage
         </h3>
         <span className="text-sm text-gray-500">All time</span>
@@ -157,13 +157,13 @@ export function ToolUsageChart({
         <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-gray-100">
           <div>
             <p className="text-sm text-gray-500">Most Used</p>
-            <p className="font-semibold text-zh-headline">
+            <p className="font-semibold text-us-headline">
               {chartData[0]?.label}
             </p>
           </div>
           <div>
             <p className="text-sm text-gray-500">Total Credits Used</p>
-            <p className="font-semibold text-zh-headline">
+            <p className="font-semibold text-us-headline">
               {chartData
                 .reduce((sum, item) => sum + item.credits, 0)
                 .toLocaleString()}

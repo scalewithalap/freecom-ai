@@ -64,7 +64,7 @@ export function StickyAddToCart({
 
             {/* Product Name & Category */}
             <div className="min-w-0">
-              <h3 className="font-heading font-bold text-zh-headline truncate text-sm">
+              <h3 className="font-heading font-bold text-us-headline truncate text-sm">
                 {product.name}
               </h3>
               <div className="flex items-center gap-2 text-xs text-gray-500">
@@ -79,7 +79,7 @@ export function StickyAddToCart({
           <div className="flex items-center gap-6 shrink-0">
             {/* Price */}
             <div className="flex items-center gap-2">
-              <span className="font-heading font-bold text-xl text-zh-primary">
+              <span className="font-heading font-bold text-xl text-us-primary">
                 ${product.price}
               </span>
               {product.originalPrice && (
@@ -108,7 +108,7 @@ export function StickyAddToCart({
                 className={`px-6 font-bold ${
                   inCart
                     ? "bg-green-600 hover:bg-green-700 text-white"
-                    : "bg-zh-primary hover:bg-purple-600 text-white"
+                    : "bg-us-primary hover:bg-purple-600 text-white"
                 }`}
               >
                 <ShoppingCart className="w-4 h-4 mr-2" />

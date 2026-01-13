@@ -36,7 +36,7 @@ export function BillingIntervalToggle({
         >
           Yearly
           {savingsLabel && (
-            <span className="px-2.5 py-1 bg-zh-primary text-white text-xs rounded-full font-semibold">
+            <span className="px-2.5 py-1 bg-us-primary text-white text-xs rounded-full font-semibold">
               {savingsLabel}
             </span>
           )}
