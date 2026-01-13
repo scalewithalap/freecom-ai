@@ -9,7 +9,7 @@ export async function getSystemSettings() {
   const now = Date.now();
 
   // Return cached if valid
-  if (settingsCache && (now - lastFetchTime < CACHE_TTL)) {
+  if (settingsCache && now - lastFetchTime < CACHE_TTL) {
     return settingsCache;
   }
 
@@ -19,22 +19,22 @@ export async function getSystemSettings() {
       primaryColor: "#cb0000",
       primaryColorHover: "#9810fa",
       accentColor: "#f5a623",
-      logoUrl: "/Logo.png"
+      logoUrl: "/Logo.png",
     },
     site_identity: {
       name: "UniStack",
       tagline: "The Production-Ready Stack",
-      description: "Launch your SaaS today."
+      description: "Launch your SaaS today.",
     },
     currency: {
       code: "USD",
       symbol: "$",
-      locale: "en-US"
+      locale: "en-US",
     },
     features: {
       showBetaBadge: false,
-      showNewsletter: true
-    }
+      showNewsletter: true,
+    },
   };
 
   try {
@@ -42,11 +42,11 @@ export async function getSystemSettings() {
     // Since this runs on server, we should ideally use the service role client if available, or createClient with NEXT_PUBLIC vars.
     // However, to keep it simple and safe for client components (if imported there), we'll rely on the public policy.
 
-    // Check if we are server-side
-    const isServer = typeof window === 'undefined';
-
     // Only fetch if we have the URL (prevent crash during build if env missing)
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (
+      !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    ) {
       console.warn("Missing Supabase Env Vars, using defaults");
       return defaults;
     }
@@ -57,11 +57,14 @@ export async function getSystemSettings() {
     );
 
     const { data, error } = await supabase
-      .from('system_settings')
-      .select('key, value');
+      .from("system_settings")
+      .select("key, value");
 
     if (error) {
-      console.error("Error fetching settings:", error);
+      // Only log if the error object has properties to display
+      if (Object.keys(error).length > 0) {
+        console.warn("Failed to fetch system settings, using defaults:", error);
+      }
       return defaults;
     }
 
@@ -71,7 +74,7 @@ export async function getSystemSettings() {
 
     // Convert array to object
     const settings: Record<string, any> = { ...defaults };
-    data.forEach(row => {
+    data.forEach((row) => {
       settings[row.key] = row.value;
     });
 
@@ -80,7 +83,6 @@ export async function getSystemSettings() {
     lastFetchTime = now;
 
     return settings;
-
   } catch (e) {
     console.error("Exception fetching settings:", e);
     return defaults;
