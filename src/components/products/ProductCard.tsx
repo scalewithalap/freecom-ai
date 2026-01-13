@@ -17,7 +17,8 @@ import { Badge } from "@/components/ui/badge";
 import { Product } from "@/lib/data/products";
 import { useCartStore } from "@/lib/store/cart-store";
 import { SaveButton } from "@/components/products/SaveButton";
-import { useCurrency, formatPrice } from "@/lib/currency";
+import { formatPrice } from "@/lib/currency";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
 
 interface ProductCardProps {
   product: Product;

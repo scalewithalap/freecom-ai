@@ -26,7 +26,8 @@ import {
   type ProductPerformance,
   type FunnelStage,
 } from "@/components/admin/AnalyticsCharts";
-import { useCurrency, formatPrice } from "@/lib/currency";
+import { formatPrice } from "@/lib/currency";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
 
 interface AnalyticsSummary {
   totalRevenue: number;
