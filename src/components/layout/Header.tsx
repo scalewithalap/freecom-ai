@@ -189,6 +189,9 @@ function UserDropdown() {
       <button
         onClick={() => setOpen(!open)}
         className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-zh-primary hover:border-purple-600 transition-colors"
+        aria-label="User menu"
+        aria-haspopup="true"
+        aria-expanded={open}
       >
         {userAvatar ? (
           <Image
