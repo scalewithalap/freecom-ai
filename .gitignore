@@ -45,3 +45,5 @@ next-env.d.ts
 
 # Backups
 *_backup
+# clerk configuration (can include secrets)
+/.clerk/

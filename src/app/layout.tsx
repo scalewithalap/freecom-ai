@@ -24,6 +24,7 @@ import {
 import { DateTimeProvider } from "@/hooks/useDateTime";
 import { TopBarProvider } from "@/contexts/TopBarContext";
 import { siteConfig } from "@/lib/site-config";
+import { getSystemSettings } from "@/lib/dynamic-config";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -44,19 +45,34 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Fetch dynamic settings from DB
+  const settings = await getSystemSettings();
+  const { branding } = settings;
+
   return (
     <ClerkProvider>
       <html lang="en">
         <head>
+          {/* Dynamic Branding Injection */}
+          <style dangerouslySetInnerHTML={{ __html: `
+            :root {
+              --zh-primary: ${branding.primaryColor} !important;
+              --zh-primary-hover: ${branding.primaryColorHover} !important;
+              --zh-accent: ${branding.accentColor} !important;
+              --primary: ${branding.primaryColor} !important;
+              --ring: ${branding.primaryColor} !important;
+            }
+          `}} />
+
           {/* Dynamic Font Loading */}
           <GoogleFontsLoader />
           {/* PWA Meta Tags */}
-          <meta name="theme-color" content="#CB0000" />
+          <meta name="theme-color" content={branding.primaryColor} />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta
             name="apple-mobile-web-app-status-bar-style"
