@@ -150,7 +150,7 @@ export default function InstallPage() {
         {/* Header */}
         <div className="text-center mb-10">
           <h1 className="font-heading text-4xl font-bold text-gray-900 mb-2">
-            UniStack Installer
+            FreeCom AI Installer
           </h1>
           <p className="text-gray-500">Set up your platform in minutes.</p>
         </div>
@@ -388,7 +388,7 @@ export default function InstallPage() {
                   Installation Complete!
                 </h2>
                 <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                  Your UniStack platform is now ready. The database has been
+                  Your FreeCom AI platform is now ready. The database has been
                   seeded with default settings, products, and pages.
                 </p>
 

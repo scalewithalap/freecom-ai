@@ -22,7 +22,7 @@ export async function getSystemSettings() {
       logoUrl: "/logo.png",
     },
     site_identity: {
-      name: "UniStack",
+      name: "FreeCom AI",
       tagline: "The Production-Ready Stack",
       description: "Launch your SaaS today.",
     },
@@ -53,7 +53,7 @@ export async function getSystemSettings() {
 
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
     );
 
     const { data, error } = await supabase

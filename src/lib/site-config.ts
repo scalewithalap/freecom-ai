@@ -25,7 +25,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
  * Your store/brand name
  * Appears in: headers, emails, copyright, SEO titles, etc.
  */
-const SITE_NAME = "UniStack";
+const SITE_NAME = "FreeCom AI";
 
 /**
  * Short tagline/slogan for your store
@@ -39,7 +39,7 @@ const SITE_TAGLINE =
  * Appears in: meta descriptions, OpenGraph tags
  */
 const SITE_DESCRIPTION =
-  "UniStack is the ultimate infrastructure for launching your own AI SaaS and digital products marketplace (single-vendor) without writing a single line of code.";
+  "FreeCom AI is the ultimate infrastructure for launching your own AI SaaS and digital products marketplace (single-vendor) without writing a single line of code.";
 
 /**
  * Legal entity name (for Terms of Service, privacy policy, etc.)
@@ -315,7 +315,7 @@ export function getActiveSocialLinks(): Array<{
  * Check if a social platform is configured
  */
 export function hasSocialLink(
-  platform: keyof typeof siteConfig.social
+  platform: keyof typeof siteConfig.social,
 ): boolean {
   return Boolean(siteConfig.social[platform]);
 }
