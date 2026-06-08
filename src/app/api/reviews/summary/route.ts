@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
 interface ReviewForSummary {
   rating: number;
@@ -69,18 +68,13 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // Generate summary using Gemini
-    if (!GEMINI_API_KEY) {
+    // Generate summary using OpenRouter
+    if (!OPENROUTER_API_KEY) {
       return NextResponse.json(
         { error: "AI service not configured!" },
         { status: 500 }
       );
     }
-
-    const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({
-      model: "gemini-2.5-flash-lite-preview-09-2025",
-    });
 
     // Prepare reviews for AI
     const reviewsText = reviews
@@ -109,9 +103,26 @@ Respond in JSON format only:
   "cons": ["...", "..."]
 }`;
 
-    const result = await model.generateContent(prompt);
-    const response = result.response;
-    const text = response.text();
+    const orResponse = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL || "https://localhost:3000",
+      },
+      body: JSON.stringify({
+        model: "google/gemini-2.5-flash",
+        messages: [{ role: "user", content: prompt }],
+        temperature: 0.3,
+      }),
+    });
+
+    if (!orResponse.ok) {
+      throw new Error(`OpenRouter API error: ${orResponse.status}`);
+    }
+
+    const orData = await orResponse.json();
+    const text = orData.choices?.[0]?.message?.content || "";
 
     // Parse JSON from response
     const jsonMatch = text.match(/\{[\s\S]*\}/);

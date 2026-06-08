@@ -35,13 +35,11 @@ import {
   MessageSquareText,
   GlobeIcon,
   Sparkles,
-  Brain,
-  BookOpen,
   HelpCircle,
   Bell,
   CircleDollarSign,
   Coins,
-  LayoutList,
+  Bot,
 } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { PremiumTooltip } from "@/components/ui/tooltip";
@@ -92,27 +90,17 @@ const navGroups = [
     ],
   },
   {
-    label: "AI & Subscriptions",
+    label: "Agents & Subscriptions",
     items: [
+      {
+        name: "Agent Command Center",
+        href: "/admin/agents",
+        icon: Bot,
+      },
       {
         name: "AI Studio Content",
         href: "/admin/content-types",
         icon: Sparkles,
-      },
-      {
-        name: "AI Features & Credits",
-        href: "/admin/ai-features",
-        icon: LayoutList,
-      },
-      {
-        name: "AI Prompt Library",
-        href: "/admin/ai-prompts",
-        icon: BookOpen,
-      },
-      {
-        name: "AI Knowledge Base",
-        href: "/admin/ai-knowledge-base",
-        icon: Brain,
       },
       {
         name: "Subscription Plans",
