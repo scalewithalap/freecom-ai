@@ -451,7 +451,7 @@ async function updateDownloadTracking(
     download_ips: updatedIps,
   };
 
-  await supabase.from("purchases").update(updateData).eq("id", purchaseId);
+  await (supabase as any).from("purchases").update(updateData).eq("id", purchaseId);
 }
 
 // ============================================================================

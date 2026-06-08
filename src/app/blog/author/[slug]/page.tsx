@@ -10,9 +10,8 @@ import {
   Loader2,
   User,
   Globe,
-  Twitter,
-  Linkedin,
 } from "lucide-react";
+import { Twitter, Linkedin } from "@/components/ui/brand-icons";
 import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";

@@ -38,7 +38,7 @@ const FEATURE_CONFIG: Record<string, { label: string; color: string }> = {
   cinematic_creator: { label: "Cinematic Creator", color: "#8b5cf6" },
 };
 
-function CustomTooltip({ active, payload }: TooltipProps<number, string>) {
+function CustomTooltip({ active, payload }: any) {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (

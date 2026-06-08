@@ -13,7 +13,7 @@ export const PUT = withAdminAuth(async (req, ctx) => {
   // Let's parse ID from URL for simplicity.
   const id = req.url.split("/").pop();
 
-  const { data: role, error } = await supabase
+  const { data: role, error } = await (supabase as any)
     .from("admin_roles")
     .update({ name, description, permissions })
     .eq("id", id)
@@ -32,12 +32,12 @@ export const DELETE = withAdminAuth(async (req, ctx) => {
   const id = req.url.split("/").pop();
 
   // Check if system
-  const { data: existing } = await supabase.from("admin_roles").select("is_system").eq("id", id).single();
+  const { data: existing } = await (supabase as any).from("admin_roles").select("is_system").eq("id", id).single();
   if (existing?.is_system) {
     return NextResponse.json({ error: "Cannot delete system role" }, { status: 400 });
   }
 
-  const { error } = await supabase
+  const { error } = await (supabase as any)
     .from("admin_roles")
     .delete()
     .eq("id", id);

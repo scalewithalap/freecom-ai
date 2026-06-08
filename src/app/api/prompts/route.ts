@@ -13,7 +13,7 @@ export async function GET() {
     // Get user's subscription tier if logged in
     let userTier: string | null = null;
     if (user) {
-      const { data: credits } = await supabase
+      const { data: credits } = await (supabase as any)
         .from("customer_credits")
         .select("current_tier")
         .eq("clerk_id", user.id)

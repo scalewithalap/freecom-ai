@@ -27,7 +27,7 @@ import {
   Lightbulb,
   type LucideIcon,
 } from "lucide-react";
-import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
+import { useUser, useClerk } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
@@ -293,6 +293,7 @@ function UserDropdown() {
 }
 
 export function Header() {
+  const { isSignedIn } = useUser();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -522,33 +523,37 @@ export function Header() {
 
                 {/* Custom User Dropdown */}
                 <div className="ml-0.5 flex items-center gap-2">
-                  <SignedIn>
-                    <NotificationBell />
-                    <UserDropdown />
-                  </SignedIn>
+                  {isSignedIn && (
+                    <>
+                      <NotificationBell />
+                      <UserDropdown />
+                    </>
+                  )}
                 </div>
 
-                <SignedOut>
-                  {/* Account/Login Link (Desktop) */}
-                  <button
-                    className="hidden md:flex p-2 text-us-body hover:text-us-primary transition-colors"
-                    aria-label="Search"
-                  >
-                    <Link
-                      href="/login"
-                      className="hidden md:flex items-center gap-1 text-us-body hover:text-us-primary transition-colors"
+                {!isSignedIn && (
+                  <>
+                    {/* Account/Login Link (Desktop) */}
+                    <button
+                      className="hidden md:flex p-2 text-us-body hover:text-us-primary transition-colors"
+                      aria-label="Search"
                     >
-                      <User className="w-5 h-5" />
-                    </Link>
-                  </button>
+                      <Link
+                        href="/login"
+                        className="hidden md:flex items-center gap-1 text-us-body hover:text-us-primary transition-colors"
+                      >
+                        <User className="w-5 h-5" />
+                      </Link>
+                    </button>
 
-                  {/* GET PREMIUM CTA (Desktop only) */}
-                  <Link href="/pricing" className="hidden md:block ml-1">
-                    <Button className="from-us-primary hover:opacity-80 to-purple-600 bg-linear-to-r text-white font-bold rounded-full px-6 text-md transition-colors duration-300">
-                      Get Premium
-                    </Button>
-                  </Link>
-                </SignedOut>
+                    {/* GET PREMIUM CTA (Desktop only) */}
+                    <Link href="/pricing" className="hidden md:block ml-1">
+                      <Button className="from-us-primary hover:opacity-80 to-purple-600 bg-linear-to-r text-white font-bold rounded-full px-6 text-md transition-colors duration-300">
+                        Get Premium
+                      </Button>
+                    </Link>
+                  </>
+                )}
 
                 {/* Mobile Menu - Only render after mount to prevent hydration mismatch */}
                 {mounted && (
@@ -606,7 +611,7 @@ export function Header() {
                         )}
 
                         <div className="border-t pt-6 mt-4 space-y-4">
-                          <SignedIn>
+                          {isSignedIn && (
                             <Link
                               href="/account"
                               onClick={() => setMobileMenuOpen(false)}
@@ -614,9 +619,9 @@ export function Header() {
                             >
                               My Account
                             </Link>
-                          </SignedIn>
+                          )}
 
-                          <SignedOut>
+                          {!isSignedIn && (
                             <Link
                               href="/login"
                               onClick={() => setMobileMenuOpen(false)}
@@ -624,7 +629,7 @@ export function Header() {
                             >
                               Sign In
                             </Link>
-                          </SignedOut>
+                          )}
 
                           <Link
                             href="/pricing"

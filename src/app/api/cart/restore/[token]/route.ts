@@ -19,9 +19,7 @@ export async function GET(
     const supabase = createServerSupabaseClient();
 
     // Find the cart by recovery token
-    const { data: cart, error } = await (
-      supabase as ReturnType<typeof createServerSupabaseClient>
-    )
+    const { data: cart, error } = await (supabase as any)
       .from("abandoned_carts")
       .select("*")
       .eq("recovery_token", token)
@@ -35,7 +33,7 @@ export async function GET(
     }
 
     // Mark cart as recovered
-    await (supabase as ReturnType<typeof createServerSupabaseClient>)
+    await (supabase as any)
       .from("abandoned_carts")
       .update({
         recovered: true,

@@ -37,7 +37,6 @@ export async function PUT(req: NextRequest) {
       .from("orders")
       .update({
         status,
-        updated_at: new Date().toISOString(),
       })
       .in("id", orderIds)
       .select("id");

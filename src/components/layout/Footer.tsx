@@ -3,13 +3,10 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  Github,
-  Youtube,
-  Linkedin,
-  Twitter,
   Rss,
   ArrowRight,
 } from "lucide-react";
+import { Github, Youtube, Linkedin, Twitter } from "@/components/ui/brand-icons";
 import { FooterNewsletterForm } from "@/components/email/FooterNewsletterForm";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";

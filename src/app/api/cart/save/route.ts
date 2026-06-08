@@ -25,9 +25,7 @@ export async function POST(req: NextRequest) {
     const recoveryToken = uuidv4();
 
     // Check if there's an existing abandoned cart for this email
-    const { data: existingCart } = await (
-      supabase as ReturnType<typeof createServerSupabaseClient>
-    )
+    const { data: existingCart } = await (supabase as any)
       .from("abandoned_carts")
       .select("id")
       .eq("email", email)
@@ -36,7 +34,7 @@ export async function POST(req: NextRequest) {
 
     if (existingCart) {
       // Update existing cart
-      await (supabase as ReturnType<typeof createServerSupabaseClient>)
+      await (supabase as any)
         .from("abandoned_carts")
         .update({
           cart_items: items,
@@ -46,7 +44,7 @@ export async function POST(req: NextRequest) {
         .eq("id", existingCart.id);
     } else {
       // Create new abandoned cart entry
-      await (supabase as ReturnType<typeof createServerSupabaseClient>)
+      await (supabase as any)
         .from("abandoned_carts")
         .insert({
           email,

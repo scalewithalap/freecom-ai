@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import {
-  Facebook,
-  Linkedin,
   Link as LinkIcon,
   Check,
   Share2,
 } from "lucide-react";
+import { Facebook, Linkedin } from "@/components/ui/brand-icons";
 import {
   Tooltip,
   TooltipContent,

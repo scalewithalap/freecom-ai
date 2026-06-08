@@ -19,9 +19,7 @@ export async function GET() {
   try {
     const supabase = createServerSupabaseClient();
 
-    const { data: plans, error } = await (
-      supabase as ReturnType<typeof createServerSupabaseClient>
-    )
+    const { data: plans, error } = await (supabase as any)
       .from("subscription_plans")
       .select("*")
       .order("display_order", { ascending: true });
@@ -80,9 +78,7 @@ export async function POST(request: NextRequest) {
       paddle_price_id: body.paddle_price_id || null,
     };
 
-    const { data, error } = await (
-      supabase as ReturnType<typeof createServerSupabaseClient>
-    )
+    const { data, error } = await (supabase as any)
       .from("subscription_plans")
       .insert(planData)
       .select()
@@ -152,9 +148,7 @@ export async function PUT(request: NextRequest) {
 
     updateData.updated_at = new Date().toISOString();
 
-    const { data, error } = await (
-      supabase as ReturnType<typeof createServerSupabaseClient>
-    )
+    const { data, error } = await (supabase as any)
       .from("subscription_plans")
       .update(updateData)
       .eq("id", body.id)
@@ -194,9 +188,7 @@ export async function DELETE(request: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Check if any active subscriptions use this plan
-    const { data: activeSubscriptions } = await (
-      supabase as ReturnType<typeof createServerSupabaseClient>
-    )
+    const { data: activeSubscriptions } = await (supabase as any)
       .from("subscriptions")
       .select("id")
       .eq("plan_id", planId)
@@ -210,9 +202,7 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    const { error } = await (
-      supabase as ReturnType<typeof createServerSupabaseClient>
-    )
+    const { error } = await (supabase as any)
       .from("subscription_plans")
       .delete()
       .eq("id", planId);

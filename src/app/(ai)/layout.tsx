@@ -30,7 +30,7 @@ import {
   ArrowLeft,
   Store,
 } from "lucide-react";
-import { SignedIn, SignedOut, useUser, useClerk } from "@clerk/nextjs";
+import { useUser, useClerk } from "@clerk/nextjs";
 import { Footer } from "@/components/layout/Footer";
 import { CreditMeter, TopupModal } from "@/components/credits";
 import { CreditProvider, useCreditBalance } from "./CreditContext";
@@ -338,6 +338,7 @@ function UserDropdown({ isCollapsed }: { isCollapsed: boolean }) {
 function AILayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { balance, isLoading } = useCreditBalance();
+  const { isSignedIn } = useUser();
   const [showTopup, setShowTopup] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -619,28 +620,28 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
               </div>
 
               {/* User Section */}
-              <SignedIn>
-                <UserDropdown isCollapsed={isCollapsed} />
-              </SignedIn>
+              {isSignedIn && <UserDropdown isCollapsed={isCollapsed} />}
 
-              <SignedOut>
-                {isCollapsed ? (
-                  <PremiumTooltip description="Sign In" side="right" size="lg">
-                    <Link
-                      href="/sign-in"
-                      className="flex items-center justify-center w-10 h-10 bg-us-headline text-white rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-black/20"
-                    >
-                      <User className="w-5 h-5" />
+              {!isSignedIn && (
+                <>
+                  {isCollapsed ? (
+                    <PremiumTooltip description="Sign In" side="right" size="lg">
+                      <Link
+                        href="/sign-in"
+                        className="flex items-center justify-center w-10 h-10 bg-us-headline text-white rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-black/20"
+                      >
+                        <User className="w-5 h-5" />
+                      </Link>
+                    </PremiumTooltip>
+                  ) : (
+                    <Link href="/sign-in" className="block">
+                      <Button className="w-full bg-us-headline hover:bg-gray-800 text-white font-medium h-11 rounded-xl shadow-lg shadow-black/10 hover:shadow-xl transition-all hover:-translate-y-0.5">
+                        Sign In
+                      </Button>
                     </Link>
-                  </PremiumTooltip>
-                ) : (
-                  <Link href="/sign-in" className="block">
-                    <Button className="w-full bg-us-headline hover:bg-gray-800 text-white font-medium h-11 rounded-xl shadow-lg shadow-black/10 hover:shadow-xl transition-all hover:-translate-y-0.5">
-                      Sign In
-                    </Button>
-                  </Link>
-                )}
-              </SignedOut>
+                  )}
+                </>
+              )}
             </div>
           </div>
 
@@ -745,10 +746,8 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
 
                   {/* Mobile User Section */}
                   <div className="border-t border-gray-100 pt-3 mt-3">
-                    <SignedIn>
-                      <UserDropdown isCollapsed={false} />
-                    </SignedIn>
-                    <SignedOut>
+                    {isSignedIn && <UserDropdown isCollapsed={false} />}
+                    {!isSignedIn && (
                       <Link
                         href="/sign-in"
                         onClick={() => setMobileMenuOpen(false)}
@@ -757,7 +756,7 @@ function AILayoutContent({ children }: { children: React.ReactNode }) {
                           Sign In
                         </Button>
                       </Link>
-                    </SignedOut>
+                    )}
                   </div>
                 </nav>
               </div>
