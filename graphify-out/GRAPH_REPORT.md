@@ -1,12 +1,12 @@
-# Graph Report - freecom-ai  (2026-06-09)
+# Graph Report - freecom-ai  (2026-06-15)
 
 ## Corpus Check
-- 445 files · ~376,698 words
+- 441 files · ~375,388 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1506 nodes · 1880 edges · 54 communities detected
-- Extraction: 72% EXTRACTED · 28% INFERRED · 0% AMBIGUOUS · INFERRED: 528 edges (avg confidence: 0.8)
+- 1491 nodes · 1845 edges · 54 communities detected
+- Extraction: 72% EXTRACTED · 28% INFERRED · 0% AMBIGUOUS · INFERRED: 511 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -66,8 +66,8 @@
 - [[_COMMUNITY_Community 108|Community 108]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `createServerSupabaseClient()` - 213 edges
-2. `verifyAdmin()` - 112 edges
+1. `createServerSupabaseClient()` - 202 edges
+2. `verifyAdmin()` - 106 edges
 3. `logAdminAction()` - 55 edges
 4. `DELETE()` - 16 edges
 5. `PUT()` - 16 edges
@@ -84,28 +84,28 @@
   src\app\api\notifications\route.ts → src\lib\supabase\server.ts
 - `POST()` --calls--> `createServerSupabaseClient()`  [INFERRED]
   src\app\api\reviews\route.ts → src\lib\supabase\server.ts
-- `POST()` --calls--> `sendAdminAlert()`  [INFERRED]
-  src\app\api\webhooks\paddle\route.ts → src\lib\email\index.ts
-- `addAdminEmail()` --calls--> `createServerSupabaseClient()`  [INFERRED]
-  src\lib\admin\auth.ts → src\lib\supabase\server.ts
+- `consumeCredit()` --calls--> `createServerSupabaseClient()`  [INFERRED]
+  src\lib\credits\credit-service.ts → src\lib\supabase\server.ts
+- `adminAdjustCredits()` --calls--> `createServerSupabaseClient()`  [INFERRED]
+  src\lib\credits\credit-service.ts → src\lib\supabase\server.ts
 
 ## Communities
 
 ### Community 0 - "Community 0"
-Cohesion: 0.01
-Nodes (168): GET(), logAdminAction(), verifyAdmin(), GET(), PATCH(), POST(), GET(), POST() (+160 more)
+Cohesion: 0.02
+Nodes (158): GET(), logAdminAction(), addAdminEmail(), removeAdminEmail(), verifyAdmin(), GET(), PATCH(), POST() (+150 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.03
-Nodes (63): handleBulkDownload(), addAdminEmail(), removeAdminEmail(), fetchData(), handleStatusChange(), calculateBestSellingProducts(), calculateConversionFunnel(), calculateCustomerMetrics() (+55 more)
+Nodes (44): handleBulkDownload(), cachedFetch(), clearAllCache(), getCacheStats(), getFromCache(), invalidateCache(), invalidateCachePattern(), setInCache() (+36 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.05
-Nodes (29): GET(), compareTiers(), getCreditsForTier(), isTierHigher(), addTopupCredits(), adminAdjustCredits(), cancelSubscriptionCredits(), canUseFeature() (+21 more)
+Nodes (31): GET(), POST(), compareTiers(), getCreditsForTier(), isTierHigher(), addTopupCredits(), adminAdjustCredits(), cancelSubscriptionCredits() (+23 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.07
-Nodes (29): GET(), getEmailSubject(), POST(), GET(), getChurnedSubscribers(), getInactiveSubscribers(), getNewSubscribers(), POST() (+21 more)
+Cohesion: 0.08
+Nodes (28): GET(), getEmailSubject(), POST(), GET(), getChurnedSubscribers(), getInactiveSubscribers(), getNewSubscribers(), POST() (+20 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.05
@@ -120,20 +120,20 @@ Cohesion: 0.07
 Nodes (10): checkAdminAndFetch(), handleAddTag(), handleImageUpload(), handleNameChange(), handleSubmit(), handleTagKeyDown(), fetchBundle(), handleAddToCart() (+2 more)
 
 ### Community 7 - "Community 7"
+Cohesion: 0.09
+Nodes (21): fetchData(), handleStatusChange(), calculateBestSellingProducts(), calculateConversionFunnel(), calculateCustomerMetrics(), calculateRevenueByPeriod(), calculateSubscriberMetrics(), calculateUnderperformingProducts() (+13 more)
+
+### Community 8 - "Community 8"
 Cohesion: 0.1
 Nodes (18): GET(), GET(), POST(), isDevelopment(), logEnvValidation(), validateEnv(), GET(), bulkRecalculateSegments() (+10 more)
 
-### Community 8 - "Community 8"
+### Community 9 - "Community 9"
 Cohesion: 0.08
 Nodes (11): calculateOffset(), validateLimit(), validatePage(), DELETE(), GET(), POST(), PUT(), GET() (+3 more)
 
-### Community 9 - "Community 9"
+### Community 10 - "Community 10"
 Cohesion: 0.08
 Nodes (5): handleSubmit(), fetchAnnouncements(), handleMarkAnnouncementRead(), handleMarkNotificationRead(), handleSubmitReply()
-
-### Community 10 - "Community 10"
-Cohesion: 0.23
-Nodes (4): DELETE(), GET(), PATCH(), PUT()
 
 ### Community 11 - "Community 11"
 Cohesion: 0.2
@@ -152,16 +152,16 @@ Cohesion: 0.21
 Nodes (4): checkAdmin(), fetchBundles(), fetchProducts(), fetchTickerData()
 
 ### Community 15 - "Community 15"
+Cohesion: 0.29
+Nodes (10): checkDownloadRateLimit(), formatTimeUntilReset(), recordDownloadAttempt(), GET(), getClientIp(), incrementIpRateLimit(), isIpRateLimited(), updateCustomerProductVersion() (+2 more)
+
+### Community 16 - "Community 16"
 Cohesion: 0.18
 Nodes (2): handleMarkRead(), handleSubmitReply()
 
-### Community 16 - "Community 16"
+### Community 17 - "Community 17"
 Cohesion: 0.17
 Nodes (5): PricingSection(), BundleCard(), ProductCard(), useCurrency(), usePaddle()
-
-### Community 17 - "Community 17"
-Cohesion: 0.29
-Nodes (10): checkDownloadRateLimit(), formatTimeUntilReset(), recordDownloadAttempt(), GET(), getClientIp(), incrementIpRateLimit(), isIpRateLimited(), updateCustomerProductVersion() (+2 more)
 
 ### Community 18 - "Community 18"
 Cohesion: 0.25
@@ -310,7 +310,7 @@ Nodes (2): ArticleCard(), calculateReadTime()
 ## Knowledge Gaps
 - **Thin community `Community 12`** (14 nodes): `getZernioProvider()`, `ZernioSocialProvider`, `.connectPlatform()`, `.constructor()`, `.createDraft()`, `.createPost()`, `.createProfile()`, `.deletePost()`, `.getAnalytics()`, `.listAccounts()`, `.listPosts()`, `.listProfiles()`, `.request()`, `zernio.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 15`** (12 nodes): `AnnouncementIcon()`, `closeSupportConversation()`, `formatDateDisplay()`, `getFilteredItems()`, `handleMarkAllRead()`, `handleMarkRead()`, `handleOpenReply()`, `handleSendSupportReply()`, `handleSubmitReply()`, `NotificationIcon()`, `openSupportConversation()`, `page.tsx`
+- **Thin community `Community 16`** (12 nodes): `AnnouncementIcon()`, `closeSupportConversation()`, `formatDateDisplay()`, `getFilteredItems()`, `handleMarkAllRead()`, `handleMarkRead()`, `handleOpenReply()`, `handleSendSupportReply()`, `handleSubmitReply()`, `NotificationIcon()`, `openSupportConversation()`, `page.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 - **Thin community `Community 22`** (11 nodes): `AgentNotifier`, `.approvalNeeded()`, `.budgetExceeded()`, `.budgetWarning()`, `.constructor()`, `.notifyMember()`, `.notifyTeam()`, `.sessionCompleted()`, `.sessionFailed()`, `getAgentNotifier()`, `notifications.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
@@ -354,16 +354,16 @@ Nodes (2): ArticleCard(), calculateReadTime()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `createServerSupabaseClient()` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 7`, `Community 8`, `Community 10`, `Community 46`, `Community 17`, `Community 59`?**
-  _High betweenness centrality (0.129) - this node is a cross-community bridge._
-- **Why does `verifyAdmin()` connect `Community 0` to `Community 8`, `Community 1`, `Community 10`, `Community 3`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
-- **Why does `POST()` connect `Community 3` to `Community 0`, `Community 1`, `Community 2`?**
+- **Why does `createServerSupabaseClient()` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 7`, `Community 8`, `Community 9`, `Community 46`, `Community 15`, `Community 59`?**
+  _High betweenness centrality (0.112) - this node is a cross-community bridge._
+- **Why does `verifyAdmin()` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 7`, `Community 9`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `POST()` connect `Community 3` to `Community 0`, `Community 1`?**
   _High betweenness centrality (0.010) - this node is a cross-community bridge._
-- **Are the 212 inferred relationships involving `createServerSupabaseClient()` (e.g. with `GET()` and `POST()`) actually correct?**
-  _`createServerSupabaseClient()` has 212 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 111 inferred relationships involving `verifyAdmin()` (e.g. with `GET()` and `POST()`) actually correct?**
-  _`verifyAdmin()` has 111 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 201 inferred relationships involving `createServerSupabaseClient()` (e.g. with `GET()` and `POST()`) actually correct?**
+  _`createServerSupabaseClient()` has 201 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 105 inferred relationships involving `verifyAdmin()` (e.g. with `GET()` and `POST()`) actually correct?**
+  _`verifyAdmin()` has 105 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 54 inferred relationships involving `logAdminAction()` (e.g. with `POST()` and `POST()`) actually correct?**
   _`logAdminAction()` has 54 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 3 inferred relationships involving `DELETE()` (e.g. with `verifyAdmin()` and `createServerSupabaseClient()`) actually correct?**
