@@ -146,7 +146,7 @@ const staticNavLinks: NavLink[] = [
 
 // Admin email addresses - users with these emails see the Admin Panel link
 const ADMIN_EMAILS = process.env.NEXT_PUBLIC_ADMIN_EMAILS?.split(",").map(
-  (email) => email.trim().toLowerCase()
+  (email) => email.trim().toLowerCase(),
 );
 
 function UserDropdown() {
@@ -156,7 +156,7 @@ function UserDropdown() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isAdmin = user?.emailAddresses?.some((email) =>
-    ADMIN_EMAILS?.includes(email.emailAddress.toLowerCase())
+    ADMIN_EMAILS?.includes(email.emailAddress.toLowerCase()),
   );
 
   const userName = user?.firstName
@@ -319,7 +319,7 @@ export function Header() {
             // Filter out support_chat and map to sublink format
             const tools: AIToolSubLink[] = data.features
               .filter(
-                (f: AIFeature) => f.feature_key !== "support_chat" && f.href
+                (f: AIFeature) => f.feature_key !== "support_chat" && f.href,
               )
               .map((f: AIFeature) => ({
                 name: f.name,
@@ -431,13 +431,13 @@ export function Header() {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center justify-between relative">
               {/* Logo */}
-              <Link href="/" className="shrink-0 z-10 flex items-center gap-2">
+              <Link href="/" className="shrink-0 z-10 flex items-start gap-2">
                 <Image
-                  src="/logo.png"
+                  src="/next.svg"
                   alt={siteConfig.name}
-                  width={200}
+                  width={120}
                   height={0}
-                  className="h-8 sm:h-10 w-auto"
+                  className="h-5 sm:h-7 w-auto"
                   priority
                 />
                 {siteConfig.features.showBetaBadge && (
@@ -494,7 +494,7 @@ export function Header() {
                     >
                       {link.name}
                     </Link>
-                  )
+                  ),
                 )}
               </div>
               {/* Right Side - Search, Cart, Auth, CTA */}
@@ -607,7 +607,7 @@ export function Header() {
                             >
                               {link.name}
                             </Link>
-                          )
+                          ),
                         )}
 
                         <div className="border-t pt-6 mt-4 space-y-4">

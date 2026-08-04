@@ -140,7 +140,7 @@ const SEO_CONFIG = {
 
 const FEATURE_FLAGS = {
   /** Show "BETA" badge in header */
-  showBetaBadge: false,
+  showBetaBadge: true,
 
   /** Show social media links in footer */
   showSocialLinks: true,
